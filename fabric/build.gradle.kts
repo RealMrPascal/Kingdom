@@ -38,6 +38,7 @@ repositories {
     maven("https://oss.sonatype.org/content/repositories/snapshots")
     maven(url = "https://api.modrinth.com/maven")
     maven(url = "https://maven.terraformersmc.com/releases/")
+    maven(url = "https://maven.shedaniel.me")
 }
 
 dependencies {
@@ -84,7 +85,7 @@ dependencies {
     }
 
     minecraftServerLibraries(libs.icu4j)
-
+    modCompileOnly(libs.rei.fabric)
     // fabric version of AppleSkin api is broken, so we modCompileOnly the mod
     modCompileOnly(libs.appleskin.api.fabric) {
         exclude(module = "modmenu")
