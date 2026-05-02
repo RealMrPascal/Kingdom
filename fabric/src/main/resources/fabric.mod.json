@@ -37,6 +37,9 @@
     "emi": [
       "com.cobblemon.mod.common.integration.emi.CobblemonEmiPlugin"
     ],
+    "rei_client": [
+      "com.cobblemon.mod.common.integration.rei.CobblemonReiClientPlugin"
+    ],
     "appleskin": [
       "com.cobblemon.mod.fabric.client.integration.appleskin.AppleSkinClientEventHandler"
     ]
