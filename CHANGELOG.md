@@ -2,6 +2,9 @@
 ## [1.8.3 (MONTH xth, 2026)](#1-8-3)
 
 ### Additions
+- Added the `hideCondition` property to NPC classes and presets, a MoLang expression evaluated per player (with `q.player` available) that hides the NPC from players when true
+  - Players with the `seehiddennpcs` permission still see the NPC
+- Added a Hide Condition NPC behaviour to configure the hide condition from the NPC editor
 
 ### Pokémon Added
 #### Generation 4
@@ -45,6 +48,7 @@
   - it is now tied much closer to the actual entity rather than the player (or their connection)
 
 ### Molang & Datapacks
+- Added `q.npc.set_hide_condition(expression)` to set an NPC's hide condition, or clear the override when called with no argument
 - Fixed `q.pokemon.nature` returning class instance instead of proper string value (`cobblemon:adamant`)
 - Fixed `q.entity.is_looking_at` result being always `1` for whatever entity passed as target
 
