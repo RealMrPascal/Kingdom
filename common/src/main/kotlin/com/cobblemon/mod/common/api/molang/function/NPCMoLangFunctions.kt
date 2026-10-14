@@ -107,7 +107,7 @@ object NPCMoLangFunctions : AbstractMoLangFunctionHolder<NPCEntity>() {
             DoubleValue.ONE
         }
         functions["set_hide_condition"] = { params ->
-            npc.hideCondition = params.getStringOrNull(0)
+            npc.hideCondition = params.getStringOrNull(0)?.takeIf { it.isNotBlank() }
             DoubleValue.ONE
         }
         functions["unset_interaction"] = {

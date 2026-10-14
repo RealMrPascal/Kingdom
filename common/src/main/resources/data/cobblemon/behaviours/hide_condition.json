@@ -1,0 +1,25 @@
+{
+    "name": "cobblemon.behaviour.hide_condition.name",
+    "description": "cobblemon.behaviour.hide_condition.desc",
+    "entityType": "cobblemon:npc",
+    "undo": [
+      "q.entity.set_hide_condition();q.entity.delete_variable('hide_condition');"
+    ],
+    "configurations": [
+      {
+        "type": "script",
+        "variables": [
+          {
+            "variableName": "hide_condition",
+            "displayName": "cobblemon.entity.variable.hide_condition.name",
+            "description": "cobblemon.entity.variable.hide_condition.desc",
+            "type": "TEXT",
+            "defaultValue": ""
+          }
+        ],
+        "script": [
+           "q.entity.set_hide_condition(q.entity.config.hide_condition)"
+        ]
+      }
+    ]
+  }
