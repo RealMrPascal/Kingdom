@@ -318,7 +318,7 @@ class NPCEntity(world: Level) : AgeableMob(CobblemonEntities.NPC, world), Posabl
 
 //        val BATTLING = Activity.register("npc_battling")
 
-        const val HIDE_CONDITION_REFRESH_TICKS = 20
+        const val HIDE_CONDITION_REFRESH_TICKS = 60
 
         const val SEND_OUT_ANIMATION = "send_out"
         const val RECALL_ANIMATION = "recall"
@@ -457,18 +457,12 @@ class NPCEntity(world: Level) : AgeableMob(CobblemonEntities.NPC, world), Posabl
     }
 
     fun shouldHideFrom(player: ServerPlayer): Boolean {
-        if (Cobblemon.permissionValidator.hasPermission(player, permission = SEE_HIDDEN_NPCS)) {
+        val value = Cobblemon.molangData.load(player.uuid).map[stringUUID]
+        val hiddenByPlayerData = value is VariableStruct && (value.map["hide"] as? DoubleValue)?.asDouble() == 1.0
+        if (!hiddenByPlayerData && !evaluateHideCondition(player)) {
             return false
         }
-        if (evaluateHideCondition(player)) {
-            return true
-        }
-        val value = Cobblemon.molangData.load(player.uuid).map[stringUUID]
-        if (value is VariableStruct) {
-            val hide = value.map["hide"] as? DoubleValue
-            return hide?.asDouble() == 1.0
-        }
-        return false
+        return !Cobblemon.permissionValidator.hasPermission(player, permission = SEE_HIDDEN_NPCS)
     }
 
     override fun saveWithoutId(nbt: CompoundTag): CompoundTag {
