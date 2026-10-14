@@ -18,6 +18,7 @@ import com.cobblemon.mod.common.CobblemonItems
 import com.cobblemon.mod.common.CobblemonNetwork.sendPacket
 import com.cobblemon.mod.common.CobblemonSounds
 import com.cobblemon.mod.common.api.entity.PokemonSender
+import com.cobblemon.mod.common.api.molang.ExpressionLike
 import com.cobblemon.mod.common.api.molang.MoLangFunctions.addFunctions
 import com.cobblemon.mod.common.api.molang.MoLangFunctions.asMoLangValue
 import com.cobblemon.mod.common.api.molang.MoLangFunctions.setup
@@ -53,7 +54,11 @@ import com.cobblemon.mod.common.util.DataKeys
 import com.cobblemon.mod.common.util.getBattleState
 import com.cobblemon.mod.common.util.getPlayer
 import com.cobblemon.mod.common.util.makeEmptyBrainDynamic
+import com.cobblemon.mod.common.util.asExpressionLike
 import com.cobblemon.mod.common.util.withNPCValue
+import com.cobblemon.mod.common.util.withPlayerValue
+import com.cobblemon.mod.common.mixin.accessor.ChunkMapAccessor
+import com.cobblemon.mod.common.mixin.accessor.TrackedEntityAccessor
 import com.mojang.authlib.GameProfile
 import com.mojang.authlib.ProfileLookupCallback
 import com.mojang.serialization.Dynamic
@@ -212,6 +217,14 @@ class NPCEntity(world: Level) : AgeableMob(CobblemonEntities.NPC, world), Posabl
 
     var allowProjectileHits: Boolean? = null
 
+    var hideCondition: String? = null
+        set(value) {
+            field = value
+            hideConditionExpression = value?.asExpressionLike()
+        }
+
+    private var hideConditionExpression: ExpressionLike? = null
+
     fun getPartyForChallenge(players: List<ServerPlayer>): NPCPartyStore? {
         val party = this.party
         return if (party != null) {
@@ -305,6 +318,8 @@ class NPCEntity(world: Level) : AgeableMob(CobblemonEntities.NPC, world), Posabl
 
 //        val BATTLING = Activity.register("npc_battling")
 
+        const val HIDE_CONDITION_REFRESH_TICKS = 20
+
         const val SEND_OUT_ANIMATION = "send_out"
         const val RECALL_ANIMATION = "recall"
         const val LOSE_ANIMATION = "lose"
@@ -393,6 +408,33 @@ class NPCEntity(world: Level) : AgeableMob(CobblemonEntities.NPC, world), Posabl
         super.tick()
         delegate.tick(this)
         schedulingTracker.update(1/20F)
+        if (!level().isClientSide && (hideConditionExpression ?: npc.hideCondition) != null && (tickCount + id) % HIDE_CONDITION_REFRESH_TICKS == 0) {
+            refreshHiddenPlayers()
+        }
+    }
+
+    private fun refreshHiddenPlayers() {
+        val serverLevel = level() as? ServerLevel ?: return
+        val tracker = (serverLevel.chunkSource.chunkMap as ChunkMapAccessor).entityMap[id] as? TrackedEntityAccessor ?: return
+        val seenBy = tracker.seenBy
+        val range = type.clientTrackingRange() * 16.0
+        for (player in serverLevel.players()) {
+            if (player.distanceToSqr(this) > range * range) continue
+            if (shouldHideFrom(player) == seenBy.contains(player.connection)) {
+                tracker.invokeUpdatePlayer(player)
+            }
+        }
+    }
+
+    private fun evaluateHideCondition(player: ServerPlayer): Boolean {
+        val condition = hideConditionExpression ?: npc.hideCondition ?: return false
+        return try {
+            runtime.withPlayerValue(value = player)
+            condition.resolveBoolean(runtime)
+        } catch (e: Exception) {
+            Cobblemon.LOGGER.error("Failed to evaluate hideCondition for NPC class ${npc.id}", e)
+            false
+        }
     }
 
     override fun customServerAiStep() {
@@ -417,6 +459,9 @@ class NPCEntity(world: Level) : AgeableMob(CobblemonEntities.NPC, world), Posabl
     fun shouldHideFrom(player: ServerPlayer): Boolean {
         if (Cobblemon.permissionValidator.hasPermission(player, permission = SEE_HIDDEN_NPCS)) {
             return false
+        }
+        if (evaluateHideCondition(player)) {
+            return true
         }
         val value = Cobblemon.molangData.load(player.uuid).map[stringUUID]
         if (value is VariableStruct) {
@@ -491,6 +536,7 @@ class NPCEntity(world: Level) : AgeableMob(CobblemonEntities.NPC, world), Posabl
         if (allowProjectileHits != null) {
             nbt.putBoolean(DataKeys.NPC_ALLOW_PROJECTILE_HITS, allowProjectileHits)
         }
+        hideCondition?.let { nbt.putString(DataKeys.NPC_HIDE_CONDITION, it) }
         return nbt
     }
 
@@ -534,6 +580,7 @@ class NPCEntity(world: Level) : AgeableMob(CobblemonEntities.NPC, world), Posabl
         this.isInvulnerable = if (nbt.contains(DataKeys.NPC_IS_INVULNERABLE)) nbt.getBoolean(DataKeys.NPC_IS_INVULNERABLE) else null
         this.isLeashable = if (nbt.contains(DataKeys.NPC_IS_LEASHABLE)) nbt.getBoolean(DataKeys.NPC_IS_LEASHABLE) else null
         this.allowProjectileHits = if (nbt.contains(DataKeys.NPC_ALLOW_PROJECTILE_HITS)) nbt.getBoolean(DataKeys.NPC_ALLOW_PROJECTILE_HITS) else null
+        this.hideCondition = if (nbt.contains(DataKeys.NPC_HIDE_CONDITION)) nbt.getString(DataKeys.NPC_HIDE_CONDITION) else null
         if (nbt.contains(DataKeys.NPC_BASE_SCALE)) {
             val baseScale = nbt.getFloat(DataKeys.NPC_BASE_SCALE)
             entityData.set(HITBOX_SCALE, baseScale)

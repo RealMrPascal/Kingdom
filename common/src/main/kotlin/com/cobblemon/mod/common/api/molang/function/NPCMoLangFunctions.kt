@@ -106,6 +106,10 @@ object NPCMoLangFunctions : AbstractMoLangFunctionHolder<NPCEntity>() {
             npc.hideNameTag = !nameTagVisible
             DoubleValue.ONE
         }
+        functions["set_hide_condition"] = { params ->
+            npc.hideCondition = params.getStringOrNull(0)
+            DoubleValue.ONE
+        }
         functions["unset_interaction"] = {
             npc.interaction = null
             DoubleValue.ONE

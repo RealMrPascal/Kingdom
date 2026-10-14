@@ -9,6 +9,7 @@
 package com.cobblemon.mod.common.api.npc
 
 import com.cobblemon.mod.common.api.ai.config.BehaviourConfig
+import com.cobblemon.mod.common.api.molang.ExpressionLike
 import com.cobblemon.mod.common.api.npc.configuration.MoLangConfigVariable
 import com.cobblemon.mod.common.api.npc.configuration.NPCInteractConfiguration
 import com.cobblemon.mod.common.api.npc.variation.NPCVariationProvider
@@ -39,6 +40,7 @@ class NPCPreset {
     var isLeashable: Boolean? = null
     var allowProjectileHits: Boolean? = null
     var hideNameTag: Boolean? = null
+    var hideCondition: ExpressionLike? = null
 
     fun applyTo(npcClass: NPCClass) {
         resourceIdentifier?.let { npcClass.resourceIdentifier = it }
@@ -65,5 +67,6 @@ class NPCPreset {
         isLeashable?.let { npcClass.isLeashable = it }
         allowProjectileHits?.let { npcClass.allowProjectileHits = it }
         hideNameTag?.let { npcClass.hideNameTag = it }
+        hideCondition?.let { npcClass.hideCondition = it }
     }
 }
