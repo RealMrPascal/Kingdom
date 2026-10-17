@@ -408,12 +408,13 @@ class NPCEntity(world: Level) : AgeableMob(CobblemonEntities.NPC, world), Posabl
         super.tick()
         delegate.tick(this)
         schedulingTracker.update(1/20F)
-        if (!level().isClientSide && (hideConditionExpression ?: npc.hideCondition) != null && (tickCount + id) % HIDE_CONDITION_REFRESH_TICKS == 0) {
+        if (!level().isClientSide && (tickCount + id) % HIDE_CONDITION_REFRESH_TICKS == 0) {
             refreshHiddenPlayers()
         }
     }
 
     private fun refreshHiddenPlayers() {
+        if ((hideConditionExpression ?: npc.hideCondition) == null) return
         val serverLevel = level() as? ServerLevel ?: return
         val tracker = (serverLevel.chunkSource.chunkMap as ChunkMapAccessor).entityMap[id] as? TrackedEntityAccessor ?: return
         val seenBy = tracker.seenBy
