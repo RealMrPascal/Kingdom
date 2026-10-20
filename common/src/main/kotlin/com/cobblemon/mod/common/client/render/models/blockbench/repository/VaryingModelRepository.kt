@@ -221,7 +221,6 @@ object VaryingModelRepository {
         inbuilt("krabby", ::KrabbyModel)
         inbuilt("voltorb", ::VoltorbModel)
         inbuilt("electrode", ::ElectrodeModel)
-        inbuilt("machamp", ::MachampModel)
         inbuilt("cubone", ::CuboneModel)
         inbuilt("dodrio", ::DodrioModel)
         inbuilt("doduo", ::DoduoModel)
