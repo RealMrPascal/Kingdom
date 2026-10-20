@@ -14,6 +14,8 @@ import com.google.gson.JsonElement
 import com.google.gson.JsonPrimitive
 import com.google.gson.JsonSerializationContext
 import com.google.gson.JsonSerializer
+import com.mojang.serialization.Codec
+import com.mojang.serialization.DataResult
 import java.lang.reflect.Type
 
 /**
@@ -25,6 +27,11 @@ import java.lang.reflect.Type
  * @since February 14th, 2022
  */
 object IntRangeAdapter : JsonSerializer<IntRange>, JsonDeserializer<IntRange> {
+
+    val CODEC = Codec.STRING.flatXmap(
+        { DataResult.success(deserialize(it)) },
+        { DataResult.success(serialize(it)) }
+    )
 
     private val PATTERN = "(-?\\d+)-?(-?\\d+)?".toRegex()
 

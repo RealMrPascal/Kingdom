@@ -1324,7 +1324,7 @@ open class PokemonEntity(
     }
 
     fun isRideableFor(player: ServerPlayer): Boolean = ifRidingAvailableSupply(false) canRide@{ behaviour, settings, state ->
-        if (!player.canInteractWithEntity(this, player.entityInteractionRange())) return@canRide false
+        if (!player.isWithinEntityInteractionRange(this, player.entityInteractionRange())) return@canRide false
         if (platform != PlatformType.NONE) return@canRide false
         if (tethering != null) return@canRide false
         if (seats.isEmpty()) return@canRide false

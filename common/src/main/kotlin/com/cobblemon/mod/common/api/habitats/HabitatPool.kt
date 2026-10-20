@@ -8,16 +8,18 @@
 
 package com.cobblemon.mod.common.api.habitats
 
-import com.cobblemon.mod.common.Cobblemon
 import com.cobblemon.mod.common.api.spawning.detail.PokemonSpawnDetail
 import com.cobblemon.mod.common.api.spawning.position.SpawnablePosition
 import com.cobblemon.mod.common.block.habitat.HabitatBlockEntity
 import com.cobblemon.mod.common.util.DataKeys
-import com.cobblemon.mod.common.util.asIdentifierDefaultingNamespace
+import com.cobblemon.mod.common.util.codec.kotlinOptionalFieldOf
+import com.mojang.serialization.Codec
+import com.mojang.serialization.codecs.RecordCodecBuilder
 import net.minecraft.nbt.CompoundTag
-import net.minecraft.nbt.ListTag
-import net.minecraft.nbt.Tag
+import net.minecraft.nbt.NbtOps
 import net.minecraft.network.RegistryFriendlyByteBuf
+import net.minecraft.network.codec.ByteBufCodecs
+import net.minecraft.network.codec.StreamCodec
 import net.minecraft.resources.Identifier
 
 /**
@@ -34,42 +36,36 @@ class HabitatPool {
             name = "Custom"
         }
 
-        fun writePoolToNBT(pool: HabitatPool, nbt: CompoundTag) {
-            nbt.putString(DataKeys.HABITAT_POOL_ID, pool.id.toString())
-            if (pool.id.path.startsWith("custom__")) {
-                nbt.putString(DataKeys.HABITAT_POOL_NAME, pool.name)
-                val spawnsListNBT = ListTag()
-                for (spawn in pool.spawns) {
-                    val spawnTag = CompoundTag()
-                    spawn.writeToNBT(spawnTag)
-                    spawnsListNBT.add(spawnTag)
+        val CODEC: Codec<HabitatPool> = RecordCodecBuilder.create { instance ->
+            instance.group(
+                Identifier.CODEC.fieldOf(DataKeys.HABITAT_POOL_ID).forGetter { it.id },
+                Codec.STRING.kotlinOptionalFieldOf(DataKeys.HABITAT_POOL_NAME).forGetter { it.name.takeIf { _ -> it.id.path.startsWith("custom__") } },
+                HabitatSpawn.CODEC.listOf().kotlinOptionalFieldOf(DataKeys.HABITAT_POOL_SPAWNS).forGetter { it.spawns.takeIf { _ -> it.id.path.startsWith("custom__") } }
+            ).apply(instance) { id, name, spawns ->
+                if (name != null) {
+                    HabitatPool().apply {
+                        this.id = id
+                        this.name = name
+                        this.spawns = spawns ?: emptyList()
+                    }
+                } else {
+                    HabitatPools.habitatPoolsById[id] ?: default()
                 }
-                nbt.put(DataKeys.HABITAT_POOL_SPAWNS, spawnsListNBT)
             }
         }
 
-        fun readPoolFromNBT(nbt: CompoundTag): HabitatPool {
-            val poolId = nbt.getString(DataKeys.HABITAT_POOL_ID).get().asIdentifierDefaultingNamespace()
-            if (nbt.contains(DataKeys.HABITAT_POOL_NAME)) {
-                // It's one that was stored on the block
-                val pool = HabitatPool()
-                pool.id = poolId
-                pool.name = nbt.getString(DataKeys.HABITAT_POOL_NAME)
-                val spawnsListNBT = nbt.getList(DataKeys.HABITAT_POOL_SPAWNS, Tag.TAG_COMPOUND.toInt())
-                val spawns = mutableListOf<HabitatSpawn>()
-                spawnsListNBT.forEach { spawnTag ->
-                    try {
-                        val spawn = HabitatSpawn().apply { readFromNBT(spawnTag as CompoundTag) }
-                        spawns.add(spawn)
-                    } catch (_: Exception) {
-                        // If there's an error reading a spawn, skip it and log the error.
-                        Cobblemon.LOGGER.error("Error reading activated habitat spawn from NBT for habitat block, skipping.")
-                    }
-                }
-                pool.spawns = spawns
-                return pool
-            } else {
-                return HabitatPools.habitatPoolsById[poolId] ?: default()
+        val STREAM_CODEC: StreamCodec<RegistryFriendlyByteBuf, HabitatPool> = StreamCodec.composite(
+            Identifier.STREAM_CODEC,
+            HabitatPool::id,
+            ByteBufCodecs.STRING_UTF8,
+            HabitatPool::name,
+            HabitatSpawn.STREAM_CODEC.apply(ByteBufCodecs.list()),
+            HabitatPool::spawns,
+        ) { id, name, spawns ->
+            HabitatPool().apply {
+                this.id = id
+                this.name = name
+                this.spawns = spawns
             }
         }
     }
@@ -100,17 +96,5 @@ class HabitatPool {
             .toSet()
             .count()
             .coerceAtLeast(1)
-    }
-
-    fun encode(buffer: RegistryFriendlyByteBuf) {
-        buffer.writeIdentifier(id)
-        buffer.writeUtf(name)
-        buffer.writeCollection(spawns) { _, it -> it.encode(buffer) }
-    }
-
-    fun decode(buffer: RegistryFriendlyByteBuf) {
-        id = buffer.readIdentifier()
-        name = buffer.readUtf()
-        spawns = buffer.readList { HabitatSpawn().apply { decode(buffer) } }
     }
 }

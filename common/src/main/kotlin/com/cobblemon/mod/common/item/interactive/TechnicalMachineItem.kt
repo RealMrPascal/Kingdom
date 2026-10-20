@@ -17,6 +17,7 @@ import com.cobblemon.mod.common.api.text.green
 import com.cobblemon.mod.common.entity.pokemon.PokemonEntity
 import com.cobblemon.mod.common.item.CobblemonItem
 import com.cobblemon.mod.common.item.components.TMMoveComponent
+import com.cobblemon.mod.common.util.displayClientMessage
 import com.cobblemon.mod.common.util.lang
 import net.minecraft.network.chat.Component
 import net.minecraft.server.level.ServerPlayer
@@ -24,6 +25,8 @@ import net.minecraft.sounds.SoundEvent
 import net.minecraft.sounds.SoundSource
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.TooltipFlag
+import net.minecraft.world.item.component.TooltipDisplay
+import java.util.function.Consumer
 
 class TechnicalMachineItem(properties: Properties) : CobblemonItem(properties), PokemonEntityInteraction {
     override val accepted: Set<PokemonEntityInteraction.Ownership> = setOf(PokemonEntityInteraction.Ownership.OWNER)
@@ -56,12 +59,19 @@ class TechnicalMachineItem(properties: Properties) : CobblemonItem(properties), 
         return true
     }
 
-    override fun appendHoverText(stack: ItemStack, context: TooltipContext, tooltip: MutableList<Component>, tooltipFlag: TooltipFlag) {
+    @Deprecated("Deprecated in Java")
+    override fun appendHoverText(
+        stack: ItemStack,
+        context: TooltipContext,
+        display: TooltipDisplay,
+        builder: Consumer<Component>,
+        tooltipFlag: TooltipFlag
+    ) {
         val move = TMMoveComponent.getTMMove(stack)
         val text = move?.displayName ?: lang("tms.unknown_move")
-        tooltip.add(text.gray())
-        super.appendHoverText(stack, context, tooltip, tooltipFlag)
+        builder.accept(text.gray())
+        super.appendHoverText(stack, context, display, builder, tooltipFlag)
     }
 
-    override val sound: SoundEvent? = CobblemonSounds.TM_USE
+    override val sound: SoundEvent = CobblemonSounds.TM_USE
 }

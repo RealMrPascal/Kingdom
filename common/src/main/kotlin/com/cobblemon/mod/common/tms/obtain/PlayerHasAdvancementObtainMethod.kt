@@ -41,7 +41,7 @@ class PlayerHasAdvancementObtainMethod(val advancement: Identifier? = null) : Ob
 
     override fun writeToBuffer(buffer: RegistryFriendlyByteBuf) {
         buffer.writeUtf("cobblemon:advancement")
-        buffer.writeIdentifier(advancement ?: Identifier.tryParse("minecraft:empty"))
+        buffer.writeIdentifier(advancement ?: Identifier.parse("minecraft:empty"))
     }
 }
 

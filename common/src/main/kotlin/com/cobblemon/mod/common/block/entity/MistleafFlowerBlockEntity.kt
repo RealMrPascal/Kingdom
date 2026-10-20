@@ -12,7 +12,9 @@ import com.cobblemon.mod.common.CobblemonBlockEntities
 import com.cobblemon.mod.common.CobblemonBlocks
 import com.cobblemon.mod.common.block.decor.MistleafFlowerBlock
 import net.minecraft.core.BlockPos
+import net.minecraft.world.attribute.EnvironmentAttributes
 import net.minecraft.world.level.Level
+import net.minecraft.world.level.MoonPhase
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.entity.BlockEntity
 import net.minecraft.world.level.block.state.BlockState
@@ -27,14 +29,14 @@ class MistleafFlowerBlockEntity(pos: BlockPos, state: BlockState): BlockEntity(C
 
             val wantedState = when (state.`is`(CobblemonBlocks.MISTLEAF)) {
                 //The light level and comparator output increases on odds from New to Full, and decreases on the evens from Full to New
-                ((level.dayTime().toInt().mod(24000) in 12542..23459) && level.moonPhase == 4) -> 1 //New Moon
-                ((level.dayTime().toInt().mod(24000) in 12542..23459) && level.moonPhase == 5) -> 3 //Waxing Crescent
-                ((level.dayTime().toInt().mod(24000) in 12542..23459) && level.moonPhase == 6) -> 5 //First Quarter
-                ((level.dayTime().toInt().mod(24000) in 12542..23459) && level.moonPhase == 7) -> 7 //Waxing Gibbous
-                ((level.dayTime().toInt().mod(24000) in 12542..23459) && level.moonPhase == 0) -> 8 //Full Moon
-                ((level.dayTime().toInt().mod(24000) in 12542..23459) && level.moonPhase == 1) -> 6 //Waning Gibbous
-                ((level.dayTime().toInt().mod(24000) in 12542..23459) && level.moonPhase == 2) -> 4 // Third Quarter
-                ((level.dayTime().toInt().mod(24000) in 12542..23459) && level.moonPhase == 3) -> 2 //Waning Crescent
+                ((level.overworldClockTime.toInt().mod(24000) in 12542..23459) && level.environmentAttributes().getValue(EnvironmentAttributes.MOON_PHASE, pos) == MoonPhase.NEW_MOON) -> 1
+                ((level.overworldClockTime.toInt().mod(24000) in 12542..23459) && level.environmentAttributes().getValue(EnvironmentAttributes.MOON_PHASE, pos) == MoonPhase.WAXING_CRESCENT) -> 3
+                ((level.overworldClockTime.toInt().mod(24000) in 12542..23459) && level.environmentAttributes().getValue(EnvironmentAttributes.MOON_PHASE, pos) == MoonPhase.FIRST_QUARTER) -> 5
+                ((level.overworldClockTime.toInt().mod(24000) in 12542..23459) && level.environmentAttributes().getValue(EnvironmentAttributes.MOON_PHASE, pos) == MoonPhase.WAXING_GIBBOUS) -> 7
+                ((level.overworldClockTime.toInt().mod(24000) in 12542..23459) && level.environmentAttributes().getValue(EnvironmentAttributes.MOON_PHASE, pos) == MoonPhase.FULL_MOON) -> 8
+                ((level.overworldClockTime.toInt().mod(24000) in 12542..23459) && level.environmentAttributes().getValue(EnvironmentAttributes.MOON_PHASE, pos) == MoonPhase.WANING_GIBBOUS) -> 6
+                ((level.overworldClockTime.toInt().mod(24000) in 12542..23459) && level.environmentAttributes().getValue(EnvironmentAttributes.MOON_PHASE, pos) == MoonPhase.THIRD_QUARTER) -> 4
+                ((level.overworldClockTime.toInt().mod(24000) in 12542..23459) && level.environmentAttributes().getValue(EnvironmentAttributes.MOON_PHASE, pos) == MoonPhase.WANING_CRESCENT) -> 2
                 else -> 0 //Daytime, and likely dimensions with no concept of day/night cycle or moon phase
             }
 

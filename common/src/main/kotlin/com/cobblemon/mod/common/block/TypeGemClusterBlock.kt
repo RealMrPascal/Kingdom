@@ -182,7 +182,7 @@ class TypeGemClusterBlock(
             )
             stack.set(
                 DataComponents.CUSTOM_MODEL_DATA,
-                CustomModelData(state.getValue(STAGE))
+                CustomModelData(listOf(), listOf(), listOf(), listOf(state.getValue(STAGE)))
             )
         }
 
@@ -278,7 +278,7 @@ class TypeGemClusterBlock(
             )
             stack.set(
                 DataComponents.CUSTOM_MODEL_DATA,
-                CustomModelData(state.getValue(STAGE))
+                CustomModelData(listOf(), listOf(), listOf(), listOf(state.getValue(STAGE)))
             )
         }
         return stack

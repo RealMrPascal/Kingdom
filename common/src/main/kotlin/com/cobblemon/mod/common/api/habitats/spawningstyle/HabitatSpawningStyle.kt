@@ -8,7 +8,10 @@
 
 package com.cobblemon.mod.common.api.habitats.spawningstyle
 
-import net.minecraft.nbt.CompoundTag
+import com.cobblemon.mod.common.block.habitat.HabitatBlockEntity
+import com.cobblemon.mod.common.util.DataKeys
+import com.mojang.serialization.Codec
+import com.mojang.serialization.MapCodec
 import net.minecraft.resources.Identifier
 
 /**
@@ -23,6 +26,18 @@ import net.minecraft.resources.Identifier
 sealed interface HabitatSpawningStyle {
     val type: Identifier
 
-    fun writeToNBT(nbt: CompoundTag)
-    fun readFromNBT(nbt: CompoundTag)
+    companion object {
+        fun codec(blockEntity: HabitatBlockEntity): Codec<HabitatSpawningStyle> = Identifier.CODEC.dispatch(
+            DataKeys.HABITAT_SPAWNING_STYLE,
+            HabitatSpawningStyle::type
+        ) { id -> getCodecById(id, blockEntity) }
+
+        fun getCodecById(id: Identifier, blockEntity: HabitatBlockEntity): MapCodec<out HabitatSpawningStyle> {
+            return when (id) {
+                NaturalHabitatSpawning.TYPE -> NaturalHabitatSpawning.mapCodec(blockEntity)
+                ActivatedHabitatSpawning.TYPE -> ActivatedHabitatSpawning.mapCodec(blockEntity)
+                else -> throw IllegalArgumentException("Unknown habitat spawning style: $id")
+            }
+        }
+    }
 }

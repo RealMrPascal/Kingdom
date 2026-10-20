@@ -126,7 +126,7 @@ class TMMachineBlock(properties: Properties) : BaseEntityBlock(properties), Simp
         else createTickerHelper(serverType, clientType, TMMachineBlockEntity::serverTick)
     }
 
-    override fun fallOn(level: Level, state: BlockState, pos: BlockPos, entity: Entity, fallDistance: Float) {
+    override fun fallOn(level: Level, state: BlockState, pos: BlockPos, entity: Entity, fallDistance: Double) {
         if (!level.isClientSide && (entity is LivingEntity) &&
             (entity.bbWidth * entity.bbWidth * entity.bbHeight > 0.512F) &&
             (entity.y >= (pos.y + 0.55)) &&

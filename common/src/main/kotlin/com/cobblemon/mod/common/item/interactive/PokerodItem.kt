@@ -29,7 +29,7 @@ import net.minecraft.server.level.ServerPlayer
 import net.minecraft.sounds.SoundSource
 import net.minecraft.stats.Stats
 import net.minecraft.world.InteractionHand
-import com.cobblemon.mod.common.util.InteractionResultHolder
+import com.cobblemon.mod.common.util.sidedSuccess
 import net.minecraft.world.InteractionResult
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.SlotAccess
@@ -234,7 +234,7 @@ class PokerodItem(val pokeRodId: Identifier, settings: Properties) : FishingRodI
             user.awardStat(Stats.ITEM_USED.get(this))
             user.gameEvent(GameEvent.ITEM_INTERACT_START)
         }
-        return InteractionResultHolder.sidedSuccess(itemStack, world.isClientSide)
+        return sidedSuccess(world.isClientSide)
     }
 
     private fun playAttachSound(entity: Entity) {

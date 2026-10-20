@@ -18,6 +18,10 @@ import com.cobblemon.mod.common.api.spawning.spawner.FixedAreaSpawner
 import com.cobblemon.mod.common.block.habitat.HabitatBlockEntity
 import com.cobblemon.mod.common.util.DataKeys
 import com.cobblemon.mod.common.util.cobblemonResource
+import com.cobblemon.mod.common.util.codec.CodecUtils
+import com.mojang.serialization.Codec
+import com.mojang.serialization.MapCodec
+import com.mojang.serialization.codecs.RecordCodecBuilder
 import net.minecraft.core.BlockPos
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.server.level.ServerLevel
@@ -38,6 +42,31 @@ import net.minecraft.server.level.ServerLevel
 class ActivatedHabitatSpawning(val habitatBlockEntity: HabitatBlockEntity) : HabitatSpawningStyle {
     companion object {
         val TYPE = cobblemonResource("activated")
+
+        val TRIGGER_CODEC: Codec<Trigger> = CodecUtils.createByStringCodec(
+            { runCatching { Trigger.valueOf(it.uppercase()) }.getOrNull() },
+            Trigger::name
+        ) { "Unknown trigger: $it" }
+
+        fun mapCodec(blockEntity: HabitatBlockEntity): MapCodec<ActivatedHabitatSpawning> = RecordCodecBuilder.mapCodec { instance ->
+            instance.group(
+                Codec.FLOAT.optionalFieldOf(DataKeys.HABITAT_ACTIVATED_CHANCE, 1F).forGetter { it.chance },
+                TRIGGER_CODEC.optionalFieldOf(DataKeys.HABITAT_ACTIVATED_TRIGGER, Trigger.REDSTONE).forGetter { it.trigger },
+                Codec.INT.optionalFieldOf(DataKeys.HABITAT_ACTIVATED_CANCEL_RANGE, -1).forGetter { it.cancelledNaturalSpawningRange },
+                Codec.INT.optionalFieldOf(DataKeys.HABITAT_ACTIVATED_SPAWN_RANGE, 16).forGetter { it.spawnRange },
+                Codec.INT.optionalFieldOf(DataKeys.HABITAT_ACTIVATED_MAX_SPAWNS, -1).forGetter { it.maxSpawns },
+                Codec.INT.optionalFieldOf(DataKeys.HABITAT_ACTIVATED_MAX_SPAWNS_PER_ACTIVATION, 1).forGetter { it.maxSpawnsPerActivation }
+            ).apply(instance) { chance, trigger, cancelRange, spawnRange, maxSpawns, maxSpawnsPerActivation ->
+                ActivatedHabitatSpawning(blockEntity).apply {
+                    this.chance = chance
+                    this.trigger = trigger
+                    this.cancelledNaturalSpawningRange = cancelRange
+                    this.spawnRange = spawnRange
+                    this.maxSpawns = maxSpawns
+                    this.maxSpawnsPerActivation = maxSpawnsPerActivation
+                }
+            }
+        }
     }
 
     enum class Trigger {
@@ -67,32 +96,14 @@ class ActivatedHabitatSpawning(val habitatBlockEntity: HabitatBlockEntity) : Hab
 
     lateinit var spawner: FixedAreaSpawner
 
-    override fun writeToNBT(nbt: CompoundTag) {
-        nbt.putString(DataKeys.HABITAT_SPAWNING_STYLE, type.toString())
-        nbt.putFloat(DataKeys.HABITAT_ACTIVATED_CHANCE, chance)
-        nbt.putString(DataKeys.HABITAT_ACTIVATED_TRIGGER, trigger.name)
-        nbt.putInt(DataKeys.HABITAT_ACTIVATED_CANCEL_RANGE, cancelledNaturalSpawningRange)
-        nbt.putInt(DataKeys.HABITAT_ACTIVATED_SPAWN_RANGE, spawnRange)
-        nbt.putInt(DataKeys.HABITAT_ACTIVATED_MAX_SPAWNS, maxSpawns)
-        nbt.putInt(DataKeys.HABITAT_ACTIVATED_MAX_SPAWNS_PER_ACTIVATION, maxSpawnsPerActivation)
-    }
-
-    override fun readFromNBT(nbt: CompoundTag) {
-        chance = nbt.getFloat(DataKeys.HABITAT_ACTIVATED_CHANCE)
-        trigger = Trigger.valueOf(nbt.getString(DataKeys.HABITAT_ACTIVATED_TRIGGER) ?: Trigger.REDSTONE.name)
-        cancelledNaturalSpawningRange = nbt.getInt(DataKeys.HABITAT_ACTIVATED_CANCEL_RANGE)
-        spawnRange = nbt.getInt(DataKeys.HABITAT_ACTIVATED_SPAWN_RANGE)
-        maxSpawns = nbt.getInt(DataKeys.HABITAT_ACTIVATED_MAX_SPAWNS)
-        maxSpawnsPerActivation = nbt.getInt(DataKeys.HABITAT_ACTIVATED_MAX_SPAWNS_PER_ACTIVATION)
-    }
-
     fun generateSpawnDetails(world: ServerLevel, pos: BlockPos) {
+        val entity = habitatBlockEntity ?: return
         spawner = FixedAreaSpawner(
             name = "habitat_spawner_$pos",
             world = world,
             position = pos,
             spawnPool = SpawnPool("habitat_block").also {
-                it.details.addAll(habitatBlockEntity.spawnDetails)
+                it.details.addAll(entity.spawnDetails)
                 it.precalculate()
             },
             buckets = Cobblemon.bestSpawner.config.activatedHabitatBuckets,
@@ -104,17 +115,18 @@ class ActivatedHabitatSpawning(val habitatBlockEntity: HabitatBlockEntity) : Hab
     }
 
     fun activate(world: ServerLevel, pos: BlockPos) {
+        val entity = habitatBlockEntity ?: return
         // Check if the spawn attempt should even happen based on chance.
         if (chance < 1F && world.random.nextFloat() >= chance) {
             return
-        } else if (habitatBlockEntity.spawnDetails.isEmpty()) {
+        } else if (entity.spawnDetails.isEmpty()) {
             // If there are no spawn details, then there's no point in trying to spawn anything.
             return
         }
 
         // Check if the max spawns has been reached.
         if (maxSpawns != -1) {
-            val existingSpawns = habitatBlockEntity.spawnedEntityIDs.size
+            val existingSpawns = entity.spawnedEntityIDs.size
             if (existingSpawns >= maxSpawns) {
                 return
             }
@@ -131,12 +143,12 @@ class ActivatedHabitatSpawning(val habitatBlockEntity: HabitatBlockEntity) : Hab
             )
         )
 
-        val remainingUntilMaxSpawns = if (maxSpawns == -1) Int.MAX_VALUE else maxSpawns - habitatBlockEntity.spawnedEntityIDs.size
+        val remainingUntilMaxSpawns = if (maxSpawns == -1) Int.MAX_VALUE else maxSpawns - entity.spawnedEntityIDs.size
         val maxSpawnsForActivation = if (maxSpawnsPerActivation == -1) Int.MAX_VALUE else maxSpawnsPerActivation
         val maxSpawns = minOf(remainingUntilMaxSpawns, maxSpawnsForActivation)
 
         val event = HabitatSpawnActivatedEvent(
-            habitatBlockEntity = habitatBlockEntity,
+            habitatBlockEntity = entity,
             activatedHabitatSpawning = this,
             cause = cause,
             maxSpawns = maxSpawns

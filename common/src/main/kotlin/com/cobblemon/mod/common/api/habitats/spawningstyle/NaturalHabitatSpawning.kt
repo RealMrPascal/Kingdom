@@ -11,7 +11,11 @@ package com.cobblemon.mod.common.api.habitats.spawningstyle
 import com.cobblemon.mod.common.block.habitat.HabitatBlockEntity
 import com.cobblemon.mod.common.util.DataKeys
 import com.cobblemon.mod.common.util.cobblemonResource
+import com.mojang.serialization.Codec
+import com.mojang.serialization.MapCodec
+import com.mojang.serialization.codecs.RecordCodecBuilder
 import net.minecraft.nbt.CompoundTag
+import net.minecraft.nbt.NbtOps
 import net.minecraft.resources.Identifier
 
 /**
@@ -31,6 +35,18 @@ import net.minecraft.resources.Identifier
 class NaturalHabitatSpawning(val habitatBlockEntity: HabitatBlockEntity) : HabitatSpawningStyle {
     companion object {
         val TYPE = cobblemonResource("natural")
+
+        fun mapCodec(blockEntity: HabitatBlockEntity): MapCodec<NaturalHabitatSpawning> = RecordCodecBuilder.mapCodec { instance ->
+            instance.group(
+                Codec.BOOL.optionalFieldOf(DataKeys.HABITAT_NATURAL_REPLACE_SPAWNS, false).forGetter { it.replaceSpawns },
+                Codec.INT.optionalFieldOf(DataKeys.HABITAT_NATURAL_RANGE_OF_INFLUENCE, 16).forGetter { it.rangeOfInfluence }
+            ).apply(instance) { replaceSpawns, rangeOfInfluence ->
+                NaturalHabitatSpawning(blockEntity).apply {
+                    this.replaceSpawns = replaceSpawns
+                    this.rangeOfInfluence = rangeOfInfluence
+                }
+            }
+        }
     }
 
     @Transient
@@ -45,17 +61,8 @@ class NaturalHabitatSpawning(val habitatBlockEntity: HabitatBlockEntity) : Habit
     var affectsOverworld = false
 
     fun generateSpawnDetails() {
+        val habitatBlockEntity = habitatBlockEntity ?: return
         affectsFishing = habitatBlockEntity.spawnDetails.any { it.spawnablePositionType.name == "fishing" }
         affectsOverworld = habitatBlockEntity.spawnDetails.any { it.spawnablePositionType.name != "fishing" }
-    }
-
-    override fun writeToNBT(nbt: CompoundTag) {
-        nbt.putBoolean(DataKeys.HABITAT_NATURAL_REPLACE_SPAWNS, replaceSpawns)
-        nbt.putInt(DataKeys.HABITAT_NATURAL_RANGE_OF_INFLUENCE, rangeOfInfluence)
-    }
-
-    override fun readFromNBT(nbt: CompoundTag) {
-        replaceSpawns = nbt.getBoolean(DataKeys.HABITAT_NATURAL_REPLACE_SPAWNS)
-        rangeOfInfluence = nbt.getInt(DataKeys.HABITAT_NATURAL_RANGE_OF_INFLUENCE)
     }
 }

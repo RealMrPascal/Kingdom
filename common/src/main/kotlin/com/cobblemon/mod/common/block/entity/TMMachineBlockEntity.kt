@@ -38,9 +38,12 @@ import net.minecraft.nbt.CompoundTag
 import net.minecraft.sounds.SoundEvent
 import net.minecraft.sounds.SoundSource
 import net.minecraft.world.Container
+import net.minecraft.world.entity.ContainerUser
 import net.minecraft.world.inventory.ContainerData
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.entity.BlockEntity
+import net.minecraft.world.level.storage.ValueInput
+import net.minecraft.world.level.storage.ValueOutput
 
 class TMMachineBlockEntity(pos: BlockPos, state: BlockState) :
     BaseContainerBlockEntity(CobblemonBlockEntities.TM_MACHINE, pos, state), TintBlockEntity {
@@ -244,24 +247,24 @@ class TMMachineBlockEntity(pos: BlockPos, state: BlockState) :
         return TMMachineMenu(containerId, inventory, tmMachineInventory, containerData)
     }
 
-    override fun saveAdditional(compound: CompoundTag, registries: HolderLookup.Provider) {
-        super.saveAdditional(compound, registries)
-        saveTint(compound)
-        compound.putBoolean(BURN_ACTIVE_TAG, burnActive)
-        compound.putBoolean(REPEAT_PROCESS_TAG, repeatProcess)
-        compound.putInt(BURN_PROGRESS_TAG, burnProgress)
-        compound.putString(ACTIVE_MOVE_TAG, activeMove)
-        ContainerHelper.saveAllItems(compound, tmMachineInventory.items, registries)
+    override fun saveAdditional(output: ValueOutput) {
+        super.saveAdditional(output)
+        saveTint(output)
+        output.putBoolean(BURN_ACTIVE_TAG, burnActive)
+        output.putBoolean(REPEAT_PROCESS_TAG, repeatProcess)
+        output.putInt(BURN_PROGRESS_TAG, burnProgress)
+        output.putString(ACTIVE_MOVE_TAG, activeMove)
+        ContainerHelper.saveAllItems(output, tmMachineInventory.items)
     }
 
-    override fun loadAdditional(compound: CompoundTag, registries: HolderLookup.Provider) {
-        super.loadAdditional(compound, registries)
-        loadTint(compound)
-        burnActive = compound.getBoolean(BURN_ACTIVE_TAG)
-        repeatProcess = compound.getBoolean(REPEAT_PROCESS_TAG)
-        burnProgress = compound.getInt(BURN_PROGRESS_TAG)
-        activeMove = compound.getString(ACTIVE_MOVE_TAG)
-        ContainerHelper.loadAllItems(compound, tmMachineInventory.items, registries)
+    override fun loadAdditional(input: ValueInput) {
+        super.loadAdditional(input)
+        loadTint(input)
+        burnActive = input.getBooleanOr(BURN_ACTIVE_TAG, false)
+        repeatProcess = input.getBooleanOr(REPEAT_PROCESS_TAG, false)
+        burnProgress = input.getIntOr(BURN_PROGRESS_TAG, 0)
+        activeMove = input.getStringOr(ACTIVE_MOVE_TAG, "")
+        ContainerHelper.loadAllItems(input, tmMachineInventory.items)
     }
 
     override fun getDisplayName(): Component = Component.translatable("block.cobblemon.tm_machine")
@@ -328,7 +331,7 @@ class TMMachineBlockEntity(pos: BlockPos, state: BlockState) :
         level?.blockEntityChanged(worldPosition)
 
         // Mark the chunk containing this block entity as dirty, ensuring it is saved
-        level?.getChunkAt(worldPosition)?.isUnsaved = true
+        level?.getChunkAt(worldPosition)?.markUnsaved()
 
         // Update Neighbours
         level?.updateNeighborsAt(blockPos, currentState.block)
@@ -405,12 +408,12 @@ class TMMachineBlockEntity(pos: BlockPos, state: BlockState) :
             }
         }
 
-        override fun startOpen(player: Player) {
-            blockEntity.startOpen(player)
+        override fun startOpen(containerUser: ContainerUser) {
+            blockEntity.startOpen(containerUser)
         }
 
-        override fun stopOpen(player: Player) {
-            blockEntity.stopOpen(player)
+        override fun stopOpen(containerUser: ContainerUser) {
+            blockEntity.stopOpen(containerUser)
         }
     }
 }

@@ -18,7 +18,13 @@ import com.cobblemon.mod.common.api.types.ElementalTypes
 import com.cobblemon.mod.common.block.MonitorBlock
 import com.cobblemon.mod.common.block.multiblock.FossilMultiblockStructure
 import com.cobblemon.mod.common.client.render.models.blockbench.fossil.FossilState
+import com.cobblemon.mod.common.client.sound.BlockEntitySoundTracker
+import com.cobblemon.mod.common.client.sound.instances.CancellableSoundInstance
+import com.cobblemon.mod.common.entity.pokemon.PokemonEntity
+import com.cobblemon.mod.common.item.components.TMMoveComponent
+import com.cobblemon.mod.common.item.interactive.TechnicalMachineItem
 import com.cobblemon.mod.common.util.DataKeys
+import com.cobblemon.mod.common.util.sidedSuccess
 import com.cobblemon.mod.common.util.tmList
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
@@ -35,7 +41,6 @@ import net.minecraft.util.RandomSource
 import net.minecraft.world.level.ChunkPos
 import net.minecraft.world.Containers
 import net.minecraft.world.InteractionResult
-import net.minecraft.world.ItemInteractionResult
 import net.minecraft.world.InteractionHand
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.Pose
@@ -44,9 +49,20 @@ import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
 import net.minecraft.world.level.Explosion
+import net.minecraft.world.level.Level
+import net.minecraft.world.level.block.Blocks
+import net.minecraft.world.level.block.HorizontalDirectionalBlock
+import net.minecraft.world.level.block.MultifaceBlock
+import net.minecraft.world.level.block.entity.BlockEntityTicker
 import net.minecraft.world.level.block.entity.BlockEntityType
 import net.minecraft.world.level.block.state.BlockState
+import net.minecraft.world.level.gameevent.GameEvent
 import net.minecraft.world.level.storage.ValueInput
+import net.minecraft.world.level.storage.ValueOutput
+import net.minecraft.world.phys.AABB
+import net.minecraft.world.phys.Vec3
+import java.util.LinkedList
+import java.util.Queue
 
 open class FossilMultiblockEntity(
     pos: BlockPos,
@@ -117,7 +133,7 @@ open class FossilMultiblockEntity(
             }
 
             if (itemToDrop != null) {
-                Containers.dropItemStack(level, worldPosition.x.toDouble(), worldPosition.y.toDouble(), worldPosition.z.toDouble(), ItemStack(itemToDrop))
+                Containers.dropItemStack(level!!, worldPosition.x.toDouble(), worldPosition.y.toDouble(), worldPosition.z.toDouble(), ItemStack(itemToDrop))
             }
         }
     }
@@ -133,19 +149,13 @@ open class FossilMultiblockEntity(
         valueInput.read(DataKeys.CONTROLLER_BLOCK, BlockPos.CODEC).ifPresent {
             masterBlockPos = it
         }
-        diskStack = if (nbt.contains(DataKeys.MONITOR_DISK)) {
-            ItemStack.parse(registryLookup, nbt.get(DataKeys.MONITOR_DISK)).orElse(ItemStack.EMPTY)
-        } else {
-            ItemStack.EMPTY
-        }
+        diskStack = valueInput.read(DataKeys.MONITOR_DISK, ItemStack.OPTIONAL_CODEC).orElseGet { ItemStack.EMPTY }
         updateMonitorScreen()
     }
 
-    override fun saveAdditional(nbt: CompoundTag, registryLookup: HolderLookup.Provider) {
-        super.saveAdditional(nbt, registryLookup)
-        if (!diskStack.isEmpty) {
-            nbt.put(DataKeys.MONITOR_DISK, ItemStack.CODEC.encodeStart(NbtOps.INSTANCE, diskStack).orThrow)
-        }
+    override fun saveAdditional(valueOutput: ValueOutput) {
+        super.saveAdditional(valueOutput)
+        valueOutput.store(DataKeys.MONITOR_DISK, ItemStack.OPTIONAL_CODEC, diskStack)
     }
 
     fun handleUseItem(
@@ -155,18 +165,18 @@ open class FossilMultiblockEntity(
         pos: BlockPos,
         player: Player,
         hand: InteractionHand
-    ): ItemInteractionResult {
+    ): InteractionResult {
         val handStack = player.getItemInHand(hand)
-        if (porygonProcess != PorygonProcessType.INACTIVE) return ItemInteractionResult.FAIL
-        if (!isValidDisk(handStack) && !isPorygonItem(handStack)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION
-        if (multiblockStructure != null) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION
+        if (porygonProcess != PorygonProcessType.INACTIVE) return InteractionResult.FAIL
+        if (!isValidDisk(handStack) && !isPorygonItem(handStack)) return InteractionResult.PASS
+        if (multiblockStructure != null) return InteractionResult.PASS
 
         if (level.isClientSide) {
             //Start Porygon process on Client Side for sounds
             if (isPorygonItem(handStack)) {
                 startPorygonProcess(handStack.copyWithCount(1), level)
             }
-            return ItemInteractionResult.SUCCESS
+            return InteractionResult.SUCCESS
         }
 
         //Porygon Item interaction
@@ -198,13 +208,13 @@ open class FossilMultiblockEntity(
 
             startPorygonProcess(newItem, level)
 
-            return ItemInteractionResult.sidedSuccess(level.isClientSide)
+            return sidedSuccess(level.isClientSide)
         }
 
         val newDisk = handStack.copyWithCount(1)
         // In creative, prevent duplicate ejection spam when repeatedly inserting the same disk.
         if (player.isCreative && !diskStack.isEmpty && ItemStack.isSameItemSameComponents(diskStack, newDisk)) {
-            return ItemInteractionResult.sidedSuccess(level.isClientSide)
+            return sidedSuccess(level.isClientSide)
         }
 
         val oldStack = diskStack
@@ -227,7 +237,7 @@ open class FossilMultiblockEntity(
         updateMonitorScreen()
         markUpdated(level, pos, state)
 
-        return ItemInteractionResult.sidedSuccess(level.isClientSide)
+        return sidedSuccess(level.isClientSide)
     }
 
     fun handleUseWithoutItem(
@@ -247,7 +257,7 @@ open class FossilMultiblockEntity(
         updateMonitorScreen()
         markUpdated(level, pos, state)
 
-        return InteractionResult.sidedSuccess(level.isClientSide)
+        return sidedSuccess(level.isClientSide)
     }
 
     fun dropDisk(level: Level, pos: BlockPos, state: BlockState) {
@@ -406,7 +416,7 @@ open class FossilMultiblockEntity(
         if (world is ServerLevel) {
             if (oldProcess == PorygonProcessType.UPGRADE){
                 val facing = blockState.getValue(HorizontalDirectionalBlock.FACING).opposite
-                val offset = facing.normal
+                val offset = facing.unitVec3i
 
                 val particleX = blockPos.x + 0.5 + offset.x * 0.6
                 val particleY = blockPos.y + 0.7
@@ -466,7 +476,7 @@ open class FossilMultiblockEntity(
 
                 // Sculk spread
                 val visited = mutableSetOf<BlockPos>()
-                val queue: Queue<Pair<BlockPos, Int>> = LinkedList<Pair<BlockPos, Int>>()
+                val queue: Queue<Pair<BlockPos, Int>> = LinkedList()
 
                 queue.add(blockPos to 0)
                 visited.add(blockPos)
@@ -594,9 +604,9 @@ open class FossilMultiblockEntity(
     }
 
     companion object {
-        val TICKER = BlockEntityTicker<FossilMultiblockEntity> {level, _, _, blockEntity ->
+        val TICKER = BlockEntityTicker<FossilMultiblockEntity> { level, _, _, blockEntity ->
             if (blockEntity.multiblockStructure != null) return@BlockEntityTicker
-            if(blockEntity.porygonProcess == PorygonProcessType.INACTIVE) return@BlockEntityTicker
+            if (blockEntity.porygonProcess == PorygonProcessType.INACTIVE) return@BlockEntityTicker
 
             blockEntity.tickPorygon(level)
         }
@@ -614,10 +624,12 @@ open class FossilMultiblockEntity(
 
         val spawnPos = findSafeSpawnPos(world, entity, blockPos, spawnDirection) ?: return
 
-        entity.moveTo(
-            spawnPos.x + 0.5,
-            spawnPos.y.toDouble(),
-            spawnPos.z +0.5
+        entity.moveOrInterpolateTo(
+            Vec3(
+                spawnPos.x + 0.5,
+                spawnPos.y.toDouble(),
+                spawnPos.z +0.5
+            )
         )
 
         world.addFreshEntity(entity)
@@ -627,8 +639,8 @@ open class FossilMultiblockEntity(
 
         val candidates = mutableListOf<BlockPos>()
 
-        val forward = facing.normal
-        val right = facing.clockWise.normal
+        val forward = facing.unitVec3i
+        val right = facing.clockWise.unitVec3i
 
         for (forwardDist in 1..2) {
             for (sideOffset in -forwardDist..forwardDist) {

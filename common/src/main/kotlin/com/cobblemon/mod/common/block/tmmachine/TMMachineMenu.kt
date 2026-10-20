@@ -83,11 +83,11 @@ class TMMachineMenu(menuType: MenuType<*>, syncId: Int) : AbstractContainerMenu(
 
         for (row in 0..2) {
             for (col in 0..8) {
-                this.addSlot(Slot(playerInventory, 9 + (row * 9) + col, startX + (slotWidth * col), startY + (slotHeight * row)))
+                this.addSlot(Slot(playerInventory!!, 9 + (row * 9) + col, startX + (slotWidth * col), startY + (slotHeight * row)))
             }
         }
         for (col in 0..8) {
-            this.addSlot(Slot(playerInventory, col, startX + (slotWidth * col), startY + 58))
+            this.addSlot(Slot(playerInventory!!, col, startX + (slotWidth * col), startY + 58))
         }
 
         val container = inventory!!

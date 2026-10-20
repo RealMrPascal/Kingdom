@@ -22,10 +22,14 @@ import com.cobblemon.mod.common.util.DataKeys
 import com.cobblemon.mod.common.util.adapters.IntRangeAdapter
 import com.cobblemon.mod.common.util.adapters.IntRangesAdapter
 import com.cobblemon.mod.common.util.asIdentifierDefaultingNamespace
+import com.cobblemon.mod.common.util.codec.kotlinOptionalFieldOf
 import com.cobblemon.mod.common.util.math.intersection
 import com.cobblemon.mod.common.util.math.intersects
+import com.mojang.serialization.Codec
+import com.mojang.serialization.codecs.RecordCodecBuilder
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.RegistryFriendlyByteBuf
+import net.minecraft.network.codec.ByteBufCodecs
 
 /**
  * A kind of simplified spawn definition for the purposes of spawning from [HabitatBlockEntity] instances.
@@ -65,56 +69,36 @@ class HabitatSpawn {
     /** The maximum light level that the Pokémon can spawn in. */
     var maxLight: Int? = null
 
-    fun writeToNBT(nbt: CompoundTag) {
-        nbt.putString(DataKeys.HABITAT_POOL_SPAWN_SPECIES, species.resourceIdentifier.toString())
-        nbt.putString(DataKeys.HABITAT_POOL_SPAWN_POSITION_TYPE, spawnablePositionType)
-        nbt.putFloat(DataKeys.HABITAT_POOL_SPAWN_WEIGHT, weight)
-        nbt.putString(DataKeys.HABITAT_POOL_SPAWN_LEVEL_RANGE, IntRangeAdapter.serialize(levelRange))
-        modifiers?.let { nbt.putString(DataKeys.HABITAT_POOL_SPAWN_MODIFIERS, it.asString()) }
-        phases?.let { nbt.putString(DataKeys.HABITAT_POOL_SPAWN_PHASES, IntRangesAdapter.basic.serialize(it)) }
-        timeRange?.let { nbt.putString(DataKeys.HABITAT_POOL_SPAWN_TIMES, TimeRange.adapter.serialize(it)) }
-        minLight?.let { nbt.putInt(DataKeys.HABITAT_POOL_SPAWN_MIN_LIGHT, it) }
-        maxLight?.let { nbt.putInt(DataKeys.HABITAT_POOL_SPAWN_MAX_LIGHT, it) }
-        nbt.putString(DataKeys.HABITAT_POOL_SPAWN_BUCKET, bucket)
-    }
+    companion object {
+        val CODEC = RecordCodecBuilder.create<HabitatSpawn> { instance ->
+            instance.group(
+                Species.BY_IDENTIFIER_CODEC.fieldOf(DataKeys.HABITAT_POOL_SPAWN_SPECIES).forGetter { it.species },
+                Codec.STRING.fieldOf(DataKeys.HABITAT_POOL_SPAWN_POSITION_TYPE).forGetter { it.spawnablePositionType },
+                Codec.FLOAT.fieldOf(DataKeys.HABITAT_POOL_SPAWN_WEIGHT).forGetter { it.weight },
+                IntRangeAdapter.CODEC.fieldOf(DataKeys.HABITAT_POOL_SPAWN_LEVEL_RANGE).forGetter { it.levelRange },
+                PokemonProperties.CODEC.kotlinOptionalFieldOf(DataKeys.HABITAT_POOL_SPAWN_MODIFIERS).forGetter { it.modifiers },
+                IntRangesAdapter.basic.codec().kotlinOptionalFieldOf(DataKeys.HABITAT_POOL_SPAWN_PHASES).forGetter { it.phases },
+                TimeRange.adapter.codec().kotlinOptionalFieldOf(DataKeys.HABITAT_POOL_SPAWN_TIMES).forGetter { it.timeRange },
+                Codec.INT.kotlinOptionalFieldOf(DataKeys.HABITAT_POOL_SPAWN_MIN_LIGHT).forGetter { it.minLight },
+                Codec.INT.kotlinOptionalFieldOf(DataKeys.HABITAT_POOL_SPAWN_MAX_LIGHT).forGetter { it.maxLight },
+                Codec.STRING.fieldOf(DataKeys.HABITAT_POOL_SPAWN_BUCKET).forGetter { it.bucket }
+            ).apply(instance) { species, positionType, weight, levelRange, modifiers, phases, timeRange, minLight, maxLight, bucket ->
+                HabitatSpawn().apply {
+                    this.species = species
+                    this.spawnablePositionType = positionType
+                    this.weight = weight
+                    this.levelRange = levelRange
+                    this.modifiers = modifiers
+                    this.phases = phases
+                    this.timeRange = timeRange
+                    this.minLight = minLight
+                    this.maxLight = maxLight
+                    this.bucket = bucket
+                }
+            }
+        }
 
-    fun readFromNBT(nbt: CompoundTag) {
-        species = PokemonSpecies.getByIdentifier(nbt.getString(DataKeys.HABITAT_POOL_SPAWN_SPECIES).asIdentifierDefaultingNamespace())!!
-        spawnablePositionType = nbt.getString(DataKeys.HABITAT_POOL_SPAWN_POSITION_TYPE)
-        weight = nbt.getFloat(DataKeys.HABITAT_POOL_SPAWN_WEIGHT)
-        levelRange = IntRangeAdapter.deserialize(nbt.getString(DataKeys.HABITAT_POOL_SPAWN_LEVEL_RANGE))
-        modifiers = if (nbt.contains(DataKeys.HABITAT_POOL_SPAWN_MODIFIERS)) PokemonProperties.parse(nbt.getString(DataKeys.HABITAT_POOL_SPAWN_MODIFIERS)) else null
-        phases = if (nbt.contains(DataKeys.HABITAT_POOL_SPAWN_PHASES)) IntRangesAdapter.basic.deserialize(nbt.getString(DataKeys.HABITAT_POOL_SPAWN_PHASES)) else null
-        timeRange = if (nbt.contains(DataKeys.HABITAT_POOL_SPAWN_TIMES)) TimeRange.adapter.deserialize(nbt.getString(DataKeys.HABITAT_POOL_SPAWN_TIMES)) else null
-        minLight = if (nbt.contains(DataKeys.HABITAT_POOL_SPAWN_MIN_LIGHT)) nbt.getInt(DataKeys.HABITAT_POOL_SPAWN_MIN_LIGHT) else null
-        maxLight = if (nbt.contains(DataKeys.HABITAT_POOL_SPAWN_MAX_LIGHT)) nbt.getInt(DataKeys.HABITAT_POOL_SPAWN_MAX_LIGHT) else null
-        bucket = if (nbt.contains(DataKeys.HABITAT_POOL_SPAWN_BUCKET)) nbt.getString(DataKeys.HABITAT_POOL_SPAWN_BUCKET) else "common"
-    }
-
-    fun encode(buffer: RegistryFriendlyByteBuf) {
-        buffer.writeIdentifier(species.resourceIdentifier)
-        buffer.writeUtf(spawnablePositionType)
-        buffer.writeFloat(weight)
-        buffer.writeUtf(IntRangeAdapter.serialize(levelRange))
-        buffer.writeNullable(modifiers) { _, value -> buffer.writeUtf(value.asString()) }
-        buffer.writeNullable(phases) { _, value -> buffer.writeUtf(IntRangesAdapter.basic.serialize(value)) }
-        buffer.writeNullable(timeRange) { _, value -> buffer.writeUtf(TimeRange.adapter.serialize(value)) }
-        buffer.writeNullable(minLight) { _, value -> buffer.writeInt(value) }
-        buffer.writeNullable(maxLight) { _, value -> buffer.writeInt(value) }
-        buffer.writeUtf(bucket)
-    }
-
-    fun decode(buffer: RegistryFriendlyByteBuf) {
-        species = PokemonSpecies.getByIdentifier(buffer.readIdentifier())!!
-        spawnablePositionType = buffer.readUtf()
-        weight = buffer.readFloat()
-        levelRange = IntRangeAdapter.deserialize(buffer.readUtf())
-        modifiers = buffer.readNullable { _ -> PokemonProperties.parse(buffer.readUtf()) }
-        phases = buffer.readNullable { _ -> IntRangesAdapter.basic.deserialize(buffer.readUtf()) }
-        timeRange = buffer.readNullable { _ -> TimeRange.adapter.deserialize(buffer.readUtf()) }
-        minLight = buffer.readNullable { _ -> buffer.readInt() }
-        maxLight = buffer.readNullable { _ -> buffer.readInt() }
-        bucket = buffer.readUtf()
+        val STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC)
     }
 
     /** Creates the [PokemonSpawnDetail] that will be used in the spawner. This is done per habitat block. */

@@ -13,6 +13,7 @@ import com.cobblemon.mod.common.api.habitats.HabitatPool
 import com.cobblemon.mod.common.api.habitats.HabitatPools
 import com.cobblemon.mod.common.api.habitats.HabitatSpawn
 import net.minecraft.network.RegistryFriendlyByteBuf
+import net.minecraft.network.codec.ByteBufCodecs
 import net.minecraft.resources.Identifier
 
 class HabitatPoolSettingsDTO() {
@@ -37,9 +38,8 @@ class HabitatPoolSettingsDTO() {
         buffer.writeBoolean(isReference)
         if (!isReference) {
             buffer.writeUtf(name!!)
-            buffer.writeCollection(spawns!!) { _, spawn ->
-                spawn.encode(buffer)
-            }
+            ByteBufCodecs.collection(::ArrayList, HabitatSpawn.STREAM_CODEC)
+                .encode(buffer, ArrayList(spawns!!))
         }
     }
 
@@ -50,11 +50,8 @@ class HabitatPoolSettingsDTO() {
         this.isReference = buffer.readBoolean()
         if (!isReference) {
             this.name = buffer.readUtf()
-            this.spawns = buffer.readList {
-                val spawn = HabitatSpawn()
-                spawn.decode(buffer)
-                spawn
-            }.toMutableList()
+            this.spawns = ByteBufCodecs.collection(::ArrayList, HabitatSpawn.STREAM_CODEC)
+                .decode(buffer).toMutableList()
         }
     }
 

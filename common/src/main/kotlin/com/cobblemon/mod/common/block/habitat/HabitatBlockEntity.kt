@@ -25,13 +25,13 @@ import com.cobblemon.mod.common.api.spawning.spawner.Spawner
 import com.cobblemon.mod.common.net.messages.client.habitat.OpenHabitatBlockEditorPacket
 import com.cobblemon.mod.common.util.DataKeys
 import com.cobblemon.mod.common.util.adapters.IntRangeAdapter
-import com.cobblemon.mod.common.util.asIdentifierDefaultingNamespace
 import kotlin.random.Random
 import net.minecraft.core.BlockPos
 import net.minecraft.core.HolderLookup
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.nbt.ListTag
+import net.minecraft.nbt.NbtOps
 import net.minecraft.nbt.StringTag
 import net.minecraft.nbt.Tag
 import net.minecraft.network.protocol.Packet
@@ -48,7 +48,10 @@ import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.block.entity.BlockEntity
 import net.minecraft.world.level.block.entity.BlockEntityTicker
 import net.minecraft.world.level.block.state.BlockState
+import net.minecraft.world.level.storage.ValueInput
+import net.minecraft.world.level.storage.ValueOutput
 import net.minecraft.world.phys.BlockHitResult
+import kotlin.jvm.optionals.getOrNull
 
 class HabitatBlockEntity(pos: BlockPos, state: BlockState) :
     BlockEntity(CobblemonBlockEntities.HABITAT_BLOCK, pos, state),
@@ -71,7 +74,7 @@ class HabitatBlockEntity(pos: BlockPos, state: BlockState) :
     var pool: HabitatPool = HabitatPool.default()
     var mimicId: Identifier = BuiltInRegistries.BLOCK.getKey(Blocks.STONE)
     val mimickedState: BlockState
-        get() = BuiltInRegistries.BLOCK.get(mimicId).defaultBlockState() ?: Blocks.STONE.defaultBlockState()
+        get() = BuiltInRegistries.BLOCK.get(mimicId).getOrNull()?.value()?.defaultBlockState() ?: Blocks.STONE.defaultBlockState()
     var displaySpeciesIds: List<Identifier> = emptyList()
 
     // This is cached here so that it doesn't have to be regenerated every time the block is triggered, updated when settings change.
@@ -167,8 +170,8 @@ class HabitatBlockEntity(pos: BlockPos, state: BlockState) :
         level?.sendBlockUpdated(worldPosition, blockState, blockState, Block.UPDATE_ALL)
     }
 
-    override fun saveAdditional(tag: CompoundTag, registryLookup: HolderLookup.Provider) {
-        super.saveAdditional(tag, registryLookup)
+    override fun saveAdditional(output: ValueOutput) {
+        super.saveAdditional(output)
         tag.putString(DataKeys.HABITAT_MIMIC, mimicId.toString())
         tag.putString(DataKeys.HABITAT_PHASE_ORDER, phaseOrder.toString())
         // Only save the level range when it's a non-trivial one
@@ -176,16 +179,15 @@ class HabitatBlockEntity(pos: BlockPos, state: BlockState) :
             tag.putString(DataKeys.HABITAT_LEVEL_RANGE, IntRangeAdapter.serialize(levelRange))
         }
         tag.putString(DataKeys.HABITAT_MODIFIERS, modifiers.asString())
-        tag.putString(DataKeys.HABITAT_SPAWNING_STYLE, spawningStyle.type.toString())
-        spawningStyle.writeToNBT(tag)
-        HabitatPool.writePoolToNBT(pool = pool, nbt = tag)
+        HabitatSpawningStyle.codec(this)
+        HabitatPool.CODEC
         val speciesListTag = ListTag()
         displaySpeciesIds.forEach { speciesListTag.add(StringTag.valueOf(it.toString())) }
         tag.put(DISPLAY_SPECIES_KEY, speciesListTag)
     }
 
-    override fun loadAdditional(tag: CompoundTag, registryLookup: HolderLookup.Provider) {
-        super.loadAdditional(tag, registryLookup)
+    override fun loadAdditional(input: ValueInput) {
+        super.loadAdditional(input)
         tag.getString(DataKeys.HABITAT_MIMIC).let {
             mimicId = Identifier.tryParse(it) ?: BuiltInRegistries.BLOCK.getKey(Blocks.STONE)
         }
@@ -204,14 +206,10 @@ class HabitatBlockEntity(pos: BlockPos, state: BlockState) :
         phaseOrder = HabitatPhaseOrder.valueOf(tag.getString(DataKeys.HABITAT_PHASE_ORDER))
         levelRange = tag.getString(DataKeys.HABITAT_LEVEL_RANGE).takeIf { it.isNotBlank() }?.let(IntRangeAdapter::deserialize) ?: 1..Cobblemon.config.maxPokemonLevel
         modifiers = tag.getString(DataKeys.HABITAT_MODIFIERS).takeIf { it.isNotBlank() }?.let(PokemonProperties::parse) ?: PokemonProperties()
-        val spawningStyleType = tag.getString(DataKeys.HABITAT_SPAWNING_STYLE).asIdentifierDefaultingNamespace()
-        spawningStyle = if (spawningStyleType == ActivatedHabitatSpawning.TYPE) {
-            ActivatedHabitatSpawning(this)
-        } else {
-            NaturalHabitatSpawning(this)
+        HabitatSpawningStyle.codec(this).parse(NbtOps.INSTANCE, tag).ifSuccess { decodedStyle ->
+            spawningStyle = decodedStyle
         }
-        spawningStyle.readFromNBT(tag)
-        pool = HabitatPool.readPoolFromNBT(tag)
+        pool = HabitatPool.CODEC.parse(NbtOps.INSTANCE, tag).result().orElseGet { HabitatPool.default() }
         refreshDisplaySpeciesIds()
     }
 

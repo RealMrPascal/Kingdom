@@ -24,13 +24,13 @@ object TechnicalMachineTooltipGenerator : TooltipGenerator() {
     private const val MAX_LINE_LENGTH = 35
 
     override fun generateCategoryTooltip(stack: ItemStack, lines: MutableList<Component>): MutableList<Component>? {
-        if (stack.get(DataComponents.HIDE_ADDITIONAL_TOOLTIP) != null) return null
+        if (stack.get(DataComponents.TOOLTIP_DISPLAY)?.hideTooltip == true) return null
         if (stack.item !is TechnicalMachineItem) return null
         return mutableListOf(technicalMachineItemClass)
     }
 
     override fun generateAdditionalTooltip(stack: ItemStack, lines: MutableList<Component>): MutableList<Component>? {
-        if (stack.get(DataComponents.HIDE_ADDITIONAL_TOOLTIP) != null) return null
+        if (stack.get(DataComponents.TOOLTIP_DISPLAY)?.hideTooltip == true) return null
         if (stack.item !is TechnicalMachineItem) return null
 
         val move = TMMoveComponent.getTMMove(stack) ?: return null

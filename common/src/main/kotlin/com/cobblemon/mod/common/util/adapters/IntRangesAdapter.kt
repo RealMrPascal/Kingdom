@@ -17,6 +17,8 @@ import com.google.gson.JsonElement
 import com.google.gson.JsonPrimitive
 import com.google.gson.JsonSerializationContext
 import com.google.gson.JsonSerializer
+import com.mojang.serialization.Codec
+import com.mojang.serialization.DataResult
 import java.lang.reflect.Type
 
 /**
@@ -32,6 +34,11 @@ class IntRangesAdapter<T : IntRanges>(val ranges: Map<String, T>, val initialize
     companion object {
         val basic = IntRangesAdapter(emptyMap()) { IntRanges(*it) }
     }
+
+    fun codec(): Codec<T> = Codec.STRING.flatXmap(
+        { DataResult.success(deserialize(it)) },
+        { DataResult.success(serialize(it)) }
+    )
 
     fun serialize(src: T) = src.ranges.joinToString { if (it.first == it.last) it.first.toString() else "${it.first}-${it.last}" }
     override fun serialize(src: T, typeOfSrc: Type?, context: JsonSerializationContext?) = JsonPrimitive(serialize(src))

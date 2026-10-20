@@ -55,8 +55,7 @@ object CheckSpawnsCommand {
     }
 
     private fun execute(context: CommandContext<CommandSourceStack>, player: ServerPlayer) : Int {
-        if (!config.enableSpawning ||
-            (player.serverLevel() as ServerLevelDuck).`cobblemon$getLevelIdentifier`() in config.worldSpawningBlocklist) {
+        if (!config.enableSpawning || player.level().dimension().identifier() in config.worldSpawningBlocklist) {
             return 0
         }
 

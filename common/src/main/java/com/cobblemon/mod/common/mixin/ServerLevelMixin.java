@@ -56,22 +56,6 @@ public abstract class ServerLevelMixin extends Level implements ServerLevelDuck 
     @Shadow
     public abstract MinecraftServer shadow$getServer();
 
-    /**
-     * Cached to speed up level world key checks every tick.
-     */
-    private Identifier cobblemon$levelIdentifier;
-
-    @Override
-    public Identifier cobblemon$getLevelIdentifier() {
-        if (this.cobblemon$levelIdentifier == null) {
-            this.cobblemon$levelIdentifier = ((MinecraftServerDuck) this.shadow$getServer())
-                    .cobblemon$getLevelKey(this)
-                    .map(ResourceKey::location)
-                    .orElse(null);
-        }
-        return this.cobblemon$levelIdentifier;
-    }
-
     @Inject(method = "findLightningRod", at = @At(value = "RETURN"), cancellable = true)
     private void cobblemon$findLightningRod(BlockPos blockPos, CallbackInfoReturnable<Optional<BlockPos>> ci) {
         final ServerLevel serverLevel = (ServerLevel) (Object) this;
