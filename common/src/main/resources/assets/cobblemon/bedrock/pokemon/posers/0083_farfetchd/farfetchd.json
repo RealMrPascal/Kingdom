@@ -1,0 +1,88 @@
+{
+  "rootBone": "farfetchd",
+  "portraitScale": 2.6,
+  "portraitTranslation": [
+    -0.2,
+    -1,
+    0
+  ],
+  "profileScale": 0.93,
+  "profileTranslation": [
+    -0.1,
+    0.36,
+    0
+  ],
+  "animations": {
+    "cry": "q.bedrock_stateful('farfetchd', 'cry')"
+  },
+  "poses": {
+    "standing": {
+      "poseTypes": [
+        "STAND",
+        "FLOAT",
+        "PROFILE",
+        "PORTRAIT"
+      ],
+      "animations": [
+        "q.look('neck')",
+        "q.bedrock('farfetchd', 'ground_idle')"
+      ],
+      "transformTicks": 10,
+      "quirks": [
+        "q.bedrock_quirk('farfetchd', 'blink')",
+        "q.bedrock_quirk('farfetchd', 'quirk_leakflip_idle', 60, 120, 1)",
+        "q.bedrock_quirk('farfetchd', 'quirk_wink', 60, 120, -1)"
+      ]
+    },
+    "walk": {
+      "poseTypes": [
+        "WALK",
+        "SWIM"
+      ],
+      "animations": [
+        "q.look('neck')",
+        "q.bedrock('farfetchd', 'ground_idle')",
+        "q.biped_walk(0.6, 0.9, 'leg_left', 'leg_right')"
+      ],
+      "transformTicks": 5,
+      "quirks": [
+        "q.bedrock_quirk('farfetchd', 'air_idle')",
+        "q.bedrock_quirk('farfetchd', 'quirk_leakflip_walk', 30, 120, 1)"
+      ]
+    },
+    "fly": {
+      "poseTypes": [
+        "FLY"
+      ],
+      "animations": [
+        "q.look('neck')",
+        "q.bedrock('farfetchd', 'air_fly')"
+      ],
+      "transformTicks": 10,
+      "quirks": [
+        "q.bedrock_quirk('farfetchd', 'blink')"
+      ]
+    },
+    "hover": {
+      "poseTypes": [
+        "HOVER"
+      ],
+      "animations": [
+        "q.look('neck')",
+        "q.bedrock('farfetchd', 'air_idle')"
+      ],
+      "transformTicks": 10,
+      "quirks": [
+        "q.bedrock_quirk('farfetchd', 'blink')"
+      ]
+    },
+    "sleep": {
+      "poseTypes": [
+        "SLEEP"
+      ],
+      "animations": [
+        "q.bedrock('farfetchd', 'sleep')"
+      ]
+    }
+  }
+}

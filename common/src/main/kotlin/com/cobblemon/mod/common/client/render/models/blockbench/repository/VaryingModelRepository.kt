@@ -227,8 +227,6 @@ object VaryingModelRepository {
         inbuilt("electabuzz", ::ElectabuzzModel)
         inbuilt("exeggcute", ::ExeggcuteModel)
         inbuilt("exeggutor", ::ExeggutorModel)
-        inbuilt("farfetchd", ::FarfetchdModel)
-        inbuilt("farfetchd_galarian", ::FarfetchdGalarianModel)
         inbuilt("gengar", ::GengarModel)
         inbuilt("hitmonchan", ::HitmonchanModel)
         inbuilt("hitmonlee", ::HitmonleeModel)
