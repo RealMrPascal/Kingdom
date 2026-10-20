@@ -247,7 +247,6 @@ object VaryingModelRepository {
         inbuilt("lickitung", ::LickitungModel)
         inbuilt("marowak", ::MarowakModel)
         inbuilt("meowth", ::MeowthModel)
-        inbuilt("nidoqueen", ::NidoqueenModel)
         inbuilt("persian", ::PersianModel)
         inbuilt("pinsir", ::PinsirModel)
         inbuilt("ponyta", ::PonytaModel)
