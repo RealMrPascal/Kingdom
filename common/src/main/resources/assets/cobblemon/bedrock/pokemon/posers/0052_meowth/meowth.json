@@ -12,6 +12,9 @@
     0.54,
     0
   ],
+  "animations": {
+    "cry": "q.bedrock_stateful('meowth', 'cry')"
+  },
   "poses": {
     "standing": {
       "poseTypes": [
