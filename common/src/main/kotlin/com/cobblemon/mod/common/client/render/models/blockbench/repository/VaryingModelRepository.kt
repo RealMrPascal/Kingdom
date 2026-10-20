@@ -248,7 +248,6 @@ object VaryingModelRepository {
         inbuilt("marowak", ::MarowakModel)
         inbuilt("pinsir", ::PinsirModel)
         inbuilt("ponyta", ::PonytaModel)
-        inbuilt("psyduck", ::PsyduckModel)
         inbuilt("rapidash", ::RapidashModel)
         inbuilt("tangela", ::TangelaModel)
         inbuilt("elekid", ::ElekidModel)
