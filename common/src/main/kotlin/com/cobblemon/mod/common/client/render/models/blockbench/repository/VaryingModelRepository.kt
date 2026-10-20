@@ -230,7 +230,6 @@ object VaryingModelRepository {
         inbuilt("farfetchd", ::FarfetchdModel)
         inbuilt("farfetchd_galarian", ::FarfetchdGalarianModel)
         inbuilt("gengar", ::GengarModel)
-        inbuilt("golem", ::GolemModel)
         inbuilt("hitmonchan", ::HitmonchanModel)
         inbuilt("hitmonlee", ::HitmonleeModel)
         inbuilt("kabuto", ::KabutoModel)
