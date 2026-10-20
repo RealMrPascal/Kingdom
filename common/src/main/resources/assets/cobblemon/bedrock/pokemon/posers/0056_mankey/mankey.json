@@ -13,8 +13,8 @@
     0
   ],
   "animations": {
-    "cry": "q.bedrock_stateful('meowth', 'cry')",
-    "faint": "q.bedrock_stateful('meowth', 'faint')"
+    "cry": "q.bedrock_stateful('mankey', 'cry')",
+    "faint": "q.bedrock_stateful('mankey', 'faint')"
   },
   "poses": {
     "standing": {
