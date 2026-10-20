@@ -1,0 +1,81 @@
+{
+  "rootBone": "ponyta_galar",
+  "portraitScale": 2.2,
+  "portraitTranslation": [
+    -0.4,
+    0.2,
+    0
+  ],
+  "profileScale": 0.9,
+  "profileTranslation": [
+    0,
+    0.43,
+    0
+  ],
+  "animations": {
+    "cry": "q.bedrock_stateful('ponyta_galar', 'cry')",
+    "faint": "q.bedrock_stateful('ponyta_galar', 'faint')"
+  },
+  "poses": {
+    "sleep": {
+      "poseName": "sleep",
+      "poseTypes": [
+        "SLEEP"
+      ],
+      "animations": [
+        "q.bedrock('ponyta_galar', 'sleep')"
+      ]
+    },
+    "standing": {
+      "poseName": "standing",
+      "poseTypes": [
+        "STAND",
+        "FLOAT",
+        "HOVER",
+        "PROFILE",
+        "PORTRAIT"
+      ],
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('ponyta_galar', 'ground_idle')"
+      ],
+      "transformTicks": 10,
+      "quirks": [
+        "q.bedrock_quirk('ponyta_galar', 'blink')",
+        "q.bedrock_quirk('ponyta_galar', 'quirk', 60, 360, 1)"
+      ]
+    },
+    "walk": {
+      "poseName": "walk",
+      "poseTypes": [
+        "WALK",
+        "SWIM",
+        "FLY"
+      ],
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('ponyta_galar', 'ground_walk')"
+      ],
+      "transformTicks": 10,
+      "quirks": [
+        "q.bedrock_quirk('ponyta_galar', 'blink')"
+      ]
+    },
+    "battlestanding": {
+      "poseName": "battlestanding",
+      "poseTypes": [
+        "STAND",
+        "FLOAT",
+        "HOVER"
+      ],
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('ponyta_galar', 'ground_idle')"
+      ],
+      "transformTicks": 10,
+      "quirks": [
+        "q.bedrock_quirk('ponyta_galar', 'blink')"
+      ]
+    }
+  }
+}
