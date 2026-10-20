@@ -6,7 +6,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:raw_mutton",
+          "name": "minecraft:mutton",
           "functions": [
             {
               "function": "set_count",
@@ -14,6 +14,15 @@
                 "min": 2,
                 "max": 4
               }
+            },
+            {
+              "count": {
+                "type": "minecraft:uniform",
+                "max": 1,
+                "min": 0
+              },
+              "enchantment": "minecraft:looting",
+              "function": "minecraft:enchanted_count_increase"
             }
           ]
         }
@@ -25,6 +34,17 @@
         {
           "type": "minecraft:item",
           "name": "cobblemon:cheri_berry",
+          "functions": [
+            {
+              "count": {
+                "type": "minecraft:uniform",
+                "max": 1,
+                "min": 0
+              },
+              "enchantment": "minecraft:looting",
+              "function": "minecraft:enchanted_count_increase"
+            }
+          ],
           "conditions": [
             {
               "condition": "minecraft:random_chance",

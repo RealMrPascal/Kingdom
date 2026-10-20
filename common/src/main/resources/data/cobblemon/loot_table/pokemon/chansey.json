@@ -3,26 +3,54 @@
   "pools": [
     {
       "rolls": 1,
-      "bonus_rolls": 0,
       "entries": [
         {
           "type": "minecraft:item",
           "name": "cobblemon:lucky_egg",
-          "weight": 10
+          "functions": [
+            {
+              "count": {
+                "type": "minecraft:uniform",
+                "max": 1,
+                "min": 0
+              },
+              "enchantment": "minecraft:looting",
+              "function": "minecraft:enchanted_count_increase"
+            }
+          ],
+          "weight": 1
         },
         {
           "type": "minecraft:item",
           "name": "cobblemon:oval_stone",
-          "weight": 10
+          "functions": [
+            {
+              "count": {
+                "type": "minecraft:uniform",
+                "max": 1,
+                "min": 0
+              },
+              "enchantment": "minecraft:looting",
+              "function": "minecraft:enchanted_count_increase"
+            }
+          ],
+          "weight": 1
         },
         {
           "type": "minecraft:item",
           "name": "minecraft:egg",
-          "weight": 50
-        },
-        {
-          "type": "minecraft:empty",
-          "weight": 30
+          "functions": [
+            {
+              "count": {
+                "type": "minecraft:uniform",
+                "max": 1,
+                "min": 0
+              },
+              "enchantment": "minecraft:looting",
+              "function": "minecraft:enchanted_count_increase"
+            }
+          ],
+          "weight": 5
         }
       ]
     }

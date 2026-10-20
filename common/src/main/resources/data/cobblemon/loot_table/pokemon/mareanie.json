@@ -6,7 +6,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:slimeball",
+          "name": "minecraft:slime_ball",
           "functions": [
             {
               "function": "set_count",
@@ -14,6 +14,15 @@
                 "min": 0,
                 "max": 1
               }
+            },
+            {
+              "count": {
+                "type": "minecraft:uniform",
+                "max": 1,
+                "min": 0
+              },
+              "enchantment": "minecraft:looting",
+              "function": "minecraft:enchanted_count_increase"
             }
           ]
         }
@@ -25,6 +34,17 @@
         {
           "type": "minecraft:item",
           "name": "cobblemon:poison_barb",
+          "functions": [
+            {
+              "count": {
+                "type": "minecraft:uniform",
+                "max": 1,
+                "min": 0
+              },
+              "enchantment": "minecraft:looting",
+              "function": "minecraft:enchanted_count_increase"
+            }
+          ],
           "conditions": [
             {
               "condition": "minecraft:random_chance",
@@ -40,6 +60,17 @@
         {
           "type": "minecraft:item",
           "name": "cobblemon:pecha_berry",
+          "functions": [
+            {
+              "count": {
+                "type": "minecraft:uniform",
+                "max": 1,
+                "min": 0
+              },
+              "enchantment": "minecraft:looting",
+              "function": "minecraft:enchanted_count_increase"
+            }
+          ],
           "conditions": [
             {
               "condition": "minecraft:random_chance",

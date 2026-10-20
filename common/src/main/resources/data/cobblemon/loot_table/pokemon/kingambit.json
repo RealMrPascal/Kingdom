@@ -7,6 +7,17 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:iron_helmet",
+          "functions": [
+            {
+              "count": {
+                "type": "minecraft:uniform",
+                "max": 1,
+                "min": 0
+              },
+              "enchantment": "minecraft:looting",
+              "function": "minecraft:enchanted_count_increase"
+            }
+          ],
           "conditions": [
             {
               "condition": "minecraft:random_chance",
@@ -22,6 +33,17 @@
         {
           "type": "minecraft:item",
           "name": "cobblemon:chople_berry",
+          "functions": [
+            {
+              "count": {
+                "type": "minecraft:uniform",
+                "max": 1,
+                "min": 0
+              },
+              "enchantment": "minecraft:looting",
+              "function": "minecraft:enchanted_count_increase"
+            }
+          ],
           "conditions": [
             {
               "condition": "minecraft:random_chance",

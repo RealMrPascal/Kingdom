@@ -14,24 +14,15 @@
                 "min": 2,
                 "max": 4
               }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "rolls": 1,
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:sacred_ash",
-          "functions": [
+            },
             {
-              "function": "set_count",
               "count": {
-                "min": 1,
-                "max": 1
-              }
+                "type": "minecraft:uniform",
+                "max": 1,
+                "min": 0
+              },
+              "enchantment": "minecraft:looting",
+              "function": "minecraft:enchanted_count_increase"
             }
           ]
         }

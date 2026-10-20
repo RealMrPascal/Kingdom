@@ -1,7 +1,10 @@
 import json
 import re
 import time
+from decimal import Decimal, InvalidOperation
+from fractions import Fraction
 from io import StringIO
+from math import gcd, lcm
 from pathlib import Path
 
 import pandas as pd
@@ -47,6 +50,15 @@ FORM_ENTRY_MAPPING = {
     "Hisuian": "Hisui",
     "Paldean": "Paldea",
 }
+SMELTABLES = [
+    "minecraft:porkchop",
+    "minecraft:chicken",
+    "minecraft:beef",
+    "minecraft:rabbit",
+    "minecraft:mutton",
+    "minecraft:salmon",
+    "minecraft:cod"
+]
 
 
 def main(dex_range=None):
@@ -218,8 +230,13 @@ def get_drops_df(dex_range=range(0, 1111)):
     drops_spreadsheet_csv_url = (
         "https://docs.google.com/spreadsheets/d/e/2PACX-1vTcW0b63Lw9LKKRT7AOu_jKqDla1f67bzi-waxNdZ9btGeZy5woHQU_axnjrEVekKcilcu0w8fw41HV/pub?output=csv"
     )
+    drops_fireaspect_csv_url = (
+        "https://docs.google.com/spreadsheets/d/e/2PACX-1vTcW0b63Lw9LKKRT7AOu_jKqDla1f67bzi-waxNdZ9btGeZy5woHQU_axnjrEVekKcilcu0w8fw41HV/pub?gid=1613732712&single=true&output=csv"
+    )
     csv_data = download_spreadsheet_data(drops_spreadsheet_csv_url)
+    fireaspect_csv_data = download_spreadsheet_data(drops_fireaspect_csv_url)
     drops_df = load_data_from_csv(csv_data)
+    fireaspect_df = load_data_from_csv(fireaspect_csv_data)
 
     if dex_range is not None:
         drops_df = drops_df[drops_df["No."].isin(dex_range)]
@@ -256,66 +273,243 @@ def get_loot_table_name(pokemon_name, form_name=None):
     return f"{pokemon_name}_{form_slug}"
 
 
+def parse_drop_conditions(condition_text, drop_entry):
+    condition_mode = "all"
+    mode_match = re.match(r"^(any|all|not)\s*:", condition_text, flags=re.IGNORECASE)
+    if mode_match is not None:
+        condition_mode = mode_match.group(1).lower()
+        condition_text = condition_text[mode_match.end():]
+
+    if not condition_text.strip():
+        raise ValueError(f"Empty drop conditions in {drop_entry!r}")
+
+    terms = []
+    for condition in condition_text.split(","):
+        condition = condition.strip()
+        if condition.lower().startswith("properties:"):
+            condition_type, separator, value = condition.partition(":")
+        else:
+            condition_type, separator, value = condition.partition("=")
+        if not separator:
+            condition_type, separator, value = condition.partition(":")
+        condition_type = condition_type.strip().lower()
+        value = value.strip()
+        if not separator or not value:
+            raise ValueError(f"Invalid drop condition {condition!r} in {drop_entry!r}")
+
+        if condition_type == "properties":
+            terms.append(
+                {
+                    "condition": "cobblemon:pokemon_properties",
+                    "properties": value,
+                }
+            )
+        elif condition_type == "biome":
+            biome_id = value[1:] if value.startswith("#") else value
+            if not RESOURCE_LOCATION_PATTERN.fullmatch(biome_id):
+                raise ValueError(f"Invalid biome ID or tag in {drop_entry!r}: {value!r}")
+            terms.append(
+                {
+                    "condition": "cobblemon:biome",
+                    "biome": value,
+                }
+            )
+        else:
+            raise ValueError(
+                f"Unknown drop condition type {condition_type!r} in {drop_entry!r}; "
+                "expected properties or biome"
+            )
+
+    if condition_mode == "not":
+        return {
+            "condition": "minecraft:inverted",
+            "term": {
+                "condition": "minecraft:any_of",
+                "terms": terms,
+            },
+        }
+    return {
+        "condition": f"minecraft:{condition_mode}_of",
+        "terms": terms,
+    }
+
+
+def parse_drop_entry(item_text, drop_entry, percentage_as_weight=False):
+    is_tag = item_text.startswith("#")
+    if is_tag:
+        item_text = item_text[1:]
+
+    condition_groups = re.findall(r"\(([^()]*)\)", item_text)
+    if "(" in item_text or ")" in item_text:
+        item_text_without_conditions = re.sub(r"\([^()]*\)", "", item_text)
+        if "(" in item_text_without_conditions or ")" in item_text_without_conditions:
+            raise ValueError(f"Invalid drop condition in {drop_entry!r}")
+        item_text = item_text_without_conditions
+
+    item_id, separator, amount_text = item_text.rpartition(":")
+    has_quantity = (
+        QUANTITY_RANGE_PATTERN.fullmatch(amount_text) is not None
+        or re.fullmatch(r"\d+", amount_text) is not None
+        or amount_text.endswith("%")
+    )
+    if separator and not has_quantity:
+        item_id = item_text
+        amount_text = "1-1"
+    elif not separator:
+        raise ValueError(f"Invalid drop entry: {drop_entry!r}")
+
+    if not item_id or not amount_text:
+        raise ValueError(f"Invalid drop entry: {drop_entry!r}")
+
+    item_id = item_id.replace("mc:", "minecraft:", 1).replace("cb:", "cobblemon:", 1)
+    if not RESOURCE_LOCATION_PATTERN.fullmatch(item_id):
+        raise ValueError(f"Invalid item or tag ID in drop entry: {drop_entry!r}")
+
+    entry = {
+        "type": "minecraft:tag" if is_tag else "minecraft:item",
+        "name": item_id,
+    }
+    if is_tag:
+        entry["expand"] = True
+
+    conditions = []
+    conditions.extend(
+        parse_drop_conditions(condition_text, drop_entry)
+        for condition_text in condition_groups
+    )
+
+    percentage_weight = None
+    if amount_text.endswith("%"):
+        percentage_text = amount_text[:-1]
+        try:
+            percentage = Decimal(percentage_text)
+        except InvalidOperation as error:
+            raise ValueError(f"Invalid drop percentage in {drop_entry!r}") from error
+        if not percentage.is_finite() or not 0 <= percentage <= 100:
+            raise ValueError(f"Drop percentage must be between 0 and 100 in {drop_entry!r}")
+        if percentage_as_weight:
+            if percentage <= 0:
+                raise ValueError(f"OR alternative weights must be greater than 0 in {drop_entry!r}")
+            percentage_weight = Fraction(percentage)
+        elif percentage < 100:
+            conditions.append(
+                {
+                    "condition": "minecraft:random_chance",
+                    "chance": float(percentage / 100),
+                }
+            )
+    else:
+        quantity_range = QUANTITY_RANGE_PATTERN.fullmatch(amount_text)
+        if quantity_range is not None:
+            minimum, maximum = map(int, quantity_range.groups())
+        elif re.fullmatch(r"\d+", amount_text) is not None:
+            minimum = maximum = int(amount_text)
+        else:
+            raise ValueError(f"Expected a quantity range or percentage in {drop_entry!r}")
+        if maximum < minimum:
+            raise ValueError(f"Invalid quantity range in {drop_entry!r}")
+        entry["functions"] = [
+            {
+                "function": "set_count",
+                "count": {
+                    "min": minimum,
+                    "max": maximum,
+                },
+            }
+        ]
+
+    entry.setdefault("functions", []).append(
+        {
+            "count": {
+                "type": "minecraft:uniform",
+                "max": 1,
+                "min": 0,
+            },
+            "enchantment": "minecraft:looting",
+            "function": "minecraft:enchanted_count_increase",
+        }
+    )
+
+    if not is_tag and item_id in SMELTABLES:
+        entry["functions"].append(
+            {
+                "conditions": [
+                    {
+                        "condition": "minecraft:any_of",
+                        "terms": [
+                            {
+                                "condition": "minecraft:entity_properties",
+                                "entity": "this",
+                                "predicate": {
+                                    "flags": {
+                                        "is_on_fire": True,
+                                    },
+                                },
+                            },
+                            {
+                                "condition": "minecraft:entity_properties",
+                                "entity": "direct_attacker",
+                                "predicate": {
+                                    "equipment": {
+                                        "mainhand": {
+                                            "predicates": {
+                                                "minecraft:enchantments": [
+                                                    {
+                                                        "enchantments": "#minecraft:smelts_loot",
+                                                    },
+                                                ],
+                                            },
+                                        },
+                                    },
+                                },
+                            },
+                        ],
+                    },
+                ],
+                "function": "minecraft:furnace_smelt",
+            }
+        )
+
+    if conditions:
+        entry["conditions"] = conditions
+
+    return entry, percentage_weight
+
+
 def parse_drops(drops_string, loot_table_name):
     drop_entries = drops_string.split(" ; ")
     if not drop_entries or any(not entry.strip() or ";" in entry for entry in drop_entries):
         raise ValueError(f"Invalid drops format; expected entries separated by ' ; ': {drops_string!r}")
 
     pools = []
-    for drop_entry in drop_entries:
-        item_text = drop_entry.strip()
-        is_tag = item_text.startswith("#")
-        if is_tag:
-            item_text = item_text[1:]
+    for group in drop_entries:
+        alternatives = group.split(" OR ")
+        if any(not alternative.strip() for alternative in alternatives):
+            raise ValueError(f"Invalid OR group in drop entry: {group!r}")
 
-        item_id, separator, amount_text = item_text.rpartition(":")
-        if not separator or not item_id or not amount_text:
-            raise ValueError(f"Invalid drop entry: {drop_entry!r}")
+        entries = []
+        weights = []
+        for alternative in alternatives:
+            entry, percentage_weight = parse_drop_entry(
+                alternative.strip(),
+                alternative,
+                percentage_as_weight=len(alternatives) > 1,
+            )
+            entries.append(entry)
+            if len(alternatives) > 1:
+                weights.append(percentage_weight or Fraction(1))
 
-        item_id = item_id.replace("mc:", "minecraft:", 1).replace("cb:", "cobblemon:", 1)
-        if not RESOURCE_LOCATION_PATTERN.fullmatch(item_id):
-            raise ValueError(f"Invalid item or tag ID in drop entry: {drop_entry!r}")
-
-        entry = {
-            "type": "minecraft:tag" if is_tag else "minecraft:item",
-            "name": item_id,
-        }
-        if is_tag:
-            entry["expand"] = True
-
-        if amount_text.endswith("%"):
-            percentage_text = amount_text[:-1]
-            try:
-                percentage = float(percentage_text)
-            except ValueError as error:
-                raise ValueError(f"Invalid drop percentage in {drop_entry!r}") from error
-            if not 0 <= percentage <= 100:
-                raise ValueError(f"Drop percentage must be between 0 and 100 in {drop_entry!r}")
-            if percentage < 100:
-                entry["conditions"] = [
-                    {
-                        "condition": "minecraft:random_chance",
-                        "chance": percentage / 100,
-                    }
-                ]
-        else:
-            quantity_range = QUANTITY_RANGE_PATTERN.fullmatch(amount_text)
-            if quantity_range is None:
-                raise ValueError(f"Expected a quantity range or percentage in {drop_entry!r}")
-            minimum, maximum = map(int, quantity_range.groups())
-            if maximum < minimum:
-                raise ValueError(f"Invalid quantity range in {drop_entry!r}")
-            entry["functions"] = [
-                {
-                    "function": "set_count",
-                    "count": {
-                        "min": minimum,
-                        "max": maximum,
-                    },
-                }
+        if len(alternatives) > 1:
+            common_denominator = lcm(*(weight.denominator for weight in weights))
+            integer_weights = [
+                weight.numerator * (common_denominator // weight.denominator)
+                for weight in weights
             ]
+            common_factor = gcd(*integer_weights)
+            for entry, weight in zip(entries, integer_weights):
+                entry["weight"] = weight // common_factor
 
-        pools.append({"rolls": 1, "entries": [entry]})
+        pools.append({"rolls": 1, "entries": entries})
 
     return {
         "type": "minecraft:generic",
