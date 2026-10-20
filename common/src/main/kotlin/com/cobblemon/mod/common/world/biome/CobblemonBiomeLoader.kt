@@ -58,7 +58,7 @@ object CobblemonBiomeLoader : JsonDataRegistry<CobblemonBiome> {
 				"[BIOME] Biome {}: {} placement(s) {}",
 				location,
 				biome.placements.size,
-				if (presets.isEmpty()) "(not placed in any preset)" else presets
+				presets.ifEmpty { "(not placed in any preset)" }
 			)
 		}
 
