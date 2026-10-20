@@ -1,0 +1,88 @@
+{
+  "rootBone": "dodrio",
+  "portraitScale": 2.5,
+  "portraitTranslation": [
+    -0.7,
+    1.11,
+    0
+  ],
+  "profileScale": 0.75,
+  "profileTranslation": [
+    0,
+    0.65,
+    0
+  ],
+  "animations": {
+    "cry": "q.bedrock_stateful('dodrio', 'cry')"
+  },
+  "poses": {
+    "sleep": {
+      "poseTypes": [
+        "SLEEP"
+      ],
+      "animations": [
+        "q.bedrock('dodrio', 'sleep')"
+      ]
+    },
+    "standing": {
+      "poseTypes": [
+        "STAND",
+        "FLOAT",
+        "HOVER",
+        "PROFILE",
+        "PORTRAIT"
+      ],
+      "isBattle": false,
+      "animations": [
+        "q.look('head4')",
+        "q.look('head3', 1.0, 1.5, 45.0, -45.0, 45.0, 10.0)",
+        "q.look('head2', 1.0, 1.5, 45.0, -45.0, 10.0, -45.0)",
+        "q.bedrock('dodrio', 'ground_idle')"
+      ],
+      "transformTicks": 10,
+      "quirks": [
+        "q.bedrock_quirk('dodrio', 'blink1')",
+        "q.bedrock_quirk('dodrio', 'blink2')",
+        "q.bedrock_quirk('dodrio', 'blink3')"
+      ]
+    },
+    "walk": {
+      "poseTypes": [
+        "WALK",
+        "SWIM",
+        "FLY"
+      ],
+      "animations": [
+        "q.look('head4')",
+        "q.bedrock('dodrio', 'ground_walk')"
+      ],
+      "transformTicks": 10,
+      "quirks": [
+        "q.bedrock_quirk('dodrio', 'blink1')",
+        "q.bedrock_quirk('dodrio', 'blink2')",
+        "q.bedrock_quirk('dodrio', 'blink3')"
+      ]
+    },
+    "battle-standing": {
+      "poseTypes": [
+        "STAND",
+        "FLOAT",
+        "HOVER"
+      ],
+      "isBattle": true,
+      "animations": [
+        "q.look('head4')",
+        "q.bedrock('dodrio', 'battle_idle')"
+      ],
+      "transformTicks": 10,
+      "quirks": [
+        "q.bedrock_quirk('dodrio', 'blink1')",
+        "q.bedrock_quirk('dodrio', 'blink2')",
+        "q.bedrock_quirk('dodrio', 'blink3')",
+        "q.bedrock_quirk('dodrio', 'bite_quirk1', 5, 20, 1)",
+        "q.bedrock_quirk('dodrio', 'bite_quirk2', 5, 20, 1)",
+        "q.bedrock_quirk('dodrio', 'bite_quirk3', 5, 20, 1)"
+      ]
+    }
+  }
+}
