@@ -151,7 +151,7 @@ public abstract class MultiNoiseBiomeSourceMixin extends BiomeSource {
 
 					if (biomeHolder.isEmpty()) {
 						skipped++;
-						Cobblemon.LOGGER.warn("MEALAM Skipping cobblemon biome climate entry for missing biome {}", loadedEntry.getKey());
+						Cobblemon.LOGGER.warn("[BIOME] Skipping cobblemon biome climate entry for missing biome {}", loadedEntry.getKey());
 						continue;
 					}
 
@@ -162,7 +162,7 @@ public abstract class MultiNoiseBiomeSourceMixin extends BiomeSource {
 				}
 
 				Cobblemon.LOGGER.info(
-						"MEALAM Biome source climate entries for preset {}: base={}, appended={}, skipped={}.",
+						"[BIOME] Biome source climate entries for preset {}: base={}, appended={}, skipped={}.",
 						presetId,
 						originalEntries.values().size(),
 						appended,
