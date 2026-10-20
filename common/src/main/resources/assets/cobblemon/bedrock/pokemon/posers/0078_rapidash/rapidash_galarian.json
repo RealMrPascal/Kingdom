@@ -1,0 +1,66 @@
+{
+  "rootBone": "rapidash_galar",
+  "portraitScale": 1.86,
+  "portraitTranslation": [
+    -0.5,
+    1.3,
+    0
+  ],
+  "profileScale": 0.67,
+  "profileTranslation": [
+    0,
+    0.72,
+    0
+  ],
+  "animations": {
+    "cry": "q.bedrock_stateful('rapidash', 'cry')"
+  },
+  "poses": {
+    "standing": {
+      "poseTypes": [
+        "STAND",
+        "FLOAT",
+        "HOVER",
+        "PROFILE",
+        "PORTRAIT"
+      ],
+      "isBattle": false,
+      "animations": [
+        "q.look('neck')",
+        "q.bedrock('rapidash_galar', 'ground_idle')",
+        "q.bedrock('rapidash_galar', 'hair')"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('rapidash_galar', 'blink')"
+      ]
+    },
+    "walk": {
+      "poseTypes": [
+        "WALK",
+        "SWIM",
+        "FLY"
+      ],
+      "animations": [
+        "q.look('neck')",
+        "q.bedrock('rapidash_galar', 'ground_walk')",
+        "q.bedrock('rapidash_galar', 'hair')"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('rapidash_galar', 'blink')"
+      ]
+    },
+    "battle-standing": {
+      "poseTypes": [
+        "STAND",
+        "FLOAT",
+        "HOVER"
+      ],
+      "isBattle": true,
+      "animations": [
+        "q.look('neck')",
+        "q.bedrock('rapidash_galar', 'battle_idle')",
+        "q.bedrock('rapidash_galar', 'hair')"
+      ]
+    }
+  }
+}
