@@ -1,0 +1,45 @@
+{
+  "rootBone": "voltorb_hisuian",
+  "portraitScale": 2,
+  "portraitTranslation": [
+    -0.2,
+    -1.2,
+    0
+  ],
+  "profileScale": 1.1,
+  "profileTranslation": [
+    0,
+    0.1,
+    0
+  ],
+  "animations": {
+    "cry": "q.bedrock_stateful('voltorb_hisuian', 'cry')"
+  },
+  "poses": {
+    "standing": {
+      "poseTypes": [
+        "STAND",
+        "FLOAT",
+        "HOVER",
+        "PROFILE",
+        "PORTRAIT"
+      ],
+      "animations": [
+        "q.bedrock('voltorb_hisuian', 'ground_idle')"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('voltorb_hisuian', 'blink')"
+      ]
+    },
+    "walk": {
+      "poseTypes": [
+        "WALK",
+        "SWIM",
+        "FLY"
+      ],
+      "animations": [
+        "q.bedrock('voltorb_hisuian', 'ground_walk')"
+      ]
+    }
+  }
+}
