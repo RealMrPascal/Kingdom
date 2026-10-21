@@ -27,7 +27,4 @@ public interface TrackedEntityAccessor {
 
     @Invoker("updatePlayer")
     void invokeUpdatePlayer(ServerPlayer player);
-
-    @Invoker("getEffectiveRange")
-    int invokeGetEffectiveRange();
 }
