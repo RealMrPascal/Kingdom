@@ -84,7 +84,13 @@ object NPCClassAdapter : JsonDeserializer<NPCClass> {
         obj.get("isLeashable")?.let { npcClass.isLeashable = it.asBoolean }
         obj.get("allowProjectileHits")?.let { npcClass.allowProjectileHits = it.asBoolean }
         obj.get("hideNameTag")?.let { npcClass.hideNameTag = it.asBoolean }
-        obj.get("hideCondition")?.let { npcClass.hideCondition = ctx.deserialize(it, ExpressionLike::class.java) }
+        obj.get("hideCondition")?.let {
+            try {
+                npcClass.hideCondition = ctx.deserialize(it, ExpressionLike::class.java)
+            } catch (e: Exception) {
+                Cobblemon.LOGGER.error("Ignoring malformed hideCondition $it in an NPC class", e)
+            }
+        }
         return npcClass
     }
 }
