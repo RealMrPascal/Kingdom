@@ -9,10 +9,13 @@
 package com.cobblemon.mod.common.api.tms
 
 import com.google.gson.annotations.SerializedName
+import net.minecraft.core.HolderLookup
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.core.registries.Registries
 import net.minecraft.resources.Identifier
+import net.minecraft.resources.ResourceKey
 import net.minecraft.tags.TagKey
+import net.minecraft.world.item.Items
 import net.minecraft.world.item.crafting.Ingredient
 
 /**
@@ -26,16 +29,17 @@ data class TechnicalMachineRecipeDTO(
     private val count: Int
         get() = _count ?: 1
 
-    fun toTechnicalMachineRecipe(): TechnicalMachineRecipe {
+    fun toTechnicalMachineRecipe(registry: HolderLookup.Provider): TechnicalMachineRecipe {
         val ingredient = when {
             item != null ->
                 Ingredient.of(
-                    BuiltInRegistries.ITEM.get(item).get().value()
+                    registry.lookup(Registries.ITEM).get().get(ResourceKey.create(Registries.ITEM, item)).get().value()
                 )
 
             tag != null ->
                 Ingredient.of(
-                    BuiltInRegistries.ITEM.get(TagKey.create(Registries.ITEM, tag)).get().stream().map { it.value() }
+                    Items.STICK
+                    //registry.lookup(Registries.ITEM).get().get(TagKey.create(Registries.ITEM, tag)).get().stream().map { it.value() }
                 )
 
             else ->

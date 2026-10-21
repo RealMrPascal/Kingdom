@@ -21,7 +21,7 @@ import com.cobblemon.mod.common.util.asIdentifierDefaultingNamespace
 import com.cobblemon.mod.common.util.lang
 import java.awt.Color
 import net.minecraft.client.Minecraft
-import net.minecraft.client.gui.GuiGraphics
+import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.client.gui.components.AbstractWidget
 import net.minecraft.client.gui.components.Button
 import net.minecraft.client.gui.components.EditBox
@@ -275,30 +275,30 @@ class HabitatSpawnEditorGUI(
         return true
     }
 
-    override fun render(guiGraphics: GuiGraphics, mouseX: Int, mouseY: Int, partialTick: Float) {
-        guiGraphics.fill(0, 0, width, height, Color(0, 0, 0, 100).rgb)
-        guiGraphics.fill(0, 0, width, headerHeight, Color(0, 0, 0, 150).rgb)
-        guiGraphics.fill(0, getFooterTop(), width, height, Color(0, 0, 0, 150).rgb)
-        guiGraphics.drawCenteredString(font, title, width / 2, 8, 0xFFFFFF)
+    override fun extractRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {
+        graphics.fill(0, 0, width, height, Color(0, 0, 0, 100).rgb)
+        graphics.fill(0, 0, width, headerHeight, Color(0, 0, 0, 150).rgb)
+        graphics.fill(0, getFooterTop(), width, height, Color(0, 0, 0, 150).rgb)
+        graphics.centeredText(font, title, width / 2, 8, 0xFFFFFF)
 
-        guiGraphics.enableScissor(0, getOptionsTop(), width, getOptionsBottom())
+        graphics.enableScissor(0, getOptionsTop(), width, getOptionsBottom())
         optionWidgets.forEach { widget ->
-            widget.render(guiGraphics, mouseX, mouseY, partialTick)
+            widget.extractRenderState(graphics, mouseX, mouseY, a)
         }
 
         labels.forEach { (label, pos) ->
             if (pos.second >= getOptionsTop() && pos.second + font.lineHeight <= getOptionsBottom()) {
-                guiGraphics.drawString(font, label, pos.first, pos.second, 0xFFFFFF)
+                graphics.text(font, label, pos.first, pos.second, 0xFFFFFF)
             }
         }
-        guiGraphics.disableScissor()
+        graphics.disableScissor()
 
         footerWidgets.forEach { widget ->
-            widget.render(guiGraphics, mouseX, mouseY, partialTick)
+            widget.extractRenderState(graphics, mouseX, mouseY, a)
         }
 
         validationErrors.values.firstOrNull()?.let { errorKey ->
-            guiGraphics.drawString(font, lang(errorKey), 10, validationMessageY, invalidTextColor)
+            graphics.text(font, lang(errorKey), 10, validationMessageY, invalidTextColor)
         }
     }
 

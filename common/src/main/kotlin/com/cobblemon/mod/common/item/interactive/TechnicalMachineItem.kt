@@ -55,7 +55,7 @@ class TechnicalMachineItem(properties: Properties) : CobblemonItem(properties), 
         }
 
         player.displayClientMessage(lang("tms.teach_move", pokemon.getDisplayName(), moveTemplate.displayName).green(), true)
-        player.playNotifySound(CobblemonSounds.MOVE_LEARN, SoundSource.MASTER, 1.0F, 1.0F)
+        player.playSound(CobblemonSounds.MOVE_LEARN, 1.0F, 1.0F)
         return true
     }
 

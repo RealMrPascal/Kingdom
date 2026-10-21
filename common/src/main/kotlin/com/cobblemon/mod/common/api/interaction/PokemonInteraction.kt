@@ -35,7 +35,7 @@ data class PokemonInteractionSet(
 ) {
     fun encode(buffer: FriendlyByteBuf) {
         buffer.writeCollection(requirements) { it, requirement ->
-            CobblemonRequirementAdapter.encode(requirement, it)
+            CobblemonRequirementAdapter.DEFAULT.encode(requirement, it)
         }
         buffer.writeCollection(interactions) { it, interaction ->
             interaction.encode(it)
@@ -44,7 +44,7 @@ data class PokemonInteractionSet(
 
     companion object {
         fun decode(buffer: FriendlyByteBuf): PokemonInteractionSet {
-            val requirements = buffer.readList(CobblemonRequirementAdapter::decode)
+            val requirements = buffer.readList { CobblemonRequirementAdapter.DEFAULT.decode(it) }
             val interactions = buffer.readList(PokemonInteraction::decode)
             return PokemonInteractionSet(requirements, interactions)
         }
@@ -64,7 +64,7 @@ data class PokemonInteraction(
     fun encode(buffer: FriendlyByteBuf) {
         buffer.writeIdentifier(grouping)
         buffer.writeCollection(requirements) { it, requirement ->
-            CobblemonRequirementAdapter.encode(requirement, it)
+            CobblemonRequirementAdapter.DEFAULT.encode(requirement, it)
         }
         buffer.writeExpressionLike(cooldown)
     }
@@ -72,8 +72,8 @@ data class PokemonInteraction(
     companion object {
         fun decode(buffer: FriendlyByteBuf): PokemonInteraction {
             val grouping = buffer.readIdentifier()
-            val requirements = buffer.readList { it ->
-                CobblemonRequirementAdapter.decode(it)
+            val requirements = buffer.readList {
+                CobblemonRequirementAdapter.DEFAULT.decode(it)
             }
 
             // No need to sync these for now

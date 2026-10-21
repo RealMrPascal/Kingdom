@@ -34,7 +34,7 @@ class PlayerHasAdvancementObtainMethod(val advancement: Identifier? = null) : Ob
 
     override fun matches(player: ServerPlayer): Boolean {
         if (advancement == null) return false
-        val advancementInstance = player.server.getAdvancements().get(advancement) ?: return false
+        val advancementInstance = player.server.advancements.get(advancement) ?: return false
         val progress = player.advancements.getOrStartProgress(advancementInstance)
         return progress != null && progress.isDone
     }

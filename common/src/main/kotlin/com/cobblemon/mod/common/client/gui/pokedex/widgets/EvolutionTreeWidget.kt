@@ -36,7 +36,8 @@ import com.cobblemon.mod.common.pokemon.RenderablePokemon
 import com.cobblemon.mod.common.util.cobblemonResource
 import com.cobblemon.mod.common.util.lang
 import net.minecraft.client.Minecraft
-import net.minecraft.client.gui.GuiGraphics
+import net.minecraft.client.gui.GuiGraphicsExtractor
+import net.minecraft.client.input.MouseButtonEvent
 import net.minecraft.core.registries.Registries
 import net.minecraft.locale.Language
 import net.minecraft.network.chat.Component
@@ -112,14 +113,9 @@ class EvolutionTreeWidget(
         updatePositioning()
     }
 
-    override fun renderWidget(
-        guiGraphics: GuiGraphics,
-        mouseX: Int,
-        mouseY: Int,
-        partialTick: Float,
-    ) {
+    override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {
         drawScaledText(
-            context = guiGraphics,
+            context = graphics,
             font = CobblemonResources.DEFAULT_LARGE,
             text = Component.translatable("cobblemon.ui.pokedex.info.evolution_tree").bold(),
             x = x + 9,
@@ -127,20 +123,20 @@ class EvolutionTreeWidget(
             shadow = true
         )
 
-        expandButton.render(guiGraphics, mouseX, mouseY, partialTick)
+        expandButton.extractRenderState(graphics, mouseX, mouseY, a)
 
         rootTreeDrawingNode?.let {
-            enableScissors(guiGraphics)
-            renderTreeDrawingNode(guiGraphics, it, mouseX, mouseY, partialTick)
-            guiGraphics.disableScissor()
+            enableScissors(graphics)
+            renderTreeDrawingNode(graphics, it, mouseX, mouseY, a)
+            graphics.disableScissor()
 
             hoveredTooltips?.let { tooltips ->
                 renderTooltip(
-                    guiGraphics,
+                    graphics,
                     tooltips,
                     mouseX,
                     mouseY,
-                    partialTick,
+                    a,
                     4,
                 )
             }
@@ -283,7 +279,7 @@ class EvolutionTreeWidget(
     }
 
     private fun renderTreeDrawingNode(
-        guiGraphics: GuiGraphics,
+        guiGraphics: GuiGraphicsExtractor,
         treeDrawingNode: TreeDrawingNode<EvolutionNode>,
         mouseX: Int,
         mouseY: Int,
@@ -323,14 +319,14 @@ class EvolutionTreeWidget(
             val (_, firstChildY) = getDrawingCoordinates(treeDrawingNode.children.first())
             val (_, lastChildY) = getDrawingCoordinates(treeDrawingNode.children.last())
 
-            guiGraphics.hLine(
+            guiGraphics.horizontalLine(
                 treeForkStart,
                 treeForkEnd,
                 middleStart,
                 LINE_COLOR,
             )
 
-            guiGraphics.vLine(
+            guiGraphics.verticalLine(
                 treeForkEnd,
                 firstChildY + SCROLL_SLOT_SIZE / 2,
                 lastChildY + SCROLL_SLOT_SIZE / 2,
@@ -452,7 +448,7 @@ class EvolutionTreeWidget(
     }
 
     private fun drawEvolutionInfo(
-        guiGraphics: GuiGraphics,
+        guiGraphics: GuiGraphicsExtractor,
         renderDataAlternatives: List<DexEvolutionDisplay>,
         lineStartX: Int,
         lineEndX: Int,
@@ -497,21 +493,21 @@ class EvolutionTreeWidget(
         }
 
         if (icons.isEmpty()) {
-            guiGraphics.hLine(
+            guiGraphics.horizontalLine(
                 lineStartX,
                 lineEndX,
                 lineY,
                 LINE_COLOR,
             )
         } else {
-            guiGraphics.hLine(
+            guiGraphics.horizontalLine(
                 lineStartX,
                 iconX - 1,
                 lineY,
                 LINE_COLOR,
             )
 
-            guiGraphics.hLine(
+            guiGraphics.horizontalLine(
                 iconX + iconSize,
                 lineEndX,
                 lineY,
@@ -531,10 +527,10 @@ class EvolutionTreeWidget(
             val item = icons[index.toInt()]
 
             renderScaledGuiItemIcon(
+                context = guiGraphics,
                 itemStack = item.defaultInstance,
                 x = lineXMiddle + ICON_X_PADDING,
                 y = lineY + ICON_Y_PADDING,
-                matrixStack = guiGraphics.pose(),
                 scale = PokedexGUIConstants.SCALE.toDouble(),
             )
         }
@@ -619,17 +615,11 @@ class EvolutionTreeWidget(
         return mouseX >= startX && mouseX <= endX && mouseY >= startY && mouseY <= endY
     }
 
-    override fun mouseDragged(
-        mouseX: Double,
-        mouseY: Double,
-        button: Int,
-        deltaX: Double,
-        deltaY: Double
-    ): Boolean {
-        panningX += deltaX
-        panningY += deltaY
+    override fun mouseDragged(mouseButtonEvent: MouseButtonEvent, dragX: Double, dragY: Double): Boolean {
+        panningX += dragX
+        panningY += dragX
 
-        val bounds = treeDrawingBounds ?: return super.mouseDragged(mouseX, mouseY, button, deltaX, deltaY)
+        val bounds = treeDrawingBounds ?: return super.mouseDragged(mouseButtonEvent, dragX, dragY)
         val treeHeight = bounds.height.coerceAtLeast(1)
         val treeWidth = bounds.width.coerceAtLeast(1)
 
@@ -646,14 +636,14 @@ class EvolutionTreeWidget(
         panningX = panningX.coerceIn(minPanningX, maxPanningX)
         panningY = panningY.coerceIn(minPanningY, maxPanningY)
 
-        return super.mouseDragged(mouseX, mouseY, button, deltaX, deltaY)
+        return super.mouseDragged(mouseButtonEvent, dragX, dragY)
     }
 
     fun isHovered(mouseX: Double, mouseY: Double): Boolean {
         return mouseX.toInt() in x..(x + width) && mouseY.toInt() in y..(y + height)
     }
 
-    fun enableScissors(guiGraphics: GuiGraphics) {
+    fun enableScissors(guiGraphics: GuiGraphicsExtractor) {
         guiGraphics.enableScissor(x + 1, y, x + width - 1, y + height)
     }
 

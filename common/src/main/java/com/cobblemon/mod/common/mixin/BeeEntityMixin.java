@@ -11,7 +11,7 @@ package com.cobblemon.mod.common.mixin;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.entity.animal.Bee;
+import net.minecraft.world.entity.animal.bee.Bee;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.BonemealableBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -28,8 +28,8 @@ public abstract class BeeEntityMixin {
     @Shadow(aliases = {"this$0", "field_20373"}) @Final private Bee bee;
 
     // Grows bonemealable blocks vanilla's hardcoded checks miss, returning the state so it handles the rest.
-    @ModifyVariable(method = "tick", at = @At(value = "LOAD", ordinal = 0), index = 5)
-    private BlockState cobblemon$growBonemealableBlocks(BlockState grownState, @Local(ordinal = 0) BlockState blockState, @Local BlockPos pos) {
+    @ModifyVariable(method = "tick", at = @At(value = "LOAD", ordinal = 0), name = "growState")
+    private BlockState cobblemon$growBonemealableBlocks(BlockState grownState, @Local(name = "belowState") BlockState blockState, @Local(name = "belowPos") BlockPos pos) {
         if (grownState != null || blockState.is(Blocks.CAVE_VINES) || blockState.is(Blocks.CAVE_VINES_PLANT)) {
             return grownState;
         }

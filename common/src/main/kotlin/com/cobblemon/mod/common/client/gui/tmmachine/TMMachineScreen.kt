@@ -15,7 +15,6 @@ import com.cobblemon.mod.common.api.gui.ColourLibrary
 import com.cobblemon.mod.common.api.gui.MultiLineLabelK
 import com.cobblemon.mod.common.api.gui.blitk
 import com.cobblemon.mod.common.api.moves.MoveTemplate
-import com.cobblemon.mod.common.api.moves.Moves
 import com.cobblemon.mod.common.api.reactive.SettableObservable
 import com.cobblemon.mod.common.api.text.bold
 import com.cobblemon.mod.common.api.text.text
@@ -46,26 +45,29 @@ import com.cobblemon.mod.common.util.isInventoryKeyPressed
 import com.cobblemon.mod.common.util.lang
 import com.cobblemon.mod.common.util.math.toRGB
 import com.mojang.blaze3d.platform.InputConstants
-import com.mojang.blaze3d.vertex.PoseStack
 import net.minecraft.client.Minecraft
-import net.minecraft.client.gui.GuiGraphics
+import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen
+import net.minecraft.client.input.KeyEvent
+import net.minecraft.client.input.MouseButtonEvent
 import net.minecraft.client.resources.sounds.SimpleSoundInstance
-import net.minecraft.core.BlockPos
 import net.minecraft.network.chat.Component
 import net.minecraft.network.chat.Style
 import net.minecraft.resources.Identifier
 import net.minecraft.sounds.SoundEvent
 import net.minecraft.util.Mth
 import net.minecraft.world.entity.player.Inventory
-import net.minecraft.world.inventory.ClickType
+import net.minecraft.world.inventory.ContainerInput
 import net.minecraft.world.inventory.Slot
 import net.minecraft.world.item.Item
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
+import net.minecraft.world.item.crafting.display.SlotDisplayContext
+import org.joml.Matrix3x2fStack
 import kotlin.math.ceil
 
-class TMMachineScreen(containerMenu: TMMachineMenu, val inventory: Inventory, title: Component) : AbstractContainerScreen<TMMachineMenu>(containerMenu, inventory, title) {
+class TMMachineScreen(containerMenu: TMMachineMenu, val inventory: Inventory, title: Component)
+    : AbstractContainerScreen<TMMachineMenu>(containerMenu, inventory, title, HEIGHT, WIDTH) {
     companion object {
         const val HEIGHT = 226
         const val WIDTH = 191
@@ -162,12 +164,9 @@ class TMMachineScreen(containerMenu: TMMachineMenu, val inventory: Inventory, ti
     var moveInfoTM: TechnicalMachine? = null
 
     override fun init() {
-        imageWidth = WIDTH
-        imageHeight = HEIGHT
-
         super.init()
 
-        logoResource = getLogoResource(minecraft?.languageManager?.selected)
+        logoResource = getLogoResource(minecraft.languageManager.selected)
 
         logoPosX = leftPos + 1
         logoPosY = topPos + 1
@@ -451,7 +450,7 @@ class TMMachineScreen(containerMenu: TMMachineMenu, val inventory: Inventory, ti
         if (::typesScrollList.isInitialized) {
             typesScrollList.apply {
                 visible = isVisible
-                scrollAmount = 0.0
+                setScrollAmount(0.0)
                 // Resize widget to toggle input detection as screen only detects first widget added for overlapping children
                 if (isVisible) { setSize(TypesScrollingWidget.WIDTH, TypesScrollingWidget.HEIGHT) }
                 else { setSize(0, 0) }
@@ -465,7 +464,7 @@ class TMMachineScreen(containerMenu: TMMachineMenu, val inventory: Inventory, ti
         if (::movesScrollingList.isInitialized) {
             movesScrollingList.apply {
                 visible = isVisible
-                scrollAmount = 0.0
+                setScrollAmount(0.0)
                 if (isVisible) { setSize(MovesScrollingWidget.WIDTH, MovesScrollingWidget.HEIGHT) }
                 else { setSize(0, 0) }
             }
@@ -535,7 +534,7 @@ class TMMachineScreen(containerMenu: TMMachineMenu, val inventory: Inventory, ti
         }
     }
 
-    fun renderDiscTypeOverlay(poseStack: PoseStack, isDiscRotating: Boolean, alpha: Float = 1F) {
+    fun renderDiscTypeOverlay(poseStack: Matrix3x2fStack, isDiscRotating: Boolean, alpha: Float = 1F) {
         menu.currentlySelectedTM?.let {
             val primaryRgb = it.moveName.elementalType.primaryColor.toRGB()
             val secondaryRgb = it.moveName.elementalType.secondaryColor.toRGB()
@@ -620,7 +619,7 @@ class TMMachineScreen(containerMenu: TMMachineMenu, val inventory: Inventory, ti
         }
     }
 
-    fun renderDisc(poseStack: PoseStack, isDiscRotating: Boolean, baseAlpha: Float = 1F, overlayAlpha: Float = 1F) {
+    fun renderDisc(poseStack: Matrix3x2fStack, isDiscRotating: Boolean, baseAlpha: Float = 1F, overlayAlpha: Float = 1F) {
         blitk(
             matrixStack = poseStack,
             texture = discBase,
@@ -684,7 +683,7 @@ class TMMachineScreen(containerMenu: TMMachineMenu, val inventory: Inventory, ti
         )
     }
 
-    fun renderMoveInfo(context: GuiGraphics, mouseX: Int, mouseY: Int) {
+    fun renderMoveInfo(context: GuiGraphicsExtractor, mouseX: Int, mouseY: Int) {
         val moveTemplate = moveInfoTM?.moveName
 
         blitk(
@@ -777,37 +776,38 @@ class TMMachineScreen(containerMenu: TMMachineMenu, val inventory: Inventory, ti
             recipe.forEachIndexed { index, recipe ->
                 val itemX = (leftPos + 129 + (index * 18))
                 val itemY = (topPos + 90)
-
-                val stacks = recipe.ingredient.items
-                if (stacks.isEmpty()) return@forEachIndexed
-
                 val level = Minecraft.getInstance().level ?: return@forEachIndexed
-                val index = ((level.gameTime / 20) % stacks.size).toInt()
+
+                val stacks = recipe.ingredient.display().resolveForStacks(
+                    SlotDisplayContext.fromLevel(Minecraft.getInstance().level!!))
+                if (stacks.none()) return@forEachIndexed
+
+                val index = ((level.gameTime / 20) % stacks.count()).toInt()
 
                 val itemStack = stacks[index].copy().also { it.count = recipe.count }
 
-                context.renderItem(itemStack, itemX, itemY)
-                context.renderItemDecorations(Minecraft.getInstance().font, itemStack, itemX, itemY)
+                context.item(itemStack, itemX, itemY)
+                context.itemDecorations(Minecraft.getInstance().font, itemStack, itemX, itemY)
 
                 if (
                     menu.carried.isEmpty &&
                     mouseX >= itemX && mouseX < itemX + 16 &&
                     mouseY >= itemY && mouseY < itemY + 16
                 ) {
-                    context.renderTooltip(Minecraft.getInstance().font, itemStack, mouseX, mouseY)
+                    context.setTooltipForNextFrame(Minecraft.getInstance().font, itemStack, mouseX, mouseY)
                 }
             }
         }
     }
 
-    fun renderHeldMoveInfoTooltip(context: GuiGraphics, mouseX: Int, mouseY: Int) {
+    fun renderHeldMoveInfoTooltip(context: GuiGraphicsExtractor, mouseX: Int, mouseY: Int) {
         heldStackMove?.let { moveTemplate ->
             val matrices = context.pose()
             val posX = mouseX + 10
             val posY = mouseY - 49
 
-            matrices.pushPose()
-            matrices.translate(0.0F, 0.0F, 1000.0F)
+            matrices.pushMatrix()
+            matrices.translate(0.0F, 0.0F)
             blitk(
                 matrixStack = matrices,
                 texture = tooltipMoveInfo,
@@ -913,8 +913,8 @@ class TMMachineScreen(containerMenu: TMMachineMenu, val inventory: Inventory, ti
                 scale = HALF_SCALE
             )
 
-            matrices.pushPose()
-            matrices.scale(HALF_SCALE, HALF_SCALE, 1F)
+            matrices.pushMatrix()
+            matrices.scale(HALF_SCALE, HALF_SCALE)
             MultiLineLabelK.create(
                 component = moveTemplate.description,
                 width = 79 / HALF_SCALE,
@@ -927,7 +927,7 @@ class TMMachineScreen(containerMenu: TMMachineMenu, val inventory: Inventory, ti
                 colour = ColourLibrary.WHITE,
                 shadow = true
             )
-            matrices.popPose()
+            matrices.popMatrix()
 
             drawScaledText(
                 context = context,
@@ -939,17 +939,17 @@ class TMMachineScreen(containerMenu: TMMachineMenu, val inventory: Inventory, ti
             )
             MoveCategoryIcon(x = posX + 78, y = posY + 86, category = moveTemplate.damageCategory).render(context)
 
-            matrices.popPose()
+            matrices.popMatrix()
         }
     }
 
-    fun renderScreenSaver(context: GuiGraphics) {
+    fun renderScreenSaver(context: GuiGraphicsExtractor) {
         val poseStack = context.pose()
         // Screen saver
         if (ticksElapsed > SCREEN_SAVER_TIMEOUT_TICKS) {
             val opacity = Math.max(0.0, Math.min(1.0, (ticksElapsed - SCREEN_SAVER_TIMEOUT_TICKS) * 0.2))
-            poseStack.pushPose()
-            poseStack.translate(0.0, 0.0, 100.0)
+            poseStack.pushMatrix()
+            poseStack.translate(0.0F, 0.0F)
             blitk(
                 matrixStack = poseStack,
                 texture = screenSaver,
@@ -1014,7 +1014,7 @@ class TMMachineScreen(containerMenu: TMMachineMenu, val inventory: Inventory, ti
                 alpha = 0.5 * opacity
             )
 
-            poseStack.popPose()
+            poseStack.popMatrix()
         }
     }
 
@@ -1041,10 +1041,10 @@ class TMMachineScreen(containerMenu: TMMachineMenu, val inventory: Inventory, ti
                     // Scroll to move if moves list contains held TM move
                     if (tmList.get().contains(heldStackTm)) {
                         val moveListIndex = tmList.get().indexOf(heldStackTm)
-                        movesScrollingList.scrollAmount = movesScrollingList.maxScroll * when (moveListIndex) {
+                        movesScrollingList.setScrollAmount(movesScrollingList.maxScrollAmount() * when (moveListIndex) {
                             tmList.get().lastIndex -> 1.0
                             else -> (moveListIndex / tmList.get().size.toDouble())
-                        }
+                        })
                     }
                 }
             }
@@ -1111,14 +1111,14 @@ class TMMachineScreen(containerMenu: TMMachineMenu, val inventory: Inventory, ti
         super.mouseMoved(mouseX, mouseY)
     }
 
-    override fun mouseClicked(mouseX: Double, mouseY: Double, button: Int): Boolean {
+    override fun mouseClicked(event: MouseButtonEvent, doubleClick: Boolean): Boolean {
         ticksElapsed = 0
         if (resetScreenSaver()) return false
-        return super.mouseClicked(mouseX, mouseY, button)
+        return super.mouseClicked(event, doubleClick)
     }
 
-    override fun slotClicked(slot: Slot?, slotId: Int, mouseButton: Int, type: ClickType) {
-        super.slotClicked(slot, slotId, mouseButton, type)
+    override fun slotClicked(slot: Slot, slotId: Int, mouseButton: Int, containerInput: ContainerInput) {
+        super.slotClicked(slot, slotId, mouseButton, containerInput)
         updateHeldStackMove()
         checkForSlotChanges()
     }
@@ -1129,12 +1129,12 @@ class TMMachineScreen(containerMenu: TMMachineMenu, val inventory: Inventory, ti
         return super.mouseScrolled(mouseX, mouseY, scrollX, scrollY)
     }
 
-    override fun keyPressed(keyCode: Int, scanCode: Int, modifiers: Int): Boolean {
+    override fun keyPressed(event: KeyEvent): Boolean {
         ticksElapsed = 0
         if (resetScreenSaver()) return false
         val searchFocused = this::moveSearchWidget.isInitialized && moveSearchWidget.isFocused
 
-        if (isInventoryKeyPressed(minecraft, keyCode, scanCode)) {
+        if (isInventoryKeyPressed(minecraft, event)) {
             if (searchFocused) { return true }
             else {
                 onClose()
@@ -1142,7 +1142,7 @@ class TMMachineScreen(containerMenu: TMMachineMenu, val inventory: Inventory, ti
             }
         }
 
-        if (keyCode == InputConstants.KEY_ESCAPE) {
+        if (event.key == InputConstants.KEY_ESCAPE) {
             if (searchFocused) {
                 // Escape from text box
                 this.focused = null
@@ -1153,15 +1153,15 @@ class TMMachineScreen(containerMenu: TMMachineMenu, val inventory: Inventory, ti
             }
         }
 
-        return super.keyPressed(keyCode, scanCode, modifiers)
+        return super.keyPressed(event)
     }
 
-    override fun renderBackground(guiGraphics: GuiGraphics, mouseX: Int, mouseY: Int, partialTick: Float) {}
+    override fun extractBackground(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {}
 
-    override fun renderBg(guiGraphics: GuiGraphics, partialTick: Float, mouseX: Int, mouseY: Int) {}
+    override fun extractMenuBackground(graphics: GuiGraphicsExtractor) {}
 
-    override fun render(graphics: GuiGraphics, mouseX: Int, mouseY: Int, delta: Float) {
-        super.renderTransparentBackground(graphics)
+    override fun extractRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {
+        super.extractTransparentBackground(graphics)
 
         val matrices = graphics.pose()
         blitk(
@@ -1225,7 +1225,7 @@ class TMMachineScreen(containerMenu: TMMachineMenu, val inventory: Inventory, ti
             }
         }
 
-        super.render(graphics, mouseX, mouseY, delta)
+        super.extractRenderState(graphics, mouseX, mouseY, a)
 
         if (mode == TM_BURN_MODE && ::selectedMoveButton.isInitialized) {
             selectedMoveButton.showOverlayBar = !selectedMoveButton.isHovered
@@ -1258,29 +1258,23 @@ class TMMachineScreen(containerMenu: TMMachineMenu, val inventory: Inventory, ti
 
         renderMoveInfo(graphics, mouseX, mouseY)
 
-        this.renderTooltip(graphics, mouseX, mouseY)
+        this.extractTooltip(graphics, mouseX, mouseY)
 
         renderHeldMoveInfoTooltip(graphics, mouseX, mouseY)
     }
 
-    override fun renderBlurredBackground(partialTick: Float) {}
-    override fun renderLabels(guiGraphics: GuiGraphics, mouseX: Int, mouseY: Int) {}
+    override fun extractBlurredBackground(graphics: GuiGraphicsExtractor) {}
+    override fun extractLabels(graphics: GuiGraphicsExtractor, xm: Int, ym: Int) {}
 
     fun playSound(soundEvent: SoundEvent) {
         Minecraft.getInstance().soundManager.play(SimpleSoundInstance.forUI(soundEvent, 1.0F))
     }
 
-    override fun hasClickedOutside(
-        mouseX: Double,
-        mouseY: Double,
-        guiLeft: Int,
-        guiTop: Int,
-        mouseButton: Int
-    ): Boolean {
+    override fun hasClickedOutside(mx: Double, my: Double, mouseButton: Int, yo: Int): Boolean {
         partySlotList.forEach {
-            if (it.pokemon != null && it.isMouseOver(mouseX, mouseY)) return false
+            if (it.pokemon != null && it.isMouseOver(mx, my)) return false
         }
-        return super.hasClickedOutside(mouseX, mouseY, guiLeft, guiTop, mouseButton)
+        return super.hasClickedOutside(mx, my, mouseButton, yo)
     }
 
     class MoveDescriptionWidget(pX: Int, pY: Int, width: Int, height: Int) : ScrollingWidget<MoveDescriptionWidget.TextSlot>(
@@ -1301,23 +1295,23 @@ class TMMachineScreen(containerMenu: TMMachineMenu, val inventory: Inventory, ti
                     .map { it.string }
                     .forEach { addEntry(TextSlot(it)) }
             }
-            scrollAmount = 0.0
+            setScrollAmount(0.0)
         }
 
-        override fun renderScrollbar(context: GuiGraphics, mouseX: Int, mouseY: Int, delta: Float) {
-            val xLeft = this.scrollbarPosition
+        override fun extractScrollbar(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int) {
+            val xLeft = this.scrollBarX()
 
             val barHeight = this.bottom - y
 
-            var yBottom = ((barHeight * barHeight).toFloat() / this.maxPosition.toFloat()).toInt()
+            var yBottom = ((barHeight * barHeight).toFloat() / this.maxScrollAmount().toFloat()).toInt()
             yBottom = Mth.clamp(yBottom, 16, barHeight - 6)
-            var yTop = scrollAmount.toInt() * (barHeight - yBottom) / this.maxScroll + y
+            var yTop = scrollAmount().toInt() * (barHeight - yBottom) / this.maxScrollAmount() + y
             if (yTop < y) yTop = y
 
             // Scroll Track
             blitk(
                 texture = scrollbarTrack,
-                matrixStack = context.pose(),
+                matrixStack = graphics.pose(),
                 x = xLeft,
                 y = y,
                 width = 2,
@@ -1327,7 +1321,7 @@ class TMMachineScreen(containerMenu: TMMachineMenu, val inventory: Inventory, ti
             // Scroll Slide
             blitk(
                 texture = scrollbarSlide,
-                matrixStack = context.pose(),
+                matrixStack = graphics.pose(),
                 x = xLeft,
                 y = yTop,
                 width = 2,
@@ -1335,14 +1329,20 @@ class TMMachineScreen(containerMenu: TMMachineMenu, val inventory: Inventory, ti
             )
         }
 
-        override fun getScrollbarPosition(): Int {
+        override fun scrollBarX(): Int {
             return left + width - DESCRIPTION_SCROLLBAR_WIDTH
         }
 
         class TextSlot(val text: String) : Slot<TextSlot>() {
-            override fun render(context: GuiGraphics, index: Int, y: Int, x: Int, entryWidth: Int, entryHeight: Int, mouseX: Int, mouseY: Int, hovered: Boolean, tickDelta: Float) {
+            override fun extractContent(
+                graphics: GuiGraphicsExtractor,
+                mouseX: Int,
+                mouseY: Int,
+                hovered: Boolean,
+                a: Float
+            ) {
                 drawScaledText(
-                    context = context,
+                    context = graphics,
                     text = text.text(),
                     x = x + 2.5,
                     y = y + 2.5,

@@ -12,12 +12,13 @@ import com.mojang.blaze3d.vertex.PoseStack
 import com.mojang.math.Axis
 import net.minecraft.client.Minecraft
 import net.minecraft.client.renderer.MultiBufferSource
+import net.minecraft.client.renderer.SubmitNodeCollector
 
 object FirstPersonRecallBallRenderer {
-    fun render(poseStack: PoseStack, buffer: MultiBufferSource, packedLight: Int, partialTicks: Float): Boolean {
+    fun render(poseStack: PoseStack, buffer: SubmitNodeCollector, packedLight: Int, partialTicks: Float): Boolean {
         val player = Minecraft.getInstance().player ?: return false
-        val anim = RecallArmAnimationTracker.get(player.uuid) ?: return false
-        val rise = RecallArmAnimationTracker.raiseFactor(player.uuid)
+        val anim = RecallArmAnimationTracker.get(player.id) ?: return false
+        val rise = RecallArmAnimationTracker.raiseFactor(player.id)
 
         poseStack.pushPose()
         poseStack.translate(0.45, -0.55 - 0.6 * (1.0 - rise), -0.6)

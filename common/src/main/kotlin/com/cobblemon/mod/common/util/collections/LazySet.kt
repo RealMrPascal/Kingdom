@@ -9,12 +9,14 @@
 package com.cobblemon.mod.common.util.collections
 
 import com.cobblemon.mod.common.api.pokemon.PokemonSpecies
+import com.cobblemon.mod.common.util.adapters.RegistryAccessResolver
 import com.google.gson.JsonArray
+import net.minecraft.core.HolderLookup
 import kotlin.reflect.KClass
 
 /**
  * Used for unique properties in species that cannot be instanced while species load.
- * Properties are deserialized when needed using [PokemonSpecies.gson].
+ * Properties are deserialized when needed using [PokemonSpecies.setupParser].
  *
  * @param T The type of the elements.
  * @property type The [KClass] of type [T].
@@ -25,6 +27,7 @@ import kotlin.reflect.KClass
  * @since March 22nd, 2022
  */
 class LazySet<T : Any>(
+    private val registry: HolderLookup.Provider,
     private val type: KClass<T>,
     values: JsonArray
 ) : MutableSet<T> {
@@ -32,7 +35,7 @@ class LazySet<T : Any>(
     private val json = values.toSet()
 
     private val elements: MutableSet<T> by lazy {
-        this.json.map { jsonElement -> PokemonSpecies.gson.fromJson(jsonElement, type.java) }.toMutableSet()
+        this.json.map { jsonElement -> PokemonSpecies.setupParser(registry).fromJson(jsonElement, type.java) }.toMutableSet()
     }
 
     override fun add(element: T) = this.elements.add(element)

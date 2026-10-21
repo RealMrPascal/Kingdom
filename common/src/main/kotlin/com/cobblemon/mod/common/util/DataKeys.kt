@@ -279,6 +279,7 @@ object DataKeys {
     const val HABITAT_MODIFIERS = "Modifiers"
 
     // --- Pools
+    const val HABITAT_POOL = "Pool"
     const val HABITAT_POOL_ID = "PoolId"
     const val HABITAT_POOL_NAME = "Name"
     const val HABITAT_POOL_SPAWNS = "Spawns"

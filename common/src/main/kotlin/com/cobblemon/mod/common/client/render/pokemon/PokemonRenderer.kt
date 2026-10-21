@@ -164,7 +164,7 @@ class PokemonRenderer(
         reusedState.aspects = entity.pokemon.aspects
         reusedState.texture = VaryingModelRepository.getTexture(species, delegate)
         reusedState.baseScale = entity.pokemon.form.baseScale
-        reusedState.modelScale = entity.pokemon.form.baseScale * entity.pokemon.scaleModifier * delegate.entityScaleModifier
+        reusedState.modelScale = entity.pokemon.form.baseScale * entity.pokemon.scaleModifier
         reusedState.heldItem = entity.shownItem.copy()
         reusedState.shadowSize =
             (min(
@@ -349,7 +349,7 @@ class PokemonRenderer(
                     val texture = layer.texture?.invoke(poseState) ?: continue
                     val layerRenderType =
                         if (layer.scrolling != null) {
-                            modelNow.getScrollingLayer(texture, layer.scrolling)
+                            modelNow.getScrollingLayer(texture, layer.scrolling, layer)
                         } else if (layer.texture is AnimatedModelTextureSupplier && layer.texture.interpolation) {
                             modelNow.getLayer(texture, layer.emissive, layer.translucent, layer.translucent_cull)
                         } else {
@@ -535,7 +535,7 @@ class PokemonRenderer(
         offset: Vec3
     ) {
         val clientDelegate = entity.delegate as? PokemonClientDelegate ?: return
-        val pokemonPosition = entity.position().add(0.0, entity.bbHeight / 2.0 * clientDelegate.entityScaleModifier.toDouble(), 0.0)
+        val pokemonPosition = entity.position().add(0.0, entity.bbHeight / 2.0 * entity.scale.toDouble(), 0.0)
         var beamSourcePosition = if (beamTarget is EmptyPokeBallEntity) {
             (beamTarget.delegate as PokeBallPosableState).locatorStates["beam"]?.getOrigin() ?: beamTarget.position()
         } else if (beamTarget.uuid == Minecraft.getInstance().player?.uuid) {

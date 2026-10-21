@@ -13,7 +13,6 @@
     "FabricBrewingStandMenuMixin",
     "FabricSoundEngineMixin",
     "ServerPlayerMixin",
-    "PlayerMixin",
     "ServerEntityMixin"
   ]
 }

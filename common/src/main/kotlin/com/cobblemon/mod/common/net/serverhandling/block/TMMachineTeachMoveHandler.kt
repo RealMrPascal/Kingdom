@@ -56,8 +56,8 @@ object TMMachineTeachMoveHandler : ServerNetworkPacketHandler<TMMachineTeachMove
             inventory.setChanged()
             menu.broadcastChanges()
 
-            player.playNotifySound(CobblemonSounds.TM_USE, SoundSource.MASTER, 1.0F, 1.0F)
-            player.playNotifySound(CobblemonSounds.MOVE_LEARN, SoundSource.MASTER, 1.0F, 1.0F)
+            player.playSound(CobblemonSounds.TM_USE, 1.0F, 1.0F)
+            player.playSound(CobblemonSounds.MOVE_LEARN, 1.0F, 1.0F)
         }
     }
 }

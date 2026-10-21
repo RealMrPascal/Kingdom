@@ -21,9 +21,11 @@ import kotlin.math.sin
 import kotlin.math.sqrt
 import net.minecraft.client.Minecraft
 import net.minecraft.client.renderer.MultiBufferSource
-import net.minecraft.client.renderer.RenderType
+import net.minecraft.client.renderer.rendertype.RenderTypes
 import net.minecraft.world.phys.Vec3
 import org.joml.Vector3f
+import org.joml.Vector3fc
+import org.joml.times
 
 /**
  *
@@ -46,7 +48,7 @@ fun updateEyeTrail(
     aspects: Set<String>,
     locatorStates: Map<String, MatrixWrapper>,
     entityPos: Vec3,
-    trailPositions: MutableMap<String, ArrayDeque<Pair<Vec3, Long>>>
+    trailPositions: MutableMap<String, ArrayDeque<Pair<Vector3f, Long>>>
 ) {
     val locators = locatorStates.keys.filter { "eye" in it.lowercase() }
     if ("alpha_eyes" !in aspects || locators.isEmpty()) {
@@ -56,10 +58,10 @@ fun updateEyeTrail(
     for (locatorName in locators) {
         val wrapper = locatorStates[locatorName] ?: continue
         val pos = wrapper.matrix.getTranslation(Vector3f())
-        val worldPos = Vec3(
-            entityPos.x + pos.x,
-            entityPos.y + pos.y,
-            entityPos.z + pos.z
+        val worldPos = Vector3f(
+            entityPos.x.toFloat() + pos.x,
+            entityPos.y.toFloat() + pos.y,
+            entityPos.z.toFloat() + pos.z
         )
         val now = System.currentTimeMillis()
         val deque = trailPositions.getOrPut(locatorName) { ArrayDeque() }
@@ -76,14 +78,14 @@ fun updateEyeTrail(
 fun renderAlphaEyeBloom(
     entity: PokemonEntity,
     partialTicks: Float,
-    camPos: Vec3,
+    camPos: Vector3f,
     poseStack: PoseStack,
     bufferSource: MultiBufferSource
 ) {
     val clientDelegate = entity.delegate as PokemonClientDelegate
     if ("alpha_eyes" !in clientDelegate.currentAspects) return
 
-    val entityPos = entity.getPosition(partialTicks)
+    val entityPos = entity.getPosition(partialTicks).toVector3f()
     val locatorStates = clientDelegate.locatorStates
 
     // Render bloom for all eye locators present on the model
@@ -92,50 +94,52 @@ fun renderAlphaEyeBloom(
         if (!clientDelegate.isLocatorVisible(locatorName)) continue
 
         // Gather the forward vector for this eye (useful for positioning the bloom and determining if we are head on with the eye)
-        val eyeForward = wrapper.matrix.transformDirection(Vector3f(0f, 0f, -1f)).toVec3d()
+        val eyeForward = wrapper.matrix.transformDirection(Vector3f(0f, 0f, -1f))
 
         // Gather eye position and camera position vectors for the bloom calculation
         val matrix = poseStack.last().pose()
-        val eyeLocalPos = wrapper.matrix.getTranslation(Vector3f()).toVec3d()
+        val eyeLocalPos = wrapper.matrix.getTranslation(Vector3f())
         val eyeWorldPos = entityPos.add(eyeLocalPos)
-        val toCam = camPos.subtract(eyeWorldPos).normalize()
-        val camUp = Minecraft.getInstance().gameRenderer.mainCamera.upVector.toVec3d()
-        val camPerp = camUp.cross(toCam).normalize()
+        val toCam = camPos.sub(eyeWorldPos).normalize()
+        val camUp = Minecraft.getInstance().gameRenderer.mainCamera.upVector()
+        val camPerp = camUp.cross(toCam, Vector3f(0.0F)).normalize()
+
+
 
         // Have the bloom shrink depending upon if you're looking at the eye from the side or behind.
         // This article talks about how GTA5 did this for their bloom as well: https://simonschreibt.de/gat/gta-v-underestimated-glow/
         //val radius = 0.35 * clamp((eyeForward.dot(toCam) + 1.0) * 0.5, 0.0, 1.0)
         val offAngleModQuad = clamp(eyeForward.dot(toCam) + 0.5, 0.0, 1.0).pow(2)
-        val offAngleModLinear = clamp(eyeForward.dot(toCam) + 0.5, 0.0, 1.0)
+        val offAngleModLinear = clamp(eyeForward.dot(toCam) + 0.5, 0.0, 1.0).toFloat()
         val radius = BLOOM_RADIUS * offAngleModQuad * getHitboxScaling(entity)
-        val bloomEyeDist = 0.1 * offAngleModLinear // Also move the bloom closer to the eye if you're looking at it from the side
+        val bloomEyeDist = 0.1F * offAngleModLinear // Also move the bloom closer to the eye if you're looking at it from the side
 
         // Set bloom values
-        val bloomCenter = eyeLocalPos.add(toCam.scale(bloomEyeDist)) // Move forward off the eyes a bit
+        val bloomCenter = eyeLocalPos.add(toCam.mul(bloomEyeDist)) // Move forward off the eyes a bit
         val centerAlpha = 1.0f
         val edgeAlpha = 0.0f
-        val segments = 12 // Number of triangles in our circle ring pizza of a bloom
-        val angleStep = (2.0 * Math.PI) / segments
+        val segments = 12.0F // Number of triangles in our circle ring pizza of a bloom
+        val angleStep = (2.0F * Math.PI.toFloat()) / segments
         val r = TRAIL_COLOR.x
         val g = TRAIL_COLOR.y
         val b = TRAIL_COLOR.z
 
         // Render bloom using concentric "rings" (its all just triangle pizza in the end)
         val rings = 5 //TODO: is this too many?
-        val consumer = bufferSource.getBuffer(RenderType.dragonRays()) // rgba flat color triangle rendering
+        val consumer = bufferSource.getBuffer(RenderTypes.dragonRays()) // rgba flat color triangle rendering
 
         for (ring in 0 until rings) {
             val t0 = ring.toFloat() / rings
             val t1 = (ring + 1).toFloat() / rings
 
-            var r0 = radius * t0
-            var r1 = radius * t1
+            var r0 = radius.toFloat() * t0
+            var r1 = radius.toFloat() * t1
 
             // Quadratic falloff as the rings get farther from the center
             val a0 = centerAlpha * sqrt(1.0f - t0)
             val a1 = centerAlpha * sqrt(1.0f - t1)
 
-            for (i in 0 until segments) {
+            for (i in 0 until segments.toInt()) {
                 val ang0 = angleStep * i
                 val ang1 = angleStep * (i + 1)
 
@@ -149,13 +153,13 @@ fun renderAlphaEyeBloom(
 //                r0 *= noise
 //                r1 *= noise
 
-                val dir0 = camPerp.scale(cos(ang0)).add(camUp.scale(sin(ang0)))
-                val dir1 = camPerp.scale(cos(ang1)).add(camUp.scale(sin(ang1)))
+                val dir0 = camPerp.mul(cos(ang0)).add(camUp.mul(sin(ang0), Vector3f(0.0F)))
+                val dir1 = camPerp.mul(cos(ang1)).add(camUp.mul(sin(ang1), Vector3f(0.0F)))
 
-                val p00 = bloomCenter.add(dir0.scale(r0))
-                val p01 = bloomCenter.add(dir1.scale(r0))
-                val p10 = bloomCenter.add(dir0.scale(r1))
-                val p11 = bloomCenter.add(dir1.scale(r1))
+                val p00 = bloomCenter.add(dir0.mul(r0))
+                val p01 = bloomCenter.add(dir1.mul(r0))
+                val p10 = bloomCenter.add(dir0.mul(r1))
+                val p11 = bloomCenter.add(dir1.mul(r1))
 
                 // Two triangles per quad: p00, p10, p11 and p00, p11, p01
                 consumer.addVertex(matrix, p00.x.toFloat(), p00.y.toFloat(), p00.z.toFloat())
@@ -177,17 +181,17 @@ fun renderAlphaEyeBloom(
 }
 
 fun renderEyeTrail(
-    positions: ArrayDeque<Pair<Vec3, Long>>,
+    positions: ArrayDeque<Pair<Vector3f, Long>>,
     partialTicks: Float,
     entity: PokemonEntity,
-    camPos: Vec3,
+    camPos: Vector3f,
     poseStack: PoseStack,
     bufferSource: MultiBufferSource
 ) {
     if (positions.size < 2) return
 
-    val consumer = bufferSource.getBuffer(RenderType.lightning())
-    val entityPos = entity.getPosition(partialTicks)
+    val consumer = bufferSource.getBuffer(RenderTypes.lightning())
+    val entityPos = entity.getPosition(partialTicks).toVector3f()
     val matrix = poseStack.last().pose()
     val n = positions.size
     val targetSize = TRAIL_MAX_WIDTH * getHitboxScaling(entity)
@@ -205,11 +209,11 @@ fun renderEyeTrail(
         val aCurr = TRAIL_MAX_ALPHA * tCurr
         val aNext = TRAIL_MAX_ALPHA * tNext
 
-        val localCurr = curr.subtract(entityPos)
-        val localNext = next.subtract(entityPos)
+        val localCurr = curr.sub(entityPos)
+        val localNext = next.sub(entityPos)
 
-        val dir = next.subtract(curr).normalize()
-        val toCamera = camPos.subtract(curr).normalize()
+        val dir = next.sub(curr).normalize()
+        val toCamera = camPos.sub(curr).normalize()
         val perp = dir.cross(toCamera).normalize()
 
         val px = perp.x.toFloat()
@@ -255,7 +259,7 @@ fun doAlphaEyeRendering(
 ) {
 
     val clientDelegate = entity.delegate as PokemonClientDelegate
-    val camPos = Minecraft.getInstance().gameRenderer.mainCamera.position
+    val camPos = Minecraft.getInstance().gameRenderer.mainCamera.position().toVector3f()
 
     val visibleLocators = clientDelegate.locatorStates.filter { (locator, _) -> clientDelegate.isLocatorVisible(locator) }
 

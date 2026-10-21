@@ -8,7 +8,7 @@
 
 package com.cobblemon.mod.common.api.tms
 
-import com.cobblemon.mod.common.api.data.JsonDataRegistry
+import com.cobblemon.mod.common.api.data.ServerJsonDataRegistry
 import com.cobblemon.mod.common.api.moves.MoveTemplate
 import com.cobblemon.mod.common.api.moves.adapters.MoveTemplateAdapter
 import com.cobblemon.mod.common.api.reactive.SimpleObservable
@@ -16,20 +16,25 @@ import com.cobblemon.mod.common.net.messages.client.tms.TechnicalMachineRegistry
 import com.cobblemon.mod.common.util.adapters.TMObtainMethodAdapter
 import com.cobblemon.mod.common.util.adapters.IdentifierAdapter
 import com.cobblemon.mod.common.util.cobblemonResource
+import com.google.gson.Gson
 import com.google.gson.GsonBuilder
 import com.google.gson.reflect.TypeToken
+import net.minecraft.core.HolderLookup
 import java.io.BufferedReader
 import java.util.concurrent.ExecutionException
 import net.minecraft.resources.Identifier
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.server.packs.PackType
 
-object TechnicalMachines : JsonDataRegistry<TechnicalMachine> {
-    override val gson = GsonBuilder()
+object TechnicalMachines : ServerJsonDataRegistry<TechnicalMachine> {
+
+    override fun setupParser(registry: HolderLookup.Provider): Gson {
+        return GsonBuilder()
             .registerTypeAdapter(Identifier::class.java, IdentifierAdapter)
             .registerTypeAdapter(ObtainMethod::class.java, TMObtainMethodAdapter)
             .registerTypeAdapter(MoveTemplate::class.java, MoveTemplateAdapter)
             .create()
+    }
 
     override val typeToken = TypeToken.get(TechnicalMachine::class.java)
     override val resourcePath = "tms"
@@ -45,13 +50,10 @@ object TechnicalMachines : JsonDataRegistry<TechnicalMachine> {
      * [TechnicalMachine], since Gson cannot deserialize Minecraft Ingredients
      * directly.
      */
-    override fun parse(
-        reader: BufferedReader,
-        identifier: Identifier
-    ): TechnicalMachine {
+    override fun parse(reader: BufferedReader, identifier: Identifier, gson: Gson, registry: HolderLookup.Provider): TechnicalMachine {
         try {
             val technicalMachineDto = gson.fromJson(reader, TechnicalMachineDTO::class.java)
-            val technicalMachine = technicalMachineDto.toTechnicalMachine()
+            val technicalMachine = technicalMachineDto.toTechnicalMachine(registry)
             return technicalMachine
         } catch (exception: Exception) {
             throw ExecutionException(
@@ -61,7 +63,7 @@ object TechnicalMachines : JsonDataRegistry<TechnicalMachine> {
         }
     }
 
-    override fun reload(data: Map<Identifier, TechnicalMachine>) {
+    override fun reload(data: Map<Identifier, TechnicalMachine>, registry: HolderLookup.Provider) {
         data.forEach { (id, tm) ->
             tmMap[id] = tm
             tm.id = id

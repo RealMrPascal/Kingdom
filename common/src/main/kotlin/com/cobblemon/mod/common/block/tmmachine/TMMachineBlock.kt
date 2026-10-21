@@ -18,6 +18,9 @@ import com.mojang.serialization.MapCodec
 import com.mojang.serialization.codecs.RecordCodecBuilder
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
+import net.minecraft.core.registries.Registries
+import net.minecraft.resources.ResourceKey
+import net.minecraft.server.level.ServerLevel
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.Containers
 import net.minecraft.world.InteractionResult
@@ -165,10 +168,10 @@ class TMMachineBlock(properties: Properties) : BaseEntityBlock(properties), Simp
             } else {
                 val serverPlayer = player as? ServerPlayer
                 if (serverPlayer != null) {
-                    val recipeId = cobblemonResource("tm_machine")
+                    val recipeId = ResourceKey.create(Registries.RECIPE, cobblemonResource("tm_machine"))
                     val recipeOpt = level.server?.recipeManager?.byKey(recipeId)
                     recipeOpt?.ifPresent { recipe ->
-                        if (!serverPlayer.recipeBook.contains(recipe)) {
+                        if (!serverPlayer.recipeBook.contains(recipeId)) {
                             serverPlayer.awardRecipes(listOf(recipe))
                         }
                     }
@@ -180,7 +183,7 @@ class TMMachineBlock(properties: Properties) : BaseEntityBlock(properties), Simp
                 }
             }
         }
-        return InteractionResult.sidedSuccess(level.isClientSide)
+        return InteractionResult.SUCCESS
     }
 
     override fun createBlockStateDefinition(builder: StateDefinition.Builder<Block, BlockState>) {
@@ -208,9 +211,8 @@ class TMMachineBlock(properties: Properties) : BaseEntityBlock(properties), Simp
 
     override fun getShape(state: BlockState, getter: BlockGetter, pos: BlockPos, context: CollisionContext): VoxelShape = if (state.getValue(OPEN)) SHAPE_OPEN else SHAPE
 
-    override fun onRemove(state: BlockState, level: Level, pos: BlockPos, newState: BlockState, movedByPiston: Boolean) {
-        Containers.dropContentsOnDestroy(state, newState, level, pos)
-        super.onRemove(state, level, pos, newState, movedByPiston)
+    override fun affectNeighborsAfterRemoval(state: BlockState, level: ServerLevel, pos: BlockPos, movedByPiston: Boolean) {
+        Containers.updateNeighboursAfterDestroy(state, level, pos);
     }
 
     override fun isSignalSource(state: BlockState): Boolean = false
@@ -227,7 +229,7 @@ class TMMachineBlock(properties: Properties) : BaseEntityBlock(properties), Simp
         return scaled.coerceIn(0, 15)
     }*/
 
-    override fun getAnalogOutputSignal(state: BlockState, level: Level, pos: BlockPos): Int {
+    override fun getAnalogOutputSignal(state: BlockState, level: Level, pos: BlockPos, direction: Direction): Int {
         val be = level.getBlockEntity(pos) as? TMMachineBlockEntity ?: return 0
 
         // Have comparator output act like a progress bar when burning because that might be super dope to see without going into the menu

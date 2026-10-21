@@ -15,7 +15,6 @@ import com.cobblemon.mod.common.api.riding.RidingStyle;
 import com.cobblemon.mod.common.api.spawning.spawner.PlayerSpawner;
 import com.cobblemon.mod.common.api.spawning.spawner.PlayerSpawnerFactory;
 import com.cobblemon.mod.common.api.stats.CobblemonStats;
-import com.cobblemon.mod.common.duck.ServerLevelDuck;
 import com.cobblemon.mod.common.entity.pokemon.PokemonEntity;
 import com.cobblemon.mod.common.util.CompoundTagUtilities;
 import com.cobblemon.mod.common.util.ShoulderEntitySynchronizer;
@@ -26,9 +25,9 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.Level;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
@@ -51,9 +50,6 @@ public abstract class ServerPlayerMixin implements PlayerSpawnerAccessor {
     @Shadow public abstract void setShoulderEntityLeft(CompoundTag entityNbt);
 
     @Shadow
-    public abstract ServerLevel serverLevel();
-
-    @Shadow
     @Final
     public MinecraftServer server;
 
@@ -62,6 +58,9 @@ public abstract class ServerPlayerMixin implements PlayerSpawnerAccessor {
 
     @Shadow
     private long timeEntitySatOnShoulder;
+
+    @Shadow
+    public abstract Level level();
 
     @Override
     public PlayerSpawner getPlayerSpawner() {
@@ -184,10 +183,8 @@ public abstract class ServerPlayerMixin implements PlayerSpawnerAccessor {
     @Unique
     private boolean cobblemon$canSpawn() {
         return Cobblemon.config.getEnableSpawning() &&
-                this.serverLevel().getGameRules().getBoolean(CobblemonGameRules.DO_POKEMON_SPAWNING) &&
+                this.server.getGameRules().get(CobblemonGameRules.DO_POKEMON_SPAWNING) &&
                 // intentionally last as this is a more expensive check, even with all the caching
-                !Cobblemon.config.getWorldSpawningBlocklist().contains(
-                        ((ServerLevelDuck) this.serverLevel()).cobblemon$getLevelIdentifier()
-                );
+                !Cobblemon.config.getWorldSpawningBlocklist().contains(this.level().dimension().identifier());
     }
 }

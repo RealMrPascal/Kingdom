@@ -11,10 +11,16 @@ package com.cobblemon.mod.fabric.data.generator.providers
 import com.cobblemon.mod.common.CobblemonBlocks
 import com.cobblemon.mod.common.CobblemonItems
 import com.cobblemon.mod.common.block.TypeGemClusterBlock
-import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput
-import net.fabricmc.fabric.api.datagen.v1.provider.FabricBlockLootTableProvider
-import net.minecraft.advancements.critereon.*
+import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput
+import net.fabricmc.fabric.api.datagen.v1.provider.FabricBlockLootSubProvider
+import net.minecraft.advancements.criterion.DataComponentMatchers
+import net.minecraft.advancements.criterion.EnchantmentPredicate
+import net.minecraft.advancements.criterion.ItemPredicate
+import net.minecraft.advancements.criterion.MinMaxBounds
+import net.minecraft.advancements.criterion.StatePropertiesPredicate
 import net.minecraft.core.HolderLookup
+import net.minecraft.core.component.predicates.DataComponentPredicates
+import net.minecraft.core.component.predicates.EnchantmentsPredicate
 import net.minecraft.core.registries.Registries
 import net.minecraft.world.item.Item
 import net.minecraft.world.item.enchantment.Enchantments
@@ -35,11 +41,11 @@ import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator
 import java.util.concurrent.CompletableFuture
 
 class TypeGemsLootTableProvider(
-    dataOutput: FabricDataOutput,
+    dataOutput: FabricPackOutput,
     val registryLookup: CompletableFuture<HolderLookup.Provider>
-) : FabricBlockLootTableProvider(dataOutput, registryLookup) {
+) : FabricBlockLootSubProvider(dataOutput, registryLookup) {
 
-    override fun getName(): String? {
+    override fun getName(): String {
         return "Type Gems Loot Tables"
     }
 
@@ -50,6 +56,10 @@ class TypeGemsLootTableProvider(
         val silkTouch = enchantments.getOrThrow(Enchantments.SILK_TOUCH)
         val fortune = enchantments.getOrThrow(Enchantments.FORTUNE)
 
+        val componentMatch = DataComponentMatchers.Builder.components()
+            .partial(DataComponentPredicates.ENCHANTMENTS,
+                EnchantmentsPredicate.enchantments(listOf(EnchantmentPredicate(silkTouch, MinMaxBounds.Ints.atLeast(1)))))
+            .build()
         CobblemonBlocks.typeGemBlocks().values.forEach { block ->
             val gem = BLOCK_TO_GEM[block] ?: return@forEach
 
@@ -61,17 +71,7 @@ class TypeGemsLootTableProvider(
                             LootItem.lootTableItem(block).`when`(
                                 MatchTool.toolMatches(
                                     ItemPredicate.Builder.item()
-                                        .withSubPredicate(
-                                            ItemSubPredicates.ENCHANTMENTS,
-                                            ItemEnchantmentsPredicate.enchantments(
-                                                listOf(
-                                                    EnchantmentPredicate(
-                                                        silkTouch,
-                                                        MinMaxBounds.Ints.atLeast(1)
-                                                    )
-                                                )
-                                            ),
-                                        )
+                                        .withComponents(componentMatch)
                                 )
                             ),
                             LootItem.lootTableItem(gem)
@@ -106,17 +106,7 @@ class TypeGemsLootTableProvider(
                             LootItem.lootTableItem(cluster).`when`(
                                 MatchTool.toolMatches(
                                     ItemPredicate.Builder.item()
-                                        .withSubPredicate(
-                                            ItemSubPredicates.ENCHANTMENTS,
-                                            ItemEnchantmentsPredicate.enchantments(
-                                                listOf(
-                                                    EnchantmentPredicate(
-                                                        silkTouch,
-                                                        MinMaxBounds.Ints.atLeast(1)
-                                                    )
-                                                )
-                                            ),
-                                        )
+                                        .withComponents(componentMatch)
                                 )
                             ),
                             LootItem.lootTableItem(gem).`when`(

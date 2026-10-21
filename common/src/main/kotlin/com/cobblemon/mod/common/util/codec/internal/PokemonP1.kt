@@ -60,14 +60,14 @@ internal class PokemonP1(
         other.form = this.form
         this.features.forEach { featureNbt ->
             val featureId = featureNbt.getString(FEATURE_ID)
-            if (featureId.isEmpty()) {
+            if (featureId.isEmpty) {
                 return@forEach
             }
             val speciesFeatureProviders = SpeciesFeatures.getFeaturesFor(other.species)
             val feature = speciesFeatureProviders.firstNotNullOfOrNull { provider -> provider(featureNbt) } ?: return@forEach
             if (
-                featureNbt.contains("keys", Tag.TAG_STRING.toInt()) &&
-                !featureNbt.getList("keys", Tag.TAG_STRING.toInt()).contains(StringTag.valueOf(featureId))
+                featureNbt.contains("keys") &&
+                !featureNbt.getList("keys").get().contains(StringTag.valueOf(featureId.get()))
             ) {
                 return@forEach
             }

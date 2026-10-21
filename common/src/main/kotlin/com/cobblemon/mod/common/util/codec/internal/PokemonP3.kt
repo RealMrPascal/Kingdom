@@ -9,7 +9,6 @@
 package com.cobblemon.mod.common.util.codec.internal
 
 import com.cobblemon.mod.common.api.mark.Marks
-import com.cobblemon.mod.common.api.pokemon.feature.SpeciesFeatures
 import com.cobblemon.mod.common.api.riding.stats.RidingStat
 import com.cobblemon.mod.common.pokemon.OriginalTrainerType
 import com.cobblemon.mod.common.pokemon.Pokemon

@@ -19,6 +19,7 @@ import com.cobblemon.mod.common.pokemon.Pokemon
 import com.cobblemon.mod.common.util.cobblemonResource
 import com.cobblemon.mod.common.util.lang
 import com.cobblemon.mod.common.util.math.fromEulerXYZDegrees
+import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.client.gui.components.Button
 import net.minecraft.client.sounds.SoundManager
 import net.minecraft.network.chat.Component
@@ -74,9 +75,9 @@ class TMPartySlotWidget(
         else -> null
     }
 
-    override fun renderWidget(context: net.minecraft.client.gui.GuiGraphics, mouseX: Int, mouseY: Int, delta: Float) {
+    override fun extractContents(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {
         state.currentAspects = pokemon?.aspects ?: emptySet()
-        val matrices = context.pose()
+        val matrices = graphics.pose()
 
         if (pokemon != null) {
             blitk(
@@ -104,21 +105,21 @@ class TMPartySlotWidget(
             )
 
             // Render Pokémon
-            matrices.pushPose()
-            matrices.translate(x + (PORTRAIT_DIAMETER / 2.0) - 2, y - 1.0, 0.0)
-            matrices.scale(2.5F, 2.5F, 1F)
+            matrices.pushMatrix()
+            matrices.translate(x + (PORTRAIT_DIAMETER / 2.0F) - 2, y - 1.0F)
+            matrices.scale(2.5F, 2.5F)
             drawProfilePokemon(
                 species = pokemon.species.resourceIdentifier,
                 matrixStack = matrices,
                 rotation = Quaternionf().fromEulerXYZDegrees(Vector3f(13F, 35F, 0F)),
                 state = state,
                 scale = 4.5F,
-                partialTicks = delta
+                partialTicks = a
             )
-            matrices.popPose()
+            matrices.popMatrix()
 
             drawScaledTextJustifiedRight(
-                context = context,
+                context = graphics,
                 text = lang("ui.lv.number", pokemon.level),
                 x = x + 54,
                 y = y + 13,
@@ -139,7 +140,7 @@ class TMPartySlotWidget(
             }
 
             drawScaledTextJustifiedRight(
-                context = context,
+                context = graphics,
                 text = pokemon.getDisplayName(),
                 x = x + ( if (pokemon.gender != Gender.GENDERLESS) 50 else 54),
                 y = y + 19,
@@ -149,7 +150,7 @@ class TMPartySlotWidget(
 
             getLabel()?.let { label ->
                 drawScaledText(
-                    context = context,
+                    context = graphics,
                     text = label,
                     x = x + (width / 2F),
                     y = y + 26,
@@ -162,11 +163,11 @@ class TMPartySlotWidget(
             val heldItem = pokemon.heldItemNoCopy()
             if (!heldItem.isEmpty) {
                 renderScaledGuiItemIcon(
+                    context = graphics,
                     itemStack = heldItem,
                     x = x + 15.0,
                     y = y + 13.5,
-                    scale = HALF_SCALE.toDouble(),
-                    matrixStack = matrices
+                    scale = HALF_SCALE.toDouble()
                 )
             }
         } else {

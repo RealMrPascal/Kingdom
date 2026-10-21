@@ -693,7 +693,7 @@ class Summary private constructor(party: Collection<Pokemon?>, private val edita
         }
 
 
-        if ( !nicknameSelected && (isInventoryKeyPressed(minecraft, keyEvent) || SummaryBinding.matches(keyCode, scanCode)) ){
+        if ( !nicknameSelected && (isInventoryKeyPressed(minecraft, keyEvent) || SummaryBinding.matches(keyEvent)) ){
             saveActiveMark()
             saveMarkings()
             Minecraft.getInstance().setScreen(null)
@@ -707,9 +707,9 @@ class Summary private constructor(party: Collection<Pokemon?>, private val edita
             this.focused = null
         }
 
-        handleProfileDebugKeys(keyEvent, selectedPokemon.species.resourceIdentifier, modelWidget.state)
+        handleProfileDebugKeys(keyEvent.key, selectedPokemon.species.resourceIdentifier, modelWidget.state)
 
-        return super.keyPressed(keyCode, scanCode, modifiers)
+        return super.keyPressed(keyEvent)
     }
 
     fun playSound(soundEvent: SoundEvent) {

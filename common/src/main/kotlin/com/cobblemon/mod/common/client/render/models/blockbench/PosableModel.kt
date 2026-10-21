@@ -53,6 +53,7 @@ import net.minecraft.client.renderer.rendertype.RenderTypes
 import net.minecraft.client.renderer.texture.DynamicTexture
 import net.minecraft.resources.Identifier
 import net.minecraft.util.Mth
+import net.minecraft.util.Util
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.item.ItemDisplayContext
 import net.minecraft.world.phys.Vec3
@@ -496,9 +497,9 @@ open class PosableModel(@Transient override val rootPart: ModelPart) : ModelFram
         val offsetU = (gameTime * scrolling.speedU) % 1.0f
         val offsetV = (gameTime * scrolling.speedV) % 1.0f
         return if (layer.emissive) {
-            RenderType.energySwirl(texture, offsetU, offsetV)
+            RenderTypes.energySwirl(texture, offsetU, offsetV)
         } else {
-            RenderType.breezeWind(texture, offsetU, offsetV)
+            RenderTypes.breezeWind(texture, offsetU, offsetV)
         }
     }
 

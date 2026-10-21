@@ -54,13 +54,7 @@ object MountedPlayerRenderer {
         limbSwing: Float,
         limbSwingAmount: Float
     ) {
-        val resolvedSeatIndex = seatIndex.takeIf { it != -1 && it < pokemonEntity.seats.size }
-            ?: pokemonEntity.passengers.indexOf(player).takeIf { it != -1 && it < pokemonEntity.seats.size }
-            ?: return
-        val resolvedSeatLocator = seatLocator ?: pokemonEntity.seats.getOrNull(resolvedSeatIndex)?.locator ?: "seat_${resolvedSeatIndex + 1}"
-        val resolvedPoseType = poseType ?: pokemonEntity.getCurrentPoseType()
-        val seat = pokemonEntity.seats[resolvedSeatIndex]
-
+        // We need to reset the root because it's a synthetic part, Minecraft won't do this for us.
         val root = relevantPartsByName["body"] ?: return
         root.x = 0F
         root.y = 0F

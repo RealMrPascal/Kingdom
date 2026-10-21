@@ -15,8 +15,9 @@ import com.cobblemon.mod.common.pokeball.PokeBall
 import com.mojang.blaze3d.vertex.PoseStack
 import java.util.UUID
 import net.minecraft.client.renderer.MultiBufferSource
-import net.minecraft.client.renderer.RenderType
-import net.minecraft.client.renderer.entity.ItemRenderer
+import net.minecraft.client.renderer.SubmitNodeCollector
+import net.minecraft.client.renderer.entity.DisplayRenderer
+import net.minecraft.client.renderer.item.ItemStackRenderState
 import net.minecraft.client.renderer.texture.OverlayTexture
 import net.minecraft.util.Mth
 import net.minecraft.world.phys.Vec3
@@ -30,14 +31,14 @@ object RecallArmAnimationTracker {
         var beamOrigin: Vec3? = null
     }
 
-    private val activeRecalls = mutableMapOf<UUID, RecallAnim>()
+    private val activeRecalls = mutableMapOf<Int, RecallAnim>()
     private val ballContext = RenderContext().also { it.put(RenderContext.RENDER_STATE, RenderContext.RenderState.WORLD) }
 
-    fun start(playerUuid: UUID, ball: PokeBall) {
+    fun start(playerUuid: Int, ball: PokeBall) {
         activeRecalls[playerUuid] = RecallAnim(ball, System.currentTimeMillis())
     }
 
-    fun get(playerUuid: UUID): RecallAnim? {
+    fun get(playerUuid: Int): RecallAnim? {
         val anim = activeRecalls[playerUuid] ?: return null
         if (secondsSince(anim) > HOLD_SECONDS) {
             activeRecalls.remove(playerUuid)
@@ -46,9 +47,9 @@ object RecallArmAnimationTracker {
         return anim
     }
 
-    fun isRecalling(playerUuid: UUID) = get(playerUuid) != null
+    fun isRecalling(playerUuid: Int) = get(playerUuid) != null
 
-    fun raiseFactor(playerUuid: UUID): Float {
+    fun raiseFactor(playerUuid: Int): Float {
         val anim = get(playerUuid) ?: return 0F
         val elapsed = secondsSince(anim)
         val riseIn = Mth.clamp((elapsed / EASE_SECONDS).toFloat(), 0F, 1F)
@@ -56,7 +57,7 @@ object RecallArmAnimationTracker {
         return minOf(riseIn, fallOut)
     }
 
-    fun renderBall(anim: RecallAnim, poseStack: PoseStack, buffer: MultiBufferSource, packedLight: Int, partialTicks: Float) {
+    fun renderBall(anim: RecallAnim, poseStack: PoseStack, buffer: SubmitNodeCollector, packedLight: Int, partialTicks: Float) {
         val state = anim.ballState
         val model = VaryingModelRepository.getPoser(anim.ball.name, state)
         val texture = VaryingModelRepository.getTexture(anim.ball.name, state)
@@ -65,8 +66,8 @@ object RecallArmAnimationTracker {
         ballContext.put(RenderContext.ASPECTS, state.aspects)
         ballContext.put(RenderContext.POSABLE_STATE, state)
         model.applyAnimations(null, state, 0F, 0F, 0F, 0F, 0F)
-        val consumer = ItemRenderer.getFoilBufferDirect(buffer, RenderType.entityCutout(texture), false, false)
-        model.render(ballContext, poseStack, consumer, packedLight, OverlayTexture.NO_OVERLAY, -0x1)
+        //val consumer = ItemRenderer.getFoilBufferDirect(buffer, RenderType.entityCutout(texture), false, false)
+        //model.render(ballContext, poseStack, consumer, packedLight, OverlayTexture.NO_OVERLAY, -0x1)
         model.resetLayerContext()
     }
 

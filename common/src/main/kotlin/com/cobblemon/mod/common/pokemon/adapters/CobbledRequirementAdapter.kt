@@ -22,6 +22,8 @@ import com.cobblemon.mod.common.util.writeString
 import com.google.common.collect.HashBiMap
 import com.google.gson.*
 import net.minecraft.advancements.criterion.ItemPredicate
+import net.minecraft.core.HolderLookup
+import net.minecraft.core.RegistryAccess
 import net.minecraft.network.FriendlyByteBuf
 import net.minecraft.resources.Identifier
 import java.lang.reflect.Type
@@ -33,11 +35,15 @@ import kotlin.reflect.KClass
  * @author Licious
  * @since March 21st, 2022
  */
-object CobblemonRequirementAdapter : RequirementAdapter {
+class CobblemonRequirementAdapter(val registryAccess: HolderLookup.Provider = RegistryAccessResolver.getAccess()) : RequirementAdapter {
 
-    private const val VARIANT = "variant"
-    private const val POKEDEX_ICON = "pokedexIcon"
-    private const val POKEDEX_TOOLTIP = "pokedexTooltip"
+    companion object {
+        private const val VARIANT = "variant"
+        private const val POKEDEX_ICON = "pokedexIcon"
+        private const val POKEDEX_TOOLTIP = "pokedexTooltip"
+
+        val DEFAULT = CobblemonRequirementAdapter()
+    }
 
     private val types = HashBiMap.create<String, KClass<out Requirement>>()
 
@@ -77,7 +83,7 @@ object CobblemonRequirementAdapter : RequirementAdapter {
         GsonBuilder()
             .registerTypeAdapter(Identifier::class.java, IdentifierAdapter)
             .registerTypeAdapter(PokemonProperties::class.java, pokemonPropertiesShortAdapter)
-            .registerTypeAdapter(ItemPredicate::class.java, LegacyItemConditionWrapperAdapter())
+            .registerTypeAdapter(ItemPredicate::class.java, LegacyItemConditionWrapperAdapter(registryAccess))
             .registerTypeAdapter(Requirement::class.java, CobblemonRequirementAdapter)
             .registerTypeAdapter(InteractionEffect::class.java, InteractionEffectAdapter)
             .registerTypeAdapter(ExpressionLike::class.java, ExpressionLikeAdapter)

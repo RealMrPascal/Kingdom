@@ -18,20 +18,23 @@ import com.mojang.math.Axis
 import net.minecraft.client.Minecraft
 import net.minecraft.client.renderer.LevelRenderer
 import net.minecraft.client.renderer.MultiBufferSource
-import net.minecraft.client.renderer.RenderType
+import net.minecraft.client.renderer.SubmitNodeCollector
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider
+import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState
+import net.minecraft.client.renderer.rendertype.RenderType
+import net.minecraft.client.renderer.rendertype.RenderTypes
+import net.minecraft.client.renderer.state.level.CameraRenderState
 import net.minecraft.core.Direction
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.resources.Identifier
-import net.minecraft.util.FastColor
+import net.minecraft.util.ARGB
 import net.minecraft.world.item.ItemStack
-import net.minecraft.world.level.BlockAndTintGetter
 import net.minecraft.world.level.block.HorizontalDirectionalBlock
 import org.joml.Matrix4f
 
 class DiscShelfBlockEntityRenderer(ctx: BlockEntityRendererProvider.Context) :
-        BlockEntityRenderer<DiscShelfBlockEntity> {
+        BlockEntityRenderer<DiscShelfBlockEntity, BlockEntityRenderState> {
 
     private val slotWidthPixels = 6
     private val slotHeightPixels = 2
@@ -48,31 +51,29 @@ class DiscShelfBlockEntityRenderer(ctx: BlockEntityRendererProvider.Context) :
 
     private val musicDiscUnknownTexture = cobblemonResource("textures/block/disc_shelf/music_disc_unknown.png")
 
-    override fun render(
-        entity: DiscShelfBlockEntity,
-        partialTicks: Float,
+    override fun createRenderState(): BlockEntityRenderState {
+        return BlockEntityRenderState()
+    }
+
+    override fun submit(
+        state: BlockEntityRenderState,
         poseStack: PoseStack,
-        buffer: MultiBufferSource,
-        light: Int,
-        overlay: Int
+        submitNodeCollector: SubmitNodeCollector,
+        camera: CameraRenderState
     ) {
-        val facing = entity.blockState.getValue(HorizontalDirectionalBlock.FACING)
-        val rotation = when (facing) {
-            Direction.NORTH -> 0f
-            Direction.SOUTH -> 180f
-            Direction.WEST -> 90f
-            Direction.EAST -> -90f
-            else -> 0f
-        }
+        //val facing = state.blockState.getValue(HorizontalDirectionalBlock.FACING)
+        //val rotation = when (facing) {
+        //    Direction.NORTH -> 0f
+        //    Direction.SOUTH -> 180f
+        //    Direction.WEST -> 90f
+        //    Direction.EAST -> -90f
+        //    else -> 0f
+        //}
 
-        val lightGetter = entity.level as? BlockAndTintGetter
-        val packedLight = lightGetter?.let {
-            LevelRenderer.getLightColor(it, entity.blockPos.relative(facing))
-        } ?: if (light != 0) light else 0xF000F0
-
+        val packedLight = state.lightCoords
         poseStack.pushPose()
         poseStack.translate(0.5, 0.5, 0.5)
-        poseStack.mulPose(Axis.YP.rotationDegrees(rotation))
+        //poseStack.mulPose(Axis.YP.rotationDegrees(rotation))
         poseStack.translate(-0.5, -0.5, -0.5)
 
         val slotWidth = slotWidthPixels / textureSize
@@ -80,55 +81,55 @@ class DiscShelfBlockEntityRenderer(ctx: BlockEntityRendererProvider.Context) :
         val verticalSpacing = (slotHeightPixels + interRowSpacing) / textureSize
         val startY = topMargin / textureSize
 
-        for ((index, item) in entity.items.withIndex()) {
-            if (!item.isEmpty) {
-                val row = index / 2
-                val col = index % 2
-                val visualCol = 1 - col
-
-                val isLeftColumn = visualCol == 0
-                val posX = if (isLeftColumn)
-                    leftMargin / textureSize
-                else
-                    (16f - rightMargin - slotWidthPixels) / textureSize
-
-                val posY = startY + (6 - row) * verticalSpacing
-
-                poseStack.pushPose()
-                poseStack.translate(posX, posY, -0.001f)
-
-                if (item.item == CobblemonItems.TECHNICAL_MACHINE) {
-                    val elementId = item.components.get(CobblemonItemComponents.TM_MOVE)!!.move.elementalType.showdownId
-                    val texture = cobblemonResource("textures/block/disc_shelf/${elementId}_tm.png")
-                    renderSlotQuad(
-                            poseStack,
-                            buffer,
-                            texture,
-                            0xFFFFFF,
-                            packedLight,
-                            slotWidth,
-                            slotHeight,
-                            tint = true,
-                            useTextRenderType = true
-                    )
-                } else {
-                    val tex = getItemTexture(item)
-                    renderSlotQuad(
-                            poseStack,
-                            buffer,
-                            tex,
-                            0xFFFFFF,
-                            packedLight,
-                            slotWidth,
-                            slotHeight,
-                            tint = false,
-                            useTextRenderType = true
-                    )
-                }
-
-                poseStack.popPose()
-            }
-        }
+        //for ((index, item) in entity.items.withIndex()) {
+        //    if (!item.isEmpty) {
+        //        val row = index / 2
+        //        val col = index % 2
+        //        val visualCol = 1 - col
+//
+        //        val isLeftColumn = visualCol == 0
+        //        val posX = if (isLeftColumn)
+        //            leftMargin / textureSize
+        //        else
+        //            (16f - rightMargin - slotWidthPixels) / textureSize
+//
+        //        val posY = startY + (6 - row) * verticalSpacing
+//
+        //        poseStack.pushPose()
+        //        poseStack.translate(posX, posY, -0.001f)
+//
+        //        if (item.item == CobblemonItems.TECHNICAL_MACHINE) {
+        //            val elementId = item.components.get(CobblemonItemComponents.TM_MOVE)!!.move.elementalType.showdownId
+        //            val texture = cobblemonResource("textures/block/disc_shelf/${elementId}_tm.png")
+        //            renderSlotQuad(
+        //                    poseStack,
+        //                    buffer,
+        //                    texture,
+        //                    0xFFFFFF,
+        //                    packedLight,
+        //                    slotWidth,
+        //                    slotHeight,
+        //                    tint = true,
+        //                    useTextRenderType = true
+        //            )
+        //        } else {
+        //            val tex = getItemTexture(item)
+        //            renderSlotQuad(
+        //                    poseStack,
+        //                    buffer,
+        //                    tex,
+        //                    0xFFFFFF,
+        //                    packedLight,
+        //                    slotWidth,
+        //                    slotHeight,
+        //                    tint = false,
+        //                    useTextRenderType = true
+        //            )
+        //        }
+//
+        //        poseStack.popPose()
+        //    }
+        //}
 
         poseStack.popPose()
     }
@@ -144,15 +145,15 @@ class DiscShelfBlockEntityRenderer(ctx: BlockEntityRendererProvider.Context) :
             tint: Boolean,
             useTextRenderType: Boolean
     ) {
-        val renderType = if (useTextRenderType) RenderType.text(texture) else RenderType.entityCutout(texture)
+        val renderType = if (useTextRenderType) RenderTypes.text(texture) else RenderTypes.entityCutout(texture)
         val consumer: VertexConsumer = buffer.getBuffer(renderType)
         val matrix: Matrix4f = poseStack.last().pose()
 
         val (rBase, gBase, bBase, a) = if (tint) {
             listOf(
-                    FastColor.ARGB32.red(color) / 255f,
-                    FastColor.ARGB32.green(color) / 255f,
-                    FastColor.ARGB32.blue(color) / 255f,
+                    ARGB.red(color) / 255f,
+                    ARGB.green(color) / 255f,
+                    ARGB.blue(color) / 255f,
                     1.0f
             )
         } else listOf(1f, 1f, 1f, 1f)

@@ -8,6 +8,7 @@
 
 package com.cobblemon.mod.common.client.gui.habitat
 
+import com.cobblemon.mod.common.api.gui.drawCenteredText
 import com.cobblemon.mod.common.api.habitats.HabitatPhaseOrder
 import com.cobblemon.mod.common.api.habitats.HabitatPool
 import com.cobblemon.mod.common.api.habitats.dto.ActivatedHabitatSettingsDTO
@@ -16,6 +17,7 @@ import com.cobblemon.mod.common.api.habitats.dto.HabitatSettingsDTO
 import com.cobblemon.mod.common.api.habitats.dto.NaturalHabitatSettingsDTO
 import com.cobblemon.mod.common.api.habitats.spawningstyle.ActivatedHabitatSpawning
 import com.cobblemon.mod.common.api.tags.CobblemonBlockTags
+import com.cobblemon.mod.common.api.text.font
 import com.cobblemon.mod.common.api.text.text
 import com.cobblemon.mod.common.client.gui.CobblemonRenderable
 import com.cobblemon.mod.common.net.messages.server.habitat.SaveHabitatBlockSettingsPacket
@@ -24,7 +26,7 @@ import com.cobblemon.mod.common.util.cobblemonResource
 import com.cobblemon.mod.common.util.lang
 import java.awt.Color
 import net.minecraft.client.Minecraft
-import net.minecraft.client.gui.GuiGraphics
+import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.client.gui.components.AbstractWidget
 import net.minecraft.client.gui.components.Button
 import net.minecraft.client.gui.components.EditBox
@@ -99,7 +101,7 @@ class HabitatEditGUI(
             val id = Identifier.tryParse(value)
             val valid = id != null &&
                 BuiltInRegistries.BLOCK.containsKey(id) &&
-                BuiltInRegistries.BLOCK.get(id).builtInRegistryHolder().`is`(CobblemonBlockTags.HABITAT_MIMICS)
+                BuiltInRegistries.BLOCK.get(id).get().`is`(CobblemonBlockTags.HABITAT_MIMICS)
             if (valid) {
                 habitatSettingsDTO.mimicId = id
             }
@@ -109,7 +111,7 @@ class HabitatEditGUI(
         val initialMimicId = Identifier.tryParse(mimicInput.value)
         val initialMimicValid = initialMimicId != null &&
             BuiltInRegistries.BLOCK.containsKey(initialMimicId) &&
-            BuiltInRegistries.BLOCK.get(initialMimicId).builtInRegistryHolder().`is`(CobblemonBlockTags.HABITAT_MIMICS)
+            BuiltInRegistries.BLOCK.get(initialMimicId).get().`is`(CobblemonBlockTags.HABITAT_MIMICS)
         mimicInput.setTextColor(if (initialMimicValid) validTextColor else invalidTextColor)
         setFieldValidity("mimic", initialMimicValid, "ui.edit.habitat.validation.mimic")
         addOptionWidget(mimicInput)
@@ -346,30 +348,30 @@ class HabitatEditGUI(
         return true
     }
 
-    override fun render(guiGraphics: GuiGraphics, mouseX: Int, mouseY: Int, partialTick: Float) {
-        guiGraphics.fill(0, 0, width, height, Color(0, 0, 0, 100).rgb)
-        guiGraphics.fill(0, 0, width, headerHeight, Color(0, 0, 0, 150).rgb)
-        guiGraphics.fill(0, getFooterTop(), width, height, Color(0, 0, 0, 150).rgb)
-        guiGraphics.drawCenteredString(font, title, width / 2, 8, 0xFFFFFF)
+    override fun extractRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {
+        graphics.fill(0, 0, width, height, Color(0, 0, 0, 100).rgb)
+        graphics.fill(0, 0, width, headerHeight, Color(0, 0, 0, 150).rgb)
+        graphics.fill(0, getFooterTop(), width, height, Color(0, 0, 0, 150).rgb)
+        graphics.centeredText(font, title, width / 2, 8, 0xFFFFFF)
 
-        guiGraphics.enableScissor(0, getOptionsTop(), width, getOptionsBottom())
+        graphics.enableScissor(0, getOptionsTop(), width, getOptionsBottom())
         optionWidgets.forEach { widget ->
-            widget.render(guiGraphics, mouseX, mouseY, partialTick)
+            widget.extractRenderState(graphics, mouseX, mouseY, a)
         }
         val optionsBottom = getOptionsBottom()
         labels.forEach { (label, pos) ->
             if (pos.second >= getOptionsTop() && pos.second + font.lineHeight <= optionsBottom) {
-                guiGraphics.drawString(font, label, pos.first, pos.second, 0xFFFFFF)
+                graphics.text(font, label, pos.first, pos.second, 0xFFFFFF)
             }
         }
-        guiGraphics.disableScissor()
+        graphics.disableScissor()
 
         footerWidgets.forEach { widget ->
-            widget.render(guiGraphics, mouseX, mouseY, partialTick)
+            widget.extractRenderState(graphics, mouseX, mouseY, a)
         }
 
         validationErrors.values.firstOrNull()?.let { errorKey ->
-            guiGraphics.drawString(font, lang(errorKey), 10, validationMessageY, invalidTextColor)
+            graphics.text(font, lang(errorKey), 10, validationMessageY, invalidTextColor)
         }
     }
 

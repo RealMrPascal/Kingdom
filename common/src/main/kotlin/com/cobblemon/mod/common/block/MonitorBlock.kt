@@ -100,11 +100,6 @@ class MonitorBlock(settings: Properties) : MultiblockBlock(settings) {
         return result
     }
 
-    override fun destroy(level: LevelAccessor, pos: BlockPos, state: BlockState) {
-        val entity = level.getBlockEntity(pos) as? FossilMultiblockEntity
-        entity?.dropDisk(level, pos, state)
-    }
-
     override fun createBlockStateDefinition(builder: StateDefinition.Builder<Block, BlockState>) {
         builder.add(HORIZONTAL_FACING)
         builder.add(SCREEN)

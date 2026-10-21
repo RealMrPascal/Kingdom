@@ -27,6 +27,7 @@ import com.cobblemon.mod.common.client.gui.pokedex.PokedexGUIConstants.SCROLL_BA
 import com.cobblemon.mod.common.client.gui.pokedex.PokedexGUIConstants.SCROLL_SLOT_SIZE
 import com.cobblemon.mod.common.client.gui.pokedex.PokedexGUIConstants.SCROLL_SLOT_SPACING
 import com.cobblemon.mod.common.client.gui.pokedex.widgets.EntriesScrollingWidget.PokemonScrollSlotRow
+import com.cobblemon.mod.common.client.render.drawScaledText
 import com.cobblemon.mod.common.pokemon.Gender
 import com.cobblemon.mod.common.pokemon.RenderablePokemon
 import com.cobblemon.mod.common.util.cobblemonResource
@@ -37,14 +38,16 @@ import net.minecraft.client.resources.sounds.SimpleSoundInstance
 import net.minecraft.network.chat.Component
 import net.minecraft.util.ARGB
 import net.minecraft.util.Mth
+import java.util.Objects
 
-class EntriesScrollingWidget(val pX: Int, val pY: Int, val setPokedexEntry: (PokedexEntry) -> (Unit)): ScrollingWidget<PokemonScrollSlotRow>(
-    width = PokedexGUIConstants.HALF_OVERLAY_WIDTH,
-    height = SCROLL_BASE_HEIGHT,
-    left = pX,
-    top = pY - SCROLL_BASE_HEIGHT,
-    slotHeight = SCROLL_SLOT_SIZE + 2
-) {
+class EntriesScrollingWidget(val pX: Int, val pY: Int, val setPokedexEntry: (PokedexEntry) -> (Unit)) :
+    ScrollingWidget<PokemonScrollSlotRow>(
+        width = PokedexGUIConstants.HALF_OVERLAY_WIDTH,
+        height = SCROLL_BASE_HEIGHT,
+        left = pX,
+        top = pY - SCROLL_BASE_HEIGHT,
+        slotHeight = SCROLL_SLOT_SIZE + 2
+    ) {
     companion object {
         val scrollbarSlide = cobblemonResource("textures/gui/pokedex/scrollbar_slide.png")
         val scrollbarTrack = cobblemonResource("textures/gui/pokedex/scrollbar_track.png")
@@ -52,7 +55,8 @@ class EntriesScrollingWidget(val pX: Int, val pY: Int, val setPokedexEntry: (Pok
 
     fun createEntries(filteredPokedex: Collection<PokedexEntry>) {
         filteredPokedex.chunked(5).forEachIndexed { index, listChunk ->
-            val discoveryList = listChunk.map { CobblemonClient.clientPokedexData.getHighestKnowledgeFor(it) }.toMutableList()
+            val discoveryList =
+                listChunk.map { CobblemonClient.clientPokedexData.getHighestKnowledgeFor(it) }.toMutableList()
             val newEntry = PokemonScrollSlotRow(
                 listChunk.toMutableList(),
                 discoveryList,
@@ -111,40 +115,36 @@ class EntriesScrollingWidget(val pX: Int, val pY: Int, val setPokedexEntry: (Pok
         )
     }
 
-    override fun renderItem(
-        context: GuiGraphics,
+    override fun extractItem(
+        graphics: GuiGraphicsExtractor,
         mouseX: Int,
         mouseY: Int,
-        delta: Float,
-        index: Int,
-        x: Int,
-        y: Int,
-        entryWidth: Int,
-        entryHeight: Int
+        a: Float,
+        entry: PokemonScrollSlotRow
     ) {
-        val entry =  this.getEntry(index)
         entry.x = x
         entry.y = y
-        entry.render(
-            context, index, y, x, entryWidth, entryHeight, mouseX, mouseY,
-            focused == entry, delta
+        entry.extractContent(
+            graphics, mouseX, mouseY, Objects.equals(this.hovered, entry), a
         )
     }
 
-    override fun getEntry(index: Int): PokemonScrollSlotRow {
-        return children()[index] as PokemonScrollSlotRow
-    }
-
     class PokemonScrollSlotRow(
-        val dexDataList:  MutableList<PokedexEntry>,
+        val dexDataList: MutableList<PokedexEntry>,
         val discoveryLevelList: MutableList<PokedexEntryProgress>,
-        val setPokedexEntry : (PokedexEntry) -> (Unit)
-    ): Slot<PokemonScrollSlotRow>() {
+        val setPokedexEntry: (PokedexEntry) -> (Unit)
+    ) : Slot<PokemonScrollSlotRow>() {
         val runtime = MoLangRuntime().setupClient().setup().also {
             it.environment.query.addFunction("get_pokedex") { CobblemonClient.clientPokedexData.struct }
         }
 
-        override fun extractContent(context: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, hovering: Boolean, delta: Float) {
+        override fun extractContent(
+            context: GuiGraphicsExtractor,
+            mouseX: Int,
+            mouseY: Int,
+            hovering: Boolean,
+            delta: Float
+        ) {
             dexDataList.forEachIndexed { index, pokedexEntry ->
                 val species = PokemonSpecies.getByIdentifier(pokedexEntry.speciesId)
                 val discoveryLevel = discoveryLevelList[index]
@@ -154,85 +154,6 @@ class EntriesScrollingWidget(val pX: Int, val pY: Int, val setPokedexEntry: (Pok
                     return@forEachIndexed
                 }
 
-                val matrices = context.pose()
-
-                val startPosX = x + ((SCROLL_SLOT_SPACING + SCROLL_SLOT_SIZE) * index)
-                val startPosY = y + SCROLL_SLOT_SPACING + 1
-
-                blitk(
-                    context = context,
-                    texture = slotResource,
-                    x = startPosX,
-                    y = startPosY,
-                    width = SCROLL_SLOT_SIZE,
-                    height = SCROLL_SLOT_SIZE
-                )
-
-                if (getHoveredSlotIndex(mouseX, mouseY) == index) {
-                    blitk(
-                        context = context,
-                        texture = slotHighlight,
-                        x = startPosX,
-                        y = startPosY,
-                        width = SCROLL_SLOT_SIZE,
-                        height = SCROLL_SLOT_SIZE,
-                        vOffset = SCROLL_SLOT_SIZE,
-                        textureHeight = SCROLL_SLOT_SIZE * 2
-                    )
-                }
-
-                if (shouldDrawMon) {
-                    val firstVisibleGender = CobblemonClient.clientPokedexData.getSeenGenders(dexData, firstVisibleForm).firstOrNull()
-                    val shinyStates = CobblemonClient.clientPokedexData.getSeenShinyStates(dexData, firstVisibleForm)
-                    val firstVisibleShiny = shinyStates.count() == 1 && shinyStates.first() == "shiny"
-                    val formAspects = species.forms.firstOrNull { it.name.equals(firstVisibleForm.displayForm, ignoreCase = true) }?.aspects ?: species.standardForm.aspects
-                    val seenAspects = CobblemonClient.clientPokedexData.getSeenAspects(dexData)
-                    val variationAspects = dexData.variations.mapNotNull { it.aspects.firstOrNull { it in seenAspects } }
-                    context.enableScissor(
-                        startPosX + 1,
-                        startPosY + 1,
-                        startPosX + SCROLL_SLOT_SIZE - 1,
-                        startPosY + SCROLL_SLOT_SIZE - 2
-                    )
-                    val aspectsToDraw = (dexData.displayAspects + variationAspects + formAspects + (firstVisibleGender ?: Gender.GENDERLESS).name.lowercase()).toMutableSet()
-                    if (firstVisibleShiny) {
-                        aspectsToDraw.add("shiny")
-                    }
-                    state.currentAspects = aspectsToDraw
-                    matrices.pushMatrix()
-                    matrices.translate(startPosX + (SCROLL_SLOT_SIZE / 2F), startPosY + 1F)
-                    matrices.scale(2.5F, 2.5F)
-                    drawLegacyLitProfilePokemon(
-                        renderablePokemon = RenderablePokemon(species, aspectsToDraw),
-                        matrixStack = matrices,
-                        context = context,
-                        rotation = Quaternionf().fromEulerXYZDegrees(Vector3f(13F, 35F, 0F)),
-                        state = state,
-                        partialTicks = 0F,
-                        scale = 4.5F
-                    )
-                    matrices.popMatrix()
-                    context.disableScissor()
-                } else {
-                    blitk(
-                        context = context,
-                        texture = unknownIcon,
-                        x = startPosX + 8.5,
-                        y = startPosY + 9,
-                        width = 8,
-                        height = 10
-                    )
-
-                    if (!species.implemented) {
-                        blitk(
-                            context = context,
-                            texture = unimplementedIcon,
-                            x = (startPosX + 14) / SCALE,
-                            y = (startPosY + 15.5) / SCALE,
-                            width = 7,
-                            height = 7,
-                            scale = SCALE
-                        )
                 val renderablePokemon =
                     if (firstVisibleForm != null) {
                         val firstVisibleGender = CobblemonClient.clientPokedexData.getSeenGenders(pokedexEntry, firstVisibleForm).firstOrNull()
@@ -251,16 +172,6 @@ class EntriesScrollingWidget(val pX: Int, val pY: Int, val setPokedexEntry: (Pok
                         null
                     }
 
-                // Ensure elements are not hidden behind Pokémon extractRenderState
-                matrices.pushMatrix()
-                context.nextStratum()
-                drawScaledText(
-                    context = context,
-                    text = speciesNumber,
-                    x = startPosX + 1.5,//2,
-                    y = startPosY + 2.5,//2
-                    shadow = true,
-                    scale = SCALE
                 PokemonSlotWidget.render(
                     context,
                     x = x + (SCROLL_SLOT_SPACING + SCROLL_SLOT_SIZE) * index,
@@ -270,19 +181,6 @@ class EntriesScrollingWidget(val pX: Int, val pY: Int, val setPokedexEntry: (Pok
                     renderablePokemon,
                     discoveryLevel,
                 )
-
-                if (discoveryLevel == PokedexEntryProgress.CAUGHT) {
-                    blitk(
-                        context = context,
-                        texture = caughtIcon,
-                        x = (startPosX + 18) / SCALE,
-                        y = (startPosY + 1.5) / SCALE,
-                        width = 11,
-                        height = 11,
-                        scale = SCALE
-                    )
-                }
-                matrices.popMatrix()
             }
         }
 
@@ -290,7 +188,12 @@ class EntriesScrollingWidget(val pX: Int, val pY: Int, val setPokedexEntry: (Pok
             val hoverIndex = getHoveredSlotIndex(event.x.toInt(), event.y.toInt())
             if (hoverIndex > -1 && hoverIndex < dexDataList.size) {
                 setPokedexEntry.invoke(dexDataList[hoverIndex])
-                Minecraft.getInstance().soundManager.play(SimpleSoundInstance.forUI(CobblemonSounds.POKEDEX_CLICK, 1.0F))
+                Minecraft.getInstance().soundManager.play(
+                    SimpleSoundInstance.forUI(
+                        CobblemonSounds.POKEDEX_CLICK,
+                        1.0F
+                    )
+                )
             }
 
             return true
@@ -302,7 +205,8 @@ class EntriesScrollingWidget(val pX: Int, val pY: Int, val setPokedexEntry: (Pok
                 val startPosY = y + SCROLL_SLOT_SPACING + 1
 
                 if (mouseX in startPosX..(startPosX + SCROLL_SLOT_SIZE)
-                    && mouseY in startPosY..(startPosY + SCROLL_SLOT_SIZE)) {
+                    && mouseY in startPosY..(startPosY + SCROLL_SLOT_SIZE)
+                ) {
                     return index
                 }
             }

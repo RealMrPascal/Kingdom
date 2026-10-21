@@ -90,7 +90,7 @@ class PokemonClientDelegate : PosableState(), PokemonSideDelegate {
     var sendOutOffset: Vec3? = null
     var playedSendOutSound: Boolean = false
     var playedThrowingSound: Boolean = false
-    val eyeTrailPositions = mutableMapOf<String, ArrayDeque<Pair<Vec3, Long>>>() // List of eye locators that are tracking their position overtime for alpha eye trail rendering
+    val eyeTrailPositions = mutableMapOf<String, ArrayDeque<Pair<Vector3f, Long>>>() // List of eye locators that are tracking their position overtime for alpha eye trail rendering
 
     val secondsSinceBeamEffectStarted: Float
         get() = (System.currentTimeMillis() - beamStartTime) / 1000F
@@ -322,7 +322,10 @@ class PokemonClientDelegate : PosableState(), PokemonSideDelegate {
                         ballOffset = 0f
                         ballRotOffset = 0f
                         sendOutPosition = null
-                        currentEntity.ownerReference?.let { RecallArmAnimationTracker.start(it.uuid, currentEntity.exposedBall) }
+                        currentEntity.ownerReference?.let {
+                            RecallArmAnimationTracker.start(it.getEntity(currentEntity.level(), LivingEntity::class.java)!!.id,
+                                currentEntity.exposedBall)
+                        }
                         afterOnClient(seconds = BEAM_EXTEND_TIME) {
                             activeSendoutScale = 1F
 

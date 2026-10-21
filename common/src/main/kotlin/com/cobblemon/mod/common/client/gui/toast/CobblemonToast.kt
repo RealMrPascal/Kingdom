@@ -82,16 +82,14 @@ class CobblemonToast(
         val localDuration = this.durationMs
         if (localDuration != null && elapsedTime >= localDuration) {
             ToastTracker.remove(this)
-            return Toast.Visibility.HIDE
         }
 
-        context.blitSprite(this.frameTexture, 0, 0, this.width(), this.height())
+        context.blitSprite(RenderPipelines.GUI_TEXTURED, this.frameTexture, 0, 0, this.width(), this.height())
         val maxWidth = 125
         val textRenderer = font
         val titleColour = ARGB.opaque(this.title.style.color?.value ?: -1)
         val descriptionColour = ARGB.opaque(this.description.style.color?.value ?: -1)
 
-        context.blitSprite(RenderPipelines.GUI_TEXTURED, this.frameTexture, 0, 0, this.width(), this.height())
         context.nextStratum()
         context.text(textRenderer, this.title, 30, 7, titleColour, false)
         context.textWithWordWrap(textRenderer, this.description, 30, 18, maxWidth, descriptionColour)

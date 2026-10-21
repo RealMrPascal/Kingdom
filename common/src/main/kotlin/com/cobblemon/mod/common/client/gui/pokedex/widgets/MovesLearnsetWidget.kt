@@ -49,7 +49,8 @@ import com.cobblemon.mod.common.util.lang
 import java.math.RoundingMode
 import java.text.DecimalFormat
 import net.minecraft.client.Minecraft
-import net.minecraft.client.gui.GuiGraphics
+import net.minecraft.client.gui.GuiGraphicsExtractor
+import net.minecraft.client.input.MouseButtonEvent
 import net.minecraft.client.resources.sounds.SimpleSoundInstance
 import net.minecraft.network.chat.Component
 import net.minecraft.network.chat.MutableComponent
@@ -200,8 +201,8 @@ class MovesLearnsetWidget(val pX: Int, val pY: Int) : SoundlessWidget(
         selectMove(null)
     }
 
-    override fun renderWidget(context: GuiGraphics, mouseX: Int, mouseY: Int, delta: Float) {
-        val matrices = context.pose()
+    override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {
+        val matrices = graphics.pose()
 
         blitk(
             matrixStack = matrices,
@@ -220,12 +221,12 @@ class MovesLearnsetWidget(val pX: Int, val pY: Int) : SoundlessWidget(
                 secondaryType = secondaryType,
                 secondaryOffset = 9.5F,
                 small = true
-            ).render(context)
+            ).render(graphics)
         }
 
         if (availableForms.size > 1) {
             drawScaledText(
-                context = context,
+                context = graphics,
                 font = CobblemonResources.DEFAULT_LARGE,
                 text = formLabel.bold(),
                 x = pX + if (secondaryType != null) 80 else 75,
@@ -234,13 +235,13 @@ class MovesLearnsetWidget(val pX: Int, val pY: Int) : SoundlessWidget(
                 centered = true
             )
 
-            formLeftButton.render(context, mouseX, mouseY, delta)
-            formRightButton.render(context, mouseX, mouseY, delta)
+            formLeftButton.extractRenderState(graphics, mouseX, mouseY, a)
+            formRightButton.extractRenderState(graphics, mouseX, mouseY, a)
         }
 
         blitk(
             texture = moveCategoryBar,
-            matrixStack = context.pose(),
+            matrixStack = graphics.pose(),
             x = pX,
             y = pY + 26,
             width = 91,
@@ -249,7 +250,7 @@ class MovesLearnsetWidget(val pX: Int, val pY: Int) : SoundlessWidget(
 
         blitk(
             texture = categoryFilterIcon,
-            matrixStack = context.pose(),
+            matrixStack = graphics.pose(),
             x = (pX + 3) / SCALE,
             y = (pY + 27.5) / SCALE,
             width = 14,
@@ -258,7 +259,7 @@ class MovesLearnsetWidget(val pX: Int, val pY: Int) : SoundlessWidget(
         )
 
         drawScaledText(
-            context = context,
+            context = graphics,
             font = CobblemonResources.DEFAULT_LARGE,
             text = (if (currentMoveCategory() == LearnsetCategory.ALL) lang("ui.pokedex.filter.all") else lang("ui.moves.${currentMoveCategory().label}")).bold(),
             x = pX + 13,
@@ -266,34 +267,34 @@ class MovesLearnsetWidget(val pX: Int, val pY: Int) : SoundlessWidget(
             shadow = true
         )
 
-        categoryUpButton.render(context, mouseX, mouseY, delta)
-        categoryDownButton.render(context, mouseX, mouseY, delta)
+        categoryUpButton.extractRenderState(graphics, mouseX, mouseY, a)
+        categoryDownButton.extractRenderState(graphics, mouseX, mouseY, a)
 
         sortButtons.forEachIndexed { index, button ->
-            button.render(context, mouseX, mouseY, delta)
+            button.extractRenderState(graphics, mouseX, mouseY, a)
 
             if (button.isButtonHovered(mouseX, mouseY)) {
-                renderTooltip(context, lang("ui.sort.${LearnsetSort.entries[index].name.lowercase()}").bold(), mouseX, mouseY, delta, -14)
+                renderTooltip(graphics, lang("ui.sort.${LearnsetSort.entries[index].name.lowercase()}").bold(), mouseX, mouseY, a, -14)
             }
         }
 
-        if (filteredEntries.isNotEmpty()) listWidget.renderWidget(context, mouseX, mouseY, delta)
+        if (filteredEntries.isNotEmpty()) listWidget.extractRenderState(graphics, mouseX, mouseY, a)
 
-        renderDataSection(context)
+        renderDataSection(graphics)
 
-        descriptionWidget.renderWidget(context, mouseX, mouseY, delta)
+        descriptionWidget.extractRenderState(graphics, mouseX, mouseY, a)
 
-        matrices.pushPose()
-        matrices.translate(0.0, 0.0, 500.0) // Translate on top of other elements
+        matrices.pushMatrix()
+        matrices.translate(0.0F, 0.0F) // Translate on top of other elements
         blitk(
             texture = scrollBorderTop,
-            matrixStack = context.pose(),
+            matrixStack = graphics.pose(),
             x = pX,
             y = pY + 36,
             width = HALF_OVERLAY_WIDTH - SCROLL_BAR_WIDTH,
             height = 3
         )
-        matrices.popPose()
+        matrices.popMatrix()
     }
 
     override fun mouseScrolled(mouseX: Double, mouseY: Double, horizontalAmount: Double, verticalAmount: Double): Boolean {
@@ -308,7 +309,7 @@ class MovesLearnsetWidget(val pX: Int, val pY: Int) : SoundlessWidget(
         return false
     }
 
-    private fun renderDataSection(context: GuiGraphics) {
+    private fun renderDataSection(context: GuiGraphicsExtractor) {
         val move = selectedEntry?.move
         val showMoveInfo = selectedEntry?.isDiscovered == true
 
@@ -535,8 +536,8 @@ class MovesLearnsetWidget(val pX: Int, val pY: Int) : SoundlessWidget(
 
     private fun updateFormButtons() {
         val hasForms = availableForms.size > 1
-        formLeftButton.isVisible = hasForms
-        formRightButton.isVisible = hasForms
+        formLeftButton.visible = hasForms
+        formRightButton.visible = hasForms
         formLeftButton.active = hasForms
         formRightButton.active = hasForms
         formLeftButton.buttonX = pX + if (secondaryType != null) 25.5F else 15.5F
@@ -749,33 +750,33 @@ class MovesLearnsetWidget(val pX: Int, val pY: Int) : SoundlessWidget(
         fun setEntries(entries: List<LearnsetMoveEntry>) {
             clearEntries()
             entries.forEach { entry -> addEntry(MoveEntrySlot(entry, this)) }
-            scrollAmount = 0.0
+            setScrollAmount(0.0)
         }
 
         fun setSelectedEntry(entry: LearnsetMoveEntry?) {
             selectedEntry = entry
         }
 
-        override fun getScrollbarPosition(): Int {
+        override fun scrollBarX(): Int {
             return left + HALF_OVERLAY_WIDTH - SCROLL_BAR_WIDTH
         }
 
-        override fun renderScrollbar(context: GuiGraphics, mouseX: Int, mouseY: Int, delta: Float) {
-            val xLeft = this.scrollbarPosition
+        override fun extractScrollbar(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int) {
+            val xLeft = this.scrollBarX()
             val yMargin = 2
             val yStart = y + yMargin
 
             val barHeight = this.bottom - yMargin - yStart
 
-            var yBottom = ((barHeight * barHeight).toFloat() / this.maxPosition.toFloat()).toInt()
+            var yBottom = ((barHeight * barHeight).toFloat() / this.maxScrollAmount().toFloat()).toInt()
             yBottom = Mth.clamp(yBottom, 32, barHeight - 8)
-            var yTop = scrollAmount.toInt() * (barHeight - yBottom) / this.maxScroll + yStart
+            var yTop = scrollAmount().toInt() * (barHeight - yBottom) / this.maxScrollAmount() + yStart
             if (yTop < yStart) yTop = yStart
 
             // Scroll Track
             blitk(
                 texture = EntriesScrollingWidget.scrollbarTrack,
-                matrixStack = context.pose(),
+                matrixStack = graphics.pose(),
                 x = xLeft,
                 y = yStart,
                 width = SCROLL_BAR_WIDTH,
@@ -785,7 +786,7 @@ class MovesLearnsetWidget(val pX: Int, val pY: Int) : SoundlessWidget(
             // Scroll Slide
             blitk(
                 texture = EntriesScrollingWidget.scrollbarSlide,
-                matrixStack = context.pose(),
+                matrixStack = graphics.pose(),
                 x = xLeft,
                 y = yTop,
                 width = SCROLL_BAR_WIDTH,
@@ -793,21 +794,23 @@ class MovesLearnsetWidget(val pX: Int, val pY: Int) : SoundlessWidget(
             )
         }
 
-        override fun getEntry(index: Int): MoveEntrySlot {
-            return children()[index] as MoveEntrySlot
-        }
-
         inner class MoveEntrySlot(val entry: LearnsetMoveEntry, private val parentList: LearnsetMovesScrollingWidget) : Slot<MoveEntrySlot>() {
             private var lastX = 0
             private var lastY = 0
 
-            override fun render(context: GuiGraphics, index: Int, y: Int, x: Int, entryWidth: Int, entryHeight: Int, mouseX: Int, mouseY: Int, hovered: Boolean, tickDelta: Float) {
+            override fun extractContent(
+                graphics: GuiGraphicsExtractor,
+                mouseX: Int,
+                mouseY: Int,
+                hovered: Boolean,
+                a: Float
+            ) {
                 lastX = x
                 lastY = y
 
                 val barY = y + SCROLL_SLOT_SPACING
                 blitk(
-                    matrixStack = context.pose(),
+                    matrixStack = graphics.pose(),
                     texture = moveSlot,
                     x = x,
                     y = barY,
@@ -819,7 +822,7 @@ class MovesLearnsetWidget(val pX: Int, val pY: Int) : SoundlessWidget(
                 val isSlotHovered = hovered && (mouseX <= x + MOVE_SLOT_WIDTH)
                 if (isSlotHovered || isSlotSelected) {
                     blitk(
-                        matrixStack = context.pose(),
+                        matrixStack = graphics.pose(),
                         texture = moveSlotSelected,
                         x = x,
                         y = barY,
@@ -835,7 +838,7 @@ class MovesLearnsetWidget(val pX: Int, val pY: Int) : SoundlessWidget(
                     y = barY + 2,
                     type = entry.move.elementalType,
                     small = true
-                ).render(context)
+                ).render(graphics)
 
                 val displayName = if (entry.isDiscovered) {
                     entry.move.displayName
@@ -844,7 +847,7 @@ class MovesLearnsetWidget(val pX: Int, val pY: Int) : SoundlessWidget(
                 }
 
                 drawScaledText(
-                    context = context,
+                    context = graphics,
                     font = CobblemonResources.DEFAULT_LARGE,
                     text = displayName.bold(),
                     x = x + 14,
@@ -854,7 +857,7 @@ class MovesLearnsetWidget(val pX: Int, val pY: Int) : SoundlessWidget(
 
                 val moveCategoryLabel = if (entry.level != null) lang("ui.lv.number", entry.level) else lang("ui.moves.${entry.source.label}")
                 drawScaledTextJustifiedRight(
-                    context = context,
+                    context = graphics,
                     font = CobblemonResources.DEFAULT_LARGE,
                     text = moveCategoryLabel.bold(),
                     x = x + 131.5,
@@ -867,7 +870,7 @@ class MovesLearnsetWidget(val pX: Int, val pY: Int) : SoundlessWidget(
                     val tmY = (barY + 2.5)
 
                     blitk(
-                        matrixStack = context.pose(),
+                        matrixStack = graphics.pose(),
                         texture = if (entry.tmUnlocked) tmSprite else tmSpriteUndiscovered,
                         x = tmX / SCALE,
                         y = tmY / SCALE,
@@ -880,13 +883,13 @@ class MovesLearnsetWidget(val pX: Int, val pY: Int) : SoundlessWidget(
                     if (hovering) {
                         val posY = maxOf(mouseY, listY + 14)
                         val tooltipKey = if (entry.tmUnlocked) "ui.moves.learnset.tm.discovered" else "egg_group.undiscovered"
-                        renderTooltip(context, lang(tooltipKey).bold(), mouseX, posY, tickDelta, -14)
+                        renderTooltip(graphics, lang(tooltipKey).bold(), mouseX, posY, a, -14)
                     }
                 }
             }
 
-            override fun mouseClicked(mouseX: Double, mouseY: Double, button: Int): Boolean {
-                val canClick = mouseX < (lastX + (HALF_OVERLAY_WIDTH - 3))
+            override fun mouseClicked(event: MouseButtonEvent, doubleClick: Boolean): Boolean {
+                val canClick = event.x < (lastX + (HALF_OVERLAY_WIDTH - 3))
                 if (canClick) {
                     onSelect(entry)
                     Minecraft.getInstance().soundManager.play(SimpleSoundInstance.forUI(CobblemonSounds.POKEDEX_CLICK_SHORT, 1.0F))
@@ -918,25 +921,25 @@ class MovesLearnsetWidget(val pX: Int, val pY: Int) : SoundlessWidget(
                     .map { it.string }
                     .forEach { addEntry(TextSlot(it)) }
             }
-            scrollAmount = 0.0
+            setScrollAmount(0.0)
         }
 
-        override fun renderScrollbar(context: GuiGraphics, mouseX: Int, mouseY: Int, delta: Float) {
-            val xLeft = this.scrollbarPosition
+        override fun extractScrollbar(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int) {
+            val xLeft = this.scrollBarX()
             val yMargin = 1
             val yStart = y + yMargin
 
             val barHeight = this.bottom - yMargin - yStart
 
-            var yBottom = ((barHeight * barHeight).toFloat() / this.maxPosition.toFloat()).toInt()
+            var yBottom = ((barHeight * barHeight).toFloat() / this.maxScrollAmount().toFloat()).toInt()
             yBottom = Mth.clamp(yBottom, 16, barHeight - 6)
-            var yTop = scrollAmount.toInt() * (barHeight - yBottom) / this.maxScroll + yStart
+            var yTop = scrollAmount().toInt() * (barHeight - yBottom) / this.maxScrollAmount() + yStart
             if (yTop < yStart) yTop = yStart
 
             // Scroll Track
             blitk(
                 texture = InfoTextScrollWidget.scrollbarTrack,
-                matrixStack = context.pose(),
+                matrixStack = graphics.pose(),
                 x = xLeft + 0.5,
                 y = yStart,
                 width = DESCRIPTION_SCROLLBAR_WIDTH / 2,
@@ -946,7 +949,7 @@ class MovesLearnsetWidget(val pX: Int, val pY: Int) : SoundlessWidget(
             // Scroll Slide
             blitk(
                 texture = InfoTextScrollWidget.scrollbarSlide,
-                matrixStack = context.pose(),
+                matrixStack = graphics.pose(),
                 x = xLeft,
                 y = yTop,
                 width = DESCRIPTION_SCROLLBAR_WIDTH,
@@ -954,14 +957,20 @@ class MovesLearnsetWidget(val pX: Int, val pY: Int) : SoundlessWidget(
             )
         }
 
-        override fun getScrollbarPosition(): Int {
+        override fun scrollBarX(): Int {
             return left + width - DESCRIPTION_SCROLLBAR_WIDTH
         }
 
         class TextSlot(val text: String) : Slot<TextSlot>() {
-            override fun render(context: GuiGraphics, index: Int, y: Int, x: Int, entryWidth: Int, entryHeight: Int, mouseX: Int, mouseY: Int, hovered: Boolean, tickDelta: Float) {
+            override fun extractContent(
+                graphics: GuiGraphicsExtractor,
+                mouseX: Int,
+                mouseY: Int,
+                hovered: Boolean,
+                a: Float
+            ) {
                 drawScaledText(
-                    context = context,
+                    context = graphics,
                     text = text.text(),
                     x = x,
                     y = y + 2,

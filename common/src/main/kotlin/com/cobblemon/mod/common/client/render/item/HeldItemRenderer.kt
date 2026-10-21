@@ -17,7 +17,6 @@ import com.cobblemon.mod.common.client.render.models.blockbench.FloatingState
 import com.cobblemon.mod.common.client.render.models.blockbench.PosableState
 import com.cobblemon.mod.common.item.PokeBallItem
 import com.cobblemon.mod.common.item.PokedexItem
-import com.cobblemon.mod.common.item.WearableItem
 import com.mojang.blaze3d.vertex.PoseStack
 import com.mojang.math.Axis
 import net.minecraft.client.Minecraft
@@ -168,14 +167,14 @@ class HeldItemRenderer {
                 }
             }
         }
-
-        val wearableItem = item.item as? WearableItem ?: return item
-        if (displayContext != ItemDisplayContext.HEAD) {
-            return item
-        }
-
-        return item.copy().apply {
-            set(DataComponents.ITEM_MODEL, wearableItem.getModel3d().withPath { path -> path.removePrefix("item/") })
-        }
+        return item
+        //val wearableItem = item.item as? WearableItem ?: return item
+        //if (displayContext != ItemDisplayContext.HEAD) {
+        //    return item
+        //}
+//
+        //return item.copy().apply {
+        //    set(DataComponents.ITEM_MODEL, wearableItem.getModel3d().withPath { path -> path.removePrefix("item/") })
+        //}
     }
 }

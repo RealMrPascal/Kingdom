@@ -8,7 +8,6 @@
   },
   "mixinextras": {"minVersion": "0.5.0"},
   "client": [
-    "ClientPacketListenerMixin",
     "EntityRenderDispatcherMixin",
     "MusicManagerMixin",
     "ParticleManagerMixin",
@@ -47,7 +46,6 @@
     "BeeEntityMixin",
     "BeehiveBlockEntityMixin",
     "BeeOccupantMixin",
-    "ChannelMixin",
     "CrashReportMixin",
     "DecoratedPotPatternsMixin",
     "DispenseItemBehaviourMixin",
@@ -62,7 +60,6 @@
     "LecternBlockMixin",
     "LightningBoltMixin",
     "LivingEntityMixin",
-    "MinecraftDedicatedServerMixin",
     "MinecraftServerMixin",
     "NbtUtilsMixin",
     "NoteBlockMixin",

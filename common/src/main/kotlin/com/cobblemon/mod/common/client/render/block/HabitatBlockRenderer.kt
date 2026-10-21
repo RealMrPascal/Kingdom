@@ -23,18 +23,19 @@ import kotlin.math.pow
 import kotlin.math.sin
 import net.minecraft.client.Minecraft
 import net.minecraft.client.multiplayer.ClientLevel
-import net.minecraft.client.renderer.ItemBlockRenderTypes
 import net.minecraft.client.renderer.LevelRenderer
 import net.minecraft.client.renderer.MultiBufferSource
-import net.minecraft.client.renderer.RenderType
+import net.minecraft.client.renderer.SubmitNodeCollector
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider
+import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState
+import net.minecraft.client.renderer.state.level.CameraRenderState
 import net.minecraft.core.particles.ParticleTypes
 import net.minecraft.resources.Identifier
 import net.minecraft.util.Mth
 import net.minecraft.world.level.block.state.BlockState
 
-class HabitatBlockRenderer(ctx: BlockEntityRendererProvider.Context) : BlockEntityRenderer<HabitatBlockEntity> {
+class HabitatBlockRenderer(ctx: BlockEntityRendererProvider.Context) : BlockEntityRenderer<HabitatBlockEntity, BlockEntityRenderState> {
     private companion object {
         const val SPECIES_CYCLE_TICKS = 60L
         const val VISUAL_Y_OFFSET = 0.22
@@ -75,41 +76,43 @@ class HabitatBlockRenderer(ctx: BlockEntityRendererProvider.Context) : BlockEnti
         return (chunkRenderDistance + 1) * 16
     }
 
-    override fun render(
-        entity: HabitatBlockEntity,
-        partialTicks: Float,
+    override fun createRenderState(): BlockEntityRenderState {
+        return BlockEntityRenderState()
+    }
+
+    override fun submit(
+        state: BlockEntityRenderState,
         poseStack: PoseStack,
-        bufferSource: MultiBufferSource,
-        packedLight: Int,
-        packedOverlay: Int
+        submitNodeCollector: SubmitNodeCollector,
+        camera: CameraRenderState
     ) {
         val player = Minecraft.getInstance().player
         val viewerHoldingHabitatBlock = (player?.mainHandItem ?: player?.offhandItem)?.item == CobblemonItems.HABITAT_BLOCK
-        val stateToRender: BlockState = if (viewerHoldingHabitatBlock) entity.blockState else entity.mimickedState
-        val level = entity.level ?: return
-        val isSolidRender = if (viewerHoldingHabitatBlock) false else stateToRender.isSolidRender(level, entity.blockPos)
-        val renderType = if (viewerHoldingHabitatBlock) {
-            RenderType.cutout()
-        } else {
-            runCatching { ItemBlockRenderTypes.getChunkRenderType(stateToRender) }
-                .getOrElse { if (isSolidRender) RenderType.solid() else RenderType.translucent() }
-        }
-
-        poseStack.pushPose()
-        Minecraft.getInstance().blockRenderer.renderBatched(
-            stateToRender,
-            entity.blockPos,
-            level,
-            poseStack,
-            bufferSource.getBuffer(renderType),
-            false,
-            level.random
-        )
-        poseStack.popPose()
-
-        if (viewerHoldingHabitatBlock) {
-            renderSpawnerVisuals(entity, partialTicks, poseStack, bufferSource, packedLight)
-        }
+        //val stateToRender: BlockState = if (viewerHoldingHabitatBlock) entity.blockState else entity.mimickedState
+        //val level = entity.level ?: return
+        //val isSolidRender = if (viewerHoldingHabitatBlock) false else stateToRender.isSolidRender(level, entity.blockPos)
+        //val renderType = if (viewerHoldingHabitatBlock) {
+        //    RenderType.cutout()
+        //} else {
+        //    runCatching { ItemBlockRenderTypes.getChunkRenderType(stateToRender) }
+        //        .getOrElse { if (isSolidRender) RenderType.solid() else RenderType.translucent() }
+        //}
+//
+        //poseStack.pushPose()
+        //Minecraft.getInstance().blockRenderer.renderBatched(
+        //    stateToRender,
+        //    entity.blockPos,
+        //    level,
+        //    poseStack,
+        //    bufferSource.getBuffer(renderType),
+        //    false,
+        //    level.random
+        //)
+        //poseStack.popPose()
+//
+        //if (viewerHoldingHabitatBlock) {
+        //    renderSpawnerVisuals(entity, partialTicks, poseStack, bufferSource, packedLight)
+        //}
     }
 
     private fun renderSpawnerVisuals(
@@ -142,7 +145,7 @@ class HabitatBlockRenderer(ctx: BlockEntityRendererProvider.Context) : BlockEnti
             habitatEntity.blockPos.y + VISUAL_Y_OFFSET + MODEL_Y_ADJUST + 0.4,
             habitatEntity.blockPos.z + 0.5
         )
-        val entityLight = LevelRenderer.getLightColor(level, habitatEntity.blockPos.above())
+        //val entityLight = LevelRenderer.getLightColor(level, habitatEntity.blockPos.above())
 
         poseStack.pushPose()
         poseStack.translate(0.5, VISUAL_Y_OFFSET + MODEL_Y_ADJUST, 0.5)
@@ -153,10 +156,10 @@ class HabitatBlockRenderer(ctx: BlockEntityRendererProvider.Context) : BlockEnti
         poseStack.mulPose(Axis.XP.rotationDegrees(SPAWNER_X_TILT_DEGREES))
         poseStack.scale(scale, scale, scale)
 
-        val dispatcher = Minecraft.getInstance().entityRenderDispatcher
-        dispatcher.setRenderShadow(false)
-        dispatcher.render(pokemonEntity, 0.0, 0.0, 0.0, 0F, partialTicks, poseStack, bufferSource, entityLight)
-        dispatcher.setRenderShadow(true)
+        //val dispatcher = Minecraft.getInstance().entityRenderDispatcher
+        //dispatcher.setRenderShadow(false)
+        //dispatcher.render(pokemonEntity, 0.0, 0.0, 0.0, 0F, partialTicks, poseStack, bufferSource, entityLight)
+        //dispatcher.setRenderShadow(true)
         poseStack.popPose()
 
         emitSpawnerParticles(level, posKey, habitatEntity.blockPos.x, habitatEntity.blockPos.y, habitatEntity.blockPos.z)

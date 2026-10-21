@@ -39,14 +39,15 @@ import net.minecraft.client.renderer.entity.layers.RenderLayer
 import net.minecraft.client.renderer.entity.state.AvatarRenderState
 import net.minecraft.client.renderer.rendertype.RenderTypes
 import net.minecraft.client.renderer.texture.OverlayTexture
+import net.minecraft.core.component.DataComponents
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.nbt.NbtOps
 import net.minecraft.resources.Identifier
 import net.minecraft.world.entity.EquipmentSlot
 import net.minecraft.world.entity.player.Player
-import net.minecraft.world.item.ArmorItem
 import net.minecraft.world.item.ItemStack
+import net.minecraft.world.item.equipment.Equippable
 import kotlin.jvm.optionals.getOrNull
 
 class PokemonOnShoulderRenderer(
@@ -150,16 +151,15 @@ class PokemonOnShoulderRenderer(
         val scale = shoulderData.form.baseScale * shoulderData.scaleModifier
         val widthOffset = shoulderData.form.hitbox.width / 2 - 0.7
         val heightOffset = -1.5 * scale
-        val widthOffset = width / 2 - 0.7
-        val chestItem = livingEntity.getItemBySlot(EquipmentSlot.CHEST)
-        val armorHeightOffset = if (chestItem.item is ArmorItem && !isArmorOffsetBlacklisted(chestItem)) {
+        val chestItem = renderState.headEquipment
+        val armorHeightOffset = if (chestItem.components.get(DataComponents.EQUIPPABLE) != null && !isArmorOffsetBlacklisted(chestItem)) {
             ARMOR_HEIGHT_OFFSET
         } else {
             0F
         }
         parentModel.body.translateAndRotate(matrixStack)
         matrixStack.translate(
-            if (pLeftShoulder) -widthOffset else widthOffset,
+            if (leftShoulder) -widthOffset else widthOffset,
             heightOffset - armorHeightOffset,
             0.0
         )
@@ -199,7 +199,7 @@ class PokemonOnShoulderRenderer(
             val layerRenderType =
                 if (layer.scrolling != null)
              {
-                    model.getScrollingLayer(layerTexture, layer.scrolling)
+                    model.getScrollingLayer(layerTexture, layer.scrolling, layer)
                 } else {
                     model.getLayer(layerTexture, layer.emissive, layer.translucent, layer.translucent_cull)
                 }

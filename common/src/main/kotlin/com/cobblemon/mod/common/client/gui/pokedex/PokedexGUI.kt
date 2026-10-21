@@ -515,7 +515,7 @@ class PokedexGUI private constructor(
             val dragOffsetY = (oldDragPosX - mouseButtonEvent.x).toFloat()
             pokemonInfoWidget.rotationY = (((pokemonInfoWidget.rotationY + dragOffsetY) % 360 + 360) % 360)
         } else if (activeDragableElement == tabInfoElement) {
-            tabInfoElement.mouseDragged(mouseX, mouseY, button, deltaX, deltaY)
+            tabInfoElement.mouseDragged(mouseButtonEvent, deltaX, deltaY)
         }
         oldDragPosX = mouseButtonEvent.x
         return super.mouseDragged(mouseButtonEvent, deltaX, deltaY)
@@ -825,7 +825,7 @@ class PokedexGUI private constructor(
 
         if (!searchWidget.isFocused) {
             selectedEntry?.speciesId?.let { speciesId ->
-                handleProfileDebugKeys(keyEvent, speciesId, pokemonInfoWidget.state)
+                handleProfileDebugKeys(keyEvent.key, speciesId, pokemonInfoWidget.state)
             }
         }
         return super.keyPressed(keyEvent)

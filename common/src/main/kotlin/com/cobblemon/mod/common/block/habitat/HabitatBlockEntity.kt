@@ -25,6 +25,7 @@ import com.cobblemon.mod.common.api.spawning.spawner.Spawner
 import com.cobblemon.mod.common.net.messages.client.habitat.OpenHabitatBlockEditorPacket
 import com.cobblemon.mod.common.util.DataKeys
 import com.cobblemon.mod.common.util.adapters.IntRangeAdapter
+import com.mojang.serialization.Codec
 import kotlin.random.Random
 import net.minecraft.core.BlockPos
 import net.minecraft.core.HolderLookup
@@ -172,44 +173,40 @@ class HabitatBlockEntity(pos: BlockPos, state: BlockState) :
 
     override fun saveAdditional(output: ValueOutput) {
         super.saveAdditional(output)
-        tag.putString(DataKeys.HABITAT_MIMIC, mimicId.toString())
-        tag.putString(DataKeys.HABITAT_PHASE_ORDER, phaseOrder.toString())
+        output.putString(DataKeys.HABITAT_MIMIC, mimicId.toString())
+        output.putString(DataKeys.HABITAT_PHASE_ORDER, phaseOrder.toString())
         // Only save the level range when it's a non-trivial one
         if (levelRange.first != 1 || levelRange.last != Cobblemon.config.maxPokemonLevel) {
-            tag.putString(DataKeys.HABITAT_LEVEL_RANGE, IntRangeAdapter.serialize(levelRange))
+            output.store(DataKeys.HABITAT_LEVEL_RANGE, IntRangeAdapter.CODEC, levelRange)
         }
-        tag.putString(DataKeys.HABITAT_MODIFIERS, modifiers.asString())
-        HabitatSpawningStyle.codec(this)
-        HabitatPool.CODEC
-        val speciesListTag = ListTag()
-        displaySpeciesIds.forEach { speciesListTag.add(StringTag.valueOf(it.toString())) }
-        tag.put(DISPLAY_SPECIES_KEY, speciesListTag)
+        output.putString(DataKeys.HABITAT_MODIFIERS, modifiers.asString())
+        output.store(DataKeys.HABITAT_SPAWNING_STYLE, HabitatSpawningStyle.codec(this), spawningStyle)
+        output.store(DataKeys.HABITAT_POOL, HabitatPool.CODEC, pool)
+        val speciesListTag = output.list(DISPLAY_SPECIES_KEY, Codec.STRING)
+        displaySpeciesIds.forEach { speciesListTag.add(it.toString()) }
     }
 
     override fun loadAdditional(input: ValueInput) {
         super.loadAdditional(input)
-        tag.getString(DataKeys.HABITAT_MIMIC).let {
+        input.getString(DataKeys.HABITAT_MIMIC).getOrNull()?.let {
             mimicId = Identifier.tryParse(it) ?: BuiltInRegistries.BLOCK.getKey(Blocks.STONE)
         }
-        displaySpeciesIds = if (tag.contains(DISPLAY_SPECIES_KEY, Tag.TAG_LIST.toInt())) {
-            tag.getList(DISPLAY_SPECIES_KEY, Tag.TAG_STRING.toInt())
-                .mapNotNull { speciesTag -> Identifier.tryParse(speciesTag.asString) }
-                .distinct()
-        } else {
-            emptyList()
-        }
+        input.listOrEmpty(DISPLAY_SPECIES_KEY, Codec.STRING)
+        displaySpeciesIds = input.listOrEmpty(DISPLAY_SPECIES_KEY, Codec.STRING)
+            .mapNotNull { speciesTag -> Identifier.tryParse(speciesTag) }
+            .distinct()
+
 
         if (level?.isClientSide == true) {
             return // Client doesn't need to try loading the rest
         }
 
-        phaseOrder = HabitatPhaseOrder.valueOf(tag.getString(DataKeys.HABITAT_PHASE_ORDER))
-        levelRange = tag.getString(DataKeys.HABITAT_LEVEL_RANGE).takeIf { it.isNotBlank() }?.let(IntRangeAdapter::deserialize) ?: 1..Cobblemon.config.maxPokemonLevel
-        modifiers = tag.getString(DataKeys.HABITAT_MODIFIERS).takeIf { it.isNotBlank() }?.let(PokemonProperties::parse) ?: PokemonProperties()
-        HabitatSpawningStyle.codec(this).parse(NbtOps.INSTANCE, tag).ifSuccess { decodedStyle ->
-            spawningStyle = decodedStyle
-        }
-        pool = HabitatPool.CODEC.parse(NbtOps.INSTANCE, tag).result().orElseGet { HabitatPool.default() }
+        phaseOrder = HabitatPhaseOrder.valueOf(input.getStringOr(DataKeys.HABITAT_PHASE_ORDER, "SIMPLE"))
+        input.read(DataKeys.HABITAT_LEVEL_RANGE, IntRangeAdapter.CODEC)
+            .ifPresentOrElse({ levelRange = it }, { levelRange = 1..Cobblemon.config.maxPokemonLevel })
+        modifiers = input.getString(DataKeys.HABITAT_MODIFIERS).getOrNull()?.takeIf { it.isNotBlank() }?.let(PokemonProperties::parse) ?: PokemonProperties()
+        spawningStyle = input.read(DataKeys.HABITAT_SPAWNING_STYLE, HabitatSpawningStyle.codec(this)).get()
+        pool = input.read(DataKeys.HABITAT_POOL, HabitatPool.CODEC).get()
         refreshDisplaySpeciesIds()
     }
 

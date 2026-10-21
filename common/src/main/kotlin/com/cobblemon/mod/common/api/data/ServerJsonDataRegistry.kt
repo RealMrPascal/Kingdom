@@ -59,7 +59,7 @@ interface ServerJsonDataRegistry<T> : DataRegistry {
             resource.open().use { stream ->
                 stream.bufferedReader().use { reader ->
                     val resolvedIdentifier = Identifier.fromNamespaceAndPath(identifier.namespace, File(identifier.path).nameWithoutExtension)
-                    data[resolvedIdentifier] = parse(reader, resolvedIdentifier, gson)
+                    data[resolvedIdentifier] = parse(reader, resolvedIdentifier, gson, registry)
                 }
             }
         }
@@ -67,7 +67,7 @@ interface ServerJsonDataRegistry<T> : DataRegistry {
         reload(data, registry)
     }
 
-    fun parse(reader: BufferedReader, identifier: Identifier, gson: Gson): T {
+    fun parse(reader: BufferedReader, identifier: Identifier, gson: Gson, registry: HolderLookup.Provider): T {
         return try {
             gson.fromJson(reader, typeToken.type)
         } catch (exception: Exception) {

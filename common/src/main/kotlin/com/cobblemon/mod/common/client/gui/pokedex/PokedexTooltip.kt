@@ -16,9 +16,12 @@ import com.cobblemon.mod.common.util.cobblemonResource
 import com.mojang.blaze3d.vertex.PoseStack
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.GuiGraphicsExtractor
+import net.minecraft.network.chat.Component
 import net.minecraft.network.chat.MutableComponent
 import net.minecraft.network.chat.Style
 import net.minecraft.resources.Identifier
+import org.joml.Matrix3fStack
+import org.joml.Matrix3x2fStack
 import java.util.Optional
 
 private val tooltipEdge = cobblemonResource("textures/gui/pokedex/tooltip_edge.png")
@@ -48,32 +51,22 @@ fun renderTooltip(context: GuiGraphicsExtractor, text: List<MutableComponent>, p
     val tooltipPadding = 6
     val tooltipWidth = textWidth + tooltipPadding
     val tooltipTop = posY + offsetY
+    val tooltipLeft = posX - (tooltipWidth / 2)
 
-
-    try {
-    poseStack.pushPose()
-    poseStack.translate(0.0, 0.0, 1000.0)
+    poseStack.pushMatrix()
+    poseStack.translate(0.0F, 0.0F)
 
     Minecraft.getInstance().let {
-        it.mainRenderTarget.bindWrite(false)
         context.enableScissor(
             tooltipLeft,
             tooltipTop + 1,
             tooltipLeft + tooltipWidth,
-            tooltipTop + 10
-            (posX - (tooltipWidth / 2)) + tooltipWidth,
             tooltipTop + TOOLTIP_SLICE_SIZE * text.size - 1
         )
-        minecraft.gameRenderer.processBlurEffect()
-    } finally {
-        context.disableScissor()
+        it.gameRenderer.processBlurEffect()
     }
+    context.disableScissor()
 
-    context.nextStratum()
-    blitk(context = context, texture = tooltipEdge, x = tooltipLeft - 1, y = tooltipTop, width = 1, height = tooltipHeight)
-    blitk(context = context, texture = tooltipBackground, x = tooltipLeft, y = tooltipTop, width = tooltipWidth, height = tooltipHeight)
-    blitk(context = context, texture = tooltipEdge, x = posX + (tooltipWidth / 2), y = tooltipTop, width = 1, height = tooltipHeight)
-    drawScaledText(context = context, font = CobblemonResources.DEFAULT_LARGE, text = text, x = posX, y = tooltipTop + 1, shadow = true, centered = true)
     val totalHeight = TOOLTIP_SLICE_SIZE * text.size
 
     blitSlicedVertical(poseStack, tooltipEdge, posX - (tooltipWidth / 2) - 1, tooltipTop, 1, totalHeight)
@@ -92,7 +85,7 @@ fun renderTooltip(context: GuiGraphicsExtractor, text: List<MutableComponent>, p
         )
     }
 
-    poseStack.popPose()
+    poseStack.popMatrix()
 }
 
 private fun wrapTooltipLine(line: MutableComponent, maxWidth: Int): List<MutableComponent> {
@@ -112,7 +105,7 @@ private fun wrapTooltipLine(line: MutableComponent, maxWidth: Int): List<Mutable
 // Stretching the whole 11px image over an arbitrary height thickens the caps as more lines are added, so
 // instead the caps are drawn 1:1 and only the flat fill row is stretched to cover the remaining height
 private fun blitSlicedVertical(
-    poseStack: PoseStack,
+    poseStack: Matrix3x2fStack,
     texture: Identifier,
     x: Number,
     y: Int,

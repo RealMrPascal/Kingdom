@@ -15,6 +15,7 @@ import com.cobblemon.mod.common.api.tms.TechnicalMachine
 import com.cobblemon.mod.common.api.tms.TechnicalMachineRecipe
 import com.cobblemon.mod.common.api.tms.TechnicalMachines
 import com.cobblemon.mod.common.net.messages.client.data.DataRegistrySyncPacket
+import com.cobblemon.mod.common.util.adapters.RegistryAccessResolver
 import com.cobblemon.mod.common.util.cobblemonResource
 import net.minecraft.network.RegistryFriendlyByteBuf
 import net.minecraft.resources.Identifier
@@ -77,6 +78,6 @@ class TechnicalMachineRegistrySyncPacket(tms: List<TechnicalMachine>) : DataRegi
 
 
     override fun synchronizeDecoded(entries: Collection<TechnicalMachine>) {
-        TechnicalMachines.reload(entries.associateBy { it.id })
+        TechnicalMachines.reload(entries.associateBy { it.id }, RegistryAccessResolver.getAccess())
     }
 }

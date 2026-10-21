@@ -14,7 +14,6 @@ import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.core.Holder;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.LevelHeightAccessor;
 import net.minecraft.world.level.Level;
@@ -57,9 +56,11 @@ public abstract class StructureMixin {
 			cancellable = true
 	)
 	private void cobblemon$rejectStartsOutsideHeightRange(
+			Holder<Structure> selected,
+			ResourceKey<Level> dimension,
 			RegistryAccess registryAccess, ChunkGenerator chunkGenerator, BiomeSource biomeSource,
 			RandomState randomState, StructureTemplateManager structureTemplateManager, long seed,
-			ChunkPos chunkPos, int references, LevelHeightAccessor heightAccessor,
+			ChunkPos sourceChunkPos, int references, LevelHeightAccessor heightAccessor,
 			Predicate<Holder<Biome>> validBiome,
 			CallbackInfoReturnable<StructureStart> cir,
 			@Local StructureStart structureStart

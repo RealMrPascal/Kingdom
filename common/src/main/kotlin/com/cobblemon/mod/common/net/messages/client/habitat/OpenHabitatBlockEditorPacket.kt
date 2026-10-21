@@ -55,8 +55,7 @@ class OpenHabitatBlockEditorPacket(
                 size = IntSize.U_SHORT,
                 mutableMapOf(),
                 entryReader = {
-                    val pool = HabitatPool()
-                    pool.decode(buffer)
+                    val pool = HabitatPool.STREAM_CODEC.decode(buffer)
                     pool.id to pool
                 }
             )
@@ -101,7 +100,7 @@ class OpenHabitatBlockEditorPacket(
         buffer.writeMapK(
             size = IntSize.U_SHORT,
             map = habitatPools,
-            entryWriter = { (_, value) -> value.encode(buffer) },
+            entryWriter = { (_, value) -> HabitatPool.STREAM_CODEC.encode(buffer, value) },
         )
         habitatSettingsDTO.encode(buffer)
     }

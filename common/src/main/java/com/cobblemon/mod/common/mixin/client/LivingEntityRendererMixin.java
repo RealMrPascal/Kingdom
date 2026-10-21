@@ -13,7 +13,6 @@ import com.cobblemon.mod.common.client.render.entity.MountedLivingEntityRenderer
 import com.cobblemon.mod.common.duck.LivingEntityRenderStateDuck;
 import com.cobblemon.mod.common.entity.PoseType;
 import com.cobblemon.mod.common.entity.pokemon.PokemonEntity;
-import com.cobblemon.mod.common.item.WearableItem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -72,12 +71,12 @@ public class LivingEntityRendererMixin {
             duck.cobblemon$setMountedPoseType(null);
         }
 
-        ItemStack headItem = entity.getItemBySlot(EquipmentSlot.HEAD);
-        if (headItem.getItem() instanceof WearableItem wearableItem) {
-            ItemStack renderHeadItem = headItem.copy();
-            renderHeadItem.set(DataComponents.ITEM_MODEL, wearableItem.getModel3d().withPath(path -> path.startsWith("item/") ? path.substring("item/".length()) : path));
-            this.itemModelResolver.updateForLiving(state.headItem, renderHeadItem, ItemDisplayContext.HEAD, entity);
-        }
+        //ItemStack headItem = entity.getItemBySlot(EquipmentSlot.HEAD);
+        //if (headItem.getItem() instanceof WearableItem wearableItem) {
+        //    ItemStack renderHeadItem = headItem.copy();
+        //    renderHeadItem.set(DataComponents.ITEM_MODEL, wearableItem.getModel3d().withPath(path -> path.startsWith("item/") ? path.substring("item/".length()) : path));
+        //    this.itemModelResolver.updateForLiving(state.headItem, renderHeadItem, ItemDisplayContext.HEAD, entity);
+        //}
     }
 
     @Inject(

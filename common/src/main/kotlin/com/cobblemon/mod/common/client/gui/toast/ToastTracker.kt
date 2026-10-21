@@ -37,4 +37,8 @@ object ToastTracker {
     fun remove(toast: CobblemonToast) {
         toasts.remove(toast.id)
     }
+
+    fun reset() {
+        toasts.clear()
+    }
 }

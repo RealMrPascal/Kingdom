@@ -138,6 +138,11 @@ open class FossilMultiblockEntity(
         }
     }
 
+    override fun preRemoveSideEffects(pos: BlockPos, state: BlockState) {
+        super.preRemoveSideEffects(pos, state)
+        dropDisk(level!!, pos, state)
+    }
+
     override fun loadAdditional(valueInput: ValueInput) {
         val oldMultiblockStructure = this.multiblockStructure
         valueInput.read(DataKeys.MULTIBLOCK_STORAGE, FossilMultiblockStructure.CODEC).ifPresent {

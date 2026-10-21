@@ -16,7 +16,7 @@ import com.cobblemon.mod.common.api.ai.SleepDepth
 import com.cobblemon.mod.common.api.ai.config.BehaviourConfig
 import com.cobblemon.mod.common.api.ai.config.task.TaskConfig
 import com.cobblemon.mod.common.api.conditional.RegistryLikeCondition
-import com.cobblemon.mod.common.api.data.JsonDataRegistry
+import com.cobblemon.mod.common.api.data.ServerJsonDataRegistry
 import com.cobblemon.mod.common.api.data.ShowdownIdentifiable
 import com.cobblemon.mod.common.api.drop.DropEntry
 import com.cobblemon.mod.common.api.drop.ItemDropMethod
@@ -61,6 +61,7 @@ import com.google.gson.GsonBuilder
 import com.google.gson.reflect.TypeToken
 import com.mojang.datafixers.util.Either
 import net.minecraft.advancements.criterion.ItemPredicate
+import net.minecraft.core.HolderLookup
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.chat.Component
@@ -79,62 +80,64 @@ import net.minecraft.world.level.levelgen.structure.Structure
 import net.minecraft.world.level.material.Fluid
 import net.minecraft.world.phys.AABB
 
-object PokemonSpecies : JsonDataRegistry<Species> {
+object PokemonSpecies : ServerJsonDataRegistry<Species> {
 
     override val id = cobblemonResource("species")
     override val type = PackType.SERVER_DATA
 
-    override val gson: Gson = GsonBuilder()
-        .registerTypeAdapter(Stat::class.java, Cobblemon.statProvider.typeAdapter)
-        .registerTypeAdapter(MemoryModuleType::class.java, MemoryModuleTypeAdapter)
-        .registerTypeAdapter(SensorType::class.java, SensorTypeAdapter)
-        .registerTypeAdapter(BehaviourConfig::class.java, BehaviourConfigAdapter)
-        .registerTypeAdapter(TaskConfig::class.java, TaskConfigAdapter)
-        .registerTypeAdapter(
-            TypeToken.getParameterized(Either::class.java, Expression::class.java, MoLangConfigVariable::class.java).type,
-            ExpressionOrEntityVariableAdapter
-        )
-        .registerTypeAdapter(Activity::class.java, ActivityAdapter)
-        .registerTypeAdapter(Component::class.java, TranslatedTextAdapter)
-        .registerTypeAdapter(ElementalType::class.java, ElementalTypeAdapter)
-        .registerTypeAdapter(AbilityTemplate::class.java, AbilityTemplateAdapter)
-        .registerTypeAdapter(ShoulderEffect::class.java, ShoulderEffectAdapter)
-        .registerTypeAdapter(MoveTemplate::class.java, MoveTemplateAdapter)
-        .registerTypeAdapter(ExperienceGroup::class.java, ExperienceGroupAdapter)
-        .registerTypeAdapter(EntityDimensions::class.java, EntityDimensionsAdapter)
-        .registerTypeAdapter(Learnset::class.java, LearnsetAdapter)
-        .registerTypeAdapter(Evolution::class.java, CobblemonEvolutionAdapter)
-        .registerTypeAdapter(AABB::class.java, BoxAdapter)
-        .registerTypeAdapter(AbilityPool::class.java, AbilityPoolAdapter)
-        .registerTypeAdapter(Requirement::class.java, CobblemonRequirementAdapter)
-        .registerTypeAdapter(PreEvolution::class.java, CobblemonPreEvolutionAdapter)
-        .registerTypeAdapter(TypeToken.getParameterized(Set::class.java, Evolution::class.java).type, LazySetAdapter(Evolution::class))
-        .registerTypeAdapter(IntRange::class.java, IntRangeAdapter)
-        .registerTypeAdapter(PokemonProperties::class.java, pokemonPropertiesShortAdapter)
-        .registerTypeAdapter(Identifier::class.java, IdentifierAdapter)
-        .registerTypeAdapter(TimeRange::class.java, TimeRange.adapter)
-        .registerTypeAdapter(ItemDropMethod::class.java, ItemDropMethod.adapter)
-        .registerTypeAdapter(SleepDepth::class.java, SleepDepth.adapter)
-        .registerTypeAdapter(DropEntry::class.java, DropEntryAdapter)
-        .registerTypeAdapter(CompoundTag::class.java, NbtCompoundAdapter)
-        .registerTypeAdapter(Expression::class.java, ExpressionAdapter)
-        .registerTypeAdapter(ExpressionLike::class.java, ExpressionLikeAdapter)
-        .registerTypeAdapter(Component::class.java, TextAdapter)
-        .registerTypeAdapter(TypeToken.getParameterized(RegistryLikeCondition::class.java, Biome::class.java).type, BiomeLikeConditionAdapter)
-        .registerTypeAdapter(TypeToken.getParameterized(RegistryLikeCondition::class.java, Block::class.java).type, BlockLikeConditionAdapter)
-        .registerTypeAdapter(TypeToken.getParameterized(RegistryLikeCondition::class.java, Item::class.java).type, ItemLikeConditionAdapter)
-        .registerTypeAdapter(TypeToken.getParameterized(RegistryLikeCondition::class.java, Structure::class.java).type, StructureLikeConditionAdapter)
-        .registerTypeAdapter(TypeToken.getParameterized(RegistryLikeCondition::class.java, Fluid::class.java).type, FluidLikeConditionAdapter)
-        .registerTypeAdapter(EggGroup::class.java, EggGroupAdapter)
-        .registerTypeAdapter(MobEffect::class.java, RegistryElementAdapter<MobEffect>(BuiltInRegistries::MOB_EFFECT))
-        .registerTypeAdapter(ItemPredicate::class.java, LegacyItemConditionWrapperAdapter())
-        .registerTypeAdapter(RidingBehaviourSettings::class.java, RidingBehaviourSettingsAdapter)
-        .registerTypeAdapter(RideSoundSettingsList::class.java, RideSoundSettingsListAdapter)
-        .registerTypeAdapter(ObtainableItemCondition::class.java, ObtainableItemConditionAdapter)
-        .registerTypeAdapter(MovesetBuilder::class.java, MovesetBuilderReferenceAdapter)
-        .disableHtmlEscaping()
-        .enableComplexMapKeySerialization()
-        .create()
+    override fun setupParser(registry: HolderLookup.Provider): Gson {
+        return GsonBuilder()
+            .registerTypeAdapter(Stat::class.java, Cobblemon.statProvider.typeAdapter)
+            .registerTypeAdapter(MemoryModuleType::class.java, MemoryModuleTypeAdapter)
+            .registerTypeAdapter(SensorType::class.java, SensorTypeAdapter)
+            .registerTypeAdapter(BehaviourConfig::class.java, BehaviourConfigAdapter)
+            .registerTypeAdapter(TaskConfig::class.java, TaskConfigAdapter)
+            .registerTypeAdapter(
+                TypeToken.getParameterized(Either::class.java, Expression::class.java, MoLangConfigVariable::class.java).type,
+                ExpressionOrEntityVariableAdapter
+            )
+            .registerTypeAdapter(Activity::class.java, ActivityAdapter)
+            .registerTypeAdapter(Component::class.java, TranslatedTextAdapter)
+            .registerTypeAdapter(ElementalType::class.java, ElementalTypeAdapter)
+            .registerTypeAdapter(AbilityTemplate::class.java, AbilityTemplateAdapter)
+            .registerTypeAdapter(ShoulderEffect::class.java, ShoulderEffectAdapter)
+            .registerTypeAdapter(MoveTemplate::class.java, MoveTemplateAdapter)
+            .registerTypeAdapter(ExperienceGroup::class.java, ExperienceGroupAdapter)
+            .registerTypeAdapter(EntityDimensions::class.java, EntityDimensionsAdapter)
+            .registerTypeAdapter(Learnset::class.java, LearnsetAdapter)
+            .registerTypeAdapter(Evolution::class.java, CobblemonEvolutionAdapter)
+            .registerTypeAdapter(AABB::class.java, BoxAdapter)
+            .registerTypeAdapter(AbilityPool::class.java, AbilityPoolAdapter)
+            .registerTypeAdapter(Requirement::class.java, CobblemonRequirementAdapter(registry))
+            .registerTypeAdapter(PreEvolution::class.java, CobblemonPreEvolutionAdapter)
+            .registerTypeAdapter(TypeToken.getParameterized(Set::class.java, Evolution::class.java).type, LazySetAdapter(registry, Evolution::class))
+            .registerTypeAdapter(IntRange::class.java, IntRangeAdapter)
+            .registerTypeAdapter(PokemonProperties::class.java, pokemonPropertiesShortAdapter)
+            .registerTypeAdapter(Identifier::class.java, IdentifierAdapter)
+            .registerTypeAdapter(TimeRange::class.java, TimeRange.adapter)
+            .registerTypeAdapter(ItemDropMethod::class.java, ItemDropMethod.adapter)
+            .registerTypeAdapter(SleepDepth::class.java, SleepDepth.adapter)
+            .registerTypeAdapter(DropEntry::class.java, DropEntryAdapter)
+            .registerTypeAdapter(CompoundTag::class.java, NbtCompoundAdapter)
+            .registerTypeAdapter(Expression::class.java, ExpressionAdapter)
+            .registerTypeAdapter(ExpressionLike::class.java, ExpressionLikeAdapter)
+            .registerTypeAdapter(Component::class.java, TextAdapter)
+            .registerTypeAdapter(TypeToken.getParameterized(RegistryLikeCondition::class.java, Biome::class.java).type, BiomeLikeConditionAdapter)
+            .registerTypeAdapter(TypeToken.getParameterized(RegistryLikeCondition::class.java, Block::class.java).type, BlockLikeConditionAdapter)
+            .registerTypeAdapter(TypeToken.getParameterized(RegistryLikeCondition::class.java, Item::class.java).type, ItemLikeConditionAdapter)
+            .registerTypeAdapter(TypeToken.getParameterized(RegistryLikeCondition::class.java, Structure::class.java).type, StructureLikeConditionAdapter)
+            .registerTypeAdapter(TypeToken.getParameterized(RegistryLikeCondition::class.java, Fluid::class.java).type, FluidLikeConditionAdapter)
+            .registerTypeAdapter(EggGroup::class.java, EggGroupAdapter)
+            .registerTypeAdapter(MobEffect::class.java, RegistryElementAdapter<MobEffect>(BuiltInRegistries::MOB_EFFECT))
+            .registerTypeAdapter(ItemPredicate::class.java, LegacyItemConditionWrapperAdapter(registry))
+            .registerTypeAdapter(RidingBehaviourSettings::class.java, RidingBehaviourSettingsAdapter)
+            .registerTypeAdapter(RideSoundSettingsList::class.java, RideSoundSettingsListAdapter)
+            .registerTypeAdapter(ObtainableItemCondition::class.java, ObtainableItemConditionAdapter)
+            .registerTypeAdapter(MovesetBuilder::class.java, MovesetBuilderReferenceAdapter)
+            .disableHtmlEscaping()
+            .enableComplexMapKeySerialization()
+            .create()
+    }
 
     override val typeToken: TypeToken<Species> = TypeToken.get(Species::class.java)
     override val resourcePath = "species"
@@ -228,7 +231,7 @@ object PokemonSpecies : JsonDataRegistry<Species> {
     @JvmStatic
     fun random(): Species = this.implemented.random()
 
-    override fun reload(data: Map<Identifier, Species>) {
+    override fun reload(data: Map<Identifier, Species>, registry: HolderLookup.Provider) {
         this.speciesByIdentifier.clear()
         this.speciesByDex.clear()
         data.forEach { (identifier, species) ->
@@ -315,11 +318,11 @@ object PokemonSpecies : JsonDataRegistry<Species> {
         val result = mutableMapOf<String, String>()
         this.species.forEach {species ->
             val baseSpecies = ShowdownSpecies(species, null)
-            result[ShowdownIdentifiable.REGEX.replace(baseSpecies.name.lowercase(), "")] = this.gson.toJson(baseSpecies)
+            result[ShowdownIdentifiable.REGEX.replace(baseSpecies.name.lowercase(), "")] = GsonBuilder().create().toJson(baseSpecies)
             species.forms.forEach { form ->
                 if (form != species.standardForm) {
                     val formSpecies = ShowdownSpecies(species, form)
-                    result[ShowdownIdentifiable.REGEX.replace(formSpecies.name.lowercase(), "")] = this.gson.toJson(formSpecies)
+                    result[ShowdownIdentifiable.REGEX.replace(formSpecies.name.lowercase(), "")] = GsonBuilder().create().toJson(formSpecies)
                 }
             }
         }

@@ -15,10 +15,11 @@ import com.cobblemon.mod.common.util.asTranslated
 import com.cobblemon.mod.common.util.lang
 import java.awt.Color
 import net.minecraft.client.Minecraft
-import net.minecraft.client.gui.GuiGraphics
+import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.client.gui.components.Button
 import net.minecraft.client.gui.components.ObjectSelectionList
 import net.minecraft.client.gui.screens.Screen
+import net.minecraft.client.input.MouseButtonEvent
 import net.minecraft.client.resources.language.I18n
 import net.minecraft.network.chat.Component
 import net.minecraft.resources.Identifier
@@ -67,12 +68,12 @@ class HabitatPoolSelectionGUI(
         )
     }
 
-    override fun render(guiGraphics: GuiGraphics, mouseX: Int, mouseY: Int, partialTick: Float) {
+    override fun extractRenderState(guiGraphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, partialTick: Float) {
         guiGraphics.fill(0, 0, width, height, Color(0, 0, 0, 100).rgb)
         guiGraphics.fill(0, 0, width, headerHeight, Color(0, 0, 0, 150).rgb)
         guiGraphics.fill(0, getFooterTop(), width, height, Color(0, 0, 0, 150).rgb)
-        super.render(guiGraphics, mouseX, mouseY, partialTick)
-        guiGraphics.drawCenteredString(font, title, width / 2, 8, 0xFFFFFF)
+        super.extractRenderState(guiGraphics, mouseX, mouseY, partialTick)
+        guiGraphics.centeredText(font, title, width / 2, 8, 0xFFFFFF)
     }
 
     private fun getFooterTop(): Int {
@@ -112,13 +113,15 @@ class HabitatPoolSelectionGUI(
             setSelected(children().firstOrNull { it.poolId == selectedPoolId })
         }
 
-        override fun renderListBackground(guiGraphics: GuiGraphics) {}
+        override fun extractListBackground(graphics: GuiGraphicsExtractor) {
+
+        }
 
         override fun getRowWidth(): Int {
             return listWidth - 8
         }
 
-        override fun getScrollbarPosition(): Int {
+        override fun scrollBarX(): Int {
             return left + listWidth - 6
         }
 
@@ -127,23 +130,18 @@ class HabitatPoolSelectionGUI(
             private val poolName: String,
             private val onSelect: (Identifier?) -> Unit
         ) : ObjectSelectionList.Entry<PoolEntry>() {
-            override fun render(
-                guiGraphics: GuiGraphics,
-                index: Int,
-                rowTop: Int,
-                rowLeft: Int,
-                rowWidth: Int,
-                rowHeight: Int,
+            override fun extractContent(
+                graphics: GuiGraphicsExtractor,
                 mouseX: Int,
                 mouseY: Int,
                 hovered: Boolean,
-                partialTick: Float
+                a: Float
             ) {
-                guiGraphics.drawString(Minecraft.getInstance().font, poolName.asTranslated(), rowLeft + 4, rowTop + 6, 0xFFFFFF)
+                graphics.text(Minecraft.getInstance().font, poolName.asTranslated(), this.contentX + this.contentWidth / 2, this.contentY + 5, 0xFFFFFF)
             }
 
-            override fun mouseClicked(mouseX: Double, mouseY: Double, button: Int): Boolean {
-                if (!isMouseOver(mouseX, mouseY)) {
+            override fun mouseClicked(event: MouseButtonEvent, doubleClick: Boolean): Boolean {
+                if (!isMouseOver(event.x, event.y)) {
                     return false
                 }
                 onSelect(poolId)

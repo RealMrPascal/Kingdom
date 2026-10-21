@@ -18,7 +18,8 @@ import com.cobblemon.mod.common.client.render.drawScaledText
 import com.cobblemon.mod.common.util.cobblemonResource
 import com.cobblemon.mod.common.util.lang
 import net.minecraft.client.Minecraft
-import net.minecraft.client.gui.GuiGraphics
+import net.minecraft.client.gui.GuiGraphicsExtractor
+import net.minecraft.client.input.MouseButtonEvent
 import net.minecraft.client.resources.sounds.SimpleSoundInstance
 import net.minecraft.network.chat.Component
 
@@ -37,9 +38,9 @@ class MoveSearchWidget(
         private val labelFilter = lang("ui.pokedex.search")
     }
 
-    override fun renderWidget(context: GuiGraphics, mouseX: Int, mouseY: Int, delta: Float) {
+    override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {
         blitk(
-            matrixStack = context.pose(),
+            matrixStack = graphics.pose(),
             x = (x - 10.5) / SCALE,
             y = (y + 2.5) / SCALE,
             texture = iconFilterResource,
@@ -52,7 +53,7 @@ class MoveSearchWidget(
 
         val input = applyTextCursor(value, labelFilter)
         drawScaledText(
-            context = context,
+            context = graphics,
             font = CobblemonResources.DEFAULT_LARGE,
             text = input.bold(),
             x = pX,
@@ -60,16 +61,16 @@ class MoveSearchWidget(
             shadow = true
         )
 
-        renderCursor(context, input)
+        renderCursor(graphics, input)
     }
 
-    override fun mouseClicked(mouseX: Double, mouseY: Double, button: Int): Boolean {
-        if (iconHovered(mouseX.toInt(), mouseY.toInt())) {
+    override fun mouseClicked(mouseButtonEvent: MouseButtonEvent, doubleClick: Boolean): Boolean {
+        if (iconHovered(mouseButtonEvent.x.toInt(), mouseButtonEvent.y.toInt())) {
             Minecraft.getInstance().soundManager.play(SimpleSoundInstance.forUI(CobblemonSounds.GUI_CLICK, 1.0F, 0.25F))
             // Simulate clicking on text area if icon is clicked
-            if (!isFocused) return super.mouseClicked(x + (width / 2.0), y + (height / 2.0), button)
+            if (!isFocused) return super.mouseClicked(MouseButtonEvent(x + (width / 2.0), y + (height / 2.0), mouseButtonEvent.buttonInfo), doubleClick)
         }
-        return super.mouseClicked(mouseX, mouseY, button)
+        return super.mouseClicked(mouseButtonEvent, doubleClick)
     }
 
     fun iconHovered(mouseX: Int, mouseY: Int): Boolean = mouseX >= (x - 10.5) && mouseY >= (y + 2.5)

@@ -17,7 +17,7 @@ import com.cobblemon.mod.common.util.adapters.IntRangesAdapter
 import com.cobblemon.mod.common.util.lang
 import java.awt.Color
 import net.minecraft.client.Minecraft
-import net.minecraft.client.gui.GuiGraphics
+import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.client.gui.components.AbstractWidget
 import net.minecraft.client.gui.components.Button
 import net.minecraft.client.gui.screens.Screen
@@ -164,24 +164,24 @@ class HabitatPoolEditorGUI(
         return true
     }
 
-    override fun render(guiGraphics: GuiGraphics, mouseX: Int, mouseY: Int, partialTick: Float) {
-        guiGraphics.fill(0, 0, width, height, Color(0, 0, 0, 100).rgb)
-        guiGraphics.fill(0, 0, width, headerHeight, Color(0, 0, 0, 150).rgb)
-        guiGraphics.fill(0, getFooterTop(), width, height, Color(0, 0, 0, 150).rgb)
-        guiGraphics.drawCenteredString(font, title, width / 2, 8, 0xFFFFFF)
+    override fun extractRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {
+        graphics.fill(0, 0, width, height, Color(0, 0, 0, 100).rgb)
+        graphics.fill(0, 0, width, headerHeight, Color(0, 0, 0, 150).rgb)
+        graphics.fill(0, getFooterTop(), width, height, Color(0, 0, 0, 150).rgb)
+        graphics.centeredText(font, title, width / 2, 8, 0xFFFFFF)
         
         val buttonWidth = getScaledWidth() - 20
         val colWidth = buttonWidth / 6
         val optionsTop = getOptionsTop()
         val optionsBottom = getOptionsBottom()
-        
-        guiGraphics.enableScissor(0, optionsTop, width, optionsBottom)
+
+        graphics.enableScissor(0, optionsTop, width, optionsBottom)
 
         // Draw headers
         headers.forEach { (header, x) ->
             val y = optionsTop + 5 + scrollOffset.toInt()
             if (y >= optionsTop && y + font.lineHeight <= optionsBottom) {
-                guiGraphics.drawString(font, header, x, y, 0xFFFFFF)
+                graphics.text(font, header, x, y, 0xFFFFFF)
             }
         }
         
@@ -189,29 +189,29 @@ class HabitatPoolEditorGUI(
         spawnRows.forEach { row ->
             if (row.y < optionsTop || row.y + 20 > optionsBottom) return@forEach
             var x = 10
-            guiGraphics.drawString(font, row.species, x, row.y + 5, 0xFFFFFF)
+            graphics.text(font, row.species, x, row.y + 5, 0xFFFFFF)
             x += colWidth
-            guiGraphics.drawString(font, row.levels, x, row.y + 5, 0xFFFFFF)
+            graphics.text(font, row.levels, x, row.y + 5, 0xFFFFFF)
             x += colWidth
-            guiGraphics.drawString(font, row.phases, x, row.y + 5, 0xFFFFFF)
+            graphics.text(font, row.phases, x, row.y + 5, 0xFFFFFF)
             x += colWidth
-            guiGraphics.drawString(font, row.position, x, row.y + 5, 0xFFFFFF)
+            graphics.text(font, row.position, x, row.y + 5, 0xFFFFFF)
             x += colWidth
-            guiGraphics.drawString(font, row.weight, x, row.y + 5, 0xFFFFFF)
+            graphics.text(font, row.weight, x, row.y + 5, 0xFFFFFF)
             if (row.bucket != null) {
                 x += colWidth - 10
-                guiGraphics.drawString(font, row.bucket, x, row.y + 5, 0xFFFFFF)
+                graphics.text(font, row.bucket, x, row.y + 5, 0xFFFFFF)
             }
         }
 
         optionWidgets.forEach { widget ->
-            widget.render(guiGraphics, mouseX, mouseY, partialTick)
+            widget.extractRenderState(graphics, mouseX, mouseY, a)
         }
 
-        guiGraphics.disableScissor()
+        graphics.disableScissor()
 
         footerWidgets.forEach { widget ->
-            widget.render(guiGraphics, mouseX, mouseY, partialTick)
+            widget.extractRenderState(graphics, mouseX, mouseY, a)
         }
     }
 

@@ -13,7 +13,6 @@ import com.cobblemon.mod.common.duck.AvatarRenderStateDuck;
 import com.cobblemon.mod.common.duck.LivingEntityRenderStateDuck;
 import com.cobblemon.mod.common.entity.PoseType;
 import com.cobblemon.mod.common.client.render.player.RecallArmAnimationTracker;
-import com.cobblemon.mod.common.duck.RidePassenger;
 import com.cobblemon.mod.common.entity.pokemon.PokemonEntity;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.ModelPart;
@@ -25,6 +24,7 @@ import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Coerce;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
@@ -117,13 +117,13 @@ public class HumanoidModelMixin {
 
     }
 
-    @Inject(method = "setupAnim*", at = @At("TAIL"))
-    public void cobblemon$poseRecallArm(LivingEntity entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch, CallbackInfo ci) {
-        if (!(entity instanceof AbstractClientPlayer) || entity.getVehicle() instanceof PokemonEntity) return;
-        float raise = RecallArmAnimationTracker.INSTANCE.raiseFactor(entity.getUUID());
-        if (raise <= 0f) return;
-        this.rightArm.xRot = Mth.lerp(raise, this.rightArm.xRot, (float) (-Math.PI / 2.0));
-        this.rightArm.yRot = Mth.lerp(raise, this.rightArm.yRot, 0f);
-        this.rightArm.zRot = Mth.lerp(raise, this.rightArm.zRot, 0f);
-    }
+    //@Inject(method = "setupAnim*", at = @At("TAIL"))
+    //public void cobblemon$poseRecallArm(LivingEntity entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch, CallbackInfo ci) {
+    //    if (!(entity instanceof AbstractClientPlayer) || entity.getVehicle() instanceof PokemonEntity) return;
+    //    float raise = RecallArmAnimationTracker.INSTANCE.raiseFactor(entity.getUUID());
+    //    if (raise <= 0f) return;
+    //    this.rightArm.xRot = Mth.lerp(raise, this.rightArm.xRot, (float) (-Math.PI / 2.0));
+    //    this.rightArm.yRot = Mth.lerp(raise, this.rightArm.yRot, 0f);
+    //    this.rightArm.zRot = Mth.lerp(raise, this.rightArm.zRot, 0f);
+    //}
 }

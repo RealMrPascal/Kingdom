@@ -15,7 +15,6 @@ import com.cobblemon.mod.common.client.CobblemonResources
 import com.mojang.blaze3d.vertex.PoseStack
 import com.mojang.blaze3d.vertex.VertexConsumer
 import com.mojang.math.Axis
-import net.minecraft.Util
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.Font
 import net.minecraft.client.gui.GuiGraphicsExtractor
@@ -29,6 +28,7 @@ import net.minecraft.network.chat.MutableComponent
 import net.minecraft.resources.Identifier
 import net.minecraft.util.FormattedCharSequence
 import net.minecraft.util.Mth
+import net.minecraft.util.Util
 import net.minecraft.world.item.ItemDisplayContext
 import net.minecraft.world.item.ItemStack
 import kotlin.math.cos
@@ -79,7 +79,7 @@ fun getDepletableRedGreen(
 }
 
 fun drawScrollingText(
-    context: GuiGraphics,
+    context: GuiGraphicsExtractor,
     font: Font,
     text: Component,
     minX: Int,
@@ -96,7 +96,7 @@ fun drawScrollingText(
 
 /** Copied from [net.minecraft.client.gui.components.AbstractWidget.renderScrollingString] **/
 fun renderScrollingString(
-    context: GuiGraphics,
+    context: GuiGraphicsExtractor,
     font: Font,
     text: Component,
     minX: Int,
@@ -111,7 +111,7 @@ fun renderScrollingString(
     val boxWidth = maxX - minX
     if (textWidth <= boxWidth) {
         val centerX = Mth.clamp((minX + maxX) / 2, minX + textWidth / 2, maxX - textWidth / 2)
-        context.drawCenteredString(font, text, centerX, centerY, colour)
+        context.centeredText(font, text, centerX, centerY, colour)
         return
     }
 
@@ -124,7 +124,7 @@ fun renderScrollingString(
     val easedProgress = sin((Math.PI / 2) * cos(2 * Math.PI * time / period)) / 2.0 + 0.5
     val offset = Mth.lerp(easedProgress, 0.0, overflow.toDouble())
     context.enableScissor(minX, minY, maxX, maxY)
-    context.drawString(font, text, minX - offset.toInt(), centerY, colour)
+    context.text(font, text, minX - offset.toInt(), centerY, colour)
     context.disableScissor()
 }
 

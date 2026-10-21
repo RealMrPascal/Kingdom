@@ -11,9 +11,11 @@ package com.cobblemon.mod.common.net.messages.client.data
 import com.cobblemon.mod.common.Cobblemon
 import com.cobblemon.mod.common.api.pokemon.PokemonSpecies
 import com.cobblemon.mod.common.pokemon.Species
+import com.cobblemon.mod.common.util.adapters.RegistryAccessResolver
 import com.cobblemon.mod.common.util.cobblemonResource
 import com.cobblemon.mod.common.util.readIdentifier
 import com.cobblemon.mod.common.util.writeIdentifier
+import net.minecraft.core.RegistryAccess
 import net.minecraft.network.RegistryFriendlyByteBuf
 
 // We do not need to know every single attribute as a client, as such, we only sync the aspects that matter
@@ -39,7 +41,7 @@ class SpeciesRegistrySyncPacket(species: Collection<Species>) : DataRegistrySync
     }
 
     override fun synchronizeDecoded(entries: Collection<Species>) {
-        PokemonSpecies.reload(entries.associateBy { it.resourceIdentifier })
+        PokemonSpecies.reload(entries.associateBy { it.resourceIdentifier }, RegistryAccessResolver.getAccess())
     }
 
     companion object {

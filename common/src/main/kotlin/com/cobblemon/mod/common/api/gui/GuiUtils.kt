@@ -10,6 +10,7 @@ package com.cobblemon.mod.common.api.gui
 
 import com.cobblemon.mod.common.api.pokemon.PokemonSpecies
 import com.cobblemon.mod.common.api.text.font
+import com.cobblemon.mod.common.client.gui.ProfileTransformType
 import com.cobblemon.mod.common.client.gui.dialogue.DialogueScreen
 import com.cobblemon.mod.common.client.gui.drawLegacyLitProfilePokemon
 import com.cobblemon.mod.common.client.gui.drawProfilePokemon
@@ -914,7 +915,7 @@ fun drawLegacyLitPosablePortrait(
         state = state,
         partialTicks = partialTicks,
         scale = effectiveScale,
-        applyProfileTransform = true,
+        profileTransformType = ProfileTransformType.PROFILE,
         applyBaseScale = true,
         doQuirks = doQuirks,
         r = r,
@@ -972,7 +973,7 @@ fun drawProfile(
             state = state,
             partialTicks = partialTicks,
             scale = scale,
-            applyProfileTransform = true,
+            profileTransformType = ProfileTransformType.PROFILE,
             applyBaseScale = false
         )
         return

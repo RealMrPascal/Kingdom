@@ -19,7 +19,7 @@ class CobblemonAtlas(
         private set
 
     fun bind(textureAtlas: TextureAtlas): Boolean {
-        if (textureAtlas.identifier() != atlasId) {
+        if (textureAtlas.location() != atlasId) {
             return false
         }
 

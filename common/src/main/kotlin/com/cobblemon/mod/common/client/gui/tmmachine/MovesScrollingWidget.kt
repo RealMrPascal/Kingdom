@@ -25,11 +25,12 @@ import com.cobblemon.mod.common.util.cobblemonResource
 import com.cobblemon.mod.common.util.lang
 import com.cobblemon.mod.common.util.math.toRGB
 import net.minecraft.client.Minecraft
-import net.minecraft.client.gui.GuiGraphics
+import net.minecraft.client.gui.GuiGraphicsExtractor
+import net.minecraft.client.input.MouseButtonEvent
 import net.minecraft.client.resources.sounds.SimpleSoundInstance
 import net.minecraft.network.chat.Component
 import net.minecraft.resources.Identifier
-import net.minecraft.util.FastColor
+import net.minecraft.util.ARGB
 import net.minecraft.util.Mth
 
 class MovesScrollingWidget(val pX: Int, val pY: Int, tmList: SettableObservable<MutableList<TechnicalMachine>>, val setTM: (TechnicalMachine?, Boolean) -> (Unit)): ScrollingWidget<ScrollSlot>(
@@ -76,9 +77,9 @@ class MovesScrollingWidget(val pX: Int, val pY: Int, tmList: SettableObservable<
         }
     }
 
-    override fun getScrollbarPosition(): Int = rowLeft + width - 3
+    override fun scrollBarX(): Int = rowLeft + width - 3
 
-    override fun renderWidget(context: GuiGraphics, mouseX: Int, mouseY: Int, delta: Float) {
+    override fun extractWidgetRenderState(context: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, delta: Float) {
         blitk(
             matrixStack = context.pose(),
             texture = searchBar,
@@ -87,27 +88,25 @@ class MovesScrollingWidget(val pX: Int, val pY: Int, tmList: SettableObservable<
             width = 120,
             height = 19
         )
-        super.renderWidget(context, mouseX, mouseY, delta)
+        super.extractWidgetRenderState(context, mouseX, mouseY, delta)
     }
 
-    override fun renderScrollbar(context: GuiGraphics, mouseX: Int, mouseY: Int, delta: Float) {
-        val xLeft = this.scrollbarPosition
+    override fun extractScrollbar(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int) {
+        val xLeft = this.scrollBarX()
         val xRight = xLeft + 3
 
         val barHeight = this.bottom - this.y
 
-        var yBottom = ((barHeight * barHeight).toFloat() / this.maxPosition.toFloat()).toInt()
+        var yBottom = ((barHeight * barHeight).toFloat() / this.maxScrollAmount().toFloat()).toInt()
         yBottom = Mth.clamp(yBottom, 32, barHeight - 8)
-        var yTop = scrollAmount.toInt() * (barHeight - yBottom) / this.maxScroll + this.y
+        var yTop = scrollAmount().toInt() * (barHeight - yBottom) / this.maxScrollAmount() + this.y
         if (yTop < this.y) {
             yTop = this.y
         }
 
-        context.fill(xLeft, this.y, xRight, this.bottom, FastColor.ARGB32.color(255, 75, 75, 75)) // background
-        context.fill(xLeft,yTop, xRight, yTop + yBottom, FastColor.ARGB32.color(255, 141, 141, 141)) // base
+        graphics.fill(xLeft, this.y, xRight, this.bottom, ARGB.color(255, 75, 75, 75)) // background
+        graphics.fill(xLeft,yTop, xRight, yTop + yBottom, ARGB.color(255, 141, 141, 141)) // base
     }
-
-    override fun getEntry(index: Int): ScrollSlot = children()[index] as ScrollSlot
 
     class ScrollSlot(val tm: TechnicalMachine, val setTM : (TechnicalMachine?, clicked: Boolean) -> Unit): Slot<ScrollSlot>() {
         var posX: Int = 0
@@ -115,7 +114,13 @@ class MovesScrollingWidget(val pX: Int, val pY: Int, tmList: SettableObservable<
         var highlighted = false
         var disabled = false
 
-        override fun render(context: GuiGraphics, index: Int, y: Int, x: Int, entryWidth: Int, entryHeight: Int, mouseX: Int, mouseY: Int, hovered: Boolean, tickDelta: Float) {
+        override fun extractContent(
+            graphics: GuiGraphicsExtractor,
+            mouseX: Int,
+            mouseY: Int,
+            hovered: Boolean,
+            a: Float
+        ) {
             posX = x
             posY = y
             val moveTemplate = tm.moveName
@@ -124,7 +129,7 @@ class MovesScrollingWidget(val pX: Int, val pY: Int, tmList: SettableObservable<
             val startPosY = y + SLOT_SPACING
             val startPosX = x + 1 // Hover border for move renders at x, so render move element to the right by 1
 
-            val matrices = context.pose()
+            val matrices = graphics.pose()
             blitk(
                 matrixStack = matrices,
                 texture = if (disabled) MoveSlotButton.moveDisabledResource else MoveSlotWidget.moveResource,
@@ -169,7 +174,7 @@ class MovesScrollingWidget(val pX: Int, val pY: Int, tmList: SettableObservable<
             }
 
             drawScaledText(
-                context = context,
+                context = graphics,
                 font = CobblemonResources.DEFAULT_LARGE,
                 text = lang("ui.moves.pp", moveTemplate.pp).bold(),
                 x = startPosX + 93,
@@ -182,18 +187,18 @@ class MovesScrollingWidget(val pX: Int, val pY: Int, tmList: SettableObservable<
                 x = x + 2,
                 y = startPosY + 2,
                 type = moveTemplate.elementalType
-            ).render(context)
+            ).render(graphics)
 
             // Move Category
             MoveCategoryIcon(
                 x = x + 66,
                 y = startPosY + 13.5,
                 category = moveTemplate.damageCategory
-            ).render(context)
+            ).render(graphics)
 
             // Move Name
             drawScaledText(
-                context = context,
+                context = graphics,
                 font = CobblemonResources.DEFAULT_LARGE,
                 text = moveTemplate.displayName.bold(),
                 x = x + 28,
@@ -206,13 +211,13 @@ class MovesScrollingWidget(val pX: Int, val pY: Int, tmList: SettableObservable<
             }
         }
 
-        override fun mouseClicked(mouseX: Double, mouseY: Double, button: Int): Boolean {
+        override fun mouseClicked(event: MouseButtonEvent, doubleClick: Boolean): Boolean {
             // Prevent clicking through scroll bar
-            if (!disabled && (mouseX < posX + (108))) {
+            if (!disabled && (event.x < posX + (108))) {
                 setTM(tm, true)
                 Minecraft.getInstance().soundManager.play(SimpleSoundInstance.forUI(CobblemonSounds.GUI_CLICK, 1.0F))
             }
-            return super.mouseClicked(mouseX, mouseY, button)
+            return super.mouseClicked(event, doubleClick)
         }
 
         override fun getNarration(): Component {
