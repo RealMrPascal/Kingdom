@@ -462,7 +462,7 @@ class NPCEntity(world: Level) : AgeableMob(CobblemonEntities.NPC, world), Posabl
         val hiddenByPlayerData = value is VariableStruct && (value.map["hide"] as? DoubleValue)?.asDouble() == 1.0
         // We do this in the memoized function, but I'd rather not bloat a cache if it's not needed.
         val condition = hideConditionExpression ?: npc.hideCondition
-        if (!hiddenByPlayerData && condition != null && !memoizedHideConditionFunction(player)) {
+        if (!hiddenByPlayerData && (condition == null || !memoizedHideConditionFunction(player))) {
             return false
         }
         return !Cobblemon.permissionValidator.hasPermission(player, permission = SEE_HIDDEN_NPCS)
