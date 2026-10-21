@@ -24,7 +24,4 @@ public interface TrackedEntityAccessor {
 
     @Accessor("serverEntity")
     ServerEntity getServerEntity();
-
-    @Invoker("updatePlayer")
-    void invokeUpdatePlayer(ServerPlayer player);
 }

@@ -57,8 +57,7 @@ import com.cobblemon.mod.common.util.makeEmptyBrainDynamic
 import com.cobblemon.mod.common.util.asExpressionLike
 import com.cobblemon.mod.common.util.withNPCValue
 import com.cobblemon.mod.common.util.withPlayerValue
-import com.cobblemon.mod.common.mixin.accessor.ChunkMapAccessor
-import com.cobblemon.mod.common.mixin.accessor.TrackedEntityAccessor
+import com.cobblemon.mod.common.util.memoize
 import com.mojang.authlib.GameProfile
 import com.mojang.authlib.ProfileLookupCallback
 import com.mojang.serialization.Dynamic
@@ -97,10 +96,10 @@ import net.minecraft.world.entity.ai.attributes.Attributes
 import net.minecraft.world.entity.ai.memory.MemoryModuleType
 import net.minecraft.world.entity.ai.sensing.Sensor
 import net.minecraft.world.entity.ai.sensing.SensorType
-import net.minecraft.world.entity.npc.Npc
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.material.FluidState
+import kotlin.time.Duration.Companion.seconds
 
 class NPCEntity(world: Level) : AgeableMob(CobblemonEntities.NPC, world), PosableEntity, PokemonSender, Schedulable, MoLangScriptingEntity, OmniPathingEntity {
     override val schedulingTracker = SchedulingTracker()
@@ -229,20 +228,15 @@ class NPCEntity(world: Level) : AgeableMob(CobblemonEntities.NPC, world), Posabl
             }
             field = value
             hideConditionExpression = expression
-            hideConditionCache.clear()
-            loggedHideConditionError = false
+            memoizedHideConditionFunction = ::evaluateHideCondition.memoize(ttl = 3.seconds)
         }
 
     private var hideConditionExpression: ExpressionLike? = null
 
-    private class HideConditionResult(val hidden: Boolean, val evaluatedAt: Long)
-
-    /** Last hide condition result per player, so tracking checks that run every movement packet don't re-run MoLang. */
-    private val hideConditionCache = HashMap<UUID, HideConditionResult>()
-
-    private var loggedHideConditionError = false
-
-    /** Separate from [runtime] because evaluating clears temp variables and context, which could corrupt a running script. */
+    /**
+     * Runtime for evaluating expressions such as the hide condition, kept separate from [runtime] because evaluating
+     * clears temp variables/context and could corrupt a script that a tracking check interrupts.
+     */
     private val evaluationRuntime by lazy(LazyThreadSafetyMode.NONE) {
         MoLangRuntime().setup().withNPCValue(value = this).also { it.environment.query.addFunctions(struct.functions) }
     }
@@ -339,9 +333,6 @@ class NPCEntity(world: Level) : AgeableMob(CobblemonEntities.NPC, world), Posabl
         val HITBOX_EYES_HEIGHT = SynchedEntityData.defineId(NPCEntity::class.java, EntityDataSerializers.FLOAT)
 
 //        val BATTLING = Activity.register("npc_battling")
-
-        const val HIDE_CONDITION_REFRESH_TICKS = 60
-
         const val SEND_OUT_ANIMATION = "send_out"
         const val RECALL_ANIMATION = "recall"
         const val LOSE_ANIMATION = "lose"
@@ -420,6 +411,7 @@ class NPCEntity(world: Level) : AgeableMob(CobblemonEntities.NPC, world), Posabl
         entityData.set(ASPECTS, appliedAspects + variationAspects)
     }
 
+
     fun isInBattle() = battleIds.isNotEmpty()
     fun getBattleConfiguration() = battle ?: npc.battleConfiguration
 
@@ -430,48 +422,20 @@ class NPCEntity(world: Level) : AgeableMob(CobblemonEntities.NPC, world), Posabl
         super.tick()
         delegate.tick(this)
         schedulingTracker.update(1/20F)
-        if (!level().isClientSide && (tickCount + id) % HIDE_CONDITION_REFRESH_TICKS == 0) {
-            if ((hideConditionExpression ?: npc.hideCondition) != null) {
-                refreshHiddenPlayers()
-            }
-        }
     }
 
-    private fun refreshHiddenPlayers() {
-        val serverLevel = level() as? ServerLevel ?: return
-        val tracker = (serverLevel.chunkSource.chunkMap as ChunkMapAccessor).entityMap[id] as? TrackedEntityAccessor ?: return
-        val seenBy = tracker.seenBy
-        val range = type.clientTrackingRange() * 16.0
-        hideConditionCache.keys.removeIf { serverLevel.getPlayerByUUID(it) == null }
-        for (player in serverLevel.players()) {
-            if (player.distanceToSqr(this) > range * range) continue
-            hideConditionCache.remove(player.uuid)
-            if (shouldHideFrom(player) == seenBy.contains(player.connection)) {
-                tracker.invokeUpdatePlayer(player)
-            }
-        }
-    }
+    private var memoizedHideConditionFunction = ::evaluateHideCondition.memoize(ttl = 3.seconds)
 
     private fun evaluateHideCondition(player: ServerPlayer): Boolean {
-        val condition = hideConditionExpression ?: npc.hideCondition ?: return false
-        val now = level().gameTime
-        val cached = hideConditionCache[player.uuid]
-        if (cached != null && now - cached.evaluatedAt < HIDE_CONDITION_REFRESH_TICKS) {
-            return cached.hidden
-        }
-        val hidden = try {
+        try {
+            val condition = hideConditionExpression ?: npc.hideCondition ?: return false
             evaluationRuntime.withPlayerValue(value = player)
-            condition.resolveBoolean(evaluationRuntime)
+            return condition.resolveBoolean(evaluationRuntime)
         } catch (e: Exception) {
-            if (!loggedHideConditionError) {
-                loggedHideConditionError = true
-                val pos = blockPosition()
-                Cobblemon.LOGGER.error("Failed to evaluate hideCondition for NPC '${name.string}' (class ${npc.id}) at ${pos.x}, ${pos.y}, ${pos.z} in ${level().dimension().location()}", e)
-            }
-            false
+            val pos = blockPosition()
+            Cobblemon.LOGGER.error("Failed to evaluate hideCondition for NPC '${name.string}' (class ${npc.id}) at ${pos.x}, ${pos.y}, ${pos.z} in ${level().dimension().location()}", e)
+            return false
         }
-        hideConditionCache[player.uuid] = HideConditionResult(hidden, now)
-        return hidden
     }
 
     override fun customServerAiStep() {
@@ -496,7 +460,9 @@ class NPCEntity(world: Level) : AgeableMob(CobblemonEntities.NPC, world), Posabl
     fun shouldHideFrom(player: ServerPlayer): Boolean {
         val value = Cobblemon.molangData.load(player.uuid).map[stringUUID]
         val hiddenByPlayerData = value is VariableStruct && (value.map["hide"] as? DoubleValue)?.asDouble() == 1.0
-        if (!hiddenByPlayerData && !evaluateHideCondition(player)) {
+        // We do this in the memoized function, but I'd rather not bloat a cache if it's not needed.
+        val condition = hideConditionExpression ?: npc.hideCondition
+        if (!hiddenByPlayerData && condition != null && !memoizedHideConditionFunction(player)) {
             return false
         }
         return !Cobblemon.permissionValidator.hasPermission(player, permission = SEE_HIDDEN_NPCS)
