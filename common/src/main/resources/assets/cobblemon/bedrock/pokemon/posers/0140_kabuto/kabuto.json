@@ -1,0 +1,50 @@
+{
+  "rootBone": "kabuto",
+  "portraitScale": 3.3,
+  "portraitTranslation": [
+    0,
+    -3.3,
+    0
+  ],
+  "profileScale": 1.25,
+  "profileTranslation": [
+    0,
+    -0.17,
+    0
+  ],
+  "animations": {
+    "cry": "q.bedrock_stateful('kabuto', 'cry')"
+  },
+  "poses": {
+    "standing": {
+      "poseTypes": [
+        "STAND",
+        "FLOAT",
+        "HOVER",
+        "PROFILE",
+        "PORTRAIT"
+      ],
+      "animations": [
+        "q.bedrock('kabuto', 'ground_idle')"
+      ],
+      "transformTicks": 10,
+      "quirks": [
+        "q.bedrock_quirk('kabuto', 'blink')"
+      ]
+    },
+    "walk": {
+      "poseTypes": [
+        "WALK",
+        "SWIM",
+        "FLY"
+      ],
+      "animations": [
+        "q.bedrock('kabuto', 'ground_walk')"
+      ],
+      "transformTicks": 10,
+      "quirks": [
+        "q.bedrock_quirk('kabuto', 'blink')"
+      ]
+    }
+  }
+}
