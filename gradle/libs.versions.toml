@@ -9,7 +9,7 @@ blossom = "2.1.0"
 idea-ext = "1.1.7"
 
 # Minecraft Development
-loom = "1.16-SNAPSHOT"
+loom = "1.17-SNAPSHOT"
 
 # Common
 molang = "1.1.20"
