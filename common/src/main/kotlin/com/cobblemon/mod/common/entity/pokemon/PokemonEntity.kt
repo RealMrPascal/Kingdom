@@ -224,6 +224,11 @@ open class PokemonEntity(
         const val FALL_DAMAGE_MULT_FLYINGTYPE = 0.5f
         const val FALL_DAMAGE_MULT_MOVEMENT_FLY = 0.2f
 
+        /** ticks between held item ride stat gains (+1 per 120s) */
+        const val RIDE_STAT_GAIN_INTERVAL_TICKS = 2400L
+        /** ride boost applied to every stat per interval */
+        const val RIDE_STAT_GAIN_AMOUNT = 1F
+
         fun createAttributes(): AttributeSupplier.Builder = createLivingAttributes()
             .add(Attributes.FOLLOW_RANGE, 32.0)
             .add(Attributes.ATTACK_KNOCKBACK)
@@ -319,6 +324,8 @@ open class PokemonEntity(
 
     var previousRidingState: RidingBehaviourState? = null
         private set
+
+    private var rideStatGainAnchor: Vec3? = null
 
     val runtime: MoLangRuntime by lazy {
         MoLangRuntime()
@@ -2266,6 +2273,22 @@ open class PokemonEntity(
             rideStatOverrides[style] = mutableMapOf()
         }
         rideStatOverrides[style]!![stat] = value
+    }
+
+    /**
+     * riding a mon with power bracer held will gradually increase ALL ride stats (can be changed pretty easy)
+     * mirrors passive friendship gain system for pokemon
+     */
+    internal fun trainRideStats() {
+        val pos = position()
+        val anchor = rideStatGainAnchor
+        rideStatGainAnchor = pos
+        if (anchor == null || anchor == pos || passengers.isEmpty()) return
+        
+        val held = pokemon.heldItemNoCopy()
+        if (held.isEmpty || !held.`is`(CobblemonItemTags.POWER_BRACER)) return
+        // future note: different power items -> different stats
+        pokemon.addRideBoosts(RidingStat.entries.associateWith { RIDE_STAT_GAIN_AMOUNT })
     }
 
     /**

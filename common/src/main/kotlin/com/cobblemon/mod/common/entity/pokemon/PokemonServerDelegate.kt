@@ -355,6 +355,10 @@ class PokemonServerDelegate : PokemonSideDelegate {
             }
         }
 
+        if (entity.level().gameTime % PokemonEntity.RIDE_STAT_GAIN_INTERVAL_TICKS == 0L) {
+            entity.trainRideStats()
+        }
+
         updateTrackedValues()
     }
 
