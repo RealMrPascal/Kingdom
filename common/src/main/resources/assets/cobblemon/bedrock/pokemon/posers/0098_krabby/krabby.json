@@ -1,0 +1,108 @@
+{
+  "rootBone": "krabby",
+  "portraitScale": 2.5,
+  "portraitTranslation": [
+    -0.15,
+    -1.8,
+    0
+  ],
+  "profileScale": 1.0,
+  "profileTranslation": [
+    0,
+    0.2,
+    0
+  ],
+  "animations": {
+    "cry": "q.bedrock_stateful('krabby', 'cry')"
+  },
+  "poses": {
+    "standing": {
+      "poseTypes": [
+        "STAND",
+        "FLOAT",
+        "HOVER",
+        "PROFILE",
+        "PORTRAIT"
+      ],
+      "animations": [
+        "q.bedrock('krabby', 'ground_idle')"
+      ],
+      "isBattle": false,
+      "isDusk": false,
+      "quirks": [
+        "q.bedrock_quirk('krabby', 'blink')",
+        "q.bedrock_quirk('krabby', 'snip_left')",
+        "q.bedrock_quirk('krabby', 'snip_right')"
+      ]
+    },
+    "standing-bubbles": {
+      "poseTypes": [
+        "STAND",
+        "FLOAT",
+        "HOVER"
+      ],
+      "animations": [
+        "q.bedrock('krabby', 'ground_idle')"
+      ],
+      "isBattle": false,
+      "isDusk": false,
+      "isInWaterOrRain": false,
+      "quirks": [
+        "q.bedrock_quirk('krabby', 'blink')",
+        "q.bedrock_quirk('krabby', 'snip_left')",
+        "q.bedrock_quirk('krabby', 'snip_right')",
+        "q.bedrock_quirk('krabby', 'quirk_bubble', 5.0, 24.0)"
+      ]
+    },
+    "standing-rain": {
+      "poseTypes": [
+        "STAND",
+        "FLOAT",
+        "HOVER"
+      ],
+      "animations": [
+        "q.bedrock('krabby', 'ground_idle')"
+      ],
+      "isBattle": false,
+      "isDusk": false,
+      "isInWaterOrRain": true,
+      "quirks": [
+        "q.bedrock_quirk('krabby', 'blink')",
+        "q.bedrock_quirk('krabby', 'snip_left')",
+        "q.bedrock_quirk('krabby', 'snip_right')"
+      ]
+    },
+    "walk": {
+      "poseTypes": [
+        "WALK",
+        "SWIM",
+        "FLY"
+      ],
+      "animations": [
+        "q.bedrock('krabby', 'ground_walk')"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('krabby', 'blink')",
+        "q.bedrock_quirk('krabby', 'snip_left')",
+        "q.bedrock_quirk('krabby', 'snip_right')"
+      ]
+    },
+    "battle-standing": {
+      "poseTypes": [
+        "STAND",
+        "FLOAT",
+        "HOVER"
+      ],
+      "animations": [
+        "q.bedrock('krabby', 'ground_idle')"
+      ],
+      "isBattle": true,
+      "transformTicks": 10,
+      "quirks": [
+        "q.bedrock_quirk('krabby', 'blink')",
+        "q.bedrock_quirk('krabby', 'snip_left')",
+        "q.bedrock_quirk('krabby', 'snip_right')"
+      ]
+    }
+  }
+}
