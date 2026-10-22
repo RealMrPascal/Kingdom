@@ -32,6 +32,7 @@
         "PROFILE",
         "PORTRAIT"
       ],
+      "isBattle": false,
       "animations": [
         "q.bedrock('hitmonlee', 'ground_idle')"
       ],
@@ -60,6 +61,7 @@
         "FLOAT",
         "HOVER"
       ],
+      "isBattle": true,
       "animations": [
         "q.bedrock('hitmonlee', 'battle_idle')"
       ],
