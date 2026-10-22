@@ -56,6 +56,7 @@ import net.minecraft.resources.ResourceKey
 import net.minecraft.resources.Identifier
 import net.minecraft.world.effect.MobEffectInstance
 import net.minecraft.world.effect.MobEffects
+import net.minecraft.world.entity.EquipmentSlot
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.food.FoodProperties
 import net.minecraft.world.item.BlockItem
@@ -940,25 +941,24 @@ object CobblemonItems : PlatformRegistry<Registry<Item>, ResourceKey<Registry<It
     @JvmField
     val WATER_STONE = noSettingsItem("water_stone")
 
-    //val wearables = mutableListOf<WearableItem>()
-    //Wearable items (these items should have a corresponding 3D model)
-    @JvmField val BLACK_GLASSES = noSettingsItem("black_glasses")
-    @JvmField val CHOICE_BAND = noSettingsItem("choice_band")
-    @JvmField val CHOICE_SPECS = noSettingsItem("choice_specs")
-    @JvmField val EXP_SHARE = noSettingsItem("exp_share")
-    @JvmField val FOCUS_BAND = noSettingsItem("focus_band")
-    @JvmField val KINGS_ROCK = blockItem("kings_rock", CobblemonBlocks.KINGS_ROCK)
-    @JvmField val NEVER_MELT_ICE = blockItem("never_melt_ice", CobblemonBlocks.NEVER_MELT_ICE)
-    @JvmField val MUSCLE_BAND = noSettingsItem("muscle_band")
-    @JvmField val ROCKY_HELMET = noSettingsItem("rocky_helmet")
-    @JvmField val SAFETY_GOGGLES = noSettingsItem("safety_goggles")
-    @JvmField val WISE_GLASSES = noSettingsItem("wise_glasses")
-    @JvmField val SHARP_BEAK = noSettingsItem("sharp_beak")
-    @JvmField val COVERT_CLOAK = noSettingsItem("covert_cloak")
-    @JvmField val SHELL_HELMET = noSettingsItem("shell_helmet")
-    @JvmField val GALARICA_WREATH = blockItem("galarica_wreath", CobblemonBlocks.GALARICA_WREATH)
-    @JvmField val CLEANSE_TAG = blockItem("cleanse_tag", CobblemonBlocks.CLEANSE_TAG)
-    @JvmField val SPELL_TAG = blockItem("spell_tag", CobblemonBlocks.SPELL_TAG)
+    // Wearable items (these items should have a corresponding 3D model)
+    @JvmField val BLACK_GLASSES = wearableItem("black_glasses")
+    @JvmField val CHOICE_BAND = wearableItem("choice_band")
+    @JvmField val CHOICE_SPECS = wearableItem("choice_specs")
+    @JvmField val EXP_SHARE = wearableItem("exp_share")
+    @JvmField val FOCUS_BAND = wearableItem("focus_band")
+    @JvmField val KINGS_ROCK = wearableBlockItem("kings_rock", CobblemonBlocks.KINGS_ROCK)
+    @JvmField val NEVER_MELT_ICE = wearableBlockItem("never_melt_ice", CobblemonBlocks.NEVER_MELT_ICE)
+    @JvmField val MUSCLE_BAND = wearableItem("muscle_band")
+    @JvmField val ROCKY_HELMET = wearableItem("rocky_helmet")
+    @JvmField val SAFETY_GOGGLES = wearableItem("safety_goggles")
+    @JvmField val WISE_GLASSES = wearableItem("wise_glasses")
+    @JvmField val SHARP_BEAK = wearableItem("sharp_beak")
+    @JvmField val COVERT_CLOAK = wearableItem("covert_cloak")
+    @JvmField val SHELL_HELMET = wearableItem("shell_helmet")
+    @JvmField val GALARICA_WREATH = wearableBlockItem("galarica_wreath", CobblemonBlocks.GALARICA_WREATH)
+    @JvmField val CLEANSE_TAG = wearableBlockItem("cleanse_tag", CobblemonBlocks.CLEANSE_TAG)
+    @JvmField val SPELL_TAG = wearableBlockItem("spell_tag", CobblemonBlocks.SPELL_TAG)
 
     // Held Items
     @JvmField
@@ -1603,6 +1603,10 @@ object CobblemonItems : PlatformRegistry<Registry<Item>, ResourceKey<Registry<It
     private fun itemNameBlockItem(name: String, block: Block, rarity: Rarity = Rarity.COMMON): BlockItem = this.create(name, BlockItem(block, emptyProperties(name).useItemDescriptionPrefix().rarity(rarity)))
 
     private fun noSettingsItem(name: String): CobblemonItem = this.create(name, CobblemonItem(emptyProperties(name)))
+
+    private fun wearableItem(name: String): CobblemonItem = this.create(name, CobblemonItem(emptyProperties(name).equippable(EquipmentSlot.HEAD)))
+
+    private fun wearableBlockItem(name: String, block: Block, rarity: Rarity = Rarity.COMMON): BlockItem = this.create(name, BlockItem(block, emptyProperties(name).rarity(rarity).equippable(EquipmentSlot.HEAD)))
 
     private fun itemWithRarity(name: String, rarity: Rarity): CobblemonItem = this.create(name, CobblemonItem(emptyProperties(name).rarity(rarity)))
     
