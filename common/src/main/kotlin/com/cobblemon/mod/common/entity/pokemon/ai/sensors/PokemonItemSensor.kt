@@ -38,7 +38,7 @@ class PokemonItemSensor(
     override fun doTick(level: ServerLevel, entity: PokemonEntity) {
         val pickupItems = entity.config.getObjectList<ObtainableItem>(PICKUP_ITEMS)
         if (!level.gameRules.get(GameRules.MOB_GRIEFING) || !entity.pokemon.canDropHeldItem || entity.brain.getMemorySafely(
-                CobblemonMemories.DISABLE_WALK_TO_WANTED_ITEM).orElse(false)) {
+                CobblemonMemories.DISABLE_WALK_TO_WANTED_ITEM).orElseGet { false }) {
             // Mob griefing is disabled, the Pokemon cannot swap out its item, or it's exhausted from attempting to go to an unreachable item
             // so don't bother to search
             return

@@ -13,6 +13,8 @@ import com.cobblemon.mod.common.CobblemonBlockEntities
 import com.cobblemon.mod.common.CobblemonNetwork.sendPacket
 import com.cobblemon.mod.common.api.habitats.HabitatPhaseOrder
 import com.cobblemon.mod.common.api.habitats.HabitatPool
+import com.cobblemon.mod.common.api.habitats.HabitatPool.Companion.default
+import com.cobblemon.mod.common.api.habitats.HabitatPools
 import com.cobblemon.mod.common.api.habitats.dto.HabitatSettingsDTO
 import com.cobblemon.mod.common.api.habitats.spawningstyle.ActivatedHabitatSpawning
 import com.cobblemon.mod.common.api.habitats.spawningstyle.HabitatSpawningStyle
@@ -25,6 +27,7 @@ import com.cobblemon.mod.common.api.spawning.spawner.Spawner
 import com.cobblemon.mod.common.net.messages.client.habitat.OpenHabitatBlockEditorPacket
 import com.cobblemon.mod.common.util.DataKeys
 import com.cobblemon.mod.common.util.adapters.IntRangeAdapter
+import com.cobblemon.mod.common.util.asIdentifierDefaultingNamespace
 import com.mojang.serialization.Codec
 import kotlin.random.Random
 import net.minecraft.core.BlockPos
@@ -205,8 +208,18 @@ class HabitatBlockEntity(pos: BlockPos, state: BlockState) :
         input.read(DataKeys.HABITAT_LEVEL_RANGE, IntRangeAdapter.CODEC)
             .ifPresentOrElse({ levelRange = it }, { levelRange = 1..Cobblemon.config.maxPokemonLevel })
         modifiers = input.getString(DataKeys.HABITAT_MODIFIERS).getOrNull()?.takeIf { it.isNotBlank() }?.let(PokemonProperties::parse) ?: PokemonProperties()
-        spawningStyle = input.read(DataKeys.HABITAT_SPAWNING_STYLE, HabitatSpawningStyle.codec(this)).get()
-        pool = input.read(DataKeys.HABITAT_POOL, HabitatPool.CODEC).get()
+        val type = input.getString(DataKeys.HABITAT_SPAWNING_STYLE).getOrNull() //backwards compatibility so slippy doesnt kill me
+        if (type != null && type == NaturalHabitatSpawning.TYPE.toString()) {
+            spawningStyle = NaturalHabitatSpawning(this)
+        } else {
+            spawningStyle = input.read(DataKeys.HABITAT_SPAWNING_STYLE, HabitatSpawningStyle.codec(this)).get()
+        }
+        val poolId = input.getString(DataKeys.HABITAT_POOL_ID).getOrNull()?.asIdentifierDefaultingNamespace() //backwards compatibility so slippy doesnt kill me
+        pool = if(poolId != null) {
+            HabitatPools.habitatPoolsById[poolId] ?: default()
+        } else {
+            input.read(DataKeys.HABITAT_POOL, HabitatPool.CODEC).get()
+        }
         refreshDisplaySpeciesIds()
     }
 

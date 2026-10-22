@@ -24,7 +24,7 @@ object ItemStackMoLangFunctions : AbstractMoLangFunctionHolder<Pair<ItemStack, R
     override fun Pair<ItemStack, RegistryAccess>.moLangFunctions(): MutableMap<String, (MoParams) -> Any> {
         val stack = this.first
         val registryAccess = this.second
-        val itemRegistry = registryAccess.getOrThrow(Registries.ITEM).value()
+        val itemRegistry = registryAccess.lookupOrThrow(Registries.ITEM)
         val holder = itemRegistry.wrapAsHolder(stack.item)
         val functions = mutableMapOf<String, (MoParams) -> Any>()
 
