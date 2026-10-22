@@ -5,11 +5,9 @@
   "minVersion": "0.8",
   "plugin": "com.cobblemon.mod.neoforge.mixin.CobblemonNeoForgeMixinConfigPlugin",
   "client": [
-    "client.GuiMixin",
     "client.LocalPlayerMixin",
     "client.NeoforgeCameraMixin",
-    "client.NeoforgeSoundEngineMixin",
-    "client.ScreenMixin"
+    "client.NeoforgeSoundEngineMixin"
   ],
   "mixins": [
     "EntityMixin",

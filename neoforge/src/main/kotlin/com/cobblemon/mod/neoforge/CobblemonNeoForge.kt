@@ -272,26 +272,7 @@ class CobblemonNeoForge : CobblemonImplementation {
     override fun registerBlocks() {
         MOD_BUS.addListener<RegisterEvent> { event ->
             event.register(CobblemonBlocks.resourceKey) { helper ->
-                CobblemonBlocks.register { identifier, block ->
-                    if (block !is FlowerPotBlock) helper.register(identifier, block)
-                }
-            }
-        }
-
-        MOD_BUS.addListener<RegisterEvent>(EventPriority.LOW) { event ->
-            // Register the pots after registering main blocks to solve race condition when pottable blocks are still not registered
-            event.register(CobblemonBlocks.resourceKey) { helper ->
-                CobblemonBlocks.register { identifier, block ->
-                    if (block is FlowerPotBlock) {
-                        helper.register(identifier, block)
-
-                        val pottedIdentifier = RegistryAccessResolver.getAccess()
-                            .registryOrThrow(Registries.BLOCK)
-                            .getKeyOrNull(block.potted)!!
-
-                        (Blocks.FLOWER_POT as FlowerPotBlock).addPlant(pottedIdentifier) { block }
-                    }
-                }
+                CobblemonBlocks.register { identifier, block -> helper.register(identifier, block) }
             }
         }
     }

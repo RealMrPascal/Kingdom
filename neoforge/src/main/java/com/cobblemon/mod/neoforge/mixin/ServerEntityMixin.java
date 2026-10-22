@@ -11,11 +11,11 @@ package com.cobblemon.mod.neoforge.mixin;
 import com.cobblemon.mod.common.CobblemonNetwork;
 import com.cobblemon.mod.common.entity.pokemon.PokemonEntity;
 import com.cobblemon.mod.common.net.messages.client.pokemon.update.evolution.ClientboundSeatAssignmentPacket;
+import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.server.level.ServerEntity;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
-import net.neoforged.neoforge.network.bundle.PacketAndPayloadAcceptor;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -24,6 +24,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.LinkedHashMap;
+import java.util.function.Consumer;
 
 @Mixin(ServerEntity.class)
 public class ServerEntityMixin {
@@ -33,10 +34,9 @@ public class ServerEntityMixin {
     private Entity entity;
 
     @Inject(method = "sendPairingData", at = @At("TAIL"))
-    private void cobblemon$sendPairingSeatAssignments(
-            ServerPlayer player,
-            PacketAndPayloadAcceptor<ClientGamePacketListener> packetAndPayloadAcceptor,
-            CallbackInfo ci
+    private void cobblemon$sendPairingSeatAssignments(ServerPlayer player,
+                                                      Consumer<Packet<ClientGamePacketListener>> broadcast,
+                                                      CallbackInfo ci
     ) {
         if (!(entity instanceof PokemonEntity pokemon)) return;
         if (pokemon.getOccupiedSeats().isEmpty()) return;

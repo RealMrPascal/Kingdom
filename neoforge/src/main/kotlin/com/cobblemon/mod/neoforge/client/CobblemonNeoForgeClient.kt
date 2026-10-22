@@ -31,6 +31,7 @@ import com.cobblemon.mod.common.data.CobblemonDataProvider
 import com.cobblemon.mod.common.item.PokedexItem
 import com.cobblemon.mod.common.particle.CobblemonParticles
 import com.cobblemon.mod.common.particle.SnowstormParticleType
+import com.cobblemon.mod.common.util.cobblemonResource
 import com.cobblemon.mod.common.util.isUsingPokedex
 import com.cobblemon.mod.neoforge.client.integration.appleskin.AppleSkinClientEventHandler
 import java.util.concurrent.CompletableFuture
@@ -137,30 +138,6 @@ object CobblemonNeoForgeClient : CobblemonClientImplementation {
         })
     }
 
-    private fun onRegisterReloadListener(event: RegisterClientReloadListenersEvent) {
-        event.registerReloadListener(CobblemonDataProvider.clientResourceReloader)
-        event.registerReloadListener { synchronizer, manager, prepareProfiler, applyProfiler, prepareExecutor, applyExecutor ->
-            val atlasFutures = mutableListOf<CompletableFuture<Void>>()
-            CobblemonAtlases.atlases.forEach {
-                atlasFutures.add(
-                    it.reload(
-                        synchronizer,
-                        manager,
-                        prepareProfiler,
-                        applyProfiler,
-                        prepareExecutor,
-                        applyExecutor
-                    )
-                )
-            }
-            val result = CompletableFuture.allOf(*atlasFutures.toTypedArray()).thenRun {
-                reloadCodedAssets(manager)
-            }
-            result
-        }
-
-    }
-
     override fun registerLayer(modelLayer: ModelLayerLocation, supplier: Supplier<LayerDefinition>) {
         ClientHooks.registerLayerDefinition(modelLayer, supplier)
     }
@@ -199,9 +176,10 @@ object CobblemonNeoForgeClient : CobblemonClientImplementation {
             registerStandaloneModel(event, pokedex.getItemModelPath("flat_off"))
             registerStandaloneModel(event, pokedex.getItemModelPath("off"))
         }
-        CobblemonItems.wearables.forEach { wearable ->
-            registerStandaloneModel(event, wearable.getModel3d())
-        }
+        // is this still needed????
+        //CobblemonItems.wearables.forEach { wearable ->
+        //    registerStandaloneModel(event, wearable.getModel3d())
+        //}
         CobblemonBakingOverrides.models.forEach { bakingOverride ->
             registerStandaloneQuadCollectionModel(event, bakingOverride.modelLocation)
         }
