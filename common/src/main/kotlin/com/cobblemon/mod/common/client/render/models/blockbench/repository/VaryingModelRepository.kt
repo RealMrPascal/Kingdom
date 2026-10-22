@@ -219,7 +219,6 @@ object VaryingModelRepository {
         inbuilt("ancient_gigaton_ball", ::AncientPokeBallModel)
 
         inbuilt("krabby", ::KrabbyModel)
-        inbuilt("electrode", ::ElectrodeModel)
         inbuilt("exeggcute", ::ExeggcuteModel)
         inbuilt("exeggutor", ::ExeggutorModel)
         inbuilt("hitmonchan", ::HitmonchanModel)
@@ -436,7 +435,6 @@ object VaryingModelRepository {
         inbuilt("zoroark", ::ZoroarkModel)
         inbuilt("zoroark_hisuian", ::ZoroarkHisuianModel)
         inbuilt("aurorus", ::AurorusModel)
-        inbuilt("electrode_hisuian", ::ElectrodeHisuianModel)
         inbuilt("sentret", ::SentretModel)
         inbuilt("qwilfish", ::QwilfishModel)
         inbuilt("qwilfish_hisuian", ::QwilfishHisuianModel)
