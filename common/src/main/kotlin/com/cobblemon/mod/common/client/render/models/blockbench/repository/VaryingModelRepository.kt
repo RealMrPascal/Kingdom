@@ -219,7 +219,6 @@ object VaryingModelRepository {
         inbuilt("ancient_gigaton_ball", ::AncientPokeBallModel)
 
         inbuilt("krabby", ::KrabbyModel)
-        inbuilt("exeggcute", ::ExeggcuteModel)
         inbuilt("exeggutor", ::ExeggutorModel)
         inbuilt("hitmonchan", ::HitmonchanModel)
         inbuilt("hitmonlee", ::HitmonleeModel)
