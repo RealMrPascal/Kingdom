@@ -1,0 +1,78 @@
+{
+  "rootBone": "kabutops",
+  "portraitScale": 2,
+  "portraitTranslation": [
+    -0.35,
+    0.2,
+    0
+  ],
+  "profileScale": 0.8,
+  "profileTranslation": [
+    0,
+    0.6,
+    0
+  ],
+  "animations": {
+    "cry": "q.bedrock_stateful('kabutops', 'cry')"
+  },
+  "poses": {
+    "sleep": {
+      "poseTypes": [
+        "SLEEP"
+      ],
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('kabutops', 'sleep')"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('kabutops', 'blink')"
+      ]
+    },
+    "standing": {
+      "poseTypes": [
+        "PROFILE",
+        "PORTRAIT",
+        "STAND",
+        "FLOAT",
+        "HOVER"
+      ],
+      "isBattle": false,
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('kabutops', 'ground_idle')"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('kabutops', 'blink')"
+      ]
+    },
+    "walk": {
+      "poseTypes": [
+        "WALK",
+        "SWIM",
+        "FLY"
+      ],
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('kabutops', 'ground_walk')"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('kabutops', 'blink')"
+      ]
+    },
+    "battle-standing": {
+      "poseTypes": [
+        "PROFILE",
+        "PORTRAIT",
+        "STAND"
+      ],
+      "isBattle": true,
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('kabutops', 'battle_idle')"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('kabutops', 'blink')"
+      ]
+    }
+  }
+}
