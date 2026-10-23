@@ -17,6 +17,7 @@
 	  "cobblemon:dragon_gem_block",
 	  "cobblemon:dark_gem_block",
 	  "cobblemon:steel_gem_block",
-	  "cobblemon:fairy_gem_block"
+	  "cobblemon:fairy_gem_block",
+	  "minecraft:amethyst_block"
   ]
 }
