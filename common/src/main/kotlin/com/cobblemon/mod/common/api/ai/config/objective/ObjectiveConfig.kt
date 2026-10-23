@@ -20,6 +20,7 @@ import com.cobblemon.mod.common.api.ai.biggerbrain.objective.EggRecovery
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.Defensive
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.EatGrass
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.EatHeldItem
+import com.cobblemon.mod.common.api.ai.biggerbrain.objective.FindAir
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.FocusDuringBattle
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.FriendlyBehaviour
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.GatherNectar
@@ -72,6 +73,7 @@ interface ObjectiveConfig {
             cobblemonResource("pickup_item") to PickupItem.Config::class.java,
             cobblemonResource("eat_held_item") to EatHeldItem.Config::class.java,
             cobblemonResource("gather_nectar") to GatherNectar.Config::class.java,
+            cobblemonResource("find_air") to FindAir.Config::class.java,
             cobblemonResource("dance") to Dance.Config::class.java,
             cobblemonResource("defend_owner") to DefendOwner.Config::class.java,
             cobblemonResource("point_to_spawn") to PointToSpawn.Config::class.java,

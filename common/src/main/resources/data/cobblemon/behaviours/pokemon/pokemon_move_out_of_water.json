@@ -17,6 +17,9 @@
       "objectivesByPriority": {
         "3": [
           "cobblemon:move_out_of_water"
+        ],
+        "4": [
+          "cobblemon:find_air"
         ]
       }
     }

@@ -45,13 +45,6 @@
     },
     {
       "type": "apply_behaviours",
-      "condition": "q.entity.behaviour.moving.swim.avoids_water",
-      "behaviours": [
-        "cobblemon:pokemon_move_out_of_water"
-      ]
-    },
-    {
-      "type": "apply_behaviours",
       "behaviours": [
         "cobblemon:pokemon_walk_out_of_water"
       ]
