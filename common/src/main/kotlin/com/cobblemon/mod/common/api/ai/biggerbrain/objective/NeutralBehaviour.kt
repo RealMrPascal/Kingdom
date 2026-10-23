@@ -163,7 +163,7 @@ class NeutralBehaviour(
         ): Objective {
             return NeutralBehaviour(
                 condition = condition.asSimplifiedExpression(entity),
-                targetCondition = condition.asSimplifiedExpression(entity),
+                targetCondition = targetCondition.asSimplifiedExpression(entity),
                 speedMultiplier = speedMultiplier.asSimplifiedExpression(entity),
                 engageRange = engageRange.asSimplifiedExpression(entity),
                 disengageRange = disengageRange.asSimplifiedExpression(entity),
