@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "cobblemon:item/orange_plaque"
+    "model": "cobblemon:block/orange_plaque_wall"
   }
 }

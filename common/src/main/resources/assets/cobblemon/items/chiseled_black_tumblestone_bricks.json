@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "cobblemon:item/chiseled_black_tumblestone_bricks"
+    "model": "cobblemon:block/chiseled_black_tumblestone_bricks"
   }
 }

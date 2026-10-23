@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "cobblemon:item/deepslate_dawn_stone_ore"
+    "model": "cobblemon:block/deepslate_dawn_stone_ore"
   }
 }

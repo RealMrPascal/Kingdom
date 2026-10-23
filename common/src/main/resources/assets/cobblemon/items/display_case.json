@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "cobblemon:item/display_case"
+    "model": "cobblemon:block/display_case"
   }
 }

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "cobblemon:item/dusk_stone_block"
+    "model": "cobblemon:block/dusk_stone_block"
   }
 }

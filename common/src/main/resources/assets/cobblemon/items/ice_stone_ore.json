@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "cobblemon:item/ice_stone_ore"
+    "model": "cobblemon:block/ice_stone_ore"
   }
 }

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "cobblemon:item/saccharine_log"
+    "model": "cobblemon:block/saccharine_log"
   }
 }

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "cobblemon:item/water_stone_ore"
+    "model": "cobblemon:block/water_stone_ore"
   }
 }

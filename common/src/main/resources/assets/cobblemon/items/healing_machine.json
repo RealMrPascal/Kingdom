@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "cobblemon:item/healing_machine"
+    "model": "cobblemon:block/healing_machine_0"
   }
 }

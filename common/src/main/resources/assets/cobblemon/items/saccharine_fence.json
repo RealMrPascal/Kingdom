@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "cobblemon:item/saccharine_fence"
+    "model": "cobblemon:block/saccharine_fence_inventory"
   }
 }

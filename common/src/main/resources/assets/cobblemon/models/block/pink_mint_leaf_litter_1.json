@@ -1,6 +1,6 @@
 {
-  "parent": "cobblemon:block/template_mint_leaf_litter_1",
+  "parent": "minecraft:block/template_leaf_litter_1",
   "textures": {
-    "mint": "cobblemon:block/decorative/pink_mint_leaf_litter"
+    "texture": "cobblemon:block/decorative/pink_mint_leaf_litter"
   }
 }

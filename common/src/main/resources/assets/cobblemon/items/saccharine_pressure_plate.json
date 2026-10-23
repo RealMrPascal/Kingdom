@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "cobblemon:item/saccharine_pressure_plate"
+    "model": "cobblemon:block/saccharine_pressure_plate"
   }
 }

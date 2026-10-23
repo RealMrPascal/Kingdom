@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "cobblemon:item/nether_fire_stone_ore"
+    "model": "cobblemon:block/nether_fire_stone_ore"
   }
 }

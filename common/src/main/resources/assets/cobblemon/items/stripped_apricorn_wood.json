@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "cobblemon:item/stripped_apricorn_wood"
+    "model": "cobblemon:block/stripped_apricorn_wood"
   }
 }

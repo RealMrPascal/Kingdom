@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "cobblemon:item/tatami_block"
+    "model": "cobblemon:block/tatami_block"
   }
 }

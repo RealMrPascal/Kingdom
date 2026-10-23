@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "cobblemon:item/apricorn_pressure_plate"
+    "model": "cobblemon:block/apricorn_pressure_plate"
   }
 }

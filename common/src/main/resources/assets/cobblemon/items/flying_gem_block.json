@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "cobblemon:block/type_gems/flying_gem_block"
+  }
+}

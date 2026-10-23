@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "cobblemon:item/light_gray_plaque"
+    "model": "cobblemon:block/light_gray_plaque_wall"
   }
 }

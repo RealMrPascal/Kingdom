@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "cobblemon:item/saccharine_trapdoor"
+    "model": "cobblemon:block/saccharine_trapdoor_bottom"
   }
 }

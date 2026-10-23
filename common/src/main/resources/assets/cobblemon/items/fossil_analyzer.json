@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "cobblemon:item/fossil_analyzer"
+    "model": "cobblemon:block/fossil_analyzer"
   }
 }
