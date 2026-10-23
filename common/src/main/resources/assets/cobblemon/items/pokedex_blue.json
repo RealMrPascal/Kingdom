@@ -3,8 +3,33 @@
     "type": "minecraft:condition",
     "property": "minecraft:using_item",
     "on_true": {
-      "type": "minecraft:model",
-      "model": "cobblemon:item/pokedex_blue_model_scanning"
+      "type": "minecraft:select",
+      "property": "minecraft:display_context",
+      "cases": [
+        {
+          "when": [
+            "firstperson_righthand",
+            "firstperson_lefthand"
+          ],
+          "model": {
+            "type": "minecraft:empty"
+          }
+        },
+        {
+          "when": [
+            "thirdperson_righthand",
+            "thirdperson_lefthand"
+          ],
+          "model": {
+            "type": "minecraft:model",
+            "model": "cobblemon:item/pokedex_blue_model_scanning"
+          }
+        }
+      ],
+      "fallback": {
+        "type": "minecraft:model",
+        "model": "cobblemon:item/pokedex_blue"
+      }
     },
     "on_false": {
       "type": "minecraft:select",
