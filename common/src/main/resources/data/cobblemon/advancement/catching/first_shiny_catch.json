@@ -3,11 +3,7 @@
         "icon": {
             "id": "cobblemon:link_cable",
             "components": {
-                "minecraft:custom_model_data": {
-                    "floats": [
-                        6.0
-                    ]
-                }
+                "minecraft:item_model": "cobblemon:bonus/shiny_marker"
             }
         },
         "title": {

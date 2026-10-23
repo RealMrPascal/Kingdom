@@ -8,7 +8,7 @@
     }
   ],
   "neoforge:conditions": [{
-      "type": "neoforge:false"
+      "type": "neoforge:never"
     }],
   "parent": "cobblemon:recipes/misc",
   "criteria": {

@@ -3,7 +3,7 @@
     "icon": {
       "id": "cobblemon:link_cable",
       "components": {
-        "minecraft:custom_model_data": 7
+        "minecraft:item_model": "cobblemon:bonus/alpha_marker"
       }
     },
     "title": {

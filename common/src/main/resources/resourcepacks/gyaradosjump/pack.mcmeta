@@ -1,6 +1,7 @@
 {
   "pack": {
-    "pack_format": 34,
-    "description": "Adds Magikarp Jump variations for Gyarados."
+    "description": "Adds Magikarp Jump variations for Gyarados.",
+    "min_format": 34,
+    "max_format": 101.1
   }
 }
