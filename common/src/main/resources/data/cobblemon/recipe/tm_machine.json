@@ -6,18 +6,10 @@
     "CRC"
   ],
   "key": {
-    "I": {
-      "item": "minecraft:iron_ingot"
-    },
-    "T": {
-      "item": "minecraft:tinted_glass"
-    },
-    "C": {
-      "item": "minecraft:copper_ingot"
-    },
-    "R": {
-      "item": "minecraft:redstone"
-    }
+    "I": "#c:ingots/iron",
+    "T": "minecraft:tinted_glass",
+    "C": "#c:ingots/copper",
+    "R": "#c:dusts/redstone"
   },
   "result": {
     "id": "cobblemon:tm_machine"

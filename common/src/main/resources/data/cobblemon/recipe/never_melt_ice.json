@@ -2,12 +2,16 @@
     "type": "minecraft:crafting_shaped",
     "group": "never_melt_ice",
     "pattern": [
-        " S ",
-        "SSS",
-        "SGS"
+        " I ",
+        "III",
+        "IGI"
     ],
     "key": {
-        "S": "minecraft:snowball",
+        "I": [
+          "minecraft:ice",
+          "minecraft:packed_ice",
+          "minecraft:blue_ice"
+        ],
         "G": "cobblemon:ice_gem"
     },
     "result": {
