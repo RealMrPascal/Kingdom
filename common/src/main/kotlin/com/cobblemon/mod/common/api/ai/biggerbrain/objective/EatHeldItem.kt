@@ -13,6 +13,7 @@ import com.cobblemon.mod.common.api.ai.ExpressionOrEntityVariable
 import com.cobblemon.mod.common.api.ai.asVariables
 import com.cobblemon.mod.common.api.ai.biggerbrain.BiggerBrain
 import com.cobblemon.mod.common.api.ai.biggerbrain.distraction.Distraction
+import com.cobblemon.mod.common.api.ai.biggerbrain.distraction.DistractionType
 import com.cobblemon.mod.common.api.ai.biggerbrain.fixation.EntityFixation
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.PickupItem.Companion.dropItem
 import com.cobblemon.mod.common.api.ai.biggerbrain.sense.PokemonItemSense.Companion.PICKUP_ITEMS
@@ -67,9 +68,8 @@ class EatHeldItem(
             remainingCooldownTicks--
             return ObjectiveStatus.INACTIVE
         }
-        val itemStack: ItemStack = entity.pokemon.heldItem()
-        // FORCE so it still takes over nearly anything, as before, but respects fixations that refuse everything.
-        if (canEat(itemStack, entity) && brain.distract(Distraction.FORCE)) {
+        val itemStack = entity.pokemon.heldItem()
+        if (canEat(itemStack, entity) && brain.distract(distraction)) {
             fixation = brain.fixate(EatHeldItemFixation(this))
             remainingCooldownTicks = 120
             return ObjectiveStatus.FIXATED
@@ -91,7 +91,7 @@ class EatHeldItem(
                 val itemStack: ItemStack = entity.pokemon.heldItem()
                 val itemConfig = objective.pickupItems.findMatchingEntry(entity.registryAccess(), itemStack)
                 if (objective.canEat(itemStack, entity)) {
-                    if (ticksRemaining < 0) {
+                    if (ticksRemaining-- < 0) {
                         var resultItemStack = itemStack.finishUsingItem(world, entity)
                         val configuredReturnItem = itemConfig?.returnItem
                         resultItemStack = if (configuredReturnItem != ItemStack.EMPTY) ItemStack(BuiltInRegistries.ITEM.get(configuredReturnItem))
@@ -118,14 +118,15 @@ class EatHeldItem(
                             }
                         }
                         return false
-                    } else if ((itemConfig?.fullnessValue ?: 0) > 0 && entity.random.nextFloat() < 0.4f) {
-                        ticksRemaining--
+                    }
+
+                    if ((itemConfig?.fullnessValue ?: 0) > 0 && entity.random.nextFloat() < 0.4f) {
                         entity.playSound(entity.getEatingSound(itemStack), 1.0f, 1.0f)
                         world.broadcastEntityEvent(entity, 45.toByte())
                         spawnFoodParticles(entity, itemStack)
                     }
+                    return true
                 }
-                return true
             }
             return false
         }
@@ -156,16 +157,20 @@ class EatHeldItem(
         override fun create(
             entity: LivingEntity,
             behaviourConfigurationContext: BehaviourConfigurationContext
-        ): Objective? {
+        ): Objective {
             var pickupItems = emptyList<ObtainableItem>()
             if (entity is PokemonEntity) {
-                 pickupItems = entity.config.getObjectList<ObtainableItem>(PICKUP_ITEMS)
+                 pickupItems = entity.config.getObjectList(PICKUP_ITEMS)
             }
             val cooldownTicks = cooldownTicks.resolveInt(behaviourConfigurationContext.runtime)
             return EatHeldItem(
-                    cooldownTicks = cooldownTicks,
-                    pickupItems = pickupItems
-                )
+                cooldownTicks = cooldownTicks,
+                pickupItems = pickupItems
+            )
         }
+    }
+
+    companion object {
+        val distraction = Distraction(DistractionType.IDLE_BOREDOM)
     }
 }

@@ -5,9 +5,6 @@
     {
       "type": "cobblemon:add_objectives",
       "objectivesByPriority": {
-        "7": [
-          "cobblemon:wander_around"
-        ],
         "9": [
           {
             "type": "cobblemon:circle_around",

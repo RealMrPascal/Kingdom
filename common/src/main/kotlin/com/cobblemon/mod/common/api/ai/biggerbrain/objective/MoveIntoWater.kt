@@ -49,7 +49,7 @@ class MoveIntoWater(
     var isWanderTurnDirectionClockwise = true
     var wanderTurnChance = BASE_TURN_CHANCE
     var failCount = 0
-    override fun getDescription(entity: LivingEntity) = "Move into water if currently out of water"
+    override fun getDescription(entity: LivingEntity) = "Return to water"
     override fun perform(
         entity: LivingEntity,
         brain: BiggerBrain,
@@ -89,7 +89,7 @@ class MoveIntoWater(
                 ?: runtime.resolveBoolean("q.entity.movement.can_fly && !q.entity.movement.can_walk".asExpression())
 
             val types = mutableSetOf<WanderType>()
-            if ((allowLand || allowAir)) {
+            if (!(allowLand || allowAir)) {
                 types.add(WanderType.WATER)
             }
 
@@ -215,7 +215,8 @@ class MoveIntoWater(
         override fun tick(entity: LivingEntity, brain: BiggerBrain): Boolean {
             val movementStatus = tickMovementFixation()
             if (movementStatus == MovementStatus.COMPLETED) return false
-            if (!entity.isInWater) {
+            // We're done, yay!
+            if (entity.isInWater) {
                 return false
             }
             return movementStatus != MovementStatus.FAILED
