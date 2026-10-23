@@ -226,8 +226,17 @@ open class PokemonEntity(
 
         /** ticks between held item ride stat gains (+1 per 120s) */
         const val RIDE_STAT_GAIN_INTERVAL_TICKS = 2400L
-        /** ride boost applied to every stat per interval */
+        /** ride boost applied per training interval */
         const val RIDE_STAT_GAIN_AMOUNT = 1F
+
+        /** power items -> ride stat trained while ridden */
+        internal val RIDE_TRAINING_ITEMS = mapOf(
+            CobblemonItemTags.POWER_WEIGHT to RidingStat.STAMINA,
+            CobblemonItemTags.POWER_ANKLET to RidingStat.SPEED,
+            CobblemonItemTags.POWER_BRACER to RidingStat.ACCELERATION,
+            CobblemonItemTags.POWER_BELT to RidingStat.SKILL,
+            CobblemonItemTags.POWER_BAND to RidingStat.JUMP
+        )
 
         fun createAttributes(): AttributeSupplier.Builder = createLivingAttributes()
             .add(Attributes.FOLLOW_RANGE, 32.0)
@@ -2276,19 +2285,19 @@ open class PokemonEntity(
     }
 
     /**
-     * riding a mon with power bracer held will gradually increase ALL ride stats (can be changed pretty easy)
-     * mirrors passive friendship gain system for pokemon
+     * riding a mon with a power item held will gradually increase that item's mapped ride stat
+     * mirrors passive friendship gain system
      */
     internal fun trainRideStats() {
         val pos = position()
         val anchor = rideStatGainAnchor
         rideStatGainAnchor = pos
         if (anchor == null || anchor == pos || passengers.isEmpty()) return
-        
         val held = pokemon.heldItemNoCopy()
-        if (held.isEmpty || !held.`is`(CobblemonItemTags.POWER_BRACER)) return
-        // future note: different power items -> different stats
-        pokemon.addRideBoosts(RidingStat.entries.associateWith { RIDE_STAT_GAIN_AMOUNT })
+        if (held.isEmpty) return
+        
+        val (_, stat) = RIDE_TRAINING_ITEMS.entries.firstOrNull { held.`is`(it.key) } ?: return
+        pokemon.addRideBoost(stat, RIDE_STAT_GAIN_AMOUNT)
     }
 
     /**
