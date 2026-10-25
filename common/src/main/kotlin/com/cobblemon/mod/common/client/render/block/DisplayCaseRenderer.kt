@@ -112,7 +112,7 @@ class DisplayCaseRenderer(ctx: BlockEntityRendererProvider.Context) : BlockEntit
         val transZ: Float,
         val rotY: Float = 0F
     ) {
-        MODEL(0.375F, 0.375F, 0.375F, 0F, 0.25F, 0F)
+        MODEL(0.5F, 0.5F, 0.5F, 0F, 0.3125F, 0F)
     }
 }
 
