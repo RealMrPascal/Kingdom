@@ -9,6 +9,7 @@
 package com.cobblemon.mod.common.block.entity
 
 import com.cobblemon.mod.common.CobblemonBlockEntities
+import com.cobblemon.mod.common.CobblemonItemComponents
 import com.cobblemon.mod.common.CobblemonSounds
 import com.cobblemon.mod.common.util.giveOrDropItemStack
 import net.minecraft.core.BlockPos
@@ -56,7 +57,9 @@ class DisplayCaseBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(Cob
 
         // Player's hand is empty, case is not empty - give player the item in the case
         if (playerStack.isEmpty && !getStack().isEmpty) {
-            if (!player.isCreative) player.setItemInHand(hand, getStack())
+            val oldCaseStack = getStack()
+            oldCaseStack.remove(CobblemonItemComponents.IS_IN_DISPLAY_CASE)
+            if (!player.isCreative) player.setItemInHand(hand, oldCaseStack)
             setCaseStack(ItemStack.EMPTY)
             return InteractionResult.SUCCESS
         }
@@ -71,6 +74,7 @@ class DisplayCaseBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(Cob
         // Player has item, case has item - swap items
         if (!getStack().isEmpty && !playerStack.isEmpty) {
             val oldCaseStack = getStack()
+            oldCaseStack.remove(CobblemonItemComponents.IS_IN_DISPLAY_CASE)
             setCaseStack(playerStack.copy())
             if (!player.hasInfiniteMaterials()) {
                 playerStack.shrink(1)
@@ -95,6 +99,7 @@ class DisplayCaseBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(Cob
         if (newStack.isEmpty) {
             level.playSound(null, blockPos, CobblemonSounds.DISPLAY_CASE_REMOVE_ITEM, SoundSource.BLOCKS)
         } else {
+            newStack.set(CobblemonItemComponents.IS_IN_DISPLAY_CASE, true)
             level.playSound(null, blockPos, CobblemonSounds.DISPLAY_CASE_ADD_ITEM, SoundSource.BLOCKS)
         }
         onItemUpdated(level, oldState, level.getBlockState(blockPos))

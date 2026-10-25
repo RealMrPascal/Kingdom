@@ -94,10 +94,16 @@ object CobblemonItemComponents : PlatformRegistry<Registry<DataComponentType<*>>
         .build())
 
     @JvmField
-    val CRAFTED: DataComponentType<Boolean> = create("crafted", DataComponentType.builder<Boolean>()
+    val CRAFTED: DataComponentType<Boolean> = create("crafted", DataComponentType.builder<Boolean>() //TODO THIS IS NOT REGISTERED; DO WE NEED IT?
             .persistent(Codec.BOOL)
             .networkSynchronized(ByteBufCodecs.BOOL)
             .build())
+
+    @JvmField
+    val IS_IN_DISPLAY_CASE: DataComponentType<Boolean> = create("is_in_display_case", DataComponentType.builder<Boolean>()
+        .persistent(Codec.BOOL)
+        .networkSynchronized(ByteBufCodecs.BOOL)
+        .build())
 
     fun register() {
         Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, Identifier.parse("cobblemon:pokemon_item"), POKEMON_ITEM)
@@ -112,6 +118,7 @@ object CobblemonItemComponents : PlatformRegistry<Registry<DataComponentType<*>>
         Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, Identifier.parse("cobblemon:food"), FOOD)
         Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, Identifier.parse("cobblemon:mob_effects"), MOB_EFFECTS)
         Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, Identifier.parse("cobblemon:held_item_effect"), HELD_ITEM_EFFECT)
+        Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, Identifier.parse("cobblemon:is_in_display_case"), IS_IN_DISPLAY_CASE)
     }
 
     override val registry = BuiltInRegistries.DATA_COMPONENT_TYPE
