@@ -24,9 +24,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class SelectItemModelPropertiesMixin {
     @Shadow
     @Final
-    private static ExtraCodecs.LateBoundIdMapper<Identifier, SelectItemModelProperty.Type<?, ?>> ID_MAPPER = new ExtraCodecs.LateBoundIdMapper<>();
+    private static ExtraCodecs.LateBoundIdMapper<Identifier, SelectItemModelProperty.Type<?, ?>> ID_MAPPER;
 
-    @Inject(method = "bootstrap", at = @At("HEAD"))
+    @Inject(method = "bootstrap", at = @At("TAIL"))
     private static void addCobblemonProperties(CallbackInfo ci) {
         ID_MAPPER.put(Identifier.fromNamespaceAndPath("cobblemon", "tm_move_type"), ItemTMMoveType.Companion.getTYPE());
     }
