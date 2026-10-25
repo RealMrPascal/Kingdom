@@ -6,7 +6,9 @@
   "injectors": {
     "maxShiftBy": 2
   },
-  "mixinextras": {"minVersion": "0.5.0"},
+  "mixinextras": {
+    "minVersion": "0.5.0"
+  },
   "client": [
     "EntityRenderDispatcherMixin",
     "MusicManagerMixin",
@@ -32,6 +34,7 @@
     "client.MouseHandlerMixin",
     "client.OptionsMixin",
     "client.SearchTreeMixin",
+    "client.SelectItemModelPropertiesMixin",
     "client.StringRenderOutputMixin",
     "client.accessor.GuiGraphicsExtractorAccessor",
     "client.accessor.HumanoidModelAccessor",
