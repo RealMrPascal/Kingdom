@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "cobblemon:item/pc"
+    "model": "cobblemon:block/pc"
   }
 }

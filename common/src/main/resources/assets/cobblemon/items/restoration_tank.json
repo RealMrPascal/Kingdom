@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "cobblemon:item/restoration_tank"
+    "model": "cobblemon:block/restoration_tank"
   }
 }
