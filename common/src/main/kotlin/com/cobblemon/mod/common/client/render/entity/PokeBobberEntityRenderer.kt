@@ -16,27 +16,27 @@ import com.cobblemon.mod.common.util.cobblemonResource
 import com.mojang.blaze3d.vertex.PoseStack
 import com.mojang.blaze3d.vertex.VertexConsumer
 import com.mojang.math.Axis
-import java.awt.Color
 import net.minecraft.client.Minecraft
 import net.minecraft.client.renderer.SubmitNodeCollector
 import net.minecraft.client.renderer.culling.Frustum
 import net.minecraft.client.renderer.entity.EntityRenderer
 import net.minecraft.client.renderer.entity.EntityRendererProvider
+import net.minecraft.client.renderer.entity.FishingHookRenderer
 import net.minecraft.client.renderer.entity.state.EntityRenderState
 import net.minecraft.client.renderer.item.ItemModelResolver
 import net.minecraft.client.renderer.item.ItemStackRenderState
-import net.minecraft.client.renderer.rendertype.RenderType
 import net.minecraft.client.renderer.rendertype.RenderTypes
 import net.minecraft.client.renderer.state.level.CameraRenderState
 import net.minecraft.client.renderer.texture.OverlayTexture
-import net.minecraft.core.component.DataComponents
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.resources.Identifier
 import net.minecraft.util.Mth
 import net.minecraft.world.entity.HumanoidArm
+import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.ItemDisplayContext
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.phys.Vec3
+import java.awt.Color
 
 class PokeBobberRenderState : EntityRenderState() {
     var lineOriginOffset: Vec3 = Vec3.ZERO
@@ -61,7 +61,7 @@ class PokeBobberEntityRenderer(context: EntityRendererProvider.Context) : Entity
     override fun createRenderState() = PokeBobberRenderState()
 
     override fun shouldRender(entity: PokeRodFishingBobberEntity, frustum: Frustum, x: Double, y: Double, z: Double): Boolean {
-        return super.shouldRender(entity, frustum, x, y, z)
+        return super.shouldRender(entity, frustum, x, y, z) && entity.playerOwner != null
     }
 
     override fun affectedByCulling(entity: PokeRodFishingBobberEntity) = false
@@ -105,28 +105,25 @@ class PokeBobberEntityRenderer(context: EntityRendererProvider.Context) : Entity
         val player = entity.playerOwner
         renderState.lineOriginOffset = Vec3.ZERO
         if (player != null) {
-            val rodId = entity.pokeRodId ?: Identifier.tryParse(entity.entityData.get(PokeRodFishingBobberEntity.POKEROD_ID))
-            val armOffset = if (rodId != null) getArmOffset(player, rodId) else if (player.mainArm == HumanoidArm.RIGHT) 1 else -1
-            val handSwingProgress = player.getAttackAnim(partialTick)
-            val swingAngle = Mth.sin(Mth.sqrt(handSwingProgress) * Math.PI)
-            val lineOrigin = getPlayerHandPos(player, armOffset, swingAngle, partialTick)
-            val bobberPos = entity.getPosition(partialTick).add(0.0, 0.25, 0.0)
-            renderState.lineOriginOffset = lineOrigin.subtract(bobberPos)
+            val swing: Float = player.getAttackAnim(partialTick)
+            val swing2 = Mth.sin((Mth.sqrt(swing) * Math.PI.toFloat()).toDouble())
+            val playerPos = this.getPlayerHandPos(player, swing2, partialTick)
+            val hookPos = entity.getPosition(partialTick).add(0.0, 0.25, 0.0)
+            renderState.lineOriginOffset = playerPos.subtract(hookPos)
         }
 
         val rodId = entity.pokeRodId ?: Identifier.tryParse(entity.entityData.get(PokeRodFishingBobberEntity.POKEROD_ID))
         val rod = rodId?.let(PokeRods::getPokeRod)
         val pokeBall = rod?.let { PokeBalls.getPokeBall(it.pokeBallId) } ?: PokeBalls.POKE_BALL
         val ballStack = pokeBall.item.defaultInstance.copy()
-        ballStack.set(DataComponents.ITEM_MODEL, pokeBall.model3d.withPath { path -> path.removePrefix("item/") })
-        itemModelResolver.updateForTopItem(renderState.ballItemState, ballStack, ItemDisplayContext.GROUND, entity.level(), null, 0)
+        itemModelResolver.updateForTopItem(renderState.ballItemState, ballStack, ItemDisplayContext.GROUND, entity.level(), player, 0)
 
         val baitStack = entity.entityData.get(PokeRodFishingBobberEntity.POKEBOBBER_BAIT).copy()
         val berryAdjust = adjustBerry(baitStack)
         renderState.baitOffsetX = berryAdjust.first
         renderState.baitOffsetY = berryAdjust.second
         if (!baitStack.isEmpty) {
-            itemModelResolver.updateForTopItem(renderState.baitItemState, baitStack, ItemDisplayContext.GROUND, entity.level(), null, 1)
+            itemModelResolver.updateForTopItem(renderState.baitItemState, baitStack, ItemDisplayContext.GROUND, entity.level(), player, 1)
         }
 
         renderState.lineColor = try {
@@ -150,8 +147,7 @@ class PokeBobberEntityRenderer(context: EntityRendererProvider.Context) : Entity
         poseStack.scale(0.7F, 0.7F, 0.7F)
 
         poseStack.pushPose()
-        poseStack.scale(0.5F, 0.5F, 0.5F)
-        poseStack.mulPose(cameraRenderState.orientation)
+        poseStack.translate(0.0F, -0.025F, 0.0F)
         submitNodeCollector.submitCustomGeometry(poseStack, LAYER) { pose, consumer ->
             renderHook(consumer, pose, renderState.lightCoords)
         }
@@ -182,17 +178,17 @@ class PokeBobberEntityRenderer(context: EntityRendererProvider.Context) : Entity
         }
 
         poseStack.popPose()
-
+        poseStack.translate(0.0F, -0.1F, 0.0F)
         val deltaX = renderState.lineOriginOffset.x.toFloat()
         val deltaY = renderState.lineOriginOffset.y.toFloat()
         val deltaZ = renderState.lineOriginOffset.z.toFloat()
-        val lineWidth = Minecraft.getInstance().window.getAppropriateLineWidth()
+        val lineWidth = Minecraft.getInstance().window.appropriateLineWidth
         submitNodeCollector.submitCustomGeometry(poseStack, RenderTypes.lines()) { pose, consumer ->
             for (segment in 0 until 16) {
-                val start = percentage(segment, 16)
-                val end = percentage(segment + 1, 16)
-                renderFishingLine(renderState.lineColor, deltaX, deltaY, deltaZ, consumer, pose, start, end, lineWidth)
-                renderFishingLine(renderState.lineColor, deltaX, deltaY, deltaZ, consumer, pose, end, start, lineWidth)
+                val start = fraction(segment, 16)
+                val end = fraction(segment + 1, 16)
+                stringVertex(renderState.lineColor, deltaX, deltaY, deltaZ, consumer, pose, start, end, lineWidth)
+                stringVertex(renderState.lineColor, deltaX, deltaY, deltaZ, consumer, pose, end, start, lineWidth)
             }
         }
 
@@ -200,37 +196,32 @@ class PokeBobberEntityRenderer(context: EntityRendererProvider.Context) : Entity
         super.submit(renderState, poseStack, submitNodeCollector, cameraRenderState)
     }
 
-    private fun getArmOffset(player: net.minecraft.world.entity.player.Player, rodId: Identifier): Int {
-        var armOffset = if (player.mainArm == HumanoidArm.RIGHT) 1 else -1
-        val heldItem = player.mainHandItem.item
-        if (heldItem !is PokerodItem || heldItem.pokeRodId != rodId) {
-            armOffset = -armOffset
-        }
-        return armOffset
-    }
-
-    private fun getPlayerHandPos(player: net.minecraft.world.entity.player.Player, armOffset: Int, swingAngle: Float, partialTick: Float): Vec3 {
+    private fun getPlayerHandPos(player: Player, swing: Float, partialTicks: Float): Vec3 {
+        val invert = if (FishingHookRenderer.getHoldingArm(player) === HumanoidArm.RIGHT) 1 else -1
         return if (entityRenderDispatcher.options.cameraType.isFirstPerson && player == Minecraft.getInstance().player) {
-            val fov = entityRenderDispatcher.options.fov().get().toInt()
-            val viewBobbingScale = 960.0 / fov.toDouble()
-            val camera = entityRenderDispatcher.camera ?: return player.getEyePosition(partialTick)
-            camera.getNearPlane(fov.toFloat())
-                .getPointOnPlane(armOffset.toFloat() * 0.525F, -0.1F)
+            val fov = entityRenderDispatcher.options.fov().get()
+            val viewBobbingScale = 960.0 / fov
+            val viewVec = entityRenderDispatcher.camera!!
+                .getNearPlane(fov.toFloat())
+                .getPointOnPlane(invert * 0.525F, -0.1F)
                 .scale(viewBobbingScale)
-                .yRot(swingAngle * 0.5F)
-                .xRot(-swingAngle * 0.7F)
-                .add(player.getEyePosition(partialTick))
+                .yRot(swing * 0.5f)
+                .xRot(-swing * 0.7f)
+            player.getEyePosition(partialTicks).add(viewVec)
         } else {
-            val bodyYawRadians = Mth.lerp(partialTick, player.yBodyRotO, player.yBodyRot) * (Math.PI / 180.0)
-            val sinBodyYaw = Mth.sin(bodyYawRadians).toDouble()
-            val cosBodyYaw = Mth.cos(bodyYawRadians).toDouble()
-            val horizontalOffset = armOffset * 0.35
-            val crouchOffset = if (player.isCrouching) -0.1875 else 0.0
-            player.getEyePosition(partialTick).add(
-                -cosBodyYaw * horizontalOffset - sinBodyYaw * 0.8,
-                crouchOffset - 0.45,
-                -sinBodyYaw * horizontalOffset + cosBodyYaw * 0.8
-            )
+            val ownerYRot = Mth.lerp(partialTicks, player.yBodyRotO, player.yBodyRot) * (Math.PI / 180.0).toFloat()
+            val sin = Mth.sin(ownerYRot.toDouble()).toDouble()
+            val cos = Mth.cos(ownerYRot.toDouble()).toDouble()
+            val playerScale: Float = player.scale
+            val rightOffset = invert * 0.35 * playerScale
+            val forwardOffset = 0.8 * playerScale
+            val yOffset = if (player.isCrouching) -0.1875f else 0.0f
+            player.getEyePosition(partialTicks)
+                .add(
+                    -cos * rightOffset - sin * forwardOffset,
+                    yOffset - 0.45 * playerScale,
+                    -sin * rightOffset + cos * forwardOffset
+                )
         }
     }
 
@@ -267,42 +258,32 @@ class PokeBobberEntityRenderer(context: EntityRendererProvider.Context) : Entity
             .setNormal(pose, 0.0F, 1.0F, 0.0F)
     }
 
-    private fun renderFishingLine(
+    private fun stringVertex(
         color: Int,
-        deltaX: Float,
-        deltaY: Float,
-        deltaZ: Float,
-        vertexBuffer: VertexConsumer,
-        pose: PoseStack.Pose,
-        segmentStartFraction: Float,
-        segmentEndFraction: Float,
-        lineWidth: Float
+        xa: Float,
+        ya: Float,
+        za: Float,
+        stringBuffer: VertexConsumer,
+        stringPose: PoseStack.Pose,
+        aa: Float,
+        nexta: Float,
+        width: Float
     ) {
-        val startX = deltaX * segmentStartFraction
-        var startY = deltaY * (segmentStartFraction * segmentStartFraction + segmentStartFraction) * 0.5F + 0.25F
-        val startZ = deltaZ * segmentStartFraction
-
-        var deltaXSegment = deltaX * segmentEndFraction - startX
-        var deltaYSegment = deltaY * (segmentEndFraction * segmentEndFraction + segmentEndFraction) * 0.5F + 0.25F - startY
-        var deltaZSegment = deltaZ * segmentEndFraction - startZ
-
-        val length = Mth.sqrt(deltaXSegment * deltaXSegment + deltaYSegment * deltaYSegment + deltaZSegment * deltaZSegment)
-        deltaXSegment /= length
-        deltaYSegment /= length
-        deltaZSegment /= length
-
-        val loweringFactor = 1.0F - segmentEndFraction
-        val additionalLowering = loweringFactor * 0.1F
-        startY -= additionalLowering
-
-        vertexBuffer
-            .addVertex(pose, startX, startY, startZ)
-            .setColor(color)
-            .setNormal(pose, deltaXSegment, deltaYSegment, deltaZSegment)
-            .setLineWidth(lineWidth)
+        val x = xa * aa
+        val y = ya * (aa * aa + aa) * 0.5f + 0.25f
+        val z = za * aa
+        var nx = xa * nexta - x
+        var ny = ya * (nexta * nexta + nexta) * 0.5f + 0.25f - y
+        var nz = za * nexta - z
+        val length = Mth.sqrt(nx * nx + ny * ny + nz * nz)
+        nx /= length
+        ny /= length
+        nz /= length
+        stringBuffer.addVertex(stringPose, x, y, z).setColor(color).setNormal(stringPose, nx, ny, nz)
+            .setLineWidth(width)
     }
 
-    private fun percentage(value: Int, max: Int): Float {
-        return value.toFloat() / max.toFloat()
+    private fun fraction(i: Int, steps: Int): Float {
+        return i.toFloat() / steps
     }
 }

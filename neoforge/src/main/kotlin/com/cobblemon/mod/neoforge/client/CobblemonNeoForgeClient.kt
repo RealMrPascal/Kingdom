@@ -107,9 +107,6 @@ object CobblemonNeoForgeClient : CobblemonClientImplementation {
             addListener(::onRegisterParticleProviders)
             addListener(::onAddClientReloadListeners)
             addListener(::onRegisterTextureAtlases)
-            addListener(::onRegisterConditionalItemModelProperties)
-            addListener(::onRegisterSelectItemModelProperties)
-            addListener(::onRegisterItemTintSources)
             addListener(::register3dModels)
             addListener(::onModelBakeCompleted)
             addListener(::onRegisterSpecialModelRenderers)
@@ -126,7 +123,6 @@ object CobblemonNeoForgeClient : CobblemonClientImplementation {
         event.enqueueWork {
             CobblemonClient.initialize(this)
             CobblemonShaders.init()
-            CobblemonModelPredicateRegistry.registerPredicates()
             this.attemptClientModCompat()
         }
 
@@ -219,21 +215,6 @@ object CobblemonNeoForgeClient : CobblemonClientImplementation {
             val key = blockOverrideStandaloneKeys[bakingOverride.modelLocation] ?: return@forEach
             bakingOverride.setModel(standaloneModels.get(key) ?: QuadCollection.EMPTY)
         }
-    }
-
-    private fun onRegisterConditionalItemModelProperties(event: RegisterConditionalItemModelPropertyEvent) {
-        event.register(CobblemonModelPredicateRegistry.ROD_CAST, CobblemonModelPredicateRegistry.PokerodCastProperty.MAP_CODEC)
-    }
-
-    private fun onRegisterSelectItemModelProperties(event: RegisterSelectItemModelPropertyEvent) {
-        event.register(CobblemonModelPredicateRegistry.PONIGIRI_OVERLAY, CobblemonModelPredicateRegistry.PonigiriOverlayProperty.TYPE)
-        event.register(CobblemonModelPredicateRegistry.APRIJUICE_QUALITY, CobblemonModelPredicateRegistry.AprijuiceQualityProperty.TYPE)
-    }
-
-    private fun onRegisterItemTintSources(event: RegisterColorHandlersEvent.ItemTintSources) {
-        event.register(CobblemonItemTintSources.FOOD_COLOUR_MIX, CobblemonItemTintSources.FoodColourMixTintSource.MAP_CODEC)
-        event.register(CobblemonItemTintSources.FOOD_COLOUR_ENTRY, CobblemonItemTintSources.FoodColourEntryTintSource.MAP_CODEC)
-        event.register(CobblemonItemTintSources.RIDE_BOOST_MIX, CobblemonItemTintSources.RideBoostMixTintSource.MAP_CODEC)
     }
 
     private fun onAddClientReloadListeners(event: AddClientReloadListenersEvent) {

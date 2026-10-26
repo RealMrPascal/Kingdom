@@ -1,7 +1,7 @@
 {
     "model":  {
                   "type":  "minecraft:condition",
-                  "property":  "cobblemon:cast",
+                  "property":  "minecraft:fishing_rod/cast",
                   "on_true":  {
                                   "type":  "minecraft:model",
                                   "model":  "cobblemon:item/ancient_azure_rod_cast"

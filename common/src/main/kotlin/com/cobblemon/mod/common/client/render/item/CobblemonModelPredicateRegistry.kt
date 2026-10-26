@@ -9,6 +9,7 @@
 package com.cobblemon.mod.common.client.render.item
 
 import com.cobblemon.mod.common.CobblemonItemComponents
+import com.cobblemon.mod.common.api.types.ElementalType
 import com.cobblemon.mod.common.client.pot.CookingQuality
 import com.cobblemon.mod.common.entity.fishing.PokeRodFishingBobberEntity
 import com.cobblemon.mod.common.item.interactive.PokerodItem
@@ -25,45 +26,6 @@ import net.minecraft.world.item.ItemDisplayContext
 import net.minecraft.world.item.ItemStack
 
 object CobblemonModelPredicateRegistry {
-    val ROD_CAST = cobblemonResource("cast")
-    val PONIGIRI_OVERLAY = cobblemonResource("ponigiri_overlay")
-    val APRIJUICE_QUALITY = cobblemonResource("aprijuice_quality")
-
-    fun registerPredicates() {
-        // Legacy client setup hook kept for parity with other loaders.
-        // 1.21.11 NeoForge now registers these through item model property events.
-    }
-
-    object PokerodCastProperty : ConditionalItemModelProperty {
-        val MAP_CODEC: MapCodec<PokerodCastProperty> = MapCodec.unit(this)
-
-        override fun get(
-            stack: ItemStack,
-            world: ClientLevel?,
-            entity: LivingEntity?,
-            seed: Int,
-            displayContext: ItemDisplayContext,
-        ): Boolean {
-            if (entity !is Player || entity.fishing !is PokeRodFishingBobberEntity) {
-                return false
-            }
-
-            val rodId = entity.fishing!!.entityData.get(PokeRodFishingBobberEntity.POKEROD_ID)
-            val isMainHand = stack == entity.mainHandItem
-            var isOffHand = stack == entity.offhandItem
-
-            val mainHandItem = entity.mainHandItem.item
-            val isFishingWithMainHand = mainHandItem is PokerodItem && rodId == mainHandItem.pokeRodId.toString()
-            if (isFishingWithMainHand) {
-                isOffHand = false
-            }
-
-            return (isMainHand && isFishingWithMainHand) || isOffHand
-        }
-
-        override fun type() = MAP_CODEC
-    }
-
     object PonigiriOverlayProperty : SelectItemModelProperty<Identifier> {
         val TYPE = SelectItemModelProperty.Type.create(MapCodec.unit(this), Identifier.CODEC)
 
@@ -108,5 +70,25 @@ object CobblemonModelPredicateRegistry {
         override fun valueCodec() = Codec.STRING
 
         override fun type() = TYPE
+    }
+
+    object ItemTMMoveType: SelectItemModelProperty<ElementalType>  {
+        val VALUE_CODEC = ElementalType.BY_STRING_CODEC
+        val TYPE = SelectItemModelProperty.Type.create<ItemTMMoveType, ElementalType>(MapCodec.unit { this }, VALUE_CODEC)
+
+        override fun get(
+            itemStack: ItemStack,
+            level: ClientLevel?,
+            owner: LivingEntity?,
+            seed: Int,
+            displayContext: ItemDisplayContext
+        ): ElementalType? {
+            val tmComponent = itemStack.get(CobblemonItemComponents.TM_MOVE)
+            return tmComponent?.move?.elementalType
+        }
+
+        override fun valueCodec(): Codec<ElementalType> = VALUE_CODEC
+
+        override fun type(): SelectItemModelProperty.Type<out SelectItemModelProperty<ElementalType>, ElementalType> = TYPE
     }
 }

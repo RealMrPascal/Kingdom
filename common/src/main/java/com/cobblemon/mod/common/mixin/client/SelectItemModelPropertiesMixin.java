@@ -8,7 +8,7 @@
 
 package com.cobblemon.mod.common.mixin.client;
 
-import com.cobblemon.mod.common.client.render.item.properties.ItemTMMoveType;
+import com.cobblemon.mod.common.client.render.item.CobblemonModelPredicateRegistry;
 import net.minecraft.client.renderer.item.properties.select.SelectItemModelProperties;
 import net.minecraft.client.renderer.item.properties.select.SelectItemModelProperty;
 import net.minecraft.resources.Identifier;
@@ -28,6 +28,8 @@ public class SelectItemModelPropertiesMixin {
 
     @Inject(method = "bootstrap", at = @At("TAIL"))
     private static void addCobblemonProperties(CallbackInfo ci) {
-        ID_MAPPER.put(Identifier.fromNamespaceAndPath("cobblemon", "tm_move_type"), ItemTMMoveType.Companion.getTYPE());
+        ID_MAPPER.put(Identifier.fromNamespaceAndPath("cobblemon", "tm_move_type"), CobblemonModelPredicateRegistry.ItemTMMoveType.INSTANCE.getTYPE());
+        ID_MAPPER.put(Identifier.fromNamespaceAndPath("cobblemon", "ponigiri_overlay"), CobblemonModelPredicateRegistry.PonigiriOverlayProperty.INSTANCE.getTYPE());
+        ID_MAPPER.put(Identifier.fromNamespaceAndPath("cobblemon", "aprijuice_quality"), CobblemonModelPredicateRegistry.AprijuiceQualityProperty.INSTANCE.getTYPE());
     }
 }

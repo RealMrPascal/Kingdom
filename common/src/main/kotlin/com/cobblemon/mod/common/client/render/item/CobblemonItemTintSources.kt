@@ -22,10 +22,6 @@ import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.item.ItemStack
 
 object CobblemonItemTintSources {
-    val FOOD_COLOUR_MIX = cobblemonResource("food_colour_mix")
-    val FOOD_COLOUR_ENTRY = cobblemonResource("food_colour_entry")
-    val RIDE_BOOST_MIX = cobblemonResource("ride_boost_mix")
-
     object FoodColourMixTintSource : ItemTintSource {
         val MAP_CODEC: MapCodec<FoodColourMixTintSource> = MapCodec.unit(this)
 
