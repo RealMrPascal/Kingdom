@@ -53,7 +53,7 @@
   "riding": {
     "behaviours": {
       "LAND": {
-        "key": "cobblemon:land/horse",
+        "key": "cobblemon:land/climb",
         "rideSounds": [],
         "stats": {
           "ACCELERATION": "55-85",
