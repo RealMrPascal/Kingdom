@@ -86,7 +86,9 @@ dependencies {
     minecraftServerLibraries(libs.icu4j)
 
     // fabric version of AppleSkin api is broken, so we modApi the mod
-    modApi(libs.appleskin.api.fabric)
+    modCompileOnly(libs.appleskin.api.fabric) {
+        exclude(module = "modmenu")
+    }
 }
 
 publishing {
