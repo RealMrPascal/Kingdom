@@ -40,7 +40,7 @@ class BattleMoveSelection(
     request = request,
     x = 20,
     y = Minecraft.getInstance().window.guiScaledHeight - 84,
-    width = 100,
+    width = 225,
     height = 100,
     battleLang("ui.select_move")
 ) {

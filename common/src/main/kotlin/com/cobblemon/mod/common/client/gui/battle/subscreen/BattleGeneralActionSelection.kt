@@ -34,8 +34,8 @@ class BattleGeneralActionSelection(
     request,
     BattleGUI.OPTION_ROOT_X,
     Minecraft.getInstance().window.guiScaledHeight - BattleGUI.OPTION_VERTICAL_OFFSET,
-    (BattleOptionTile.OPTION_WIDTH + 3 * BattleGUI.OPTION_HORIZONTAL_SPACING).toInt(),
-    (BattleOptionTile.OPTION_HEIGHT + 3 * BattleGUI.OPTION_VERTICAL_SPACING).toInt(),
+    (BattleOptionTile.OPTION_WIDTH * 2 + BattleGUI.OPTION_HORIZONTAL_SPACING),
+    (BattleOptionTile.OPTION_HEIGHT * 2 + BattleGUI.OPTION_VERTICAL_SPACING),
     battleLang("choose_action")
 ) {
     val backButton = BattleBackButton(BattleGUI.OPTION_ROOT_X - 3F, Minecraft.getInstance().window.guiScaledHeight - 22F)
