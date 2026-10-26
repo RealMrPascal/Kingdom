@@ -83,6 +83,7 @@ class StorageWidget(
     var multiSelection: PCMultiSelection? = null
     private val multiGrabbedSlots = mutableMapOf<UUID, GrabbedStorageSlot>()
     private var pendingStorageSlotClick: Button? = null
+    private var movePending = false
 
     var box = 0
         set(value) {
@@ -329,6 +330,7 @@ class StorageWidget(
     }
 
     override fun renderWidget(context: GuiGraphics, mouseX: Int, mouseY: Int, delta: Float) {
+        updatePendingMove()
         val matrices = context.pose()
         // Party  Label
         if (pcGui.configuration.showParty) {
@@ -456,6 +458,7 @@ class StorageWidget(
     }
 
     private fun renderSelectedPokemon(context: GuiGraphics, mouseX: Int, mouseY: Int, delta: Float) {
+        if (movePending) return
         val selection = multiSelection
         if (selection == null) {
             grabbedSlot?.render(context, mouseX, mouseY, delta)
@@ -523,7 +526,7 @@ class StorageWidget(
                         resetSelected()
                     } else if (moveMultiSelectionTo(clickedPosition)) {
                         playSound(CobblemonSounds.PC_DROP)
-                        resetSelected()
+                        movePending = true
                     }
                 }
                 is PartyPosition -> {
@@ -539,7 +542,7 @@ class StorageWidget(
                     } ?: MovePCPokemonToPartyPacket(pokemon.uuid, source, clickedPosition)
                     packet.sendToServer()
                     playSound(CobblemonSounds.PC_DROP)
-                    resetSelected()
+                    movePending = true
                 }
                 else -> Unit
             }
@@ -621,7 +624,7 @@ class StorageWidget(
                     ?: MovePartyPokemonToPCPacket(selectedPokemon.uuid, sourcePosition, clickedPosition)
                 packet.sendToServer()
                 playSound(CobblemonSounds.PC_DROP)
-                resetSelected()
+                movePending = true
             }
             // Party to Party
             else if (clickedPosition is PartyPosition) {
@@ -629,7 +632,7 @@ class StorageWidget(
                     ?: MovePartyPokemonPacket(selectedPokemon.uuid, sourcePosition, clickedPosition)
                 packet.sendToServer()
                 playSound(CobblemonSounds.PC_DROP)
-                resetSelected()
+                movePending = true
             }
         }
     }
@@ -640,5 +643,33 @@ class StorageWidget(
         multiSelection = null
         multiGrabbedSlots.clear()
         pcGui.setPreviewPokemon(null)
+    }
+
+    // annoyingly complex solution, but server/client desync causes flashing when moving pokemon. this should fix it
+    // if you can think of a simpler solution, feel free to implement it
+    private fun updatePendingMove() {
+        if (!movePending) return
+        val selection = multiSelection
+
+        if (selection != null) {
+            val updated = selection.pokemonEntries().any { (column, row, pokemon) ->
+                val source = PCPosition(selection.sourceBox, (selection.sourceRow + row) * 6 + selection.sourceColumn + column)
+                pc.get(source)?.uuid != pokemon.uuid
+            }
+            if (updated) {
+                movePending = false
+                resetSelected()
+            }
+            return
+        }
+
+        val source = selectedPosition
+        val pokemon = grabbedSlot?.getPokemon()
+        if (source != null && pokemon != null) {
+            if (party.get(source)?.uuid != pokemon.uuid) {
+                movePending = false
+                resetSelected()
+            }
+        }
     }
 }
