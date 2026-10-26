@@ -99,6 +99,8 @@ class PCGUI(
         private val buttonWallpaperResource = cobblemonResource("textures/gui/pc/pc_button_set_wallpaper.png")
         private val buttonInfoArrow = cobblemonResource("textures/gui/pc/info_arrow.png")
 
+        private val buttonHealthToggleResource = cobblemonResource("textures/gui/pc/pc_button_toggle_health.png")
+
         private val topSpacerResource = cobblemonResource("textures/gui/pc/pc_spacer_top.png")
         private val bottomSpacerResource = cobblemonResource("textures/gui/pc/pc_spacer_bottom.png")
         private val rightSpacerResource = cobblemonResource("textures/gui/pc/pc_spacer_right.png")
@@ -269,7 +271,6 @@ class PCGUI(
                     storageWidget.setupStorageSlots()
                     for (button in optionButtons) {
                         button.visible = displayOptions
-                        button.highlighted = false
                     }
                 }.also { it.highlighted = displayOptions }
             )
@@ -305,6 +306,22 @@ class PCGUI(
                 it.visible = displayOptions
                 optionButtons.add(it)
             })
+
+            val healthButton = this.addRenderableWidget(IconButton(
+                pX = x + 230,
+                pY = y + 31,
+                buttonWidth = 20,
+                buttonHeight = 20,
+                resource = buttonHealthToggleResource,
+                label = "toggle_health_bars",
+            ) {
+                CobblemonClient.pcHealthToggle = !CobblemonClient.pcHealthToggle
+                (it as IconButton).highlighted = CobblemonClient.pcHealthToggle
+            }.also {
+                it.visible = displayOptions
+                optionButtons.add(it)
+            })
+            healthButton.highlighted = CobblemonClient.pcHealthToggle
 
             PokemonSortMode.entries.forEachIndexed { index, sortType ->
                 val typeName = sortType.name.lowercase()
@@ -518,6 +535,20 @@ class PCGUI(
                 y = y + 1.5,
                 shadow = true
             )
+
+//            var dexNo = pokemon.species.nationalPokedexNumber.toString()
+//            while (dexNo.length < 4) {
+//                dexNo = "0$dexNo"
+//            }
+//            drawScaledText(
+//                context = context,
+//                font = CobblemonResources.DEFAULT_LARGE,
+//                text = Component.literal(dexNo).bold(),
+//                x = x + 38,
+//                y = y + 1.5,
+//                shadow = true,
+//                scale = 0.85f
+//            )
 
             drawScaledText(
                 context = context,

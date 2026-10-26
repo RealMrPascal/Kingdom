@@ -9,12 +9,12 @@
 package com.cobblemon.mod.common.client.gui.pc
 
 import com.cobblemon.mod.common.Cobblemon
-import com.cobblemon.mod.common.api.gui.ColourLibrary
 import com.cobblemon.mod.common.api.gui.blitk
+import com.cobblemon.mod.common.client.CobblemonClient
 import com.cobblemon.mod.common.client.gui.CobblemonRenderable
+import com.cobblemon.mod.common.client.gui.PokemonGUIAnimationStyle
 import com.cobblemon.mod.common.client.gui.drawProfilePokemon
 import com.cobblemon.mod.common.client.gui.pasture.PasturePCGUIConfiguration
-import com.cobblemon.mod.common.client.gui.PokemonGUIAnimationStyle
 import com.cobblemon.mod.common.client.render.drawScaledText
 import com.cobblemon.mod.common.client.render.models.blockbench.FloatingState
 import com.cobblemon.mod.common.client.render.renderScaledGuiItemIcon
@@ -23,13 +23,19 @@ import com.cobblemon.mod.common.pokemon.Pokemon
 import com.cobblemon.mod.common.util.cobblemonResource
 import com.cobblemon.mod.common.util.lang
 import com.cobblemon.mod.common.util.math.fromEulerXYZDegrees
+import juuxel.adorn.util.Colors
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.GuiGraphics
 import net.minecraft.client.gui.components.Button
+import net.minecraft.client.renderer.RenderType
 import net.minecraft.client.sounds.SoundManager
 import net.minecraft.network.chat.Component
+import net.minecraft.util.Mth
 import org.joml.Quaternionf
 import org.joml.Vector3f
+import kotlin.math.abs
+import kotlin.math.max
+import kotlin.math.roundToInt
 
 open class StorageSlot(
     x: Int, y: Int,
@@ -138,6 +144,23 @@ open class StorageSlot(
                     scale = 0.5,
                     matrixStack = matrices
                 )
+            }
+
+            // Pokemon health
+            // Taken from vanilla durability rendering
+            val currentHealth = pokemon.currentHealth
+            val maxHealth = pokemon.maxHealth.toFloat()
+            if (currentHealth < maxHealth && CobblemonClient.pcHealthToggle) {
+                val damageValue = maxHealth - currentHealth
+                val f = max(0.0f, (maxHealth - (maxHealth - currentHealth)) / maxHealth)
+                val color = Mth.hsvToRgb(f / 3.0f, 1.0f, 1.0f)
+                val totalWidth = 12
+                val width = (totalWidth - damageValue * totalWidth / pokemon.maxHealth.toFloat()).roundToInt();
+                val k = posX + 1
+                val l = posY + 6
+                val bgColor = if (this is PartyStorageSlot) Colors.BLACK else 0xFF3E3E3E.toInt()
+                context.fill(RenderType.guiOverlay(), k, l, k + totalWidth, l + 1, bgColor)
+                context.fill(RenderType.guiOverlay(), k, l, k + width, l + 1, color or bgColor)
             }
             matrices.popPose()
         }
