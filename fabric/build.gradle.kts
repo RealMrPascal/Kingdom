@@ -85,9 +85,8 @@ dependencies {
 
     minecraftServerLibraries(libs.icu4j)
 
-    // AppleSkin stores api under `api` classifier in their coordinates
-    // Because of that, we cannot just add it to integrations bundle
-    modCompileOnly(variantOf(libs.appleskin.api.fabric) { classifier("api") })
+    // fabric version of AppleSkin api is broken, so we modApi the mod
+    modApi(libs.appleskin.api.fabric)
 }
 
 publishing {
