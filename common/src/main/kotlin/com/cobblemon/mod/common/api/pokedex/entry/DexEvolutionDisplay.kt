@@ -24,15 +24,16 @@ import com.cobblemon.mod.common.api.types.ElementalTypes
 import com.cobblemon.mod.common.pokemon.evolution.variants.ItemInteractionEvolution
 import com.cobblemon.mod.common.pokemon.evolution.variants.TradeEvolution
 import com.cobblemon.mod.common.pokemon.requirements.*
-import com.cobblemon.mod.common.util.adapters.RegistryAccessResolver
 import com.cobblemon.mod.common.util.asIdentifierDefaultingNamespace
 import com.cobblemon.mod.common.util.asTranslated
 import com.cobblemon.mod.common.util.lang
+import net.minecraft.core.HolderLookup
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.core.registries.Registries
 import net.minecraft.network.chat.Component
 import net.minecraft.network.chat.MutableComponent
 import net.minecraft.resources.Identifier
+import net.minecraft.resources.ResourceKey
 import net.minecraft.util.ExtraCodecs
 import net.minecraft.world.item.Item
 import net.minecraft.world.item.ItemStack
@@ -96,9 +97,10 @@ fun getToolTipHeaderIcon(tradeEvolution: TradeEvolution): CobblemonDexEvolutionR
     return CobblemonDexEvolutionRequirementDisplay(CobblemonItems.LINK_CABLE, tooltip)
 }
 
-fun resolveRequirementData(requirement: Requirement): DexEvolutionRequirementDisplay? {
+fun resolveRequirementData(requirement: Requirement, registryAccess: HolderLookup.Provider): DexEvolutionRequirementDisplay? {
     val icon = requirement.pokedexIcon?.let {
-        RegistryAccessResolver.getAccess().getOrThrow(Registries.ITEM).value().get(it).get().value()
+        registryAccess.lookupOrThrow(Registries.ITEM)
+            .get(ResourceKey.create(Registries.ITEM, it)).get().value()
     }
 
     val tooltip = requirement.pokedexTooltip?.let {
@@ -109,10 +111,10 @@ fun resolveRequirementData(requirement: Requirement): DexEvolutionRequirementDis
         return CobblemonDexEvolutionRequirementDisplay(icon, tooltip)
     }
 
-    return buildRequirementData(requirement)
+    return buildRequirementData(requirement, registryAccess)
 }
 
-fun buildRequirementData(requirement: Requirement): DexEvolutionRequirementDisplay? {
+fun buildRequirementData(requirement: Requirement, registryAccess: HolderLookup.Provider): DexEvolutionRequirementDisplay? {
     when (requirement) {
         is AdvancementRequirement -> return buildAdvancementRequirement(requirement)
         is BattleCriticalHitsRequirement -> return buildBattleCriticalHitsRequirement(requirement)
@@ -126,7 +128,7 @@ fun buildRequirementData(requirement: Requirement): DexEvolutionRequirementDispl
         is MoonPhaseRequirement -> return buildMoonPhaseRequirement(requirement)
         is MoveSetRequirement -> return buildMoveSetRequirement(requirement)
         is MoveTypeRequirement -> return buildMoveTypeRequirement(requirement)
-        is NegateRequirement -> return buildNegateRequirement(requirement)
+        is NegateRequirement -> return buildNegateRequirement(requirement, registryAccess)
         is OwnerHoldsItemRequirement -> return buildOwnerHoldsItemRequirement(requirement)
         is PartyMemberRequirement -> return buildPartyMemberRequirement(requirement)
         is PokemonPropertiesRequirement -> return buildPokemonPropertiesRequirement(requirement)
@@ -169,13 +171,13 @@ private fun prettifyPath(path: String): String {
     return path.substringAfterLast('/').removePrefix("is_").split('_').joinToString(" ") { part -> part.replaceFirstChar(Char::titlecase) }
 }
 
-fun buildNegateRequirement(negateRequirement: NegateRequirement): DexEvolutionRequirementDisplay? {
+fun buildNegateRequirement(negateRequirement: NegateRequirement, registryAccess: HolderLookup.Provider): DexEvolutionRequirementDisplay? {
     val inner = negateRequirement.inner
     when (inner) {
         is BiomeRequirement -> buildBiomeRequirement(inner, negated = true)?.let { return it }
         is StructureRequirement -> buildStructureRequirement(inner, negated = true)?.let { return it }
     }
-    val innerDisplay = resolveRequirementData(inner) ?: return null
+    val innerDisplay = resolveRequirementData(inner, registryAccess) ?: return null
     return CobblemonDexEvolutionRequirementDisplay(innerDisplay.icon, lang("ui.pokedex.requirement.negate.tooltip", innerDisplay.tooltip))
 }
 

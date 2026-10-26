@@ -25,7 +25,9 @@ import com.cobblemon.mod.common.util.lang
 import com.google.gson.Gson
 import com.google.gson.GsonBuilder
 import com.google.gson.reflect.TypeToken
+import net.minecraft.core.HolderLookup
 import net.minecraft.resources.Identifier
+import net.minecraft.server.MinecraftServer
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.server.packs.PackType
 
@@ -59,7 +61,6 @@ object DexEntries : JsonDataRegistry<PokedexEntry> {
                 }
             }
         }
-        computeEvolutionDisplays()
         observable.emit(this)
     }
 
@@ -70,25 +71,29 @@ object DexEntries : JsonDataRegistry<PokedexEntry> {
         DexEvolutionDisplaySyncPacket(evolutionDisplays).sendToPlayer(player)
     }
 
-    fun computeEvolutionDisplays() {
+    fun onServerStarted(server: MinecraftServer) {
+        computeEvolutionDisplays(server.registryAccess())
+    }
+
+    fun computeEvolutionDisplays(registryAccess: HolderLookup.Provider) {
         evolutionDisplays.clear()
         PokemonSpecies.species.forEach {
             try {
-                evolutionDisplays.addAll(buildDisplays(it.standardForm) + it.forms.flatMap { form -> buildDisplays(form) })
+                evolutionDisplays.addAll(buildDisplays(it.standardForm, registryAccess) + it.forms.flatMap { form -> buildDisplays(form, registryAccess) })
             } catch (e: Exception) {
                 Cobblemon.LOGGER.error("Failed to build dex evolution displays for ${it.resourceIdentifier}", e)
             }
         }
     }
 
-    fun buildDisplays(form: FormData): List<DexEvolutionDisplay> {
+    fun buildDisplays(form: FormData, registryAccess: HolderLookup.Provider): List<DexEvolutionDisplay> {
         val result = mutableListOf<DexEvolutionDisplay>()
         (form.ownEvolutions ?: form.evolutions).forEach { evolution ->
             val requirements = mutableListOf<DexEvolutionRequirementDisplay>()
             getToolTipHeaderIcon(evolution)?.let { header ->
                 requirements.add(header)
             }
-            evolution.requirements.mapNotNull { resolveRequirementData(it) }.forEach { requirement ->
+            evolution.requirements.mapNotNull { resolveRequirementData(it, registryAccess) }.forEach { requirement ->
                 requirements.add(requirement)
             }
 
