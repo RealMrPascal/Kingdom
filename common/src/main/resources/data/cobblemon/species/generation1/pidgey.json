@@ -52,6 +52,9 @@
   },
   "behaviour": {
     "moving": {
+      "walk": {
+        "walkSpeed": 0.17
+      },
       "fly": {
         "canFly": true
       },
@@ -80,7 +83,7 @@
       ]
     },
     "herd": {
-      "maxSize": "9",
+      "maxSize": 9,
       "toleratedLeaders": [
         {
           "pokemon": "pidove",

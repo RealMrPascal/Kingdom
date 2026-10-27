@@ -13,7 +13,13 @@
             "spawnablePositionType": "grounded",
             "bucket": "common",
             "level": "39-50",
-            "weight": 0.3,
+            "weight": 2.4,
+            "weightMultiplier": {
+                "multiplier": 1.25,
+                "condition": {
+                    "isPokeSnack": true
+                }
+            },
             "condition": {
                 "minSkyLight": 1,
                 "maxSkyLight": 7,
@@ -38,7 +44,13 @@
             "spawnablePositionType": "grounded",
             "bucket": "common",
             "level": "39-50",
-            "weight": 0.1,
+            "weight": 0.8,
+            "weightMultiplier": {
+                "multiplier": 1.25,
+                "condition": {
+                    "isPokeSnack": true
+                }
+            },
             "condition": {
                 "minSkyLight": 0,
                 "maxSkyLight": 7,
@@ -63,7 +75,13 @@
             "spawnablePositionType": "grounded",
             "bucket": "common",
             "level": "39-50",
-            "weight": 0.3,
+            "weight": 2.4,
+            "weightMultiplier": {
+                "multiplier": 1.25,
+                "condition": {
+                    "isPokeSnack": true
+                }
+            },
             "condition": {
                 "canSeeSky": false,
                 "biomes": [
@@ -87,7 +105,13 @@
             "spawnablePositionType": "grounded",
             "bucket": "common",
             "level": "39-50",
-            "weight": 0.3,
+            "weight": 2.4,
+            "weightMultiplier": {
+                "multiplier": 1.25,
+                "condition": {
+                    "isPokeSnack": true
+                }
+            },
             "condition": {
                 "minSkyLight": 8,
                 "maxSkyLight": 15,
@@ -95,6 +119,11 @@
                     "#cobblemon:is_swamp"
                 ],
                 "timeRange": "night"
+            },
+            "anticondition": {
+                "structures": [
+                    "#cobblemon:spawns/is_witch_structure"
+                ]
             }
         },
         {
@@ -107,7 +136,43 @@
             "spawnablePositionType": "grounded",
             "bucket": "common",
             "level": "39-50",
-            "weight": 0.3,
+            "weight": 4.0,
+            "weightMultiplier": {
+                "multiplier": 1.25,
+                "condition": {
+                    "isPokeSnack": true
+                }
+            },
+            "condition": {
+                "minSkyLight": 8,
+                "maxSkyLight": 15,
+                "biomes": [
+                    "#cobblemon:is_overworld"
+                ],
+                "timeRange": "night",
+                "structures": [
+                    "#cobblemon:spawns/is_witch_structure"
+                ],
+                "minY": 62
+            }
+        },
+        {
+            "id": "mismagius-6",
+            "pokemon": "mismagius",
+            "presets": [
+                "natural"
+            ],
+            "type": "pokemon",
+            "spawnablePositionType": "grounded",
+            "bucket": "common",
+            "level": "39-50",
+            "weight": 2.4,
+            "weightMultiplier": {
+                "multiplier": 1.25,
+                "condition": {
+                    "isPokeSnack": true
+                }
+            },
             "condition": {
                 "biomes": [
                     "#cobblemon:nether/is_warped"
@@ -115,13 +180,19 @@
             }
         },
         {
-            "id": "mismagius-6",
+            "id": "mismagius-7",
             "pokemon": "mismagius",
             "type": "pokemon",
             "spawnablePositionType": "grounded",
             "bucket": "common",
             "level": "39-50",
-            "weight": 0.3,
+            "weight": 2.4,
+            "weightMultiplier": {
+                "multiplier": 1.25,
+                "condition": {
+                    "isPokeSnack": true
+                }
+            },
             "condition": {
                 "canSeeSky": false,
                 "biomes": [

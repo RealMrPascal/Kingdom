@@ -14,7 +14,7 @@
             "spawnablePositionType": "grounded",
             "bucket": "common",
             "level": "11-36",
-            "weight": 1.8,
+            "weight": 18.0,
             "weightMultiplier": {
                 "multiplier": 1.5,
                 "condition": {
@@ -46,7 +46,7 @@
             "spawnablePositionType": "grounded",
             "bucket": "common",
             "level": "11-36",
-            "weight": 1.8,
+            "weight": 18.0,
             "weightMultiplier": {
                 "multiplier": 1.5,
                 "condition": {
@@ -61,7 +61,7 @@
                 ],
                 "isRaining": false,
                 "structures": [
-                    "#minecraft:village"
+                    "#cobblemon:spawns/is_civilization"
                 ]
             },
             "anticondition": {
@@ -82,7 +82,7 @@
             "spawnablePositionType": "grounded",
             "bucket": "common",
             "level": "11-36",
-            "weight": 1.8,
+            "weight": 18.0,
             "weightMultiplier": {
                 "multiplier": 1.5,
                 "condition": {
@@ -108,7 +108,7 @@
             "spawnablePositionType": "grounded",
             "bucket": "common",
             "level": "11-36",
-            "weight": 1.8,
+            "weight": 18.0,
             "weightMultiplier": {
                 "multiplier": 1.5,
                 "condition": {
@@ -123,7 +123,7 @@
                     "#cobblemon:is_freezing"
                 ],
                 "structures": [
-                    "#minecraft:village"
+                    "#cobblemon:spawns/is_civilization"
                 ]
             }
         },
@@ -137,7 +137,7 @@
             "spawnablePositionType": "grounded",
             "bucket": "common",
             "level": "11-36",
-            "weight": 9.0,
+            "weight": 90.0,
             "condition": {
                 "canSeeSky": false,
                 "biomes": [

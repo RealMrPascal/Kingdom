@@ -13,7 +13,13 @@
             "spawnablePositionType": "grounded",
             "bucket": "common",
             "level": "41-54",
-            "weight": 0.02,
+            "weight": 0.1,
+            "weightMultiplier": {
+                "multiplier": 2.0,
+                "condition": {
+                    "isPokeSnack": true
+                }
+            },
             "condition": {
                 "minSkyLight": 8,
                 "maxSkyLight": 15,
@@ -23,6 +29,49 @@
                 ],
                 "timeRange": "night",
                 "isRaining": false
+            },
+            "anticondition": {
+                "structures": [
+                    "#cobblemon:spawns/is_graveyard"
+                ],
+                "biomes": [
+                    "#cobblemon:is_spooky",
+                    "#cobblemon:is_freezing"
+                ]
+            }
+        },
+        {
+            "id": "crobat-2",
+            "pokemon": "crobat",
+            "presets": [
+                "natural"
+            ],
+            "type": "pokemon",
+            "spawnablePositionType": "grounded",
+            "bucket": "common",
+            "level": "41-54",
+            "weight": 0.1,
+            "weightMultipliers": [
+                {
+                    "multiplier": 0.25,
+                    "condition": {
+                        "timeRange": "night"
+                    }
+                },
+                {
+                    "multiplier": 2.0,
+                    "condition": {
+                        "isPokeSnack": true
+                    }
+                }
+            ],
+            "condition": {
+                "minSkyLight": 0,
+                "maxSkyLight": 7,
+                "biomes": [
+                    "#cobblemon:is_forest",
+                    "#cobblemon:is_swamp"
+                ]
             },
             "anticondition": {
                 "biomes": [
@@ -41,25 +90,33 @@
             "spawnablePositionType": "grounded",
             "bucket": "common",
             "level": "41-54",
-            "weight": 0.02,
-            "weightMultiplier": {
-                "multiplier": 0.25,
-                "condition": {
-                    "timeRange": "night"
+            "weight": 0.3,
+            "weightMultipliers": [
+                {
+                    "multiplier": 1.5,
+                    "condition": {
+                        "timeRange": "day"
+                    }
+                },
+                {
+                    "multiplier": 2.0,
+                    "condition": {
+                        "isPokeSnack": true
+                    }
                 }
-            },
+            ],
             "condition": {
                 "minSkyLight": 0,
                 "maxSkyLight": 7,
                 "biomes": [
-                    "#cobblemon:is_forest",
-                    "#cobblemon:is_swamp"
+                    "#cobblemon:is_overworld"
                 ]
             },
             "anticondition": {
                 "biomes": [
-                    "#cobblemon:is_spooky",
-                    "#cobblemon:is_freezing"
+                    "#cobblemon:is_deep_dark",
+                    "#cobblemon:is_forest",
+                    "#cobblemon:is_swamp"
                 ]
             }
         },
@@ -67,22 +124,29 @@
             "id": "crobat-4",
             "pokemon": "crobat",
             "presets": [
-                "natural"
+                "derelict"
             ],
             "type": "pokemon",
             "spawnablePositionType": "grounded",
-            "bucket": "common",
+            "bucket": "uncommon",
             "level": "41-54",
-            "weight": 0.1,
-            "weightMultiplier": {
-                "multiplier": 1.5,
-                "condition": {
-                    "timeRange": "day"
+            "weight": 0.48,
+            "weightMultipliers": [
+                {
+                    "multiplier": 1.5,
+                    "condition": {
+                        "timeRange": "day"
+                    }
+                },
+                {
+                    "multiplier": 2.0,
+                    "condition": {
+                        "isPokeSnack": true
+                    }
                 }
-            },
+            ],
             "condition": {
-                "minSkyLight": 0,
-                "maxSkyLight": 7,
+                "canSeeSky": false,
                 "biomes": [
                     "#cobblemon:is_overworld"
                 ]
@@ -99,30 +163,38 @@
             "id": "crobat-5",
             "pokemon": "crobat",
             "presets": [
-                "derelict"
+                "natural"
             ],
             "type": "pokemon",
             "spawnablePositionType": "grounded",
-            "bucket": "uncommon",
+            "bucket": "common",
             "level": "41-54",
-            "weight": 0.08,
-            "weightMultiplier": {
-                "multiplier": 1.5,
-                "condition": {
-                    "timeRange": "day"
+            "weight": 0.3,
+            "weightMultipliers": [
+                {
+                    "multiplier": 1.5,
+                    "condition": {
+                        "timeRange": "night"
+                    }
+                },
+                {
+                    "multiplier": 2.0,
+                    "condition": {
+                        "isPokeSnack": true
+                    }
                 }
-            },
+            ],
             "condition": {
-                "canSeeSky": false,
+                "minSkyLight": 8,
+                "maxSkyLight": 15,
                 "biomes": [
-                    "#cobblemon:is_overworld"
-                ]
+                    "#cobblemon:is_spooky"
+                ],
+                "isRaining": false
             },
             "anticondition": {
-                "biomes": [
-                    "#cobblemon:is_deep_dark",
-                    "#cobblemon:is_forest",
-                    "#cobblemon:is_swamp"
+                "structures": [
+                    "#cobblemon:spawns/is_graveyard"
                 ]
             }
         },
@@ -134,22 +206,52 @@
             ],
             "type": "pokemon",
             "spawnablePositionType": "grounded",
+            "bucket": "uncommon",
+            "level": "41-54",
+            "weight": 0.48,
+            "weightMultiplier": {
+                "multiplier": 2.0,
+                "condition": {
+                    "isPokeSnack": true
+                }
+            },
+            "condition": {
+                "minSkyLight": 0,
+                "maxSkyLight": 7,
+                "biomes": [
+                    "#cobblemon:is_deep_dark"
+                ]
+            }
+        },
+        {
+            "id": "crobat-7",
+            "pokemon": "crobat",
+            "presets": [
+                "natural"
+            ],
+            "type": "pokemon",
+            "spawnablePositionType": "grounded",
             "bucket": "common",
             "level": "41-54",
-            "weight": 0.1,
+            "weight": 0.3,
             "weightMultiplier": {
-                "multiplier": 1.5,
+                "multiplier": 2.0,
                 "condition": {
-                    "timeRange": "night"
+                    "isPokeSnack": true
                 }
             },
             "condition": {
                 "minSkyLight": 8,
                 "maxSkyLight": 15,
                 "biomes": [
-                    "#cobblemon:is_spooky"
+                    "#cobblemon:is_overworld"
                 ],
-                "isRaining": false
+                "timeRange": "night",
+                "isRaining": false,
+                "structures": [
+                    "#cobblemon:spawns/is_graveyard"
+                ],
+                "minY": 62
             }
         },
         {
@@ -160,28 +262,15 @@
             ],
             "type": "pokemon",
             "spawnablePositionType": "grounded",
-            "bucket": "uncommon",
-            "level": "41-54",
-            "weight": 0.08,
-            "condition": {
-                "minSkyLight": 0,
-                "maxSkyLight": 7,
-                "biomes": [
-                    "#cobblemon:is_deep_dark"
-                ]
-            }
-        },
-        {
-            "id": "crobat-9",
-            "pokemon": "crobat",
-            "presets": [
-                "natural"
-            ],
-            "type": "pokemon",
-            "spawnablePositionType": "grounded",
             "bucket": "common",
             "level": "41-54",
-            "weight": 0.1,
+            "weight": 0.3,
+            "weightMultiplier": {
+                "multiplier": 2.0,
+                "condition": {
+                    "isPokeSnack": true
+                }
+            },
             "condition": {
                 "minSkyLight": 0,
                 "maxSkyLight": 7,

@@ -14,7 +14,7 @@
             "spawnablePositionType": "grounded",
             "bucket": "uncommon",
             "level": "6-31",
-            "weight": 1.68,
+            "weight": 4.16,
             "condition": {
                 "minSkyLight": 8,
                 "maxSkyLight": 15,
@@ -38,7 +38,7 @@
             "spawnablePositionType": "grounded",
             "bucket": "uncommon",
             "level": "6-31",
-            "weight": 1.68,
+            "weight": 4.16,
             "condition": {
                 "minSkyLight": 8,
                 "maxSkyLight": 15,
@@ -46,7 +46,7 @@
                     "#cobblemon:is_overworld"
                 ],
                 "structures": [
-                    "#minecraft:village"
+                    "#cobblemon:spawns/is_civilization"
                 ]
             },
             "anticondition": {
@@ -65,7 +65,7 @@
             "spawnablePositionType": "grounded",
             "bucket": "common",
             "level": "6-31",
-            "weight": 1.8,
+            "weight": 3.2,
             "condition": {
                 "canSeeSky": false,
                 "biomes": [
@@ -74,7 +74,7 @@
             }
         },
         {
-            "id": "mimejr-galar-1",
+            "id": "mimejr-galar-4",
             "pokemon": "mimejr region_bias=galar",
             "presets": [
                 "natural",
@@ -84,7 +84,7 @@
             "spawnablePositionType": "grounded",
             "bucket": "uncommon",
             "level": "6-31",
-            "weight": 1.68,
+            "weight": 4.16,
             "condition": {
                 "minSkyLight": 8,
                 "maxSkyLight": 15,
@@ -94,7 +94,7 @@
             }
         },
         {
-            "id": "mimejr-galar-2",
+            "id": "mimejr-galar-5",
             "pokemon": "mimejr region_bias=galar",
             "presets": [
                 "natural"
@@ -103,7 +103,7 @@
             "spawnablePositionType": "grounded",
             "bucket": "uncommon",
             "level": "6-31",
-            "weight": 1.68,
+            "weight": 4.16,
             "condition": {
                 "minSkyLight": 8,
                 "maxSkyLight": 15,
@@ -111,7 +111,7 @@
                     "#cobblemon:is_freezing"
                 ],
                 "structures": [
-                    "#minecraft:village"
+                    "#cobblemon:spawns/is_civilization"
                 ]
             }
         }

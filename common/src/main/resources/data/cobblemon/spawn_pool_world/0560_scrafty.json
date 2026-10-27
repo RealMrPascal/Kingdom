@@ -13,13 +13,14 @@
             "spawnablePositionType": "grounded",
             "bucket": "common",
             "level": "39-49",
-            "weight": 1.0,
+            "weight": 6.0,
             "condition": {
                 "minSkyLight": 8,
                 "maxSkyLight": 15,
                 "biomes": [
                     "#cobblemon:is_badlands"
-                ]
+                ],
+                "isPokeSnack": true
             }
         },
         {
@@ -33,13 +34,14 @@
             "spawnablePositionType": "grounded",
             "bucket": "common",
             "level": "39-49",
-            "weight": 0.6,
+            "weight": 2.0,
             "condition": {
                 "minSkyLight": 8,
                 "maxSkyLight": 15,
                 "biomes": [
                     "#cobblemon:is_arid"
-                ]
+                ],
+                "isPokeSnack": true
             },
             "anticondition": {
                 "biomes": [
@@ -57,7 +59,7 @@
             "spawnablePositionType": "grounded",
             "bucket": "common",
             "level": "39-49",
-            "weight": 0.6,
+            "weight": 2.0,
             "condition": {
                 "minSkyLight": 8,
                 "maxSkyLight": 15,
@@ -65,8 +67,9 @@
                     "#cobblemon:is_arid"
                 ],
                 "structures": [
-                    "#minecraft:village"
-                ]
+                    "#cobblemon:spawns/is_civilization"
+                ],
+                "isPokeSnack": true
             },
             "anticondition": {
                 "biomes": [

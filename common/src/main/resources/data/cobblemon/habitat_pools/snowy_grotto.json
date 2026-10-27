@@ -44,7 +44,7 @@
       "spawnablePositionType": "grounded",
       "weight": 6.0,
       "levelRange": "5-31",
-      "modifiers": "hisuibias",
+      "modifiers": "region_bias=hisui",
       "phases": "2"
     },
     {
@@ -53,7 +53,7 @@
       "spawnablePositionType": "grounded",
       "weight": 3.0,
       "levelRange": "17-41",
-      "modifiers": "hisuibias",
+      "modifiers": "region_bias=hisui",
       "phases": "2"
     },
     {
@@ -353,7 +353,7 @@
       "spawnablePositionType": "grounded",
       "weight": 1.0,
       "levelRange": "3-28",
-      "modifiers": "dusk",
+      "modifiers": "wolf_form=dusk",
       "phases": "8"
     },
     {
@@ -362,7 +362,7 @@
       "spawnablePositionType": "grounded",
       "weight": 1.0,
       "levelRange": "3-28",
-      "modifiers": "dusk",
+      "modifiers": "wolf_form=dusk",
       "phases": "1-7"
     },
     {
@@ -371,7 +371,7 @@
       "spawnablePositionType": "grounded",
       "weight": 3.5,
       "levelRange": "25-49",
-      "modifiers": "midday",
+      "modifiers": "wolf_form=midday",
       "phases": "8",
       "timeRange": "day"
     },
@@ -381,7 +381,7 @@
       "spawnablePositionType": "grounded",
       "weight": 3.5,
       "levelRange": "25-49",
-      "modifiers": "midday",
+      "modifiers": "wolf_form=midday",
       "phases": "1-7",
       "timeRange": "day"
     },
@@ -391,7 +391,7 @@
       "spawnablePositionType": "grounded",
       "weight": 3.5,
       "levelRange": "25-49",
-      "modifiers": "midnight",
+      "modifiers": "wolf_form=midnight",
       "phases": "8",
       "timeRange": "night"
     },
@@ -401,7 +401,7 @@
       "spawnablePositionType": "grounded",
       "weight": 3.5,
       "levelRange": "25-49",
-      "modifiers": "midnight",
+      "modifiers": "wolf_form=midnight",
       "phases": "1-7",
       "timeRange": "night"
     },
@@ -411,7 +411,7 @@
       "spawnablePositionType": "grounded",
       "weight": 0.5,
       "levelRange": "25-49",
-      "modifiers": "dusk",
+      "modifiers": "wolf_form=dusk",
       "phases": "8"
     },
     {
@@ -420,7 +420,7 @@
       "spawnablePositionType": "grounded",
       "weight": 0.5,
       "levelRange": "25-49",
-      "modifiers": "dusk",
+      "modifiers": "wolf_form=dusk",
       "phases": "1-7"
     },
     {

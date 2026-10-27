@@ -7,17 +7,19 @@
             "id": "honedge-1",
             "pokemon": "honedge",
             "presets": [
-                "natural",
-                "nether_structures"
+                "natural"
             ],
             "type": "pokemon",
             "spawnablePositionType": "grounded",
             "bucket": "uncommon",
             "level": "8-33",
-            "weight": 84.0,
+            "weight": 840.0,
             "condition": {
                 "biomes": [
                     "#minecraft:is_nether"
+                ],
+                "structures": [
+                    "#cobblemon:spawns/is_nether_structure"
                 ]
             }
         },
@@ -28,7 +30,7 @@
             "spawnablePositionType": "grounded",
             "bucket": "uncommon",
             "level": "8-33",
-            "weight": 50.4,
+            "weight": 504.0,
             "condition": {
                 "minSkyLight": 8,
                 "maxSkyLight": 15,
@@ -36,7 +38,7 @@
                     "#cobblemon:is_overworld"
                 ],
                 "structures": [
-                    "#cobblemon:ruin"
+                    "#cobblemon:spawns/is_ruins"
                 ]
             }
         },
@@ -50,12 +52,17 @@
             "spawnablePositionType": "grounded",
             "bucket": "uncommon",
             "level": "8-33",
-            "weight": 84.0,
+            "weight": 840.0,
             "condition": {
                 "minSkyLight": 0,
                 "maxSkyLight": 7,
                 "biomes": [
                     "#cobblemon:is_overworld"
+                ]
+            },
+            "anticondition": {
+                "structures": [
+                    "#cobblemon:spawns/is_dungeon"
                 ]
             }
         },
@@ -66,7 +73,26 @@
             "spawnablePositionType": "grounded",
             "bucket": "uncommon",
             "level": "8-33",
-            "weight": 5.04,
+            "weight": 840.0,
+            "condition": {
+                "minSkyLight": 0,
+                "maxSkyLight": 7,
+                "biomes": [
+                    "#cobblemon:is_overworld"
+                ],
+                "structures": [
+                    "#cobblemon:spawns/is_dungeon"
+                ]
+            }
+        },
+        {
+            "id": "honedge-5",
+            "pokemon": "honedge",
+            "type": "pokemon",
+            "spawnablePositionType": "grounded",
+            "bucket": "uncommon",
+            "level": "8-33",
+            "weight": 50.4,
             "condition": {
                 "minSkyLight": 0,
                 "maxSkyLight": 7,

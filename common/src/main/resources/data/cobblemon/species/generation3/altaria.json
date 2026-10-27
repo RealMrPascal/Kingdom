@@ -73,10 +73,10 @@
         ],
         "stats": {
           "ACCELERATION": "25-45",
-          "JUMP": "25-45",
+          "JUMP": "10-20",
           "SKILL": "40-50",
           "SPEED": "25-35",
-          "STAMINA": "70-90"
+          "STAMINA": "70-100"
         }
       },
       "LAND": {
@@ -104,7 +104,7 @@
       "willDefendOwner": true
     },
     "herd": {
-      "maxSize": "9",
+      "maxSize": 9,
       "toleratedLeaders": [
         {
           "pokemon": "altaria mega=false",
@@ -223,7 +223,6 @@
     "tm:icebeam",
     "tm:incinerate",
     "tm:irontail",
-    "tm:naturalgift",
     "tm:ominouswind",
     "tm:outrage",
     "tm:playrough",

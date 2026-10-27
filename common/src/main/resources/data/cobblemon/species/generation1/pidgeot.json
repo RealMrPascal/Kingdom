@@ -45,10 +45,11 @@
   "baseFriendship": 50,
   "baseScale": 1.1,
   "hitbox": {
-    "height": 1.5,
+    "height": 1.7,
     "fixed": false,
-    "width": 0.75
+    "width": 0.85
   },
+  "standingEyeHeight": 1,
   "riding": {
     "behaviours": {
       "AIR": {
@@ -122,8 +123,12 @@
       "willFlee": false
     },
     "herd": {
-      "maxSize": "9",
+      "maxSize": 9,
       "toleratedLeaders": [
+        {
+          "pokemon": "pidgeotto alpha",
+          "tier": 1
+        },
         {
           "pokemon": "unfezant",
           "tier": 1
@@ -146,7 +151,7 @@
         "avoidsWater": true
       },
       "walk": {
-        "walkSpeed": 0.22
+        "walkSpeed": 0.27
       }
     },
     "resting": {

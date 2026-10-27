@@ -37,6 +37,7 @@ import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback
 import net.fabricmc.fabric.api.entity.event.v1.EntitySleepEvents
 import net.fabricmc.fabric.api.entity.event.v1.ServerEntityWorldChangeEvents
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents
+import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents
 import net.fabricmc.fabric.api.event.player.UseBlockCallback
@@ -59,7 +60,9 @@ import net.fabricmc.fabric.impl.resource.loader.ResourceManagerHelperImpl
 import net.fabricmc.loader.api.FabricLoader
 import net.minecraft.client.Minecraft
 import net.minecraft.commands.synchronization.ArgumentTypeInfo
+import net.minecraft.core.HolderLookup
 import net.minecraft.core.Registry
+import net.minecraft.core.RegistryAccess
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.network.syncher.EntityDataSerializers
 import net.minecraft.resources.ResourceKey
@@ -173,6 +176,7 @@ object CobblemonFabric : CobblemonImplementation {
         ServerPlayConnectionEvents.DISCONNECT.register { handler, server ->
             if (!server.isStopped) server.executeIfPossible { PlatformEvents.SERVER_PLAYER_LOGOUT.post(ServerPlayerEvent.Logout(handler.player)) }
         }
+        ServerPlayerEvents.AFTER_RESPAWN.register { oldPlayer, newPlayer, alive -> PlatformEvents.PLAYER_RESPAWN.post(ServerPlayerEvent.Respawn(newPlayer)) }
         ServerLivingEntityEvents.ALLOW_DEATH.register { entity, _, _ ->
             if (entity is ServerPlayer) {
                 PlatformEvents.PLAYER_DEATH.postThen(
@@ -345,8 +349,52 @@ object CobblemonFabric : CobblemonImplementation {
         }
     }
 
-    override fun registerResourceReloader(identifier: ResourceLocation, reloader: PreparableReloadListener, type: PackType, dependencies: Collection<ResourceLocation>) {
-        ResourceManagerHelper.get(type).registerReloadListener(CobblemonReloadListener(identifier, reloader, dependencies))
+    override fun registerResourceReloader(
+        identifier: ResourceLocation,
+        type: PackType,
+        dependencies: Collection<ResourceLocation>,
+        reloaderFactory: (HolderLookup.Provider) -> PreparableReloadListener
+    ) {
+        if (type == PackType.SERVER_DATA) {
+            val resourceLoader = ResourceManagerHelper.get(PackType.SERVER_DATA)
+            resourceLoader.registerReloadListener(identifier,  { object : IdentifiableResourceReloadListener {
+                override fun reload(
+                    synchronizer: PreparableReloadListener.PreparationBarrier,
+                    manager: ResourceManager,
+                    prepareProfiler: ProfilerFiller,
+                    applyProfiler: ProfilerFiller,
+                    prepareExecutor: Executor,
+                    applyExecutor: Executor
+                ): CompletableFuture<Void> {
+                    return reloaderFactory.invoke(it).reload(synchronizer,
+                        manager, prepareProfiler, applyProfiler,
+                        prepareExecutor, applyExecutor)
+                }
+
+                override fun getFabricId() = identifier
+
+            }})
+        }
+        else {
+            val resourceLoader = ResourceManagerHelper.get(PackType.CLIENT_RESOURCES)
+            resourceLoader.registerReloadListener(object : IdentifiableResourceReloadListener {
+                override fun reload(
+                    synchronizer: PreparableReloadListener.PreparationBarrier,
+                    manager: ResourceManager,
+                    prepareProfiler: ProfilerFiller,
+                    applyProfiler: ProfilerFiller,
+                    prepareExecutor: Executor,
+                    applyExecutor: Executor
+                ): CompletableFuture<Void> {
+                    return reloaderFactory.invoke(RegistryAccess.EMPTY).reload(synchronizer,
+                        manager, prepareProfiler, applyProfiler,
+                        prepareExecutor, applyExecutor)
+                }
+
+                override fun getFabricId() = identifier
+
+            })
+        }
     }
 
     override fun server(): MinecraftServer? = if (this.environment() == Environment.CLIENT) Minecraft.getInstance().singleplayerServer else this.server

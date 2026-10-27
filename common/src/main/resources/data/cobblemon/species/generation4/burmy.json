@@ -1,4 +1,5 @@
 {
+  "implemented": true,
   "nationalPokedexNumber": 412,
   "name": "Burmy",
   "primaryType": "bug",
@@ -42,10 +43,10 @@
   "catchRate": 120,
   "eggCycles": 15,
   "baseFriendship": 50,
-  "baseScale": 1,
+  "baseScale": 0.65,
   "hitbox": {
-    "width": 1,
-    "height": 1,
+    "width": 0.5,
+    "height": 1.5,
     "fixed": false
   },
   "drops": {
@@ -216,34 +217,7 @@
           }
         }
       ],
-      "battleOnly": false,
-      "behaviour": {
-        "resting": {
-          "times": [
-            "day"
-          ],
-          "willSleepOnBed": true,
-          "drowsyChance": 0.0033,
-          "rouseChance": 0.0042
-        },
-        "moving": {
-          "walk": {
-            "canWalk": false
-          },
-          "swim": {
-            "avoidsWater": true
-          }
-        },
-        "herd": {
-          "maxSize": 4,
-          "toleratedLeaders": [
-            {
-              "pokemon": "wormadam alpha",
-              "tier": 1
-            }
-          ]
-        }
-      }
+      "battleOnly": false
     },
     {
       "name": "Trash",
@@ -322,34 +296,7 @@
           }
         }
       ],
-      "battleOnly": false,
-      "behaviour": {
-        "resting": {
-          "times": [
-            "day"
-          ],
-          "willSleepOnBed": true,
-          "drowsyChance": 0.0033,
-          "rouseChance": 0.0042
-        },
-        "moving": {
-          "walk": {
-            "canWalk": false
-          },
-          "swim": {
-            "avoidsWater": true
-          }
-        },
-        "herd": {
-          "maxSize": 4,
-          "toleratedLeaders": [
-            {
-              "pokemon": "wormadam alpha",
-              "tier": 1
-            }
-          ]
-        }
-      }
+      "battleOnly": false
     }
   ],
   "behaviour": {
@@ -368,6 +315,15 @@
       "swim": {
         "avoidsWater": true
       }
+    },
+    "herd": {
+      "maxSize": 4,
+      "toleratedLeaders": [
+        {
+          "pokemon": "wormadam alpha",
+          "tier": 1
+        }
+      ]
     }
   }
 }

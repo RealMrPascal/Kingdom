@@ -14,7 +14,7 @@
             "spawnablePositionType": "grounded",
             "bucket": "common",
             "level": "16-41",
-            "weight": 9.5,
+            "weight": 57.0,
             "weightMultiplier": {
                 "multiplier": 1.5,
                 "condition": {
@@ -26,6 +26,43 @@
                 "maxSkyLight": 15,
                 "biomes": [
                     "#cobblemon:is_spooky"
+                ],
+                "isPokeSnack": true
+            },
+            "anticondition": {
+                "structures": [
+                    "#cobblemon:spawns/is_witch_structure",
+                    "#cobblemon:spawns/is_graveyard"
+                ]
+            }
+        },
+        {
+            "id": "murkrow-2",
+            "pokemon": "murkrow",
+            "presets": [
+                "natural",
+                "treetop"
+            ],
+            "type": "pokemon",
+            "spawnablePositionType": "grounded",
+            "bucket": "common",
+            "level": "16-41",
+            "weight": 57.0,
+            "condition": {
+                "minSkyLight": 8,
+                "maxSkyLight": 15,
+                "biomes": [
+                    "#cobblemon:is_badlands",
+                    "#cobblemon:is_swamp",
+                    "#cobblemon:is_taiga"
+                ],
+                "timeRange": "night",
+                "isPokeSnack": true
+            },
+            "anticondition": {
+                "structures": [
+                    "#cobblemon:spawns/is_witch_structure",
+                    "#cobblemon:spawns/is_graveyard"
                 ]
             }
         },
@@ -40,14 +77,25 @@
             "spawnablePositionType": "grounded",
             "bucket": "common",
             "level": "16-41",
-            "weight": 5.7,
+            "weight": 57.0,
+            "weightMultiplier": {
+                "multiplier": 1.5,
+                "condition": {
+                    "timeRange": "night"
+                }
+            },
             "condition": {
                 "minSkyLight": 8,
                 "maxSkyLight": 15,
                 "biomes": [
-                    "#cobblemon:is_swamp"
+                    "#cobblemon:is_overworld"
                 ],
-                "timeRange": "night"
+                "structures": [
+                    "#cobblemon:spawns/is_witch_structure",
+                    "#cobblemon:spawns/is_graveyard"
+                ],
+                "minY": 62,
+                "isPokeSnack": true
             }
         },
         {
@@ -61,35 +109,15 @@
             "spawnablePositionType": "grounded",
             "bucket": "common",
             "level": "16-41",
-            "weight": 5.7,
-            "condition": {
-                "minSkyLight": 8,
-                "maxSkyLight": 15,
-                "biomes": [
-                    "#cobblemon:is_taiga"
-                ],
-                "timeRange": "night"
-            }
-        },
-        {
-            "id": "murkrow-7",
-            "pokemon": "murkrow",
-            "presets": [
-                "natural",
-                "treetop"
-            ],
-            "type": "pokemon",
-            "spawnablePositionType": "grounded",
-            "bucket": "common",
-            "level": "16-41",
-            "weight": 9.5,
+            "weight": 57.0,
             "condition": {
                 "minSkyLight": 8,
                 "maxSkyLight": 15,
                 "biomes": [
                     "#cobblemon:is_sky"
                 ],
-                "timeRange": "night"
+                "timeRange": "night",
+                "isPokeSnack": true
             }
         }
     ]

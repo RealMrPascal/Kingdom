@@ -1,9 +1,9 @@
 {
   "condition": {
-	"structures": [
-	  "minecraft:desert_pyramid"
+	"minY": 48,
+	"neededBaseBlocks": [
+      "minecraft:sandstone"
     ],
-	"minY": 62,
 	"neededNearbyBlocks": [
       "#cobblemon:desert_pyramid_blocks"
 	]

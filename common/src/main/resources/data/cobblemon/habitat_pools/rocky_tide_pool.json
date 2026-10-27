@@ -240,7 +240,7 @@
       "spawnablePositionType": "grounded",
       "weight": 6.0,
       "levelRange": "8-33",
-      "modifiers": "eastsea",
+      "modifiers": "sea=east",
       "phases": "3"
     },
     {
@@ -249,7 +249,7 @@
       "spawnablePositionType": "seafloor",
       "weight": 6.0,
       "levelRange": "8-33",
-      "modifiers": "eastsea",
+      "modifiers": "sea=east",
       "phases": "3"
     },
     {
@@ -258,7 +258,7 @@
       "spawnablePositionType": "grounded",
       "weight": 6.0,
       "levelRange": "8-33",
-      "modifiers": "eastsea",
+      "modifiers": "sea=east",
       "phases": "1-2, 4-10"
     },
     {
@@ -267,7 +267,7 @@
       "spawnablePositionType": "seafloor",
       "weight": 6.0,
       "levelRange": "8-33",
-      "modifiers": "eastsea",
+      "modifiers": "sea=east",
       "phases": "1-2, 4-10"
     },
     {
@@ -308,7 +308,7 @@
       "spawnablePositionType": "grounded",
       "weight": 4.0,
       "levelRange": "30-48",
-      "modifiers": "eastsea",
+      "modifiers": "sea=east",
       "phases": "3"
     },
     {
@@ -317,7 +317,7 @@
       "spawnablePositionType": "seafloor",
       "weight": 4.0,
       "levelRange": "30-48",
-      "modifiers": "eastsea",
+      "modifiers": "sea=east",
       "phases": "3"
     },
     {
@@ -326,7 +326,7 @@
       "spawnablePositionType": "grounded",
       "weight": 4.0,
       "levelRange": "30-48",
-      "modifiers": "eastsea",
+      "modifiers": "sea=east",
       "phases": "1-2, 4-10"
     },
     {
@@ -335,7 +335,7 @@
       "spawnablePositionType": "seafloor",
       "weight": 4.0,
       "levelRange": "30-48",
-      "modifiers": "eastsea",
+      "modifiers": "sea=east",
       "phases": "1-2, 4-10"
     },
     {
@@ -344,7 +344,7 @@
       "spawnablePositionType": "grounded",
       "weight": 6.0,
       "levelRange": "5-31",
-      "modifiers": "hisuibias",
+      "modifiers": "region_bias=hisui",
       "phases": "4"
     },
     {
@@ -353,7 +353,7 @@
       "spawnablePositionType": "submerged",
       "weight": 6.0,
       "levelRange": "5-31",
-      "modifiers": "hisuibias",
+      "modifiers": "region_bias=hisui",
       "phases": "4"
     },
     {
@@ -362,7 +362,7 @@
       "spawnablePositionType": "grounded",
       "weight": 3.0,
       "levelRange": "17-41",
-      "modifiers": "hisuibias",
+      "modifiers": "region_bias=hisui",
       "phases": "4"
     },
     {
@@ -371,7 +371,7 @@
       "spawnablePositionType": "submerged",
       "weight": 3.0,
       "levelRange": "17-41",
-      "modifiers": "hisuibias",
+      "modifiers": "region_bias=hisui",
       "phases": "4"
     },
     {

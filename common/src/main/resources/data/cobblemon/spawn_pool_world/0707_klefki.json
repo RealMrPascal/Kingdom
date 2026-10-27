@@ -14,7 +14,7 @@
             "spawnablePositionType": "grounded",
             "bucket": "uncommon",
             "level": "22-47",
-            "weight": 6.0,
+            "weight": 60.0,
             "condition": {
                 "biomes": [
                     "#cobblemon:is_overworld"
@@ -31,13 +31,13 @@
             "spawnablePositionType": "grounded",
             "bucket": "uncommon",
             "level": "22-47",
-            "weight": 6.0,
+            "weight": 60.0,
             "condition": {
                 "biomes": [
                     "#cobblemon:is_overworld"
                 ],
                 "structures": [
-                    "#minecraft:village"
+                    "#cobblemon:spawns/is_civilization"
                 ]
             }
         },
@@ -51,7 +51,7 @@
             "spawnablePositionType": "grounded",
             "bucket": "common",
             "level": "22-47",
-            "weight": 2.0,
+            "weight": 20.0,
             "condition": {
                 "canSeeSky": false,
                 "biomes": [
