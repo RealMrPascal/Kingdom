@@ -323,10 +323,10 @@ class TMMachineScreen(containerMenu: TMMachineMenu, val inventory: Inventory, ti
                 var validCost = !menu.inventory!!.getItem(TMMachineMenu.BLANK_TM_SLOT).isEmpty // Blank TM slot
 
                 if (validOutput && validCost) {
-                    val recipes = tm.getClampedRecipe() ?: listOf()
+                    val recipes = menu.ingredients
                     recipes.forEachIndexed { index, recipe ->
                         val slotStack = menu.inventory!!.getItem(index + TMMachineMenu.INGREDIENT_SLOTS.first)
-                        if (!recipe.ingredient.test(slotStack) || slotStack.count < recipe.count) {
+                        if (!recipe.item.test(slotStack) || slotStack.count < recipe.count) {
                             validCost = false
                             return@forEachIndexed
                         }
@@ -771,14 +771,15 @@ class TMMachineScreen(containerMenu: TMMachineMenu, val inventory: Inventory, ti
         )
 
         if (moveTemplate != null) {
-            val recipe = TechnicalMachines.moveToTM[moveTemplate]?.getClampedRecipe() ?: listOf()
+
+            val recipe = menu.ingredients
             // Render material cost
             recipe.forEachIndexed { index, recipe ->
                 val itemX = (leftPos + 129 + (index * 18))
                 val itemY = (topPos + 90)
                 val level = Minecraft.getInstance().level ?: return@forEachIndexed
 
-                val stacks = recipe.ingredient.display().resolveForStacks(
+                val stacks = recipe.item.display().resolveForStacks(
                     SlotDisplayContext.fromLevel(Minecraft.getInstance().level!!))
                 if (stacks.none()) return@forEachIndexed
 

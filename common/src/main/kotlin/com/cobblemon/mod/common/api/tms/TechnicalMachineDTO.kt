@@ -16,14 +16,12 @@ import net.minecraft.core.HolderLookup
  */
 data class TechnicalMachineDTO(
     val moveName: MoveTemplate,
-    val recipe: List<TechnicalMachineRecipeDTO>?,
     val obtainMethods: List<ObtainMethod> = emptyList(),
     val type: String
 ) {
-    fun toTechnicalMachine(registry: HolderLookup.Provider): TechnicalMachine {
+    fun toTechnicalMachine(): TechnicalMachine {
         return TechnicalMachine(
             moveName = moveName,
-            recipe = recipe?.map { it.toTechnicalMachineRecipe(registry) },
             obtainMethods = obtainMethods,
             type = type
         )

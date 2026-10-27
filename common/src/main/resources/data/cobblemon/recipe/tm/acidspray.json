@@ -1,0 +1,21 @@
+{
+  "type": "cobblemon:technical_machine",
+  "inputs": [
+    {
+      "item": "cobblemon:poison_gem",
+      "count": 2
+    },
+    {
+      "item": "cobblemon:pink_mint_leaf",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "cobblemon:technical_machine",
+    "components": {
+      "cobblemon:tm_move": {
+        "move": "acidspray"
+      }
+    }
+  }
+}

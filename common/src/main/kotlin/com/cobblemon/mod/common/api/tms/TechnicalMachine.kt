@@ -16,16 +16,19 @@ import com.cobblemon.mod.common.client.CobblemonClient
 import com.cobblemon.mod.common.item.components.TMMoveComponent
 import com.cobblemon.mod.common.pokemon.Pokemon
 import com.cobblemon.mod.common.tms.obtain.DefaultObtainMethod
+import com.cobblemon.mod.common.util.asIdentifierDefaultingNamespace
 import com.cobblemon.mod.common.util.lang
+import net.minecraft.core.registries.Registries
 import net.minecraft.resources.Identifier
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.network.chat.MutableComponent
+import net.minecraft.resources.ResourceKey
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.ItemStack
+import net.minecraft.world.item.crafting.Recipe
 
 class TechnicalMachine(
     val moveName: MoveTemplate,
-    val recipe: List<TechnicalMachineRecipe>?,
     val obtainMethods: List<ObtainMethod> = emptyList(),
     val type: String
 ) {
@@ -35,7 +38,7 @@ class TechnicalMachine(
          *
          * @param search A [String] to check against move names
          * @param type An [ElementalType] to check for
-         * @param pokemon A [Pokemon] to check the [Learnset] of
+         * @param pokemon A [Pokemon] to check the [com.cobblemon.mod.common.api.pokemon.moves.Learnset] of
          * @return A [MutableSet] of [TechnicalMachine] that passed the filter
          */
         fun filterTms(
@@ -89,14 +92,6 @@ class TechnicalMachine(
     lateinit var id: Identifier
 
     /**
-     * Gets the recipe list limited to the provided amount to match the slot amount of the TM Machine.
-     *
-     * @param limit The amount of recipe item slots to take.
-     * @return The recipe list limited to 3 ingredients.
-     */
-    fun getClampedRecipe(limit: Int = 3): List<TechnicalMachineRecipe>? = recipe?.take(limit)
-
-    /**
      * Unlocks this [TechnicalMachine] for the player.
      *
      * @param player The [ServerPlayer] to give this [TechnicalMachine] to.
@@ -123,4 +118,6 @@ class TechnicalMachine(
         TMMoveComponent.setTMMove(stack, moveName)
         return stack
     }
+
+    fun resourceKey(): ResourceKey<Recipe<*>> = ResourceKey.create(Registries.RECIPE, "tm/${moveName.name}".asIdentifierDefaultingNamespace())
 }

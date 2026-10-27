@@ -19,6 +19,7 @@ import com.cobblemon.mod.common.client.gui.tmmachine.TMMachineScreen
 import com.cobblemon.mod.common.client.sound.BlockEntitySoundTracker
 import com.cobblemon.mod.common.client.sound.instances.CancellableSoundInstance
 import com.cobblemon.mod.common.item.components.TMMoveComponent
+import com.cobblemon.mod.common.item.crafting.tm.TechnicalMachineRecipe
 import net.minecraft.core.BlockPos
 import net.minecraft.core.HolderLookup
 import net.minecraft.core.NonNullList
@@ -29,21 +30,21 @@ import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket
 import net.minecraft.world.ContainerHelper
 import net.minecraft.world.SimpleContainer
 import net.minecraft.world.entity.player.Inventory
-import net.minecraft.world.entity.player.Player
 import net.minecraft.world.inventory.AbstractContainerMenu
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.block.entity.BaseContainerBlockEntity
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.nbt.CompoundTag
+import net.minecraft.server.level.ServerLevel
 import net.minecraft.sounds.SoundEvent
 import net.minecraft.sounds.SoundSource
 import net.minecraft.world.Container
 import net.minecraft.world.entity.ContainerUser
 import net.minecraft.world.inventory.ContainerData
 import net.minecraft.world.level.Level
-import net.minecraft.world.level.block.entity.BlockEntity
 import net.minecraft.world.level.storage.ValueInput
 import net.minecraft.world.level.storage.ValueOutput
+import kotlin.jvm.optionals.getOrNull
 
 class TMMachineBlockEntity(pos: BlockPos, state: BlockState) :
     BaseContainerBlockEntity(CobblemonBlockEntities.TM_MACHINE, pos, state), TintBlockEntity {
@@ -173,6 +174,7 @@ class TMMachineBlockEntity(pos: BlockPos, state: BlockState) :
     private fun canCraftSelectedTM(): Boolean {
         val move = Moves.getByName(activeMove) ?: return false
         val tm = TechnicalMachines.moveToTM[move] ?: return false
+        val serverLevel = level as? ServerLevel ?: return false
 
         // We must have the Output be empty or stackable and not full
         val resultStack = getItem(TMMachineMenu.RESULT_SLOT)
@@ -187,11 +189,13 @@ class TMMachineBlockEntity(pos: BlockPos, state: BlockState) :
         if (getItem(TMMachineMenu.BLANK_TM_SLOT).item != CobblemonItems.BLANK_TM) return false
 
         // Ingredient slots
-        val recipes = tm.getClampedRecipe() ?: emptyList()
+        val recipe = serverLevel.recipeAccess().byKey(tm.resourceKey()).getOrNull()?.value as? TechnicalMachineRecipe?
+            ?: return false
+        val recipes = recipe.inputs
         for ((index, recipe) in recipes.withIndex()) {
             val slot = TMMachineMenu.INGREDIENT_SLOTS.first + index
             val provided = getItem(slot)
-            if (!recipe.ingredient.test(provided) || provided.count < recipe.count) return false
+            if (!recipe.item.test(provided) || provided.count < recipe.count) return false
         }
 
         return true
@@ -200,6 +204,7 @@ class TMMachineBlockEntity(pos: BlockPos, state: BlockState) :
     private fun craftTM() {
         if (!(level?.isClientSide ?: true)) {
             Moves.getByName(activeMove)?.let { move ->
+                val serverLevel = level as? ServerLevel ?: return
                 TechnicalMachines.moveToTM[move]?.let { tm ->
                     val resultStack = getItem(TMMachineMenu.RESULT_SLOT)
                     if (!resultStack.isEmpty && resultStack.count >= resultStack.maxStackSize) return
@@ -213,11 +218,12 @@ class TMMachineBlockEntity(pos: BlockPos, state: BlockState) :
                     val blankTmStack = getItem(TMMachineMenu.BLANK_TM_SLOT)
                     if (blankTmStack.item != CobblemonItems.BLANK_TM) return
 
-                    val recipes = tm.getClampedRecipe() ?: emptyList()
+                    val recipe = serverLevel.recipeAccess().byKey(tm.resourceKey()).getOrNull()?.value as? TechnicalMachineRecipe? ?: return
+                    val recipes = recipe.inputs
                     for ((index, recipe) in recipes.withIndex()) {
                         val slot = TMMachineMenu.INGREDIENT_SLOTS.first + index
                         val provided = getItem(slot)
-                        if (!recipe.ingredient.test(provided) || provided.count < recipe.count) return
+                        if (!recipe.item.test(provided) || provided.count < recipe.count) return
                     }
 
                     // Consume ingredients
@@ -375,16 +381,13 @@ class TMMachineBlockEntity(pos: BlockPos, state: BlockState) :
             Moves.getByName(blockEntity.activeMove)?.let {
                 val tm = TechnicalMachines.moveToTM[it] ?: return false
                 val item = stack.item
+                val serverLevel = blockEntity.level as? ServerLevel? ?: return false
 
                 return when (slot) {
                     1 -> item == CobblemonItems.BLANK_TM
                     2, 3, 4 -> {
-                        val recipe = tm.getClampedRecipe()
-                        val recipeIndex = slot - 2
-                        if (recipe == null || recipeIndex >= recipe.size) {
-                            return false
-                        }
-                        recipe[recipeIndex].ingredient.test(stack)
+                        val recipe = serverLevel.recipeAccess().byKey(tm.resourceKey()).getOrNull()?.value as? TechnicalMachineRecipe? ?: return false
+                        recipe.inputs.any { it.item.test(stack) }
                     }
                     else -> false
                 }

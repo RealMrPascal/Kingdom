@@ -30,7 +30,8 @@ class TypesScrollingWidget(val pX: Int, val pY: Int, val setType: (ElementalType
     height = HEIGHT,
     left = pX,
     top = pY - HEIGHT,
-    slotHeight = SLOT_SIZE + SLOT_SPACING
+    slotHeight = SLOT_SIZE + SLOT_SPACING,
+    scrollBarWidth = 3
 ) {
     companion object {
         const val WIDTH = 113
@@ -40,12 +41,10 @@ class TypesScrollingWidget(val pX: Int, val pY: Int, val setType: (ElementalType
     }
 
     init {
-        (listOf(null) + ElementalTypes.all()).chunked(4).forEachIndexed { index, listChunk ->
-            addEntry(ScrollSlotRow(listChunk, setType))
+        (listOf(null) + ElementalTypes.all()).chunked(4)
+            .forEachIndexed { index, listChunk -> addEntry(ScrollSlotRow(listChunk, setType))
         }
     }
-
-    override fun scrollBarX(): Int = rowLeft + width - 3
 
     override fun extractScrollbar(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int) {
         val xLeft = this.scrollBarX()
@@ -61,6 +60,15 @@ class TypesScrollingWidget(val pX: Int, val pY: Int, val setType: (ElementalType
 
         graphics.fill(xLeft, this.y, xRight, this.bottom, ARGB.color(255, 75, 75, 75)) // background
         graphics.fill(xLeft,yTop, xRight, yTop + yBottom, ARGB.color(255, 141, 141, 141)) // base
+    }
+
+    override fun enableScissor(context: GuiGraphicsExtractor) {
+        context.enableScissor(
+            this.x,
+            this.y,
+            this.x + width,
+            this.y + height
+        )
     }
 
     fun setDisabled(disabled: Boolean, vararg exclusions: ElementalType?) {
@@ -88,14 +96,12 @@ class TypesScrollingWidget(val pX: Int, val pY: Int, val setType: (ElementalType
             a: Float
         ) {
             types.forEachIndexed { index, type ->
-                val matrices = graphics.pose()
-
                 val startPosX = x + ((SLOT_SPACING + SLOT_SIZE) * index)
                 val startPosY = y + SLOT_SPACING + 1
 
                 val slotHovered = getHoveredSlotIndex(mouseX, mouseY) == index
                 blitk(
-                    matrixStack = matrices,
+                    graphics,
                     texture = if (disabled && !disabledExclusions.contains(type)) slotDisabledResource else slotResource,
                     x = startPosX,
                     y = startPosY,
@@ -109,7 +115,7 @@ class TypesScrollingWidget(val pX: Int, val pY: Int, val setType: (ElementalType
                     TypeIcon(startPosX + 3, startPosY + 3, type).render(graphics)
                 } else {
                     blitk(
-                        matrixStack = matrices,
+                        graphics,
                         texture = allIconResource,
                         x = startPosX + 7,
                         y = startPosY + 7,

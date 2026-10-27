@@ -16,6 +16,6 @@ import net.minecraft.client.Minecraft
 object SynchronizeActiveTMHandler: ClientNetworkPacketHandler<SynchronizeActiveTMPacket> {
     override fun handle(packet: SynchronizeActiveTMPacket, client: Minecraft) {
         val tmmMenu = client.player?.containerMenu as? TMMachineMenu ?: return
-        tmmMenu.clientSetSelectedTM(packet.tm)
+        tmmMenu.clientSetSelectedTM(packet.tm, packet.ingredients)
     }
 }

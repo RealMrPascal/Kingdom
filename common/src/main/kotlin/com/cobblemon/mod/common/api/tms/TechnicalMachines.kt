@@ -53,7 +53,7 @@ object TechnicalMachines : ServerJsonDataRegistry<TechnicalMachine> {
     override fun parse(reader: BufferedReader, identifier: Identifier, gson: Gson, registry: HolderLookup.Provider): TechnicalMachine {
         try {
             val technicalMachineDto = gson.fromJson(reader, TechnicalMachineDTO::class.java)
-            val technicalMachine = technicalMachineDto.toTechnicalMachine(registry)
+            val technicalMachine = technicalMachineDto.toTechnicalMachine()
             return technicalMachine
         } catch (exception: Exception) {
             throw ExecutionException(

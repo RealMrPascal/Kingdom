@@ -15,7 +15,10 @@ import com.cobblemon.mod.common.api.moves.Moves
 import com.cobblemon.mod.common.api.tms.TechnicalMachine
 import com.cobblemon.mod.common.api.tms.TechnicalMachines
 import com.cobblemon.mod.common.block.entity.TMMachineBlockEntity
+import com.cobblemon.mod.common.item.crafting.tm.TechnicalMachineIngredient
+import com.cobblemon.mod.common.item.crafting.tm.TechnicalMachineRecipe
 import com.cobblemon.mod.common.net.messages.client.ui.SynchronizeActiveTMPacket
+import net.minecraft.server.level.ServerLevel
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.util.Mth
 import net.minecraft.world.Container
@@ -24,6 +27,8 @@ import net.minecraft.world.entity.player.Inventory
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.inventory.*
 import net.minecraft.world.item.ItemStack
+import net.minecraft.world.item.crafting.Ingredient
+import kotlin.jvm.optionals.getOrNull
 
 class TMMachineMenu(menuType: MenuType<*>, syncId: Int) : AbstractContainerMenu(menuType, syncId), ContainerListener {
     companion object {
@@ -38,6 +43,7 @@ class TMMachineMenu(menuType: MenuType<*>, syncId: Int) : AbstractContainerMenu(
     var containerData: ContainerData? = null
 
     var currentlySelectedTM: TechnicalMachine? = null
+    var ingredients: List<TechnicalMachineIngredient> = emptyList()
     private var lastSelectedTM: TechnicalMachine? = null
 
     var onSelectedTMUpdate: (TechnicalMachine?) -> Unit = {}
@@ -171,16 +177,19 @@ class TMMachineMenu(menuType: MenuType<*>, syncId: Int) : AbstractContainerMenu(
         if ((dataSlotIndex in 37 .. 40) && (level?.isClientSide == false) && (containerData?.get(TMMachineBlockEntity.BURN_ACTIVE_INDEX) == 1)) {
             // Stop process if there are not enough ingredients after slots have been modified
             var validCost = !(inventory?.getItem(BLANK_TM_SLOT)?.isEmpty ?: true)
+            val serverLevel = playerInventory?.player?.level() as? ServerLevel?
+            if (serverLevel == null) validCost = false
 
             if (validCost) {
                 Moves.getByName(tmMachineEntity?.activeMove ?: "")?.let { moveTemplate ->
                     TechnicalMachines.moveToTM[moveTemplate]?.let { tm ->
-                        val recipes = tm.getClampedRecipe() ?: emptyList()
+                        val recipe = serverLevel!!.recipeAccess().byKey(tm.resourceKey()).getOrNull()?.value as? TechnicalMachineRecipe?
+                        if (recipe == null) validCost = false
+                        val recipes = recipe!!.inputs
                         for ((index, recipe) in recipes.withIndex()) {
                             val slot = INGREDIENT_SLOTS.first + index
                             val provided = inventory?.getItem(slot) ?: ItemStack.EMPTY
-
-                            if (!recipe.ingredient.test(provided) || provided.count < recipe.count) {
+                            if (!recipe.item.test(provided) || provided.count < recipe.count) {
                                 validCost = false
                                 break
                             }
@@ -207,7 +216,12 @@ class TMMachineMenu(menuType: MenuType<*>, syncId: Int) : AbstractContainerMenu(
 
     fun synchronizeSelectedTM() {
         val serverPlayer = playerInventory?.player as? ServerPlayer ?: return
-        serverPlayer.sendPacket(SynchronizeActiveTMPacket(currentlySelectedTM))
+        var ingredients = emptyList<TechnicalMachineIngredient>()
+        if (currentlySelectedTM != null) {
+            val recipe = serverPlayer.level().recipeAccess().byKey(currentlySelectedTM!!.resourceKey()).getOrNull()?.value as? TechnicalMachineRecipe?
+            ingredients = recipe?.inputs ?: emptyList()
+        }
+        serverPlayer.sendPacket(SynchronizeActiveTMPacket(currentlySelectedTM, ingredients))
         lastSelectedTM = currentlySelectedTM
     }
 
@@ -221,8 +235,9 @@ class TMMachineMenu(menuType: MenuType<*>, syncId: Int) : AbstractContainerMenu(
         if (lastSelectedTM != currentlySelectedTM) synchronizeSelectedTM()
     }
 
-    fun clientSetSelectedTM(tm: TechnicalMachine?) {
+    fun clientSetSelectedTM(tm: TechnicalMachine?, ingredients: List<TechnicalMachineIngredient>) {
         currentlySelectedTM = tm
+        this.ingredients = ingredients
         onSelectedTMUpdate(tm)
     }
 }
