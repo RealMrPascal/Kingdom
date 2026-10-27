@@ -846,7 +846,7 @@ class PCGUI(
                 pokemon = pokemon.asRenderablePokemon(),
                 baseScale = 2F,
                 rotationY = 325F,
-                offsetY = -10.0
+                offsetY = -10.0F
             )
             markingsWidget.setActivePokemon(previewPokemon)
         } else {

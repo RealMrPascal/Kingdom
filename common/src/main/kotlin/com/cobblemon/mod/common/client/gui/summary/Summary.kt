@@ -290,7 +290,7 @@ class Summary private constructor(party: Collection<Pokemon?>, private val edita
             pokemon = selectedPokemon.asRenderablePokemon(),
             baseScale = 2F,
             rotationY = 325F,
-            offsetY = -10.0,
+            offsetY = -10.0F,
             playCryOnClick = true,
             shouldFollowCursor = true,
         )

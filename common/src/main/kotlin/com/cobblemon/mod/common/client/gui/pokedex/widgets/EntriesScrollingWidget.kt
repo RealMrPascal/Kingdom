@@ -122,8 +122,6 @@ class EntriesScrollingWidget(val pX: Int, val pY: Int, val setPokedexEntry: (Pok
         a: Float,
         entry: PokemonScrollSlotRow
     ) {
-        entry.x = x
-        entry.y = y
         entry.extractContent(
             graphics, mouseX, mouseY, Objects.equals(this.hovered, entry), a
         )

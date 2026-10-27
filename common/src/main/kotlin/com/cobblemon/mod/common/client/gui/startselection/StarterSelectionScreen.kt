@@ -109,7 +109,7 @@ class StarterSelectionScreen(private val categories: List<RenderableStarterCateg
                 pokemon = this,
                 baseScale = 2.7f,
                 playCryOnClick = true,
-                offsetY = -12.0
+                offsetY = -12.0F
             )
         }
 
