@@ -27,6 +27,7 @@ import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.GuiGraphics
 import net.minecraft.network.chat.Component
 import net.minecraft.network.chat.MutableComponent
+import net.minecraft.resources.ResourceLocation
 
 class InfoWidget(
     pX: Int,
@@ -43,6 +44,13 @@ class InfoWidget(
         private const val SIZE_ICON_HEIGHT = 16
 
         private val infoBaseResource = cobblemonResource("textures/gui/summary/summary_info_base.png")
+    }
+
+    private var metDataWidget: HorizontalScrollingBox =
+        HorizontalScrollingBox(x + 9, y + 126, 58, 15, HALF_SCALE, mutableListOf())
+
+    init {
+        addWidget(metDataWidget)
     }
 
     override fun renderWidget(context: GuiGraphics, pMouseX: Int, pMouseY: Int, pPartialTicks: Float) {
@@ -162,6 +170,19 @@ class InfoWidget(
             shadow = true
         )
         matrices.popPose()
+
+        val textLines = mutableListOf<MutableComponent>()
+        pokemon.metData?.let { metData ->
+            metData.date?.let { textLines.add(lang("ui.info.met_date", it.month.value, it.dayOfMonth, it.year)) }
+            metData.level?.let { textLines.add(lang("ui.info.met_level", it)) }
+            metData.biome?.let {
+                val biome = ResourceLocation.parse(it.registeredName)
+                textLines.add(lang("ui.info.met_biome", Component.translatable("biome.${biome.namespace}.${biome.path}")))
+            }
+        }
+
+        metDataWidget.textLines = textLines
+        metDataWidget.render(context, pMouseX, pMouseY, pPartialTicks)
 
         drawScaledText(
             context = context,

@@ -550,6 +550,13 @@ open class Pokemon : ShowdownIdentifiable {
             onChange(OriginalTrainerUpdatePacket({ this }, value))
         }
 
+    var metData: PokemonMetData? = null
+        set(value) {
+            field = value
+            val send = value ?: PokemonMetData()
+            onChange(MetDataUpdatePacket({ this }, send))
+        }
+
     /**
      * Cache friendship on trade for OT
      */
@@ -1527,6 +1534,7 @@ open class Pokemon : ShowdownIdentifiable {
         this.potentialMarks.clear()
         this.potentialMarks += other.marks
         this.markings = other.markings
+        this.metData = other.metData
         this.recalculateCharacteristic()
         this.updateAspects()
         this.refreshOriginalTrainer()
