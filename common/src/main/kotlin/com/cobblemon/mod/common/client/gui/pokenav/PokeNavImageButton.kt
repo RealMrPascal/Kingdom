@@ -37,7 +37,7 @@ open class PokeNavImageButton(
 
     override fun extractContents(context: GuiGraphicsExtractor, pMouseX: Int, pMouseY: Int, pPartialTicks: Float) {
         // Render Button Image
-        this.applyBlitk(context.pose(), pMouseX, pMouseY, pPartialTicks)
+        this.applyBlitk(context, pMouseX, pMouseY, pPartialTicks)
         // Draw Text
         drawScaledText(
             context = context,
@@ -58,9 +58,9 @@ open class PokeNavImageButton(
         }
     }
 
-    protected open fun applyBlitk(pPoseStack: Matrix3x2fStack, pMouseX: Int, pMouseY: Int, pPartialTicks: Float) {
+    protected open fun applyBlitk(context: GuiGraphicsExtractor, pMouseX: Int, pMouseY: Int, pPartialTicks: Float) {
         blitk(
-            matrixStack = pPoseStack,
+            context = context,
             texture = identifier,
             x = x, y = y + 0.25,
             width = width, height = height

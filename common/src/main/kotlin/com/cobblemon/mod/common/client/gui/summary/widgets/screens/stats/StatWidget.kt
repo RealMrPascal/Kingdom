@@ -349,7 +349,7 @@ class StatWidget(
 
         // Background
         blitk(
-            matrixStack = matrices,
+            context = context,
             texture = if (renderOtherStats)  statsOtherBaseResource else statsBaseResource,
             x= x,
             y = y,
@@ -388,7 +388,7 @@ class StatWidget(
             }
             if (featuresList.size > 4) {
                 blitk(
-                    matrixStack = matrices,
+                    context = context,
                     texture = statsOtherSidebarsResource,
                     x= x,
                     y = y + 13,
@@ -406,7 +406,7 @@ class StatWidget(
                     val canSwitchStyle = behaviours.size > 1 && centerHovered(pMouseX, pMouseY)
 
                     blitk(
-                        matrixStack = matrices,
+                        context = context,
                         texture = if (canSwitchStyle) statsChartPentagonHighlightResource else statsChartPentagonResource,
                         x= (x + 20.5) / SCALE,
                         y = (y + 22) / SCALE,
@@ -444,7 +444,7 @@ class StatWidget(
                     val rideStyle = selectedBehaviour.value.key.path.split("/").last().lowercase()
                     val iconResource = cobblemonResource("textures/gui/summary/icon_ride_${selectedBehaviour.key.toString().lowercase()}_${rideStyle}.png")
                     blitk(
-                        matrixStack = matrices,
+                        context = context,
                         texture = iconResource,
                         x= (x + 59) / SCALE,
                         y = (y + 62.5) / SCALE,
@@ -489,7 +489,7 @@ class StatWidget(
 
             } else {
                 blitk(
-                    matrixStack = matrices,
+                    context = context,
                     texture = statsChartResource,
                     x= (x + 25.5) / SCALE,
                     y = (y + 22) / SCALE,
@@ -589,7 +589,7 @@ class StatWidget(
         }
 
         blitk(
-            matrixStack = context.pose(),
+            context = context,
             texture = tabMarkerResource,
             x= (startPosX + (statTabIndex * statTabWidth) - (MARKER_WIDTH / 4)) / SCALE,
             y = (y + 140) / SCALE,

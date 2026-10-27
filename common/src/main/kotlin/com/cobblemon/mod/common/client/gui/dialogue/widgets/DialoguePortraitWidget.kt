@@ -38,7 +38,7 @@ class DialoguePortraitWidget(
         val matrices = context.pose()
         blitk(
             texture = frameBackground,
-            matrixStack = matrices,
+            context = context,
             x = startX,
             y = y,
             width = width,
@@ -58,7 +58,7 @@ class DialoguePortraitWidget(
         matrices.popMatrix()
         blitk(
             texture = if (face.isLeftSide) frameLeftResource else frameRightResource,
-            matrixStack = matrices,
+            context = context,
             x = startX,
             y = y,
             width = width,
@@ -67,7 +67,7 @@ class DialoguePortraitWidget(
 
         blitk(
             texture = DialogueBox.boxResource,
-            matrixStack = matrices,
+            context = context,
             x = startX + if (face.isLeftSide) (width - DIALOGUE_ARROW_WIDTH) else 0,
             y = y + height - ceil(DIALOGUE_ARROW_HEIGHT / 2.0),
             width = DIALOGUE_ARROW_WIDTH,

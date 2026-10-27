@@ -21,7 +21,7 @@ class SingleTypeWidget(
 ) : TypeWidget(pX, pY, pWidth, pHeight, Component.literal("SingleTypeWidget - ${type.name}")) {
 
     override fun extractWidgetRenderState(context: GuiGraphicsExtractor, pMouseX: Int, pMouseY: Int, pPartialTicks: Float) {
-        renderType(type, context.pose())
+        renderType(context, type)
         // Render Type Name
         if (this.renderText) {
             drawScaledText(

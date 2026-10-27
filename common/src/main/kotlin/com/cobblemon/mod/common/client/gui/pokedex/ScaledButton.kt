@@ -53,7 +53,7 @@ class ScaledButton(
         val matrices = context.pose()
         if (visible && resource != null) {
             blitk(
-                matrixStack = matrices,
+                context = context,
                 texture = resource,
                 x = x / scale,
                 y = y / scale,

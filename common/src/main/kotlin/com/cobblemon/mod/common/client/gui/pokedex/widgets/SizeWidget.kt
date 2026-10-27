@@ -102,7 +102,7 @@ class SizeWidget(val pX: Int, val pY: Int) : SoundlessWidget(
 
         // Ensure elements are not hidden behind Pokémon extractRenderState
         blitk(
-            matrixStack = context.pose(),
+            context = context,
             texture = gridPlayer,
             x = pX + 85,
             y = pY + 23.5,
@@ -111,7 +111,7 @@ class SizeWidget(val pX: Int, val pY: Int) : SoundlessWidget(
         )
 
         blitk(
-            matrixStack = matrices,
+            context = context,
             texture = heightGrid,
             x = pX + 1,
             y = pY,
@@ -120,7 +120,7 @@ class SizeWidget(val pX: Int, val pY: Int) : SoundlessWidget(
         )
 
         blitk(
-            matrixStack = context.pose(),
+            context = context,
             texture = scrollBorder,
             x = (pX + 1) / SCALE,
             y = pY / SCALE,
@@ -132,7 +132,7 @@ class SizeWidget(val pX: Int, val pY: Int) : SoundlessWidget(
         )
 
         blitk(
-            matrixStack = context.pose(),
+            context = context,
             texture = scrollBorder,
             x = (pX + 1) / SCALE,
             y = (pY + 40) / SCALE,

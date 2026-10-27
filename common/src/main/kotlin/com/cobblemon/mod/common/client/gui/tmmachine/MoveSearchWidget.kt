@@ -40,7 +40,7 @@ class MoveSearchWidget(
 
     override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {
         blitk(
-            matrixStack = graphics.pose(),
+            context = graphics,
             x = (x - 10.5) / SCALE,
             y = (y + 2.5) / SCALE,
             texture = iconFilterResource,

@@ -104,6 +104,7 @@ class ReferenceRenderableFace(val entity: PosableEntity, override val isLeftSide
         if (state is PokemonClientDelegate) {
             state.currentAspects = state.currentEntity.pokemon.aspects
             drawPosablePortrait(
+                context = guiGraphics,
                 identifier = state.currentEntity.pokemon.species.resourceIdentifier,
                 contextScale = state.currentEntity.pokemon.form.baseScale,
                 matrixStack = guiGraphics.pose(),
@@ -150,6 +151,7 @@ class ArtificialRenderableFace(
                 PokemonSpecies.species.first()
             }
             drawPosablePortrait(
+                context = guiGraphics,
                 identifier = species.resourceIdentifier,
                 matrixStack = guiGraphics.pose(),
                 contextScale = species.getForm(aspects).baseScale,

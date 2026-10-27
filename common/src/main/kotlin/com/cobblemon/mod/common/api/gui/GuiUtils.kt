@@ -56,16 +56,6 @@ import kotlin.math.max
 
 private fun opaqueTextColour(colour: Int) = if (colour ushr 24 == 0) ARGB.opaque(colour) else colour
 
-private fun createMatrixGuiGraphics(matrixStack: Matrix3x2fStack): GuiGraphicsExtractor {
-    val minecraft = Minecraft.getInstance()
-    val window = minecraft.window
-    val mouse = minecraft.mouseHandler
-    val guiRenderState = minecraft.gameRenderer.gameRenderState.guiRenderState
-    val graphics = GuiGraphicsExtractor(minecraft, guiRenderState, mouse.getScaledXPos(window).toInt(), mouse.getScaledYPos(window).toInt())
-    graphics.pose().set(matrixStack)
-    return graphics
-}
-
 private fun poseToGuiMatrix(matrixStack: PoseStack): Matrix3x2fStack {
     val pose = matrixStack.last().pose()
     return Matrix3x2fStack(16).apply {
@@ -168,87 +158,6 @@ fun blitk(
 
     matrixStack.popMatrix()
 }
-@JvmOverloads
-fun blitk(
-    matrixStack: PoseStack,
-    texture: Identifier? = null,
-    x: Number,
-    y: Number,
-    height: Number = 0,
-    width: Number = 0,
-    uOffset: Number = 0,
-    vOffset: Number = 0,
-    textureWidth: Number = width,
-    textureHeight: Number = height,
-    blitOffset: Number = 0,
-    red: Number = 1,
-    green: Number = 1,
-    blue: Number = 1,
-    alpha: Number = 1F,
-    blend: Boolean = true,
-    scale: Float = 1F
-) {
-    blitk(
-        matrixStack = poseToGuiMatrix(matrixStack),
-        texture = texture,
-        x = x,
-        y = y,
-        height = height,
-        width = width,
-        uOffset = uOffset,
-        vOffset = vOffset,
-        textureWidth = textureWidth,
-        textureHeight = textureHeight,
-        blitOffset = blitOffset,
-        red = red,
-        green = green,
-        blue = blue,
-        alpha = alpha,
-        blend = blend,
-        scale = scale
-    )
-}
-
-@JvmOverloads
-fun blitk(
-    matrixStack: Matrix3x2fStack,
-    texture: Identifier? = null,
-    x: Number,
-    y: Number,
-    height: Number = 0,
-    width: Number = 0,
-    uOffset: Number = 0,
-    vOffset: Number = 0,
-    textureWidth: Number = width,
-    textureHeight: Number = height,
-    blitOffset: Number = 0,
-    red: Number = 1,
-    green: Number = 1,
-    blue: Number = 1,
-    alpha: Number = 1F,
-    blend: Boolean = true,
-    scale: Float = 1F
-) {
-    blitk(
-        context = createMatrixGuiGraphics(matrixStack),
-        texture = texture,
-        x = x,
-        y = y,
-        height = height,
-        width = width,
-        uOffset = uOffset,
-        vOffset = vOffset,
-        textureWidth = textureWidth,
-        textureHeight = textureHeight,
-        blitOffset = blitOffset,
-        red = red,
-        green = green,
-        blue = blue,
-        alpha = alpha,
-        blend = blend,
-        scale = scale
-    )
-}
 
 @JvmOverloads
 fun drawCenteredText(
@@ -349,71 +258,8 @@ fun drawString(
     context.text(textRenderer, comp, x.toInt(), y.toInt(), opaqueTextColour(colour), shadow)
 }
 
-@JvmOverloads
 fun drawPosablePortrait(
-    identifier: Identifier,
-    matrixStack: PoseStack,
-    scale: Float = 13F,
-    contextScale: Float = 1F,
-    reversed: Boolean = false,
-    state: PosableState,
-    partialTicks: Float,
-    limbSwing: Float = 0F,
-    limbSwingAmount: Float = 0F,
-    ageInTicks: Float = 0F,
-    headYaw: Float = 0F,
-    headPitch: Float = 0F,
-    doQuirks: Boolean = true,
-    r: Float = 1F,
-    g: Float = 1F,
-    b: Float = 1F,
-    a: Float = 1F
-) {
-    if (PokemonSpecies.getByIdentifier(identifier) == null) {
-        drawGenericPosablePortrait(
-            identifier = identifier,
-            matrixStack = matrixStack,
-            scale = scale,
-            contextScale = contextScale,
-            reversed = reversed,
-            state = state,
-            partialTicks = partialTicks,
-            limbSwing = limbSwing,
-            limbSwingAmount = limbSwingAmount,
-            ageInTicks = ageInTicks,
-            headYaw = headYaw,
-            headPitch = headPitch,
-            doQuirks = doQuirks,
-            r = r,
-            g = g,
-            b = b,
-            a = a
-        )
-        return
-    }
-
-    drawPosablePortrait(
-        identifier = identifier,
-        matrixStack = poseToGuiMatrix(matrixStack),
-        scale = scale,
-        contextScale = contextScale,
-        reversed = reversed,
-        state = state,
-        partialTicks = partialTicks,
-        limbSwing = limbSwing,
-        limbSwingAmount = limbSwingAmount,
-        ageInTicks = ageInTicks,
-        headYaw = headYaw,
-        headPitch = headPitch,
-        doQuirks = doQuirks,
-        r = r,
-        g = g,
-        b = b,
-        a = a
-    )
-}
-
-fun drawPosablePortrait(
+    context: GuiGraphicsExtractor,
     identifier: Identifier,
     matrixStack: Matrix3x2fStack,
     scale: Float = 13F,
@@ -434,6 +280,7 @@ fun drawPosablePortrait(
 ) {
     if (PokemonSpecies.getByIdentifier(identifier) == null) {
         drawGenericPosablePortrait(
+            context = context,
             identifier = identifier,
             matrixStack = guiMatrixToPose(matrixStack),
             scale = scale,
@@ -458,7 +305,7 @@ fun drawPosablePortrait(
     drawLegacyLitPosablePortrait(
         identifier = identifier,
         matrixStack = matrixStack,
-        context = createMatrixGuiGraphics(matrixStack),
+        context = context,
         scale = scale,
         contextScale = contextScale,
         reversed = reversed,
@@ -499,6 +346,7 @@ fun drawDialoguePosablePortrait(
 ) {
     if (PokemonSpecies.getByIdentifier(identifier) != null) {
         drawPosablePortrait(
+            context = context,
             identifier = identifier,
             matrixStack = matrixStack,
             scale = scale,
@@ -761,7 +609,7 @@ private fun drawDialogueGenericPosablePortrait(
 ) {
     val sprite = VaryingModelRepository.getSprite(identifier, state, SpriteType.PORTRAIT)
     if (sprite != null) {
-        renderSprite(matrixStack, sprite)
+        renderSprite(context, matrixStack, sprite)
         return
     }
 
@@ -788,6 +636,7 @@ private fun drawDialogueGenericPosablePortrait(
 }
 
 private fun drawGenericPosablePortrait(
+    context: GuiGraphicsExtractor,
     identifier: Identifier,
     matrixStack: PoseStack,
     scale: Float = 13F,
@@ -814,7 +663,7 @@ private fun drawGenericPosablePortrait(
 
         val sprite = VaryingModelRepository.getSprite(identifier, state, SpriteType.PORTRAIT)
         if (sprite != null) {
-            renderSprite(matrixStack, sprite)
+            renderSprite(context, matrixStack, sprite)
             return
         }
 
@@ -929,33 +778,7 @@ fun drawLegacyLitPosablePortrait(
 }
 
 fun drawProfile(
-    resourceIdentifier: Identifier,
-    matrixStack: PoseStack,
-    state: PosableState,
-    partialTicks: Float,
-    scale: Float = 20F
-) {
-    if (PokemonSpecies.getByIdentifier(resourceIdentifier) != null) {
-        drawProfile(
-            resourceIdentifier = resourceIdentifier,
-            matrixStack = poseToGuiMatrix(matrixStack),
-            state = state,
-            partialTicks = partialTicks,
-            scale = scale
-        )
-        return
-    }
-
-    drawGenericProfile(
-        resourceIdentifier = resourceIdentifier,
-        matrixStack = matrixStack,
-        state = state,
-        partialTicks = partialTicks,
-        scale = scale
-    )
-}
-
-fun drawProfile(
+    context: GuiGraphicsExtractor,
     resourceIdentifier: Identifier,
     matrixStack: Matrix3x2fStack,
     state: PosableState,
@@ -965,7 +788,7 @@ fun drawProfile(
     if (PokemonSpecies.getByIdentifier(resourceIdentifier) != null) {
         drawProfilePokemon(
             species = resourceIdentifier,
-            context = createMatrixGuiGraphics(matrixStack),
+            context = context,
             originX = matrixStack.m20(),
             originY = matrixStack.m21(),
             rotation = Axis.YP.rotationDegrees(-32F).mul(Axis.XP.rotationDegrees(5F)),
@@ -980,6 +803,7 @@ fun drawProfile(
     }
 
     drawGenericProfile(
+        context = context,
         resourceIdentifier = resourceIdentifier,
         matrixStack = guiMatrixToPose(matrixStack),
         state = state,
@@ -989,6 +813,7 @@ fun drawProfile(
 }
 
 private fun drawGenericProfile(
+    context: GuiGraphicsExtractor,
     resourceIdentifier: Identifier,
     matrixStack: PoseStack,
     state: PosableState,
@@ -1002,13 +827,13 @@ private fun drawGenericProfile(
         val model = VaryingModelRepository.getPoser(resourceIdentifier, state)
         val texture = VaryingModelRepository.getTexture(resourceIdentifier, state)
 
-        val context = RenderContext()
-        model.context = context
-        VaryingModelRepository.getTextureNoSubstitute(resourceIdentifier, state).let { context.put(RenderContext.TEXTURE, it) }
-        context.put(RenderContext.SCALE, 1F)
-        context.put(RenderContext.SPECIES, resourceIdentifier)
-        context.put(RenderContext.ASPECTS, state.currentAspects)
-        context.put(RenderContext.POSABLE_STATE, state)
+        val renderContext = RenderContext()
+        model.context = renderContext
+        VaryingModelRepository.getTextureNoSubstitute(resourceIdentifier, state).let { renderContext.put(RenderContext.TEXTURE, it) }
+        renderContext.put(RenderContext.SCALE, 1F)
+        renderContext.put(RenderContext.SPECIES, resourceIdentifier)
+        renderContext.put(RenderContext.ASPECTS, state.currentAspects)
+        renderContext.put(RenderContext.POSABLE_STATE, state)
         state.currentModel = model
 
         val renderType = RenderTypes.entityCutout(texture)
@@ -1035,27 +860,30 @@ private fun drawGenericProfile(
             val packedLight = LightCoordsUtil.pack(11, 7)
 
             model.withLayerContext(bufferSource, state, VaryingModelRepository.getLayers(resourceIdentifier, state)) {
-                model.render(context, matrixStack, buffer, packedLight, OverlayTexture.NO_OVERLAY, -0x1)
+                model.render(renderContext, matrixStack, buffer, packedLight, OverlayTexture.NO_OVERLAY, -0x1)
                 bufferSource.endBatch()
             }
         }
         model.setDefault()
     } else {
-        renderSprite(matrixStack, sprite)
+        renderSprite(context, matrixStack, sprite)
     }
 }
 
-fun renderSprite(matrixStack: PoseStack, sprite: Identifier) {
-    renderSprite(poseToGuiMatrix(matrixStack), sprite)
+fun renderSprite(context: GuiGraphicsExtractor, matrixStack: PoseStack, sprite: Identifier) {
+    renderSprite(context, poseToGuiMatrix(matrixStack), sprite)
 }
 
-fun renderSprite(matrixStack: Matrix3x2fStack, sprite: Identifier) {
+fun renderSprite(context: GuiGraphicsExtractor, matrixStack: Matrix3x2fStack, sprite: Identifier) {
+    context.pose().pushMatrix()
+    context.pose().set(matrixStack)
     blitk(
-        context = createMatrixGuiGraphics(matrixStack),
+        context = context,
         texture = sprite,
         x = -1,
         y = 0,
         width = 2,
         height = 2
     )
+    context.pose().popMatrix()
 }

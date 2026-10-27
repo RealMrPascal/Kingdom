@@ -37,7 +37,7 @@ class IconButton(
     override fun extractContents(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {
         resource?.let {
             blitk(
-                matrixStack = graphics.pose(),
+                context = graphics,
                 texture = it,
                 x = buttonX / scale,
                 y = buttonY / scale,

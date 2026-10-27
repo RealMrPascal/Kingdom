@@ -12,8 +12,8 @@ import com.cobblemon.mod.common.api.gui.blitk
 import com.cobblemon.mod.common.api.types.ElementalType
 import com.cobblemon.mod.common.client.gui.summary.widgets.SoundlessWidget
 import com.cobblemon.mod.common.util.cobblemonResource
+import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.network.chat.Component
-import org.joml.Matrix3x2fStack
 
 abstract class TypeWidget(
     pX: Int, pY: Int,
@@ -26,9 +26,9 @@ abstract class TypeWidget(
         private const val OFFSET = 0.5
     }
 
-    fun renderType(type: ElementalType, pPoseStack: Matrix3x2fStack, pX: Int = x, pY: Int = y) {
+    fun renderType(context: GuiGraphicsExtractor, type: ElementalType, pX: Int = x, pY: Int = y) {
         blitk(
-            matrixStack = pPoseStack,
+            context = context,
             texture = typeResource,
             x = pX + OFFSET, y = pY,
             width = width, height = height,
@@ -37,8 +37,8 @@ abstract class TypeWidget(
         )
     }
 
-    fun renderType(mainType: ElementalType, secondaryType: ElementalType, pPoseStack: Matrix3x2fStack) {
-        renderType(secondaryType, pPoseStack, x + 16)
-        renderType(mainType, pPoseStack)
+    fun renderType(context: GuiGraphicsExtractor, mainType: ElementalType, secondaryType: ElementalType) {
+        renderType(context, secondaryType, x + 16)
+        renderType(context, mainType)
     }
 }

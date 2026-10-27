@@ -46,6 +46,7 @@ class NPCRenderWidget(
         context.pose().pushMatrix()
         context.pose().translate(x + (WIDTH / 2F), y + HEIGHT + (HEIGHT / 4F))
         drawProfile(
+            context = context,
             resourceIdentifier = identifier,
             matrixStack = context.pose(),
             partialTicks = delta,

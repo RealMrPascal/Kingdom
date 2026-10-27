@@ -104,7 +104,7 @@ class BattleMoveSelection(
             val selectConditionOpacity = moveSelection.opacity * if (!selectable) 0.5F else 1F
 
             blitk(
-                matrixStack = context.pose(),
+                context = context,
                 texture = moveTexture,
                 x = x,
                 y = y,
@@ -119,7 +119,7 @@ class BattleMoveSelection(
             )
 
             blitk(
-                matrixStack = context.pose(),
+                context = context,
                 texture = moveOverlayTexture,
                 x = x,
                 y = y,

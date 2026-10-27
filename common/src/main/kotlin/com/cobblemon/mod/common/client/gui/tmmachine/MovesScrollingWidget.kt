@@ -81,7 +81,7 @@ class MovesScrollingWidget(val pX: Int, val pY: Int, tmList: SettableObservable<
 
     override fun extractWidgetRenderState(context: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, delta: Float) {
         blitk(
-            matrixStack = context.pose(),
+            context = context,
             texture = searchBar,
             x = left - 4,
             y = y - 19,
@@ -131,7 +131,7 @@ class MovesScrollingWidget(val pX: Int, val pY: Int, tmList: SettableObservable<
 
             val matrices = graphics.pose()
             blitk(
-                matrixStack = matrices,
+                context = graphics,
                 texture = if (disabled) MoveSlotButton.moveDisabledResource else MoveSlotWidget.moveResource,
                 x = startPosX,
                 y = startPosY,
@@ -145,7 +145,7 @@ class MovesScrollingWidget(val pX: Int, val pY: Int, tmList: SettableObservable<
             )
 
             blitk(
-                matrixStack = matrices,
+                context = graphics,
                 texture = MoveSlotWidget.moveOverlayResource,
                 x = startPosX,
                 y = startPosY,
@@ -154,7 +154,7 @@ class MovesScrollingWidget(val pX: Int, val pY: Int, tmList: SettableObservable<
             )
 
             blitk(
-                matrixStack = matrices,
+                context = graphics,
                 texture = MoveSlotWidget.moveOverlayBarResource,
                 x = startPosX + 60,
                 y = startPosY + 13,
@@ -164,7 +164,7 @@ class MovesScrollingWidget(val pX: Int, val pY: Int, tmList: SettableObservable<
 
             if (highlighted || (!disabled && isHovered)) {
                 blitk(
-                    matrixStack = matrices,
+                    context = graphics,
                     texture = MoveSlotWidget.moveSelectedOverlayResource,
                     x = startPosX - 1,
                     y = startPosY - 1,
