@@ -27,6 +27,7 @@ import com.cobblemon.mod.common.api.riding.stats.RidingStat
 import com.cobblemon.mod.common.api.riding.util.DistanceFieldLayer
 import com.cobblemon.mod.common.api.riding.util.DistanceFieldTuning
 import com.cobblemon.mod.common.api.riding.util.PrimitiveShape
+import com.cobblemon.mod.common.api.riding.util.RideFrame
 import com.cobblemon.mod.common.api.riding.util.collectPrimitivesFromBlocks
 import com.cobblemon.mod.common.api.riding.util.estimateGradient
 import com.cobblemon.mod.common.api.riding.util.sampleField
@@ -344,7 +345,18 @@ class BoardBehaviour : RidingBehaviour<BoardSettings, BoardState> {
     }
 
 
+    // This ride works along its yaw so its velocity gets turned into world space here
     override fun velocity(
+        settings: BoardSettings,
+        state: BoardState,
+        vehicle: PokemonEntity,
+        driver: Player,
+        input: Vec3
+    ): Vec3 {
+        return RideFrame.yawToWorld(localVelocity(settings, state, vehicle, driver, input), vehicle.yRot)
+    }
+
+    private fun localVelocity(
         settings: BoardSettings,
         state: BoardState,
         vehicle: PokemonEntity,

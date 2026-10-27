@@ -14,6 +14,7 @@ import com.cobblemon.mod.common.api.orientation.OrientationController
 import com.cobblemon.mod.common.api.orientation.OrientationController.Companion.FORWARDS
 import com.cobblemon.mod.common.api.orientation.OrientationController.Companion.LEFT
 import com.cobblemon.mod.common.api.orientation.OrientationController.Companion.UP
+import com.cobblemon.mod.common.api.riding.camera.RideLookSettings
 import com.cobblemon.mod.common.client.MountedPokemonAnimationRenderController
 import com.cobblemon.mod.common.client.entity.PokemonClientDelegate
 import com.cobblemon.mod.common.client.render.models.blockbench.FloatingState
@@ -36,19 +37,26 @@ import org.joml.Matrix3f
 import org.joml.Quaternionf
 import org.joml.Vector3d
 import org.joml.Vector3f
+import kotlin.math.asin
+import kotlin.math.atan2
 import kotlin.math.min
 import kotlin.math.sign
 import kotlin.math.sqrt
 
 object MountedCameraRenderer {
     private const val MIN_OFFSET_LENGTH = 1.0E-6
+    // Below this the forward vector is pointing almost straight up or down so it has no usable yaw
+    private const val MIN_HORIZONTAL_LENGTH_SQ = 1.0E-6f
+    // Entity.turn clamps pitch to this
+    private const val VANILLA_MAX_PITCH = 90f
 
-    private var returnTimer: Float = 0f
     private var lastHandledRotationTime: Double = Double.MIN_VALUE
     private var frameTime: Double = 0.0
-    private var rollAngleStart: Float = 0f
 
-    var smoothRotation: Quaternionf? = null
+    private val state = RideCameraState()
+
+    /** Drops all per ride camera state. Called whenever the camera isn't on a ride. */
+    fun reset() = state.reset()
 
     fun getCameraPosition(
         instance: Camera,
@@ -154,6 +162,7 @@ object MountedCameraRenderer {
         // Don't assume the camera to be attached to an entity. Ponder Scenes from create et.al. for example aren't.
         val vehicle: Entity? = cameraDuck.`cobblemon$getEntity`()?.vehicle ?: return false
         if (vehicle !is OrientationControllable) return false
+        state.bindTo(vehicle.id)
 
         // If the current vehicle has no orientation then return and perform
         // vanilla camera rotations
@@ -163,11 +172,12 @@ object MountedCameraRenderer {
         // If the controller has been deactivated but the orientation isn't null yet
         // then perform transition from rolled ride/camera to vanilla
         if (!vehicleController.isActive() && vehicleController.orientation != null) {
+            state.lookSeeded = false
             return applyTransitionRotation(vehicleController, instance)
         } else { // Otherwise perform cobblemon specific camera rotation and set transition helper variables
             applyCameraRotation(instance)
-            returnTimer = 0f
-            rollAngleStart = instance.rotation().getEulerAnglesYXZ(Vector3f()).z()
+            state.returnTimer = 0f
+            state.rollAngleStart = instance.rotation().getEulerAnglesYXZ(Vector3f()).z()
             return true
         }
     }
@@ -184,25 +194,31 @@ object MountedCameraRenderer {
         val vehicleController: OrientationController = controllableVehicle.getOrientationController()
 
         val isDriving = driver.controlledVehicle != null
+        val ride = vehicle as? PokemonEntity
 
-
-        // Grab the ride orientation
-        // If the player is driving then use the current orientation since the driver sets it.
-        // If not then use the smoothed render orientation for passengers otherwise the vehicle rotation will be jerky
-        var newRotation = if (isDriving) {
-             vehicleController.orientation!!.normal(Matrix3f()).getNormalizedRotation(Quaternionf())
-        } else {
-            vehicleController.getRenderOrientation(instance.partialTickTime)
-        }
+        val context = state.context
+        context.update(
+            vehicleController.orientation!!.normal(Matrix3f()).getNormalizedRotation(Quaternionf()),
+            vehicleController.getRenderOrientation(instance.partialTickTime),
+            isDriving,
+            if (Minecraft.getInstance().isPaused) 0f else frameTime.toFloat(),
+            instance.partialTickTime
+        )
+        // The ride picks what the camera hangs off. disableRoll still gets the last word below since it's the player's setting
+        var newRotation = ride?.let { pokemon ->
+            pokemon.ifRidingAvailableSupply<Quaternionf?>(null) { behaviour, settings, rideState ->
+                behaviour.cameraBase(settings, rideState, pokemon, context)
+            }
+        } ?: context.defaultBase()
 
         // Unroll the current rotation if no roll is requested and not currently freelooking
         if (Cobblemon.config.disableRoll) {
             // Init the smooth rotation if it has not been set yet.
-            if (smoothRotation == null) {
-                smoothRotation = Quaternionf().set(instance.rotation())
+            if (state.smoothRotation == null) {
+                state.smoothRotation = Quaternionf().set(instance.rotation())
             }
             val rideAngs = newRotation.getEulerAnglesYXZ(Vector3f())
-            val cameraAngs = smoothRotation!!.getEulerAnglesYXZ(Vector3f())
+            val cameraAngs = state.smoothRotation!!.getEulerAnglesYXZ(Vector3f())
 
             val degDiff = Mth.degreesDifference(
                 Math.toDegrees(cameraAngs.y().toDouble()).toFloat(),
@@ -239,37 +255,93 @@ object MountedCameraRenderer {
 
             // Set rotations
             val smoothedRot = Quaternionf().rotateYXZ(newYaw.toFloat(), newPitch.toFloat(), newRoll)
-            smoothRotation?.set(smoothedRot)
+            state.smoothRotation?.set(smoothedRot)
             newRotation.set(smoothedRot)
 
         }
 
-        var rotationOffset = 0
-        if (Minecraft.getInstance().options.cameraType.isMirrored) {
-            newRotation.rotateY(Math.toRadians(180.0).toFloat())
-            rotationOffset = 180
+        // newRotation is the camera base from here on
+        val playerRotater = driver as RidePassenger
+        // First frame on a roll ride so carry over wherever the player was already looking
+        if (!state.lookSeeded) {
+            seedLook(driver, playerRotater, newRotation)
+            state.lookSeeded = true
+        } else {
+            val carry = ride?.let { pokemon ->
+                pokemon.ifRidingAvailableSupply(RideLookSettings.DEFAULT) { behaviour, settings, rideState ->
+                    behaviour.lookSettings(settings, rideState, pokemon)
+                }.carry
+            } ?: RideLookSettings.FULL_CARRY
+            val previousBase = context.previousBase
+            // Full carry is exactly what the look angles already do so skip the work
+            if (carry < RideLookSettings.FULL_CARRY && previousBase != null) {
+                carryLook(playerRotater, previousBase, newRotation, carry)
+            }
         }
+        context.finishFrame(newRotation)
 
+        // Look sits on top of the base. Built straight as a quaternion so nothing round trips through euler angles
+        val view = Quaternionf(newRotation).mul(lookRotation(playerRotater)).normalize()
 
-        // Get the drivers local look angle in relation to the ride and apply it.
-        if (vehicleController.active) {
-            val vehicleMatrix = Matrix3f().set(newRotation)
-            val driverMatrix = Matrix3f() // Base the driver
-            val playerRotater = driver as RidePassenger
-            newRotation = vehicleMatrix.mul(
-                driverMatrix.rotateYXZ(
-                    -Mth.DEG_TO_RAD * (playerRotater.`cobblemon$getRideYRot`()),
-                    -Mth.DEG_TO_RAD * playerRotater.`cobblemon$getRideXRot`(),
-                    0.0f
-                )
-            ).normal(Matrix3f()).getNormalizedRotation(Quaternionf())
-        }
-        val eulerAngs = newRotation.getEulerAnglesYXZ(Vector3f())
-        setCameraRotations(newRotation, instance, cameraDuck)
+        // Mirroring only flips the camera so the player still aims where they look
+        val cameraRotation = if (Minecraft.getInstance().options.cameraType.isMirrored) Quaternionf(view).rotateY(Mth.PI) else view
+        setCameraRotations(cameraRotation, instance, cameraDuck)
+        lookAlong(driver, view)
+    }
 
-        // Set the drivers rotations to match
-        driver.xRot = -eulerAngs.x() * Mth.RAD_TO_DEG + rotationOffset
-        driver.yRot = 180.0f - (eulerAngs.y() * Mth.RAD_TO_DEG)
+    /** Sets ride look angles so the view keeps pointing where [player] already looks once [base] takes over. */
+    private fun seedLook(player: Entity, rotater: RidePassenger, base: Quaternionf) {
+        val local = Quaternionf(base).invert().transform(player.calculateViewVector(player.xRot, player.yRot).toVector3f())
+        setLookFromLocal(rotater, local)
+    }
+
+    /**
+     * Turns the look by only [carry] of how far the base turned since last frame.
+     * Whatever the look doesn't follow ends up as a change in the look angles instead.
+     */
+    private fun carryLook(rotater: RidePassenger, previousBase: Quaternionf, base: Quaternionf, carry: Float) {
+        val worldLook = Quaternionf(previousBase).mul(lookRotation(rotater))
+        val baseDelta = Quaternionf(base).mul(Quaternionf(previousBase).invert())
+        Quaternionf().slerp(baseDelta, carry).mul(worldLook, worldLook)
+        val local = Quaternionf(base).invert().transform(FORWARDS.rotate(worldLook, Vector3f()))
+        setLookFromLocal(rotater, local)
+    }
+
+    /** Look as a rotation relative to the base. */
+    private fun lookRotation(rotater: RidePassenger): Quaternionf = Quaternionf().rotationYXZ(
+        -Mth.DEG_TO_RAD * rotater.`cobblemon$getRideYRot`(),
+        -Mth.DEG_TO_RAD * rotater.`cobblemon$getRideXRot`(),
+        0.0f
+    )
+
+    /** Look angles that point along [local], a direction in the base's frame. Inverse of [lookRotation]. */
+    private fun setLookFromLocal(rotater: RidePassenger, local: Vector3f) {
+        rotater.`cobblemon$setRideXRot`(-asin(local.y.coerceIn(-1f, 1f)) * Mth.RAD_TO_DEG)
+        rotater.`cobblemon$setRideYRot`(atan2(local.x, -local.z) * Mth.RAD_TO_DEG)
+    }
+
+    /**
+     * Points [player] along [view] so picking, bows and other clients follow the camera.
+     * Yaw stays continuous so partial tick lerps never sweep through a 360 wrap.
+     */
+    private fun lookAlong(player: Entity, view: Quaternionf) {
+        val forward = FORWARDS.rotate(view, Vector3f())
+        val pitch = pitchOf(forward)
+        val yaw = player.yRot + Mth.wrapDegrees(yawOf(forward, player.yRot) - player.yRot)
+        // Shift the old values by the same amount like vanilla turn does so the lerped view vector doesn't trail a tick behind
+        player.xRotO = Mth.clamp(player.xRotO + pitch - player.xRot, -VANILLA_MAX_PITCH, VANILLA_MAX_PITCH)
+        player.yRotO += yaw - player.yRot
+        player.xRot = pitch
+        player.yRot = yaw
+    }
+
+    /** Vanilla style pitch in degrees for a forward vector. */
+    private fun pitchOf(forward: Vector3f): Float = -asin(forward.y.coerceIn(-1f, 1f)) * Mth.RAD_TO_DEG
+
+    /** Vanilla style yaw in degrees for a forward vector, or [fallback] when looking straight up or down. */
+    private fun yawOf(forward: Vector3f, fallback: Float): Float {
+        if (forward.x * forward.x + forward.z * forward.z < MIN_HORIZONTAL_LENGTH_SQ) return fallback
+        return atan2(-forward.x, forward.z) * Mth.RAD_TO_DEG
     }
 
     private fun applyTransitionRotation(
@@ -279,14 +351,14 @@ object MountedCameraRenderer {
         val cameraDuck = instance as CameraDuck
         val entity = cameraDuck.`cobblemon$getEntity`()!!
         // If the transition has just started then
-        if (returnTimer == 0f) {
+        if (state.returnTimer == 0f) {
             resetDriverRotations(instance, entity)
         }
 
-        if (returnTimer < 1f) {
+        if (state.returnTimer < 1f) {
             // Rotation is taken from entity since we no longer handle mouse ourselves
             // Stops a period of time when you can't input anything.
-            val interpolatedRoll = Mth.lerp(returnTimer, rollAngleStart, 0.0f)
+            val interpolatedRoll = Mth.lerp(state.returnTimer, state.rollAngleStart, 0.0f)
             val pitch = Math.toRadians(-entity.xRot.toDouble()).toFloat()
             val yaw = Math.toRadians((180 - entity.yRot).toDouble()).toFloat()
 
@@ -295,16 +367,16 @@ object MountedCameraRenderer {
 
             setCameraRotations(interRot, instance, cameraDuck)
 
-            if (rollAngleStart == 0f) {
-                rollAngleStart = 1f
+            if (state.rollAngleStart == 0f) {
+                state.rollAngleStart = 1f
                 vehicleController.reset()
                 resetDriverRotations(instance, entity)
                 return false
             }
-            returnTimer += instance.partialTickTime * (1.0f / 20.0f)
+            state.returnTimer += instance.partialTickTime * (1.0f / 20.0f)
             return true
         } else {
-            returnTimer = 1f
+            state.returnTimer = 1f
             vehicleController.reset()
             resetDriverRotations(instance, entity)
             return false
@@ -390,14 +462,14 @@ object MountedCameraRenderer {
     }
 
     private fun setCameraRotations(rotation: Quaternionf, instance: Camera, duck: CameraDuck) {
-        val eulerAngs = rotation.getEulerAnglesYXZ(Vector3f())
-        val cameraRotation = instance.rotation()
-        cameraRotation.rotationYXZ(eulerAngs.y, eulerAngs.x, eulerAngs.z)
-        duck.`cobblemon$setXRot`(eulerAngs.x() * Mth.RAD_TO_DEG)
-        duck.`cobblemon$setYRot`(eulerAngs.y() * Mth.RAD_TO_DEG)
-
-        FORWARDS.rotate(rotation, duck.`cobblemon$getForwards`())
-        UP.rotate(rotation, duck.`cobblemon$getUp`())
+        val cameraRotation = instance.rotation().set(rotation).normalize()
+        FORWARDS.rotate(cameraRotation, duck.`cobblemon$getForwards`())
+        UP.rotate(cameraRotation, duck.`cobblemon$getUp`())
         LEFT.rotate(cameraRotation, duck.`cobblemon$getLeft`())
+
+        // Same yaw and pitch convention vanilla setRotation stores since vanilla reads these back
+        val forward = duck.`cobblemon$getForwards`()
+        duck.`cobblemon$setXRot`(pitchOf(forward))
+        duck.`cobblemon$setYRot`(yawOf(forward, duck.`cobblemon$getYRot`()))
     }
 }

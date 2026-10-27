@@ -15,8 +15,13 @@ import com.cobblemon.mod.common.CobblemonRideSettings
 import com.cobblemon.mod.common.OrientationControllable
 import com.cobblemon.mod.common.api.molang.ObjectValue
 import com.cobblemon.mod.common.api.orientation.OrientationController
+import com.cobblemon.mod.common.api.orientation.OrientationController.Companion.FORWARDS
+import com.cobblemon.mod.common.api.orientation.OrientationController.Companion.UP
 import com.cobblemon.mod.common.api.riding.RidingStyle
 import com.cobblemon.mod.common.api.riding.behaviour.*
+import com.cobblemon.mod.common.api.riding.camera.RideCameraContext
+import com.cobblemon.mod.common.api.riding.camera.RideLookInput
+import com.cobblemon.mod.common.api.riding.camera.RideLookTake
 import com.cobblemon.mod.common.api.riding.posing.PoseOption
 import com.cobblemon.mod.common.api.riding.posing.PoseProvider
 import com.cobblemon.mod.common.api.riding.sound.RideSoundSettingsList
@@ -34,6 +39,8 @@ import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.phys.Vec2
 import net.minecraft.world.phys.Vec3
+import org.joml.Matrix3f
+import org.joml.Quaternionf
 import org.joml.Vector3f
 import kotlin.math.*
 
@@ -42,6 +49,12 @@ class BirdBehaviour : RidingBehaviour<BirdSettings, BirdState> {
         val KEY = cobblemonResource("air/bird")
 
         private const val FLY_POSE_SPEED = 0.1
+        // At or below this the bird hovers instead of flying
+        private const val HOVER_SPEED = 0.1
+        // Within this many degrees of straight up or down the level camera up keeps last frame's direction since yaw means nothing there
+        private const val VERTICAL_DEADZONE_DEGREES = 15f
+        private val MIN_LEVEL_UP_LENGTH_SQ = sin(VERTICAL_DEADZONE_DEGREES.toRadians()).pow(2)
+        private val LN2 = ln(2f)
         private const val GLIDE_ENTRY_SPEED = 0.19
         private const val GLIDE_EXIT_SPEED = 0.13
     }
@@ -170,8 +183,7 @@ class BirdBehaviour : RidingBehaviour<BirdSettings, BirdState> {
             (state.rideVelocity.get().y).toFloat(),
             state.rideVelocity.get().z.toFloat() * -1.0f // Flip the z axis to make this left handed
         )
-        // Unrotate preemptively as this vector gets rotatee later down the line in MC logic.
-        var worldVelVec = localVelVec.mul(controller.orientation).toVec3d().yRot(vehicle.yRot.toRadians())
+        var worldVelVec = localVelVec.mul(controller.orientation).toVec3d()
         worldVelVec =  worldVelVec.add(0.0, extraDownwardForce, 0.0) // Add the stamina depletion force to bring the ride down.
 
         return worldVelVec
@@ -457,7 +469,7 @@ class BirdBehaviour : RidingBehaviour<BirdSettings, BirdState> {
         val yInput = mouseYSmoother.getNewDeltaValue(mouseYc * 0.1, deltaTime * smoothingSpeed)
         val currSpeed = state.rideVelocity.get().length()
         val currHorzSpeed = state.rideVelocity.get().horizontalDistance()
-        val hoverSpeed = 0.1
+        val hoverSpeed = HOVER_SPEED
         val pitchDamping = abs(cos(controller.pitch.toRadians())).pow(2) // Helper value used when wanting to discard the influence of another value at steep pitches
 
         // Yaw locally when at or below hoverSpeed but not when pitched up or rolled over
@@ -607,6 +619,92 @@ class BirdBehaviour : RidingBehaviour<BirdSettings, BirdState> {
 
     override fun createDefaultState(settings: BirdSettings) = BirdState()
 
+    /**
+     * Keeps the camera level until the bird rolls past the engage angle, then eases it into the bird's roll.
+     * It levels out again once the bird comes back under the release angle. Yaw and pitch always follow the bird.
+     */
+    override fun cameraBase(
+        settings: BirdSettings,
+        state: BirdState,
+        vehicle: PokemonEntity,
+        context: RideCameraContext
+    ): Quaternionf {
+        val ride = context.defaultBase()
+        val tuning = cameraTuning(settings, state, vehicle)
+        val roll = context.data as? BirdCameraRoll ?: BirdCameraRoll().also { context.data = it }
+
+        val forward = FORWARDS.rotate(ride, Vector3f())
+        val up = UP.rotate(ride, Vector3f())
+        val levelUp = levelUp(forward, roll.lastLevelUp ?: up)
+        roll.lastLevelUp = levelUp
+
+        // Signed degrees the bird is rolled around its forward, 0 with wings level
+        val rideRoll = atan2(Vector3f(levelUp).cross(up).dot(forward), levelUp.dot(up)) * Mth.RAD_TO_DEG
+        if (roll.engaged && abs(rideRoll) < tuning.rollRelease) {
+            roll.engaged = false
+        } else if (!roll.engaged && abs(rideRoll) > tuning.rollEngage) {
+            roll.engaged = true
+        }
+
+        val targetRoll = if (roll.engaged) rideRoll else 0f
+        if (!roll.started) {
+            roll.cameraRoll = targetRoll
+            roll.started = true
+        } else if (context.frameSeconds > 0f) {
+            // Halflife of 0 goes to infinity in the exponent which just snaps
+            val blend = 1f - exp(-LN2 * context.frameSeconds / tuning.rollHalflife)
+            roll.cameraRoll += Mth.wrapDegrees(targetRoll - roll.cameraRoll) * blend
+        }
+
+        return Quaternionf().rotationAxis(roll.cameraRoll * Mth.DEG_TO_RAD, forward).mul(levelFrame(forward, levelUp))
+    }
+
+    // Hovering the rider can look around up to the hover limit and only pushing past it turns the bird
+    override fun consumeLook(
+        settings: BirdSettings,
+        state: BirdState,
+        vehicle: PokemonEntity,
+        input: RideLookInput
+    ): RideLookTake {
+        if (state.rideVelocity.get().length() > HOVER_SPEED) return RideLookTake.all(input)
+        val limit = cameraTuning(settings, state, vehicle).hoverLookYawLimit
+        // Never snap a look that's already past the limit, it just can't be pushed further out
+        val bound = max(limit, abs(input.yaw))
+        val target = input.yaw + input.yawDelta
+        val pushed = target - target.coerceIn(-bound, bound)
+        return RideLookTake(pushed, input.pitchDelta, recenterYaw = false, recenterPitch = true)
+    }
+
+    /** Camera knobs resolved at most once a tick since the camera asks for them every frame. */
+    private fun cameraTuning(settings: BirdSettings, state: BirdState, vehicle: PokemonEntity): BirdCameraTuning {
+        val cached = state.cameraTuning.get()
+        if (cached != null && cached.tick == vehicle.tickCount) return cached
+        val runtime = vehicle.runtime
+        return BirdCameraTuning(
+            tick = vehicle.tickCount,
+            rollEngage = runtime.resolveFloat(settings.cameraRollEngage ?: globalBird.cameraRollEngage!!),
+            rollRelease = runtime.resolveFloat(settings.cameraRollRelease ?: globalBird.cameraRollRelease!!),
+            rollHalflife = runtime.resolveFloat(settings.cameraRollHalflife ?: globalBird.cameraRollHalflife!!),
+            hoverLookYawLimit = runtime.resolveFloat(settings.hoverLookYawLimit ?: globalBird.hoverLookYawLimit!!)
+        ).also { state.cameraTuning.set(it) }
+    }
+
+    /** Up for a camera with level wings along [forward]. Near vertical it keeps [fallback] flattened instead. */
+    private fun levelUp(forward: Vector3f, fallback: Vector3f): Vector3f {
+        val level = Vector3f(0f, 1f, 0f).sub(Vector3f(forward).mul(forward.y))
+        if (level.lengthSquared() > MIN_LEVEL_UP_LENGTH_SQ) return level.normalize()
+        val flattened = Vector3f(fallback).sub(Vector3f(forward).mul(fallback.dot(forward)))
+        // Fallback lined up with forward too so any perpendicular will do
+        return if (flattened.lengthSquared() > 0f) flattened.normalize() else level.normalize()
+    }
+
+    /** Rotation whose forward is [forward] and up is [up]. They have to be unit length and perpendicular. */
+    private fun levelFrame(forward: Vector3f, up: Vector3f): Quaternionf {
+        val right = Vector3f(forward).cross(up)
+        val back = Vector3f(forward).negate()
+        return Quaternionf().setFromNormalized(Matrix3f(right, up, back))
+    }
+
     override fun asMoLangValue(
         settings: BirdSettings,
         state: BirdState,
@@ -659,6 +757,22 @@ class BirdSettings : RidingBehaviourSettings {
     // This is coerced between 1 and 0 or things would get weird.
     var stamDrainPerRateDive: Expression? = null
         private set
+    // Degrees of roll before the camera starts rolling with the bird
+    var cameraRollEngage: Expression? = null
+        private set
+
+    // Degrees the bird has to roll back under before the camera levels out. Keep it below engage so it doesn't flicker
+    var cameraRollRelease: Expression? = null
+        private set
+
+    // Seconds for the camera roll to close half the gap to where it's heading. Raise for a lazier camera
+    var cameraRollHalflife: Expression? = null
+        private set
+
+    // Degrees either side the rider can look while hovering before pushing further turns the bird
+    var hoverLookYawLimit: Expression? = null
+        private set
+
     var rideSounds: RideSoundSettingsList = RideSoundSettingsList()
 
     override fun encode(buffer: RegistryFriendlyByteBuf) {
@@ -677,6 +791,10 @@ class BirdSettings : RidingBehaviourSettings {
         buffer.writeNullableExpression(stamDrainPercRateGlide)
         buffer.writeNullableExpression(stamDrainPerRateDive)
         buffer.writeNullableExpression(timeToRollCorrect)
+        buffer.writeNullableExpression(cameraRollEngage)
+        buffer.writeNullableExpression(cameraRollRelease)
+        buffer.writeNullableExpression(cameraRollHalflife)
+        buffer.writeNullableExpression(hoverLookYawLimit)
     }
 
     override fun decode(buffer: RegistryFriendlyByteBuf) {
@@ -695,6 +813,10 @@ class BirdSettings : RidingBehaviourSettings {
         stamDrainPercRateGlide = buffer.readNullableExpression()
         stamDrainPerRateDive = buffer.readNullableExpression()
         timeToRollCorrect = buffer.readNullableExpression()
+        cameraRollEngage = buffer.readNullableExpression()
+        cameraRollRelease = buffer.readNullableExpression()
+        cameraRollHalflife = buffer.readNullableExpression()
+        hoverLookYawLimit = buffer.readNullableExpression()
     }
 }
 
@@ -706,6 +828,8 @@ class BirdState : RidingBehaviourState() {
     var noInputTimeRoll = ridingState(0.0, Side.CLIENT)
     var noInputTimePitch = ridingState(0.0, Side.CLIENT)
     var currUpsideDownForce = ridingState(0.0, Side.CLIENT)
+    // Client only cache of the camera knobs, never synced
+    var cameraTuning = ridingState<BirdCameraTuning?>(null, Side.CLIENT)
 
     override fun encode(buffer: FriendlyByteBuf) {
         super.encode(buffer)
@@ -725,6 +849,7 @@ class BirdState : RidingBehaviourState() {
         currPitchCorrectionForce.set(0.0, forced = true)
         noInputTimeRoll.set(0.0, forced = true)
         noInputTimePitch.set(0.0, forced = true)
+        cameraTuning.set(null, forced = true)
     }
 
     override fun toString(): String {
@@ -760,4 +885,22 @@ fun Float.angleDifference(other: Float): Float {
     while (diff <= -180F) diff += 360F
     while (diff > 180F) diff -= 360F
     return diff
+}
+
+/** Bird camera knobs resolved for one tick. */
+data class BirdCameraTuning(
+    val tick: Int,
+    val rollEngage: Float,
+    val rollRelease: Float,
+    val rollHalflife: Float,
+    val hoverLookYawLimit: Float
+)
+
+/** Bird's camera roll smoothing, kept in the camera context between frames. */
+class BirdCameraRoll {
+    var started = false
+    var engaged = false
+    // Degrees the camera is currently rolled around the bird's forward
+    var cameraRoll = 0f
+    var lastLevelUp: Vector3f? = null
 }

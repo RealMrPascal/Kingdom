@@ -11,5 +11,9 @@
   "stamDrainHorzMod": "1.5",
   "stamDrainPercRateGlide": "0.25",
   "stamDrainPerRateDive": "0.25",
-  "glideSpeedExpr": "q.get_ride_stats('JUMP', 'AIR', 2.0, 1.0)"
+  "glideSpeedExpr": "q.get_ride_stats('JUMP', 'AIR', 2.0, 1.0)",
+  "cameraRollEngage": "45.0",
+  "cameraRollRelease": "30.0",
+  "cameraRollHalflife": "0.2",
+  "hoverLookYawLimit": "90.0"
 }
