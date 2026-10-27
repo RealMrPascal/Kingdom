@@ -117,7 +117,7 @@ class ClimbBehaviour : RidingBehaviour<ClimbSettings, ClimbState> {
         // attachmentNormal: discrete, physics-facing - which face are we touching, used
         //   for the sticking force (newDownForce) in velocity().
         // renderSurfaceNormal: smoothed field-gradient - purely cosmetic, used to slowly
-        //   rotate the model's up vector in angRollVel(). The two are intentionally
+        //   rotate the model's up vector in rotateOverTime(). The two are intentionally
         //   separate and should not be conflated.
         updateAttachment(state, vehicle)
         updateRenderSurfaceNormal(state, vehicle)
@@ -144,7 +144,7 @@ class ClimbBehaviour : RidingBehaviour<ClimbSettings, ClimbState> {
 
     /**
      * Computes the smoothed field-gradient normal used for rendering only (up-vector
-     * alignment in angRollVel). Cached here at tick rate since collecting primitives
+     * alignment in rotateOverTime). Cached here at tick rate since collecting primitives
      * and sampling the field is real work - actually applying the rotation happens
      * separately at frame rate, same pattern as HorseBehaviour's surfDist/BoardBehaviour's
      * surfaceNormal.
@@ -455,14 +455,14 @@ class ClimbBehaviour : RidingBehaviour<ClimbSettings, ClimbState> {
 
     }
 
-    override fun angRollVel(
+    private fun rotateOverTime(
         settings: ClimbSettings,
         state: ClimbState,
         vehicle: PokemonEntity,
         driver: Player,
         deltaTime: Double
-    ): Vec3 {
-        if (vehicle !is OrientationControllable) return Vec3.ZERO
+    ) {
+        if (vehicle !is OrientationControllable) return
         val controller = vehicle.orientationController
 
         // Smoothly rotate the model's up vector toward the (separately computed,
@@ -472,7 +472,6 @@ class ClimbBehaviour : RidingBehaviour<ClimbSettings, ClimbState> {
         val frameBlend = 1.0 - (1.0 - upAlignmentRatePerTick).pow(deltaTime * 20.0)
         alignUpToSurfaceNormal(controller, state.renderSurfaceNormal.get(), frameBlend.toFloat())
 
-        return Vec3.ZERO
     }
 
     /**
@@ -497,7 +496,18 @@ class ClimbBehaviour : RidingBehaviour<ClimbSettings, ClimbState> {
         }
     }
 
-    override fun rotationOnMouseXY(
+    override fun steer(
+        settings: ClimbSettings,
+        state: ClimbState,
+        vehicle: PokemonEntity,
+        driver: Player,
+        input: RideSteerInput
+    ) {
+        input.rotate(mouseRotation(settings, state, vehicle, driver, input.mousePitch, input.mouseYaw, input.mouseYSmoother, input.mouseXSmoother, input.sensitivity, input.deltaTime))
+        rotateOverTime(settings, state, vehicle, driver, input.deltaTime)
+    }
+
+    private fun mouseRotation(
         settings: ClimbSettings,
         state: ClimbState,
         vehicle: PokemonEntity,
@@ -565,14 +575,6 @@ class ClimbBehaviour : RidingBehaviour<ClimbSettings, ClimbState> {
         driver: Player
     ): Float {
         return 1.0f
-    }
-
-    override fun useAngVelSmoothing(
-        settings: ClimbSettings,
-        state: ClimbState,
-        vehicle: PokemonEntity
-    ): Boolean {
-        return false
     }
 
     override fun inertia(
@@ -705,7 +707,7 @@ class ClimbState : RidingBehaviourState() {
     var attachmentPoint = ridingState(Vec3(0.0, 1.0, 0.0), Side.CLIENT)
 
     // Smoothed, rendering-facing: the field-gradient normal used only to slowly rotate
-    // the model's visual up vector in angRollVel(). Deliberately separate from
+    // the model's visual up vector in rotateOverTime(). Deliberately separate from
     // attachmentNormal - see comments in tick(). Set by updateRenderSurfaceNormal().
     var renderSurfaceNormal = ridingState(Vec3(0.0, 1.0, 0.0), Side.CLIENT)
 

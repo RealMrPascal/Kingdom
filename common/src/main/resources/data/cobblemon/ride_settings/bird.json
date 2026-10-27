@@ -14,6 +14,6 @@
   "glideSpeedExpr": "q.get_ride_stats('JUMP', 'AIR', 2.0, 1.0)",
   "cameraRollEngage": "45.0",
   "cameraRollRelease": "30.0",
-  "cameraRollHalflife": "0.2",
+  "cameraRollHalflife": "0.5",
   "hoverLookYawLimit": "90.0"
 }

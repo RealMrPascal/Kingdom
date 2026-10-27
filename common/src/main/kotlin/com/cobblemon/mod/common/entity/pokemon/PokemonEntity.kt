@@ -2366,6 +2366,11 @@ open class PokemonEntity(
 
                 this.jumpInputStrength = 0
             }
+
+            // Same spot speed used to get called from so nothing shifts order
+            if (this.isControlledByLocalInstance) {
+                behaviour.driverTick(settings, state, this, driver)
+            }
         }
     }
 

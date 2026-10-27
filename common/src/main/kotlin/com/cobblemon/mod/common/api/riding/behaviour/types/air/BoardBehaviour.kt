@@ -15,6 +15,7 @@ import com.cobblemon.mod.common.OrientationControllable
 import com.cobblemon.mod.common.api.molang.ObjectValue
 import com.cobblemon.mod.common.api.orientation.OrientationController
 import com.cobblemon.mod.common.api.riding.RidingStyle
+import com.cobblemon.mod.common.api.riding.behaviour.RideSteerInput
 import com.cobblemon.mod.common.api.riding.behaviour.RidingBehaviour
 import com.cobblemon.mod.common.api.riding.behaviour.RidingBehaviourSettings
 import com.cobblemon.mod.common.api.riding.behaviour.RidingBehaviourState
@@ -563,14 +564,14 @@ class BoardBehaviour : RidingBehaviour<BoardSettings, BoardState> {
 
     }
 
-    override fun angRollVel(
+    private fun rotateOverTime(
         settings: BoardSettings,
         state: BoardState,
         vehicle: PokemonEntity,
         driver: Player,
         deltaTime: Double
-    ): Vec3 {
-        if (vehicle !is OrientationControllable) return Vec3.ZERO
+    ) {
+        if (vehicle !is OrientationControllable) return
         val controller = (vehicle as OrientationControllable).orientationController
 
         // turning
@@ -603,8 +604,6 @@ class BoardBehaviour : RidingBehaviour<BoardSettings, BoardState> {
         val leanError = controller.roll.angleDifference(desiredLean.toFloat())
         controller.rotateRoll((leanError * leanFrameBlend).toFloat())
 
-        //yaw, pitch, roll
-        return Vec3.ZERO
     }
 
     private fun moveToward(current: Double, target: Double, maxDelta: Double): Double {
@@ -630,7 +629,18 @@ class BoardBehaviour : RidingBehaviour<BoardSettings, BoardState> {
         }
     }
 
-    override fun rotationOnMouseXY(
+    override fun steer(
+        settings: BoardSettings,
+        state: BoardState,
+        vehicle: PokemonEntity,
+        driver: Player,
+        input: RideSteerInput
+    ) {
+        input.rotate(mouseRotation(settings, state, vehicle, driver, input.mousePitch, input.mouseYaw, input.mouseYSmoother, input.mouseXSmoother, input.sensitivity, input.deltaTime))
+        rotateOverTime(settings, state, vehicle, driver, input.deltaTime)
+    }
+
+    private fun mouseRotation(
         settings: BoardSettings,
         state: BoardState,
         vehicle: PokemonEntity,
@@ -695,14 +705,6 @@ class BoardBehaviour : RidingBehaviour<BoardSettings, BoardState> {
         driver: Player
     ): Float {
         return if (state.sprinting.get()) 1.15f else 1.0f
-    }
-
-    override fun useAngVelSmoothing(
-        settings: BoardSettings,
-        state: BoardState,
-        vehicle: PokemonEntity
-    ): Boolean {
-        return false
     }
 
     override fun inertia(

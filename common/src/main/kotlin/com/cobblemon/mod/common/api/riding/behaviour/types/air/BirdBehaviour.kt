@@ -29,7 +29,9 @@ import com.cobblemon.mod.common.api.riding.stats.RidingStat
 import com.cobblemon.mod.common.entity.PoseType
 import com.cobblemon.mod.common.entity.pokemon.PokemonEntity
 import com.cobblemon.mod.common.util.*
+import com.cobblemon.mod.common.util.math.FloatSpring
 import com.cobblemon.mod.common.util.math.geometry.toRadians
+import com.cobblemon.mod.common.util.math.simpleSpringDamper
 import net.minecraft.network.FriendlyByteBuf
 import net.minecraft.network.RegistryFriendlyByteBuf
 import net.minecraft.resources.ResourceLocation
@@ -51,10 +53,9 @@ class BirdBehaviour : RidingBehaviour<BirdSettings, BirdState> {
         private const val FLY_POSE_SPEED = 0.1
         // At or below this the bird hovers instead of flying
         private const val HOVER_SPEED = 0.1
-        // Within this many degrees of straight up or down the level camera up keeps last frame's direction since yaw means nothing there
+        // Within this many degrees of straight up or down wings level means nothing so the camera holds its roll
         private const val VERTICAL_DEADZONE_DEGREES = 15f
         private val MIN_LEVEL_UP_LENGTH_SQ = sin(VERTICAL_DEADZONE_DEGREES.toRadians()).pow(2)
-        private val LN2 = ln(2f)
         private const val GLIDE_ENTRY_SPEED = 0.19
         private const val GLIDE_EXIT_SPEED = 0.13
     }
@@ -294,14 +295,14 @@ class BirdBehaviour : RidingBehaviour<BirdSettings, BirdState> {
         state.rideVelocity.set(newVelocity)
     }
 
-    override fun angRollVel(
+    private fun rotateOverTime(
         settings: BirdSettings,
         state: BirdState,
         vehicle: PokemonEntity,
         driver: Player,
         deltaTime: Double
-    ): Vec3 {
-        if (vehicle !is OrientationControllable) return Vec3.ZERO
+    ) {
+        if (vehicle !is OrientationControllable) return
         val controller = (vehicle as OrientationControllable).orientationController
 
         val handling = vehicle.runtime.resolveDouble(settings.handlingExpr ?: globalBird.handlingExpr!!)
@@ -321,8 +322,6 @@ class BirdBehaviour : RidingBehaviour<BirdSettings, BirdState> {
         controller.applyGlobalPitch(pCorr)
         controller.rotateRoll(rCorr)
 
-        //yaw, pitch, roll
-        return Vec3(0.0, 0.0, 0.0)
     }
 
     private fun correctOrientation(
@@ -393,7 +392,18 @@ class BirdBehaviour : RidingBehaviour<BirdSettings, BirdState> {
         }
     }
 
-    override fun rotationOnMouseXY(
+    override fun steer(
+        settings: BirdSettings,
+        state: BirdState,
+        vehicle: PokemonEntity,
+        driver: Player,
+        input: RideSteerInput
+    ) {
+        input.rotate(mouseRotation(settings, state, vehicle, driver, input.mousePitch, input.mouseYaw, input.mouseYSmoother, input.mouseXSmoother, input.sensitivity, input.deltaTime))
+        rotateOverTime(settings, state, vehicle, driver, input.deltaTime)
+    }
+
+    private fun mouseRotation(
         settings: BirdSettings,
         state: BirdState,
         vehicle: PokemonEntity,
@@ -558,14 +568,6 @@ class BirdBehaviour : RidingBehaviour<BirdSettings, BirdState> {
         return 1.0f + normalizedGlideSpeed.pow(2).toFloat() * 0.2f
     }
 
-    override fun useAngVelSmoothing(
-        settings: BirdSettings,
-        state: BirdState,
-        vehicle: PokemonEntity
-    ): Boolean {
-        return false
-    }
-
     override fun inertia(settings: BirdSettings, state: BirdState, vehicle: PokemonEntity): Double {
         return 0.5
     }
@@ -635,28 +637,39 @@ class BirdBehaviour : RidingBehaviour<BirdSettings, BirdState> {
 
         val forward = FORWARDS.rotate(ride, Vector3f())
         val up = UP.rotate(ride, Vector3f())
-        val levelUp = levelUp(forward, roll.lastLevelUp ?: up)
-        roll.lastLevelUp = levelUp
 
-        // Signed degrees the bird is rolled around its forward, 0 with wings level
-        val rideRoll = atan2(Vector3f(levelUp).cross(up).dot(forward), levelUp.dot(up)) * Mth.RAD_TO_DEG
-        if (roll.engaged && abs(rideRoll) < tuning.rollRelease) {
-            roll.engaged = false
-        } else if (!roll.engaged && abs(rideRoll) > tuning.rollEngage) {
-            roll.engaged = true
+        // Up with wings level. Pointing near straight up or down it flips sides so it's only used away from vertical
+        val levelUp = Vector3f(0f, 1f, 0f).sub(Vector3f(forward).mul(forward.y))
+        val hasLevel = levelUp.lengthSquared() > MIN_LEVEL_UP_LENGTH_SQ
+        if (hasLevel) {
+            levelUp.normalize()
+            val rideRoll = signedAngle(levelUp, up, forward)
+            if (roll.engaged && abs(rideRoll) < tuning.rollRelease) {
+                roll.engaged = false
+            } else if (!roll.engaged && abs(rideRoll) > tuning.rollEngage) {
+                roll.engaged = true
+            }
         }
 
-        val targetRoll = if (roll.engaged) rideRoll else 0f
-        if (!roll.started) {
-            roll.cameraRoll = targetRoll
-            roll.started = true
+        // Camera up lives in world space so the level up flipping over the top of a loop can't drag the camera round
+        val cameraUp = roll.cameraUp?.let { flatten(it, forward) } ?: Vector3f(up)
+        val target = when {
+            roll.engaged -> up
+            hasLevel -> levelUp
+            else -> Vector3f(cameraUp)
+        }
+
+        if (roll.cameraUp == null) {
+            cameraUp.set(target)
         } else if (context.frameSeconds > 0f) {
-            // Halflife of 0 goes to infinity in the exponent which just snaps
-            val blend = 1f - exp(-LN2 * context.frameSeconds / tuning.rollHalflife)
-            roll.cameraRoll += Mth.wrapDegrees(targetRoll - roll.cameraRoll) * blend
+            // Spring the leftover angle so it builds up speed and settles instead of lunging at the start
+            roll.spring.value = signedAngle(target, cameraUp, forward)
+            simpleSpringDamper(roll.spring, 0f, tuning.rollHalflife, context.frameSeconds)
+            cameraUp.set(target).rotateAxis(roll.spring.value * Mth.DEG_TO_RAD, forward.x, forward.y, forward.z)
         }
+        roll.cameraUp = cameraUp
 
-        return Quaternionf().rotationAxis(roll.cameraRoll * Mth.DEG_TO_RAD, forward).mul(levelFrame(forward, levelUp))
+        return levelFrame(forward, cameraUp)
     }
 
     // Hovering the rider can look around up to the hover limit and only pushing past it turns the bird
@@ -689,13 +702,15 @@ class BirdBehaviour : RidingBehaviour<BirdSettings, BirdState> {
         ).also { state.cameraTuning.set(it) }
     }
 
-    /** Up for a camera with level wings along [forward]. Near vertical it keeps [fallback] flattened instead. */
-    private fun levelUp(forward: Vector3f, fallback: Vector3f): Vector3f {
-        val level = Vector3f(0f, 1f, 0f).sub(Vector3f(forward).mul(forward.y))
-        if (level.lengthSquared() > MIN_LEVEL_UP_LENGTH_SQ) return level.normalize()
-        val flattened = Vector3f(fallback).sub(Vector3f(forward).mul(fallback.dot(forward)))
-        // Fallback lined up with forward too so any perpendicular will do
-        return if (flattened.lengthSquared() > 0f) flattened.normalize() else level.normalize()
+    /** Signed degrees from [from] to [to] turning around [axis]. Both have to be perpendicular to it. */
+    private fun signedAngle(from: Vector3f, to: Vector3f, axis: Vector3f): Float {
+        return atan2(Vector3f(from).cross(to).dot(axis), from.dot(to)) * Mth.RAD_TO_DEG
+    }
+
+    /** [vector] with the part along [axis] removed, or null if nothing is left. */
+    private fun flatten(vector: Vector3f, axis: Vector3f): Vector3f? {
+        val flat = Vector3f(vector).sub(Vector3f(axis).mul(vector.dot(axis)))
+        return if (flat.lengthSquared() > 0f) flat.normalize() else null
     }
 
     /** Rotation whose forward is [forward] and up is [up]. They have to be unit length and perpendicular. */
@@ -765,7 +780,7 @@ class BirdSettings : RidingBehaviourSettings {
     var cameraRollRelease: Expression? = null
         private set
 
-    // Seconds for the camera roll to close half the gap to where it's heading. Raise for a lazier camera
+    // Seconds the camera roll spring takes to settle. Raise for a lazier camera
     var cameraRollHalflife: Expression? = null
         private set
 
@@ -898,9 +913,9 @@ data class BirdCameraTuning(
 
 /** Bird's camera roll smoothing, kept in the camera context between frames. */
 class BirdCameraRoll {
-    var started = false
     var engaged = false
-    // Degrees the camera is currently rolled around the bird's forward
-    var cameraRoll = 0f
-    var lastLevelUp: Vector3f? = null
+    // World space up the camera had last frame, null until the first frame
+    var cameraUp: Vector3f? = null
+    // Degrees left between the camera and where it's heading, plus how fast that's closing
+    val spring = FloatSpring()
 }
