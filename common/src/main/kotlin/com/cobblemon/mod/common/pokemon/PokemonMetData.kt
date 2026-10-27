@@ -4,11 +4,7 @@ import com.mojang.serialization.Codec
 import com.mojang.serialization.codecs.RecordCodecBuilder
 import net.minecraft.core.Holder
 import net.minecraft.world.level.biome.Biome
-import java.time.Instant
 import java.time.LocalDate
-import java.time.ZoneId
-import java.util.Date
-import java.util.Optional
 
 /**
  * Stores information about the circumstances of a player's meeting with a [Pokemon]
@@ -18,9 +14,9 @@ import java.util.Optional
  * @param level The level the [Pokemon] was when caught
  */
 data class PokemonMetData(
-    val biome: Holder<Biome>? = null,
-    val date: LocalDate? = null,
-    val level: Int? = null
+    val biome: Holder<Biome>,
+    val date: LocalDate,
+    val level: Int
 ) {
     companion object {
         private val LOCAL_DATE_CODEC: Codec<LocalDate> = Codec.STRING.xmap(
@@ -31,19 +27,19 @@ data class PokemonMetData(
         val CODEC: Codec<PokemonMetData> = RecordCodecBuilder.create { instance ->
             instance.group(
                 Biome.CODEC
-                    .optionalFieldOf("biome")
-                    .forGetter { Optional.ofNullable(it.biome) },
+                    .fieldOf("biome")
+                    .forGetter { it.biome },
                 LOCAL_DATE_CODEC
-                    .optionalFieldOf("date")
-                    .forGetter { Optional.ofNullable(it.date) },
+                    .fieldOf("date")
+                    .forGetter { it.date },
                 Codec.INT
-                    .optionalFieldOf("level")
-                    .forGetter { Optional.ofNullable(it.level) }
+                    .fieldOf("level")
+                    .forGetter { it.level }
             ).apply(instance) { biome, date, level ->
                 PokemonMetData(
-                    biome = biome.orElse(null),
-                    date = date.orElse(null),
-                    level = level.orElse(null)
+                    biome = biome,
+                    date = date,
+                    level = level
                 )
             }
         }

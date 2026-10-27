@@ -46,8 +46,9 @@ class InfoWidget(
         private val infoBaseResource = cobblemonResource("textures/gui/summary/summary_info_base.png")
     }
 
-    private var metDataWidget: HorizontalScrollingBox =
-        HorizontalScrollingBox(x + 9, y + 126, 58, 15, HALF_SCALE, mutableListOf())
+//    private var metDataWidget: HorizontalScrollingBox =
+//        HorizontalScrollingBox(x + 9, y + 126, 58, 15, HALF_SCALE, mutableListOf())
+    private var metDataWidget: MetDataScrollList = MetDataScrollList(x + 5, y + 122, 22, 60, 5)
 
     init {
         addWidget(metDataWidget)
@@ -171,18 +172,29 @@ class InfoWidget(
         )
         matrices.popPose()
 
-        val textLines = mutableListOf<MutableComponent>()
         pokemon.metData?.let { metData ->
-            metData.date?.let { textLines.add(lang("ui.info.met_date", it.month.value, it.dayOfMonth, it.year)) }
-            metData.level?.let { textLines.add(lang("ui.info.met_level", it)) }
-            metData.biome?.let {
-                val biome = ResourceLocation.parse(it.registeredName)
-                textLines.add(lang("ui.info.met_biome", Component.translatable("biome.${biome.namespace}.${biome.path}")))
-            }
+            val biome = ResourceLocation.parse(metData.biome.registeredName)
+            val biomeName = Component.translatable("biome.${biome.namespace}.${biome.path}")
+            metDataWidget.setText(lang("ui.info.met_data",
+            biomeName,
+                metData.date.monthValue,
+                metData.date.dayOfMonth,
+                metData.date.year,
+                metData.level
+            ))
+        } ?: run {
+            metDataWidget.setText(lang("ui.info.met_data_unavailable"))
         }
-
-        metDataWidget.textLines = textLines
         metDataWidget.render(context, pMouseX, pMouseY, pPartialTicks)
+
+
+//        val textLines = mutableListOf<MutableComponent>()
+//        pokemon.metData?.let { metData ->
+
+//        }
+//
+//        metDataWidget.textLines = textLines
+//        metDataWidget.render(context, pMouseX, pMouseY, pPartialTicks)
 
         drawScaledText(
             context = context,

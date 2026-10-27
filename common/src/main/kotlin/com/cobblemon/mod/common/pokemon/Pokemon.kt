@@ -553,8 +553,7 @@ open class Pokemon : ShowdownIdentifiable {
     var metData: PokemonMetData? = null
         set(value) {
             field = value
-            val send = value ?: PokemonMetData()
-            onChange(MetDataUpdatePacket({ this }, send))
+            value?.let { onChange(MetDataUpdatePacket({ this }, it)) }
         }
 
     /**
