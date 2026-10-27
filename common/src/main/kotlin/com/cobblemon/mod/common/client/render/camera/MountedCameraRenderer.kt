@@ -58,6 +58,9 @@ object MountedCameraRenderer {
     /** Drops all per ride camera state. Called whenever the camera isn't on a ride. */
     fun reset() = state.reset()
 
+    /** Degrees to roll the first person hands this frame */
+    fun getHandRoll(): Float = state.handRoll
+
     fun getCameraPosition(
         instance: Camera,
         driver: Entity,
@@ -153,6 +156,7 @@ object MountedCameraRenderer {
     // Return value is false if the vanilla camera rotations should be applied.
     fun setRotation(instance: Camera): Boolean {
         val cameraDuck = instance as CameraDuck
+        state.handRoll = 0f
 
         // Calculate the current frametime
         val d = Blaze3D.getTime()
@@ -287,6 +291,16 @@ object MountedCameraRenderer {
         val cameraRotation = if (Minecraft.getInstance().options.cameraType.isMirrored) Quaternionf(view).rotateY(Mth.PI) else view
         setCameraRotations(cameraRotation, instance, cameraDuck)
         lookAlong(driver, view)
+
+        // Third person shows the player model which already leans with the ride
+        context.updateView(view)
+        if (Minecraft.getInstance().options.cameraType.isFirstPerson) {
+            state.handRoll = ride?.let { pokemon ->
+                pokemon.ifRidingAvailableSupply(0f) { behaviour, settings, rideState ->
+                    behaviour.firstPersonHandRoll(settings, rideState, pokemon, context)
+                }
+            } ?: 0f
+        }
     }
 
     /** Sets ride look angles so the view keeps pointing where [player] already looks once [base] takes over. */

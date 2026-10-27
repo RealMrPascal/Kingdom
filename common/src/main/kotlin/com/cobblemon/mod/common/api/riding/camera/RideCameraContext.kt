@@ -8,13 +8,23 @@
 
 package com.cobblemon.mod.common.api.riding.camera
 
+import com.cobblemon.mod.common.api.orientation.OrientationController.Companion.FORWARDS
+import com.cobblemon.mod.common.api.orientation.OrientationController.Companion.UP
+import net.minecraft.util.Mth
 import org.joml.Quaternionf
+import org.joml.Vector3f
+import kotlin.math.atan2
 
 /**
  * What a ride gets to build its camera base from each frame.
  * One lives per ride on the client so [data] can keep a ride's own camera state between frames.
  */
 class RideCameraContext {
+    companion object {
+        // Ride up this close to the view direction has no readable roll
+        private const val MIN_FLAT_LENGTH_SQ = 1.0E-6f
+    }
+
     /** Ride orientation exactly as the driver sets it */
     val rawOrientation = Quaternionf()
     /** Spring smoothed ride orientation the model and seats are drawn with */
@@ -32,6 +42,8 @@ class RideCameraContext {
         private set
     /** Free slot for a ride to keep its own camera state in. Cleared when the ride changes */
     var data: Any? = null
+    /** Final camera view this frame, base with the look on top */
+    val view = Quaternionf()
 
     /** Drivers hang straight off the ride. Passengers get the smoothed one since raw packets make it jerky */
     fun defaultBase(): Quaternionf = Quaternionf(if (isDriving) rawOrientation else renderOrientation)
@@ -44,11 +56,26 @@ class RideCameraContext {
         this.partialTicks = partialTicks
     }
 
+    /** Degrees the ride's model is rolled from the camera around the view direction */
+    fun rideRollAroundView(): Float {
+        val forward = FORWARDS.rotate(view, Vector3f())
+        val cameraUp = UP.rotate(view, Vector3f())
+        val rideUp = UP.rotate(renderOrientation, Vector3f())
+        rideUp.sub(Vector3f(forward).mul(rideUp.dot(forward)))
+        if (rideUp.lengthSquared() < MIN_FLAT_LENGTH_SQ) return 0f
+        return atan2(Vector3f(cameraUp).cross(rideUp).dot(forward), cameraUp.dot(rideUp)) * Mth.RAD_TO_DEG
+    }
+
+    internal fun updateView(view: Quaternionf) {
+        this.view.set(view)
+    }
+
     internal fun finishFrame(base: Quaternionf) {
         previousBase = (previousBase ?: Quaternionf()).set(base)
     }
 
     internal fun reset() {
+        view.identity()
         rawOrientation.identity()
         renderOrientation.identity()
         isDriving = false

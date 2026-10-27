@@ -18,5 +18,6 @@
   "hoverLookYawLimit": "90.0",
   "turnRollLimit": "45.0",
   "maxRoll": "45.0",
-  "rollSettleAngle": "5.0"
+  "rollSettleAngle": "5.0",
+  "handRollShare": "0.5"
 }

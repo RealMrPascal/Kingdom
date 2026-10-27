@@ -31,6 +31,8 @@ class RideCameraState {
     var smoothRotation: Quaternionf? = null
     // False until the look has been rebuilt from the player's real look for this stretch of rolling
     var lookSeeded: Boolean = false
+    // Degrees the first person hands are rolled this frame
+    var handRoll: Float = 0f
     // Handed to the ride's camera hooks every frame
     val context = RideCameraContext()
 
@@ -47,6 +49,7 @@ class RideCameraState {
         rollAngleStart = 0f
         smoothRotation = null
         lookSeeded = false
+        handRoll = 0f
         context.reset()
     }
 }

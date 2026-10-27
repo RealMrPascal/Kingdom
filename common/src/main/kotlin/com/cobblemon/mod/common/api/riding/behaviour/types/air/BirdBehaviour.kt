@@ -659,6 +659,15 @@ class BirdBehaviour : RidingBehaviour<BirdSettings, BirdState> {
         return levelFrame(forward, cameraUp)
     }
 
+    override fun firstPersonHandRoll(
+        settings: BirdSettings,
+        state: BirdState,
+        vehicle: PokemonEntity,
+        context: RideCameraContext
+    ): Float {
+        return context.rideRollAroundView() * frameTuning(settings, state, vehicle).handRollShare
+    }
+
     // Hovering the rider can look up and down freely and around up to the hover limit. Only pushing past it turns the bird
     override fun consumeLook(
         settings: BirdSettings,
@@ -690,7 +699,8 @@ class BirdBehaviour : RidingBehaviour<BirdSettings, BirdState> {
             turnRollLimit = runtime.resolveFloat(settings.turnRollLimit ?: globalBird.turnRollLimit!!),
             maxRoll = runtime.resolveFloat(settings.maxRoll ?: globalBird.maxRoll!!),
             rollSettleAngle = runtime.resolveFloat(settings.rollSettleAngle ?: globalBird.rollSettleAngle!!),
-            rollSettleDelay = runtime.resolveFloat(settings.timeToRollCorrect ?: globalBird.timeToRollCorrect!!)
+            rollSettleDelay = runtime.resolveFloat(settings.timeToRollCorrect ?: globalBird.timeToRollCorrect!!),
+            handRollShare = runtime.resolveFloat(settings.handRollShare ?: globalBird.handRollShare!!)
         ).also { state.frameTuning.set(it) }
     }
 
@@ -812,6 +822,10 @@ class BirdSettings : RidingBehaviourSettings {
     var rollSettleAngle: Expression? = null
         private set
 
+    // Share of the bird's roll the first person hands lean with, 0 to 1
+    var handRollShare: Expression? = null
+        private set
+
     var rideSounds: RideSoundSettingsList = RideSoundSettingsList()
 
     override fun encode(buffer: RegistryFriendlyByteBuf) {
@@ -837,6 +851,7 @@ class BirdSettings : RidingBehaviourSettings {
         buffer.writeNullableExpression(turnRollLimit)
         buffer.writeNullableExpression(maxRoll)
         buffer.writeNullableExpression(rollSettleAngle)
+        buffer.writeNullableExpression(handRollShare)
     }
 
     override fun decode(buffer: RegistryFriendlyByteBuf) {
@@ -862,6 +877,7 @@ class BirdSettings : RidingBehaviourSettings {
         turnRollLimit = buffer.readNullableExpression()
         maxRoll = buffer.readNullableExpression()
         rollSettleAngle = buffer.readNullableExpression()
+        handRollShare = buffer.readNullableExpression()
     }
 }
 
@@ -942,7 +958,8 @@ data class BirdTuning(
     val turnRollLimit: Float,
     val maxRoll: Float,
     val rollSettleAngle: Float,
-    val rollSettleDelay: Float
+    val rollSettleDelay: Float,
+    val handRollShare: Float
 )
 
 /** Bird's camera roll smoothing, kept in the camera context between frames. */
