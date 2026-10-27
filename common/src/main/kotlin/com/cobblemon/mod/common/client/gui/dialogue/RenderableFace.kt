@@ -17,6 +17,7 @@ import com.cobblemon.mod.common.client.entity.NPCClientDelegate
 import com.cobblemon.mod.common.client.entity.PokemonClientDelegate
 import com.cobblemon.mod.common.client.render.models.blockbench.FloatingState
 import com.cobblemon.mod.common.client.render.models.blockbench.PosableState
+import com.cobblemon.mod.common.duck.GuiGraphicsExtractorDuck
 import com.cobblemon.mod.common.entity.PosableEntity
 import com.cobblemon.mod.common.entity.npc.NPCEntity
 import kotlin.math.atan
@@ -73,7 +74,7 @@ class PlayerRenderableFace(val playerId: UUID, override val isLeftSide: Boolean)
             renderState.lightCoords = LightCoordsUtil.pack(15, 15)
             val portraitX = (pose.m20() - DialogueScreen.PORTRAIT_WIDTH / 2.0F).toInt()
             val portraitY = pose.m21().toInt()
-            guiGraphics.entity(
+            (guiGraphics as GuiGraphicsExtractorDuck).entityWithCustomLight(
                 renderState,
                 37F / entityScale,
                 Vector3f(0F, translationY, 0F),

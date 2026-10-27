@@ -32,15 +32,13 @@ import com.mojang.blaze3d.vertex.PoseStack
 import com.mojang.math.Axis
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.GuiGraphicsExtractor
-import net.minecraft.client.gui.navigation.ScreenRectangle
 import net.minecraft.client.gui.render.TextureSetup
 import com.cobblemon.mod.common.client.renderer.CachedOrthoProjectionMatrixBuffer
-import com.cobblemon.mod.common.mixin.client.accessor.GuiGraphicsExtractorAccessor
+import com.cobblemon.mod.common.duck.GuiGraphicsExtractorDuck
 import net.minecraft.client.renderer.RenderPipelines
 import net.minecraft.client.renderer.rendertype.RenderTypes
 import net.minecraft.client.renderer.texture.OverlayTexture
 import net.minecraft.client.renderer.state.gui.BlitRenderState
-import net.minecraft.client.renderer.state.gui.GuiRenderState
 import net.minecraft.network.chat.FontDescription
 import net.minecraft.network.chat.Component
 import net.minecraft.network.chat.MutableComponent
@@ -487,7 +485,7 @@ private object DialogueNpcPortraitRenderer {
         val top = anchorY.toInt()
         val right = left + DialogueScreen.PORTRAIT_WIDTH
         val bottom = top + DialogueScreen.PORTRAIT_HEIGHT
-        val scissor = (context as GuiGraphicsExtractorAccessor).scissorStack.peek()
+        val scissor = (context as GuiGraphicsExtractorDuck).scissorStack.peek()
         val guiScale = Minecraft.getInstance().window.guiScale.toInt().coerceAtLeast(1)
         val pixelScale = guiScale.toFloat()
         val width = (right - left) * guiScale

@@ -34,11 +34,11 @@ import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.client.gui.navigation.ScreenRectangle
 import net.minecraft.client.gui.render.TextureSetup
 import com.cobblemon.mod.common.client.renderer.CachedOrthoProjectionMatrixBuffer
+import com.cobblemon.mod.common.duck.GuiGraphicsExtractorDuck
 import net.minecraft.client.renderer.RenderPipelines
 import net.minecraft.client.renderer.rendertype.RenderTypes
 import net.minecraft.client.renderer.texture.OverlayTexture
 import net.minecraft.client.renderer.state.gui.BlitRenderState
-import net.minecraft.client.renderer.state.gui.GuiRenderState
 import net.minecraft.resources.Identifier
 import net.minecraft.util.LightCoordsUtil
 import net.minecraft.util.Mth
@@ -50,47 +50,6 @@ import kotlin.math.abs
 import kotlin.math.atan
 import kotlin.math.ceil
 import kotlin.math.max
-
-private val guiRenderStateClass by lazy {
-    GuiRenderState::class.java
-}
-
-private val pokemonGuiGraphicsCtor by lazy {
-    GuiGraphicsExtractor::class.java.getDeclaredConstructor(
-        Minecraft::class.java,
-        guiRenderStateClass,
-        Int::class.javaPrimitiveType,
-        Int::class.javaPrimitiveType
-    ).apply { isAccessible = true }
-}
-
-private val pokemonGuiScissorStackField by lazy {
-    GuiGraphicsExtractor::class.java.getDeclaredField("scissorStack").apply { isAccessible = true }
-}
-
-private val pokemonGuiScissorPeekMethod by lazy {
-    Class.forName("net.minecraft.client.gui.GuiGraphicsExtractor\$ScissorStack").getDeclaredMethod("peek").apply { isAccessible = true }
-}
-
-private fun createMatrixGuiGraphics(matrixStack: Matrix3x2fStack): GuiGraphicsExtractor {
-    val minecraft = Minecraft.getInstance()
-    val window = minecraft.window
-    val mouse = minecraft.mouseHandler
-    val guiRenderState = minecraft.gameRenderer.getGameRenderState().guiRenderState
-    val graphics = pokemonGuiGraphicsCtor.newInstance(
-        minecraft,
-        guiRenderState,
-        mouse.getScaledXPos(window).toInt(),
-        mouse.getScaledYPos(window).toInt()
-    ) as GuiGraphicsExtractor
-    graphics.pose().set(matrixStack)
-    return graphics
-}
-
-private fun currentScissorBounds(context: GuiGraphicsExtractor): ScreenRectangle? {
-    val scissorStack = pokemonGuiScissorStackField.get(context) ?: return null
-    return pokemonGuiScissorPeekMethod.invoke(scissorStack) as? ScreenRectangle
-}
 
 private fun guiScale(matrixStack: Matrix3x2fStack): Float {
     return max(abs(matrixStack.m00()), abs(matrixStack.m11())).coerceAtLeast(1.0E-3F)
@@ -423,7 +382,7 @@ private object LegacyLitGuiPreviewRenderer {
             RenderSystem.outputDepthTextureOverride = null
         }
 
-        val guiRenderState = minecraft.gameRenderer.getGameRenderState().guiRenderState
+        val guiRenderState = minecraft.gameRenderer.gameRenderState.guiRenderState
         guiRenderState.addBlitToCurrentLayer(
             BlitRenderState(
                 RenderPipelines.GUI_TEXTURED_PREMULTIPLIED_ALPHA,
@@ -508,6 +467,7 @@ enum class ProfileTransformType {
 
 fun drawProfilePokemon(
     renderablePokemon: RenderablePokemon,
+    context: GuiGraphicsExtractor,
     matrixStack: PoseStack,
     rotation: Quaternionf,
     poseType: PoseType = PoseType.PROFILE,
@@ -525,6 +485,7 @@ fun drawProfilePokemon(
     blockLight: Int = 13
 ) = drawProfilePokemon(
     species = renderablePokemon.species.resourceIdentifier,
+    context = context,
     matrixStack = matrixStack,
     rotation = rotation,
     poseType = poseType,
@@ -624,7 +585,7 @@ fun drawProfilePokemon(
         blockLight = blockLight
     ) ?: return
     renderState.previewRotation = Quaternionf(rotation)
-    context.entity(
+    (context as GuiGraphicsExtractorDuck).entityWithCustomLight(
         renderState,
         scale,
         previewTranslation(originX.toFloat(), originY.toFloat(), bounds, scale),
@@ -728,7 +689,7 @@ fun drawProfilePokemon(
         blockLight = blockLight
     ) ?: return
     renderState.previewRotation = Quaternionf(rotation)
-    context.entity(
+    (context as GuiGraphicsExtractorDuck).entityWithCustomLight(
         renderState,
         scale,
         previewTranslation(anchorX, anchorY, bounds, scale),
@@ -765,46 +726,6 @@ fun drawProfilePokemon(
         species = species,
         matrixStack = poseToGuiMatrix(matrixStack),
         context = context,
-        rotation = rotation,
-        poseType = poseType,
-        state = state,
-        partialTicks = partialTicks,
-        scale = scale,
-        profileTransformType = profileTransformType,
-        applyBaseScale = applyBaseScale,
-        doQuirks = doQuirks,
-        r = r,
-        g = g,
-        b = b,
-        a = a,
-        headYaw = headYaw,
-        headPitch = headPitch,
-        blockLight = blockLight
-    )
-}
-
-fun drawProfilePokemon(
-    species: Identifier,
-    matrixStack: PoseStack,
-    rotation: Quaternionf,
-    poseType: PoseType = PoseType.PROFILE,
-    state: PosableState,
-    partialTicks: Float,
-    scale: Float = 20F,
-    profileTransformType: ProfileTransformType = ProfileTransformType.PROFILE,
-    applyBaseScale: Boolean = false,
-    doQuirks: Boolean = false,
-    r: Float = 1F,
-    g: Float = 1F,
-    b: Float = 1F,
-    a: Float = 1F,
-    headYaw: Float = 0f,
-    headPitch: Float = 0f,
-    blockLight: Int = 13
-) {
-    drawProfilePokemon(
-        species = species,
-        matrixStack = poseToGuiMatrix(matrixStack),
         rotation = rotation,
         poseType = poseType,
         state = state,
@@ -964,99 +885,6 @@ fun drawLegacyLitProfilePokemon(
     )
 }
 
-fun drawProfilePokemon(
-    renderablePokemon: RenderablePokemon,
-    matrixStack: Matrix3x2fStack,
-    rotation: Quaternionf,
-    poseType: PoseType = PoseType.PROFILE,
-    state: PosableState,
-    partialTicks: Float,
-    scale: Float = 20F,
-    profileTransformType: ProfileTransformType = ProfileTransformType.PROFILE,
-    applyBaseScale: Boolean = false,
-    r: Float = 1F,
-    g: Float = 1F,
-    b: Float = 1F,
-    a: Float = 1F,
-    headYaw: Float = 0f,
-    headPitch: Float = 0f,
-    blockLight: Int = 13
-) {
-    drawProfilePokemon(
-        species = renderablePokemon.species.resourceIdentifier,
-        matrixStack = matrixStack,
-        rotation = rotation,
-        poseType = poseType,
-        state = state.also {
-            it.currentAspects = renderablePokemon.aspects
-            it.displayedHeldItem = renderablePokemon.heldItem
-        },
-        partialTicks = partialTicks,
-        scale = scale,
-        profileTransformType = profileTransformType,
-        applyBaseScale = applyBaseScale,
-        r = r,
-        g = g,
-        b = b,
-        a = a,
-        headYaw = headYaw,
-        headPitch = headPitch,
-        blockLight = blockLight
-    )
-}
-
-fun drawProfilePokemon(
-    species: Identifier,
-    matrixStack: Matrix3x2fStack,
-    context: GuiGraphicsExtractor,
-    rotation: Quaternionf,
-    poseType: PoseType = PoseType.PROFILE,
-    state: PosableState,
-    partialTicks: Float,
-    scale: Float = 20F,
-    profileTransformType: ProfileTransformType = ProfileTransformType.PROFILE,
-    applyBaseScale: Boolean = false,
-    doQuirks: Boolean = false,
-    r: Float = 1F,
-    g: Float = 1F,
-    b: Float = 1F,
-    a: Float = 1F,
-    headYaw: Float = 0f,
-    headPitch: Float = 0f,
-    blockLight: Int = 13
-) {
-    val externalScale = guiScale(matrixStack)
-    val effectiveScale = scale * externalScale
-    val anchorX = matrixStack.m20()
-    val anchorY = matrixStack.m21()
-    val bounds = previewBounds(anchorX, anchorY, effectiveScale, currentScissorBounds(context))
-    val adjustedCameraAngle = adjustedPreviewCameraAngle(rotation)
-    val renderState = createGuiRenderState(
-        species = species,
-        poseType = poseType,
-        state = state,
-        partialTicks = partialTicks,
-        profileTransformType = profileTransformType,
-        applyBaseScale = applyBaseScale,
-        doQuirks = doQuirks,
-        headYaw = headYaw,
-        headPitch = headPitch,
-        blockLight = blockLight
-    ) ?: return
-    renderState.previewRotation = Quaternionf(rotation)
-    context.entity(
-        renderState,
-        effectiveScale,
-        previewTranslation(anchorX, anchorY, bounds, effectiveScale),
-        adjustedPreviewRotation(rotation),
-        adjustedCameraAngle,
-        bounds.left,
-        bounds.top,
-        bounds.right,
-        bounds.bottom
-    )
-}
-
 fun drawLegacyLitProfilePokemon(
     species: Identifier,
     matrixStack: Matrix3x2fStack,
@@ -1082,7 +910,7 @@ fun drawLegacyLitProfilePokemon(
     val effectiveScale = scale * externalScale
     val anchorX = matrixStack.m20()
     val anchorY = matrixStack.m21()
-    val clipBounds = currentScissorBounds(context)
+    val clipBounds = (context as GuiGraphicsExtractorDuck).scissorStack.peek()
     val bounds = previewBounds(anchorX, anchorY, effectiveScale)
     LegacyLitGuiPreviewRenderer.render(
         context = context,
@@ -1140,7 +968,7 @@ fun drawLegacyLitProfilePokemon(
 ) {
     val effectiveScale = scale * externalScale
     val bounds = PreviewBounds(left, top, right, bottom)
-    val clipBounds = currentScissorBounds(context) ?: ScreenRectangle(left, top, right - left, bottom - top)
+    val clipBounds = (context as GuiGraphicsExtractorDuck).scissorStack.peek() ?: ScreenRectangle(left, top, right - left, bottom - top)
     LegacyLitGuiPreviewRenderer.render(
         context = context,
         species = species,
@@ -1170,6 +998,7 @@ fun drawLegacyLitProfilePokemon(
 
 fun drawProfilePokemon(
     species: Identifier,
+    context: GuiGraphicsExtractor,
     matrixStack: Matrix3x2fStack,
     rotation: Quaternionf,
     poseType: PoseType = PoseType.PROFILE,
@@ -1191,7 +1020,7 @@ fun drawProfilePokemon(
     val effectiveScale = scale * externalScale
     val anchorX = matrixStack.m20()
     val anchorY = matrixStack.m21()
-    val bounds = previewBounds(anchorX, anchorY, effectiveScale)
+    val bounds = previewBounds(anchorX, anchorY, effectiveScale, (context as GuiGraphicsExtractorDuck).scissorStack.peek())
     val adjustedCameraAngle = adjustedPreviewCameraAngle(rotation)
     val renderState = createGuiRenderState(
         species = species,
@@ -1206,7 +1035,7 @@ fun drawProfilePokemon(
         blockLight = blockLight
     ) ?: return
     renderState.previewRotation = Quaternionf(rotation)
-    createMatrixGuiGraphics(matrixStack).entity(
+    (context as GuiGraphicsExtractorDuck).entityWithCustomLight(
         renderState,
         effectiveScale,
         previewTranslation(anchorX, anchorY, bounds, effectiveScale),

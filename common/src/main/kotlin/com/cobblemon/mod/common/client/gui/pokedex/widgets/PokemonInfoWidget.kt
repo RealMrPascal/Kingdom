@@ -23,7 +23,7 @@ import com.cobblemon.mod.common.client.CobblemonClient
 import com.cobblemon.mod.common.client.CobblemonResources
 import com.cobblemon.mod.common.client.gui.ProfileTransformType
 import com.cobblemon.mod.common.client.gui.TypeIcon
-import com.cobblemon.mod.common.client.gui.drawLegacyLitProfilePokemon
+import com.cobblemon.mod.common.client.gui.drawProfilePokemon
 import com.cobblemon.mod.common.client.gui.pokedex.PokedexGUI
 import com.cobblemon.mod.common.client.gui.pokedex.PokedexGUIConstants.HALF_OVERLAY_HEIGHT
 import com.cobblemon.mod.common.client.gui.pokedex.PokedexGUIConstants.HALF_OVERLAY_WIDTH
@@ -58,17 +58,16 @@ import org.joml.Quaternionf
 import org.joml.Vector3f
 import java.io.FileNotFoundException
 
-class PokemonInfoWidget(val parent: PokedexGUI, val pX: Int, val pY: Int, val updateForm: (PokedexForm) -> (Unit)) : SoundlessWidget(
-    pX,
-    pY,
-    POKEMON_PORTRAIT_WIDTH,
-    POKEMON_PORTRAIT_HEIGHT,
-    lang("ui.pokedex.pokemon_info"),
-) {
+class PokemonInfoWidget(val parent: PokedexGUI, val pX: Int, val pY: Int, val updateForm: (PokedexForm) -> (Unit)) :
+    SoundlessWidget(
+        pX,
+        pY,
+        POKEMON_PORTRAIT_WIDTH,
+        POKEMON_PORTRAIT_HEIGHT,
+        lang("ui.pokedex.pokemon_info"),
+    ) {
     companion object {
-        val scaleAmount = 2F
         val portraitStartY = 25
-
         private val backgroundOverlay = cobblemonResource("textures/gui/pokedex/pokedex_screen_info_overlay.png")
         private val viewportOverlay = cobblemonResource("textures/gui/pokedex/pokedex_screen_info_viewport.png")
         private val pokeBallOverlay = cobblemonResource("textures/gui/pokedex/pokedex_screen_poke_ball.png")
@@ -95,7 +94,7 @@ class PokemonInfoWidget(val parent: PokedexGUI, val pX: Int, val pY: Int, val up
         private val buttonShiny = cobblemonResource("textures/gui/pokedex/button_shiny.png")
     }
 
-    var currentEntry : PokedexEntry? = null
+    var currentEntry: PokedexEntry? = null
 
     val runtime = MoLangRuntime().setupClient().setup().also {
         it.environment.query.addFunction("get_pokedex") { CobblemonClient.clientPokedexData.struct }
@@ -106,7 +105,7 @@ class PokemonInfoWidget(val parent: PokedexGUI, val pX: Int, val pY: Int, val up
 
     var type: Array<ElementalType?> = arrayOf(null, null)
 
-    var renderablePokemon : RenderablePokemon? = null
+    var renderablePokemon: RenderablePokemon? = null
 
     var poseList: Array<PoseType> = arrayOf(PoseType.PROFILE, PoseType.WALK, PoseType.SLEEP)
     var selectedPoseIndex: Int = 0
@@ -145,7 +144,11 @@ class PokemonInfoWidget(val parent: PokedexGUI, val pX: Int, val pY: Int, val up
             button.active = getPossibleAspects().size > 1
         }
 
-        fun getPossibleAspects() = variation.aspects.filter { it == "" || it in (CobblemonClient.clientPokedexData.getSpeciesRecord(parent.currentEntry?.speciesId ?: return@filter false)?.getAspects() ?: emptySet()) }
+        fun getPossibleAspects() = variation.aspects.filter {
+            it == "" || it in (CobblemonClient.clientPokedexData.getSpeciesRecord(
+                parent.currentEntry?.speciesId ?: return@filter false
+            )?.getAspects() ?: emptySet())
+        }
 
         fun getMaxStateIndex() = getPossibleAspects().size - 1
 
@@ -325,57 +328,57 @@ class PokemonInfoWidget(val parent: PokedexGUI, val pX: Int, val pY: Int, val up
             )
 
             if (hasKnowledge && renderablePokemon != null) {
-                context.enableScissor(
-                    pX + 1,
-                    pY + portraitStartY,
-                    pX + POKEMON_PORTRAIT_WIDTH + 1,
-                    pY + portraitStartY + POKEMON_PORTRAIT_HEIGHT
-                )
+               context.enableScissor(
+                   pX + 1,
+                   pY + portraitStartY,
+                   pX + POKEMON_PORTRAIT_WIDTH + 1,
+                   pY + portraitStartY + POKEMON_PORTRAIT_HEIGHT
+               )
 
-            matrices.pushMatrix()
+                matrices.pushMatrix()
                 matrices.translate(
                     pX.toFloat() + (POKEMON_PORTRAIT_WIDTH + 2) / 2,
-                    pY.toFloat() + portraitStartY - 12
+                    pY.toFloat() + portraitStartY + 58
                 )
-                matrices.scale(scaleAmount, scaleAmount)
                 val rotationVector = Vector3f(13F, rotationY, 0F)
-                drawLegacyLitProfilePokemon(
-                renderablePokemon = renderablePokemon!!,
-                poseType = poseList[selectedPoseIndex],
-                matrixStack = matrices,
-                context = context,
-                partialTicks = delta,
-                rotation = Quaternionf().fromEulerXYZDegrees(rotationVector),
-                state = state,
-                blockLight = 15,
-                profileTransformType = ProfileTransformType.POKEDEX,
-            )
-                matrices.popMatrix()
-            context.disableScissor()
-        } else {
-            // Render question mark
-            blitk(
-                context = context,
-                texture = platformUnknown,
-                x = pX + 50.5,
-                y = pY + 39,
-                width = 39,
-                height = 45
-            )
-        }
 
-        // Ensure elements are not hidden behind Pokémon extractRenderState
-        if (isSelectedPokemonOwned()) {
-            val primaryType = type[0]
-            val secondaryType = type[1]
-            blitk(
-                context = context,
-                texture = if (secondaryType != null) typeBarDouble else typeBar,
-                x = pX,
-                y = pY + 14,
-                width = HALF_OVERLAY_WIDTH,
-                height = 25
-            )
+                drawProfilePokemon(
+                    renderablePokemon = renderablePokemon!!,
+                    poseType = poseList[selectedPoseIndex],
+                    matrixStack = matrices,
+                    context = context,
+                    partialTicks = delta,
+                    rotation = Quaternionf().fromEulerXYZDegrees(rotationVector),
+                    state = state,
+                    blockLight = 15,
+                    profileTransformType = ProfileTransformType.POKEDEX,
+                )
+                matrices.popMatrix()
+                context.disableScissor()
+            } else {
+                // Render question mark
+                blitk(
+                    context = context,
+                    texture = platformUnknown,
+                    x = pX + 50.5,
+                    y = pY + 39,
+                    width = 39,
+                    height = 45
+                )
+            }
+
+            // Ensure elements are not hidden behind Pokémon extractRenderState
+            if (isSelectedPokemonOwned()) {
+                val primaryType = type[0]
+                val secondaryType = type[1]
+                blitk(
+                    context = context,
+                    texture = if (secondaryType != null) typeBarDouble else typeBar,
+                    x = pX,
+                    y = pY + 14,
+                    width = HALF_OVERLAY_WIDTH,
+                    height = 25
+                )
 
                 if (primaryType != null) {
                     TypeIcon(
@@ -396,13 +399,13 @@ class PokemonInfoWidget(val parent: PokedexGUI, val pX: Int, val pY: Int, val up
                 )
             }
 
-        if (hasKnowledge) {
-            if (genderButton.visible) genderButton.extractRenderState(context, mouseX, mouseY, delta)
+            if (hasKnowledge) {
+                if (genderButton.visible) genderButton.extractRenderState(context, mouseX, mouseY, delta)
 
-            shinyButton.extractRenderState(context, mouseX, mouseY, delta)
+                shinyButton.extractRenderState(context, mouseX, mouseY, delta)
 
-            variationButtons.forEach {
-                it.getWidget().extractRenderState(context, mouseX, mouseY, delta)
+                variationButtons.forEach {
+                    it.getWidget().extractRenderState(context, mouseX, mouseY, delta)
 
                     // Tooltip
                     if (it.isVisible() && it.getWidget().isButtonHovered(mouseX, mouseY)) {
@@ -421,9 +424,9 @@ class PokemonInfoWidget(val parent: PokedexGUI, val pX: Int, val pY: Int, val up
                 // Forms
                 val showableForms = CobblemonClient.clientPokedexData.getEncounteredForms(currentEntry)
 
-            if (showableForms.size > 1 && showableForms.size > selectedFormIndex) {
-                formLeftButton.extractRenderState(context,mouseX, mouseY, delta)
-                formRightButton.extractRenderState(context,mouseX, mouseY, delta)
+                if (showableForms.size > 1 && showableForms.size > selectedFormIndex) {
+                    formLeftButton.extractRenderState(context, mouseX, mouseY, delta)
+                    formRightButton.extractRenderState(context, mouseX, mouseY, delta)
 
                     val form = showableForms[selectedFormIndex]
                     val formName = if (form.displayForm.lowercase() == "normal") "" else "-${
@@ -450,7 +453,7 @@ class PokemonInfoWidget(val parent: PokedexGUI, val pX: Int, val pY: Int, val up
                     scale = SCALE
                 )
 
-            cryButton.extractRenderState(context, mouseX, mouseY, delta)
+                cryButton.extractRenderState(context, mouseX, mouseY, delta)
 
                 // Animation
                 blitk(
@@ -463,22 +466,22 @@ class PokemonInfoWidget(val parent: PokedexGUI, val pX: Int, val pY: Int, val up
                     scale = SCALE
                 )
 
-            animationLeftButton.extractRenderState(context, mouseX, mouseY, delta)
-            animationRightButton.extractRenderState(context, mouseX, mouseY, delta)
-        } else if (renderablePokemon == null) {
-            // Render unimplemented label
-            if (!species.implemented) {
-                drawScaledTextJustifiedRight(
-                    context = context,
-                    font = CobblemonResources.DEFAULT_LARGE,
-                    text = lang("ui.pokedex.info.unimplemented").bold(),
-                    x = pX + 136,
-                    y = pY + 15,
-                    shadow = true
-                )
+                animationLeftButton.extractRenderState(context, mouseX, mouseY, delta)
+                animationRightButton.extractRenderState(context, mouseX, mouseY, delta)
+            } else if (renderablePokemon == null) {
+                // Render unimplemented label
+                if (!species.implemented) {
+                    drawScaledTextJustifiedRight(
+                        context = context,
+                        font = CobblemonResources.DEFAULT_LARGE,
+                        text = lang("ui.pokedex.info.unimplemented").bold(),
+                        x = pX + 136,
+                        y = pY + 15,
+                        shadow = true
+                    )
+                }
             }
         }
-    }
     }
 
     override fun mouseClicked(mouseButtonEvent: MouseButtonEvent, doubleClick: Boolean): Boolean {
@@ -495,7 +498,12 @@ class PokemonInfoWidget(val parent: PokedexGUI, val pX: Int, val pY: Int, val up
         return super.mouseReleased(mouseButtonEvent)
     }
 
-    override fun mouseScrolled(mouseX: Double, mouseY: Double, horizontalAmount: Double, verticalAmount: Double): Boolean {
+    override fun mouseScrolled(
+        mouseX: Double,
+        mouseY: Double,
+        horizontalAmount: Double,
+        verticalAmount: Double
+    ): Boolean {
         if (suppressViewport) {
             return false
         }
@@ -515,7 +523,7 @@ class PokemonInfoWidget(val parent: PokedexGUI, val pX: Int, val pY: Int, val up
         }
     }
 
-    fun setDexEntry(pokedexEntry : PokedexEntry) {
+    fun setDexEntry(pokedexEntry: PokedexEntry) {
         this.currentEntry = pokedexEntry
         this.renderablePokemon = null
         selectedPoseIndex = 0
@@ -556,7 +564,8 @@ class PokemonInfoWidget(val parent: PokedexGUI, val pX: Int, val pY: Int, val up
         shinyButton.visible = parent.shiny || parent.seenShinyStates.size > 1
         shinyButton.active = parent.seenShinyStates.size > 1
 
-        val form = species.forms.find { it.name.equals(pokedexForm.displayForm, ignoreCase = true) } ?: species.standardForm
+        val form =
+            species.forms.find { it.name.equals(pokedexForm.displayForm, ignoreCase = true) } ?: species.standardForm
         parent.maleRatio = form.maleRatio
 
         val seenGenders = CobblemonClient.clientPokedexData.getSeenGenders(pokedexEntry, pokedexForm)
@@ -599,7 +608,7 @@ class PokemonInfoWidget(val parent: PokedexGUI, val pX: Int, val pY: Int, val up
         if (visibleForms.isEmpty() || currentEntry == null) {
             return
         }
-        
+
         selectedPoseIndex = 0
 
         if (nextIndex) {
@@ -714,8 +723,8 @@ class PokemonInfoWidget(val parent: PokedexGUI, val pX: Int, val pY: Int, val up
 
     fun isWithinPortraitSpace(mouseX: Double, mouseY: Double): Boolean =
         mouseX.toInt() in pX + 15..(pX + 15 + PORTRAIT_POKE_BALL_WIDTH)
-        && mouseY.toInt() in pY + 25..(pY + 25 + PORTRAIT_POKE_BALL_HEIGHT)
-        && !children.any { it.isMouseOver(mouseX, mouseY) && it is ScaledButton }
+                && mouseY.toInt() in pY + 25..(pY + 25 + PORTRAIT_POKE_BALL_HEIGHT)
+                && !children.any { it.isMouseOver(mouseX, mouseY) && it is ScaledButton }
 
     private fun isSelectedPokemonOwned(): Boolean {
         return currentEntry?.let { CobblemonClient.clientPokedexData.getKnowledgeForSpecies(it.speciesId) } == PokedexEntryProgress.OWNED
