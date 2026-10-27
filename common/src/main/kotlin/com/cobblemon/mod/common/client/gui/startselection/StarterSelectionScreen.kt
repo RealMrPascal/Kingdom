@@ -213,7 +213,7 @@ class StarterSelectionScreen(private val categories: List<RenderableStarterCateg
 
         if (currentPokemon == null) { // Model widget won't render
             blitk(
-                matrixStack = matrices,
+                context = context,
                 texture = unknownResource,
                 x = (x + 36) / 0.15f,
                 y = (y + 36) / 0.15f,

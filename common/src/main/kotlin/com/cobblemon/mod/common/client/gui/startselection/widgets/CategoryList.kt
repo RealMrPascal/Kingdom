@@ -179,7 +179,7 @@ class CategoryList(
 
                 if (index == category.pokemon.size) {
                     blitk(
-                        matrixStack = matrices,
+                        context = guiGraphics,
                         texture = unknownResource,
                         x = (startX + 4.5F) / 0.04f,
                         y = (startY + 3.5F) / 0.04f,
