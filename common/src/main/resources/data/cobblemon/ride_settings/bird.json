@@ -1,7 +1,7 @@
 {
   "infiniteAltitude": "false",
   "infiniteStamina": "false",
-  "timeToRollCorrect": "0.5",
+  "timeToRollCorrect": "0.25",
   "handlingExpr": "q.get_ride_stats('SKILL', 'AIR', 45.0, 10.0)",
   "horizontalPitchExpr": "q.get_ride_stats('SKILL', 'AIR', 0.2, 0.1)",
   "mouseInputMult": "q.get_ride_stats('SKILL', 'AIR', 1.2, 0.8)",
@@ -12,8 +12,11 @@
   "stamDrainPercRateGlide": "0.25",
   "stamDrainPerRateDive": "0.25",
   "glideSpeedExpr": "q.get_ride_stats('JUMP', 'AIR', 2.0, 1.0)",
-  "cameraRollEngage": "45.0",
+  "cameraRollEngage": "46.0",
   "cameraRollRelease": "30.0",
-  "cameraRollHalflife": "0.5",
-  "hoverLookYawLimit": "90.0"
+  "cameraRollHalflife": "0.25",
+  "hoverLookYawLimit": "90.0",
+  "turnRollLimit": "45.0",
+  "maxRoll": "45.0",
+  "rollSettleAngle": "5.0"
 }
