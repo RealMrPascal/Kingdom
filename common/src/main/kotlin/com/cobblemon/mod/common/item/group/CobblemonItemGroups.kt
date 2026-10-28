@@ -944,11 +944,11 @@ object CobblemonItemGroups {
     }
 
     private fun utilityItemEntries(displayContext: ItemDisplayParameters, entries: Output) {
-        CobblemonItems.pokeBalls.forEach(entries::accept)
+        CobblemonItems.pokeBalls.values.forEach(entries::accept)
 
-        PokeBalls.custom
-            .filter { (_, value) -> CobblemonItems.pokeBalls.none { it.pokeBall.name == value.name } }
-            .forEach { entries.accept(PokeBallComponent.createStack(it.value)) }
+        PokeBalls.all()
+            .filter { ball -> CobblemonItems.pokeBalls.keys.none { it == ball.name } }
+            .forEach { entries.accept(PokeBallComponent.createStack(it)) }
 
         CobblemonItems.pokeRods.forEach(entries::accept)
         CobblemonItems.pokedexes.forEach(entries::accept)

@@ -8,6 +8,7 @@
 
 package com.cobblemon.mod.common.pokeball
 
+import com.bedrockk.molang.runtime.struct.QueryStruct
 import com.cobblemon.mod.common.api.molang.ExpressionLike
 import com.cobblemon.mod.common.api.molang.MoLangFunctions.addPokeBallFunctions
 import com.cobblemon.mod.common.api.molang.MoLangFunctions.asMoLangValue
@@ -41,7 +42,7 @@ import java.awt.Color
  * @property ancient Marks this Pokéball as ancient, which makes it play different animations on catch hops
  * @property beamColor Defines the beam color of pokeball
  */
-class PokeBall(
+class PokeBall @JvmOverloads constructor(
     @Transient // Assigns in PokeBalls.reload
     var name: ResourceLocation = cobblemonResource("strange_ball"),
     @SerializedName("modifier")
@@ -59,12 +60,14 @@ class PokeBall(
     val throwPower: Float,
     val ancient: Boolean = false,
     @SerializedName("beam_color")
-    val beamColor: Color = Color.RED
+    val beamColor: Color = Color.RED,
 ) {
-    @Transient
-    val struct = ObjectValue(this)
-        .addPokeBallFunctions(this)
-        .addFunction("stack") { this.stack().asMoLangValue(RegistryAccessResolver.getAccess()) }
+    @delegate:Transient
+    val struct: QueryStruct by lazy {
+        ObjectValue(this)
+            .addPokeBallFunctions(this)
+            .addFunction("stack") { this.stack().asMoLangValue(RegistryAccessResolver.getAccess()) }
+    }
 
     // This gets attached during item registry
     @Transient
