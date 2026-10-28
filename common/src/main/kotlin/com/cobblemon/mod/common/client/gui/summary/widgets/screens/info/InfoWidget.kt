@@ -13,6 +13,7 @@ import com.cobblemon.mod.common.api.gui.MultiLineLabelK
 import com.cobblemon.mod.common.api.gui.blitk
 import com.cobblemon.mod.common.api.text.*
 import com.cobblemon.mod.common.client.CobblemonResources
+import com.cobblemon.mod.common.client.gui.summary.ScrollableTextBox
 import com.cobblemon.mod.common.client.gui.summary.widgets.SoundlessWidget
 import com.cobblemon.mod.common.client.gui.summary.widgets.common.reformatNatureTextIfMinted
 import com.cobblemon.mod.common.client.gui.summary.widgets.screens.stats.StatWidget.Companion.SCALE
@@ -46,11 +47,22 @@ class InfoWidget(
         private val infoBaseResource = cobblemonResource("textures/gui/summary/summary_info_base.png")
     }
 
-//    private var metDataWidget: HorizontalScrollingBox =
-//        HorizontalScrollingBox(x + 9, y + 126, 58, 15, HALF_SCALE, mutableListOf())
-    private var metDataWidget: MetDataScrollList = MetDataScrollList(x + 5, y + 122, 22, 60, 5)
+    private var metDataWidget: ScrollableTextBox = ScrollableTextBox(x + 5, y + 123, 20, 61, 5)
 
     init {
+        pokemon.metData?.let { metData ->
+            val biome = ResourceLocation.parse(metData.biome.registeredName)
+            val biomeName = Component.translatable("biome.${biome.namespace}.${biome.path}")
+            metDataWidget.setText(lang("ui.info.met_data",
+            biomeName,
+                metData.date.monthValue,
+                metData.date.dayOfMonth,
+                metData.date.year,
+                metData.level
+            ))
+        } ?: run {
+            metDataWidget.setText(lang("ui.info.met_data_unavailable"))
+        }
         addWidget(metDataWidget)
     }
 
@@ -172,19 +184,6 @@ class InfoWidget(
         )
         matrices.popPose()
 
-        pokemon.metData?.let { metData ->
-            val biome = ResourceLocation.parse(metData.biome.registeredName)
-            val biomeName = Component.translatable("biome.${biome.namespace}.${biome.path}")
-            metDataWidget.setText(lang("ui.info.met_data",
-            biomeName,
-                metData.date.monthValue,
-                metData.date.dayOfMonth,
-                metData.date.year,
-                metData.level
-            ))
-        } ?: run {
-            metDataWidget.setText(lang("ui.info.met_data_unavailable"))
-        }
         metDataWidget.render(context, pMouseX, pMouseY, pPartialTicks)
 
 

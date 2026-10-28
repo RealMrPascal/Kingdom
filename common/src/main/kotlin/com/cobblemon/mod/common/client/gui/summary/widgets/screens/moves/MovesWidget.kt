@@ -13,6 +13,7 @@ import com.cobblemon.mod.common.api.gui.blitk
 import com.cobblemon.mod.common.api.moves.Move
 import com.cobblemon.mod.common.api.text.text
 import com.cobblemon.mod.common.client.CobblemonClient
+import com.cobblemon.mod.common.client.gui.summary.ScrollableTextBox
 import com.cobblemon.mod.common.client.gui.summary.Summary
 import com.cobblemon.mod.common.client.gui.summary.widgets.SoundlessWidget
 import com.cobblemon.mod.common.client.render.drawScaledText
@@ -70,9 +71,11 @@ class MovesWidget(
         addWidget(it)
     }
 
-    private var descriptionScrollList = MoveDescriptionScrollList(
-        x + 69,
+    private var descriptionScrollList = ScrollableTextBox(
+        x + 68,
         y + 113,
+        30,
+        61,
         5
     )
 
@@ -215,7 +218,7 @@ class MovesWidget(
 
     fun selectMove(move: Move?) {
         selectedMove = if (selectedMove == move || move == null) null else move
-        descriptionScrollList.setMoveDescription(selectedMove?.description ?: "".text())
+        descriptionScrollList.setText(selectedMove?.description ?: "".text())
     }
 
     override fun mouseClicked(mouseX: Double, mouseY: Double, button: Int): Boolean {
