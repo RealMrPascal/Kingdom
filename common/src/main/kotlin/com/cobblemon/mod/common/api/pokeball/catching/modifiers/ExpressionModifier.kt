@@ -38,24 +38,22 @@ class ExpressionModifier(
         thrower: LivingEntity,
         pokemon: Pokemon
     ): Float {
-        val worldValue =
-            thrower
-                .level()
-                .registryAccess()
-                .registryOrThrow(Registries.DIMENSION)
-                .wrapAsHolder(thrower.level())
-                .asWorldMoLangValue()
+        if (query.getString().trim() == "1.0") return 1.0f
 
         val biomeValue = thrower.level().getBiome(thrower.position().toBlockPos()).asBiomeMoLangValue()
 
-        var ballRuntime = runtime
+        val worldValue = thrower
+            .level()
+            .registryAccess()
+            .registryOrThrow(Registries.DIMENSION)
+            .wrapAsHolder(thrower.level())
+            .asWorldMoLangValue()
+
+        val ballRuntime = runtime
             .withQueryValue("world", worldValue)
             .withQueryValue("biome", biomeValue)
             .withQueryValue("pokemon", pokemon.asStruct())
-
-        if (thrower is ServerPlayer) {
-            ballRuntime = ballRuntime.withPlayerValue("player", thrower)
-        }
+            .let { if (thrower is ServerPlayer) it.withPlayerValue("player", thrower) else it }
 
         return query.resolveFloat(ballRuntime)
     }
