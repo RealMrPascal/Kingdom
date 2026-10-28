@@ -1,5 +1,4 @@
 {
-  "name": "cobblemon:premier_ball",
   "model_2d": "cobblemon:premier_ball",
   "model_3d": "cobblemon:item/premier_ball_model",
   "water_drag": 0.8,

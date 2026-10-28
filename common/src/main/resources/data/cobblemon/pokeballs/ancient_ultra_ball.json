@@ -1,0 +1,12 @@
+{
+  "model_2d": "cobblemon:ancient_ultra_ball",
+  "model_3d": "cobblemon:item/ancient_ultra_ball_model",
+  "water_drag": 0.8,
+  "throw_power": 1.25,
+  "ancient": true,
+  "modifier": {
+    "variant": "simple",
+    "value": 2.0
+  },
+  "effects": []
+}

@@ -1,5 +1,4 @@
 {
-  "name": "cobblemon:roseate_ball",
   "model_2d": "cobblemon:roseate_ball",
   "model_3d": "cobblemon:item/roseate_ball_model",
   "water_drag": 0.8,

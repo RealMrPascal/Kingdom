@@ -1,0 +1,11 @@
+{
+  "model_2d": "cobblemon:great_ball",
+  "model_3d": "cobblemon:item/great_ball_model",
+  "water_drag": 0.8,
+  "throw_power": 1.25,
+  "modifier": {
+    "variant": "simple",
+    "value": 1.5
+  },
+  "effects": []
+}

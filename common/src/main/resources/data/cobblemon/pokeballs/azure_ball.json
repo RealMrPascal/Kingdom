@@ -1,5 +1,4 @@
 {
-  "name": "cobblemon:azure_ball",
   "model_2d": "cobblemon:azure_ball",
   "model_3d": "cobblemon:item/azure_ball_model",
   "water_drag": 0.8,

@@ -1,5 +1,4 @@
 {
-  "name": "cobblemon:cherish_ball",
   "model_2d": "cobblemon:cherish_ball",
   "model_3d": "cobblemon:item/cherish_ball_model",
   "water_drag": 0.8,

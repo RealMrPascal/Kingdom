@@ -1,5 +1,4 @@
 {
-  "name": "cobblemon:ancient_ivory_ball",
   "model_2d": "cobblemon:ancient_ivory_ball",
   "model_3d": "cobblemon:item/ancient_ivory_ball_model",
   "water_drag": 0.8,
