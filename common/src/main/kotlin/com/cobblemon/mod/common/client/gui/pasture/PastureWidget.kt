@@ -20,7 +20,9 @@ import com.cobblemon.mod.common.net.messages.server.pasture.UnpastureAllPokemonP
 import com.cobblemon.mod.common.util.cobblemonResource
 import com.cobblemon.mod.common.util.lang
 import net.minecraft.client.gui.GuiGraphics
+import net.minecraft.client.sounds.SoundManager
 import net.minecraft.network.chat.Component
+import net.minecraft.client.gui.components.Button
 
 class PastureWidget(
     val storageWidget: StorageWidget,
@@ -32,6 +34,8 @@ class PastureWidget(
 
     companion object {
         private val baseResource = cobblemonResource("textures/gui/pasture/pasture_panel.png")
+        private val buttonResource = cobblemonResource("textures/gui/pasture/pasture_button.png")
+        private val gearResource = cobblemonResource("textures/gui/pasture/pasture_range_gear.png")
     }
 
     private val recallButton = RecallButton(
@@ -40,6 +44,14 @@ class PastureWidget(
     ) {
         storageWidget.pcGui.playSound(CobblemonSounds.PC_CLICK)
         UnpastureAllPokemonPacket(pasturePCGUIConfiguration.pastureId).sendToServer()
+    }
+
+    private val rangeButton = object : Button(x + 6, y + 174, 27, 17, lang("ui.pasture.range"), {
+        storageWidget.pcGui.setPastureRangeEditing(!pasturePCGUIConfiguration.editingRange)
+    }, DEFAULT_NARRATION) {
+        override fun playDownSound(soundManager: SoundManager) {
+            storageWidget.pcGui.playSound(CobblemonSounds.PC_CLICK)
+        }
     }
 
     val pastureScrollList = PasturePokemonScrollList(
@@ -70,9 +82,20 @@ class PastureWidget(
         pastureScrollList.render(context, mouseX, mouseY, delta)
 
         recallButton.render(context, mouseX, mouseY, delta)
+        rangeButton.message = lang(if (pasturePCGUIConfiguration.editingRange) "ui.pasture.storage" else "ui.pasture.range")
+        val buttonX = rangeButton.x
+        val buttonY = rangeButton.y
+        val buttonOffset = if (rangeButton.isMouseOver(mouseX.toDouble(), mouseY.toDouble())) 17 else 0
+        blitk(matrixStack = context.pose(), texture = buttonResource, x = buttonX, y = buttonY,
+            width = 23, height = 17, vOffset = buttonOffset, textureWidth = 70, textureHeight = 34)
+        blitk(matrixStack = context.pose(), texture = buttonResource, x = buttonX + 23, y = buttonY,
+            width = 4, height = 17, uOffset = 66, vOffset = buttonOffset, textureWidth = 70, textureHeight = 34)
+        blitk(matrixStack = context.pose(), texture = gearResource,
+            x = buttonX + 7, y = buttonY + 2, width = 13, height = 13)
     }
 
     override fun mouseClicked(pMouseX: Double, pMouseY: Double, pButton: Int): Boolean {
+        if (rangeButton.mouseClicked(pMouseX, pMouseY, pButton)) return true
         if (recallButton.isHovered(pMouseX, pMouseY)) recallButton.mouseClicked(pMouseX, pMouseY, pButton)
         if (pastureScrollList.isHovered(pMouseX, pMouseY)) pastureScrollList.mouseClicked(pMouseX, pMouseY, pButton)
         return super.mouseClicked(pMouseX, pMouseY, pButton)

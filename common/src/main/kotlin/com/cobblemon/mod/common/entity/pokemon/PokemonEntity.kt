@@ -166,7 +166,6 @@ import net.minecraft.world.item.Items
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.LightLayer
 import net.minecraft.world.level.block.Blocks
-import net.minecraft.world.level.block.HorizontalDirectionalBlock
 import net.minecraft.world.level.block.SuspiciousEffectHolder
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.gameevent.GameEvent
@@ -738,34 +737,22 @@ open class PokemonEntity(
 
     // Check to see if the entity needs recalled or repositioned if pastured.
     fun checkPastureTether() {
-        // Teleport a pastured mon back to the pasture block if they are out of range
-        if (this.tethering != null && !this.tethering!!.box.contains(this.x, this.y, this.z)) {
-
-            // Gather the ideal position (behind the pastureBlock)
-            val pastureBlockPos = this.tethering!!.pasturePos
-            val state = this.level().getBlockState(pastureBlockPos)
-
-            // Check to ensure we are working with a pastureblock here and it hasn't been broken
-            if (state.block == CobblemonBlocks.PASTURE) {
-                val direction = state.getValue(HorizontalDirectionalBlock.FACING)
-                val width = this.boundingBox.xsize
-                val tpPos = pastureBlockPos.offset(direction.normal.multiply(ceil(width).toInt() + 1)).center
-                val heightAllowance = 4.0 // Allow spawning up to x blocks above the pastureBlock y level
-
-                // Attempt tp and recall if it fails
-                if (!this.randomTeleport(tpPos.x, tpPos.y + heightAllowance, tpPos.z, false)) {
-                    // If the teleport was not successful then recall the mon
-                    this.tethering = null
-                    this.pokemon.recall()
-                } else {
-                    // Stop any now invalid navigation post teleport
-                    this.navigation.stop()
-                }
-            } else {
-                // If the block is destroyed or something else went wrong.
-                this.tethering = null
-                this.pokemon.recall()
-            }
+        val currentTethering = tethering ?: return
+        val world = level() as? ServerLevel ?: return
+        if (ticksLived == 1 && world.hasChunkAt(currentTethering.pasturePos)) {
+            val pasture = world.getBlockEntity(currentTethering.pasturePos) as? PokemonPastureBlockEntity
+            pasture?.tetheredPokemon?.find { it.tetheringId == currentTethering.tetheringId }?.let { tethering = it }
+        }
+        if (tethering!!.canRoamTo(x, z) || !world.hasChunkAt(currentTethering.pasturePos)) return
+        val pasture = world.getBlockEntity(currentTethering.pasturePos) as? PokemonPastureBlockEntity
+        val position = pasture?.findSpawnPosition(this)
+        if (position != null) {
+            teleportTo(position.x, position.y, position.z)
+            navigation.stop()
+            brain.eraseMemory(MemoryModuleType.WALK_TARGET)
+        } else {
+            if (pasture == null) tethering = null
+            pokemon.recall()
         }
     }
 
@@ -1800,7 +1787,7 @@ open class PokemonEntity(
         removalObservable.emit(reason)
         this.brain.clearMemories()
 
-        if (reason.shouldDestroy() && pokemon.tetheringId != null) {
+        if (reason.shouldDestroy() && pokemon.tetheringId != null && tethering == null) {
             pokemon.tetheringId = null
         }
         if (evolutionEntity != null) {

@@ -20,6 +20,7 @@ import com.cobblemon.mod.common.client.CobblemonClient
 import com.cobblemon.mod.common.client.CobblemonResources
 import com.cobblemon.mod.common.client.gui.CobblemonRenderable
 import com.cobblemon.mod.common.client.gui.ExitButton
+import com.cobblemon.mod.common.client.gui.pasture.PasturePCGUIConfiguration
 import com.cobblemon.mod.common.client.gui.TypeIcon
 import com.cobblemon.mod.common.client.gui.summary.Summary
 import com.cobblemon.mod.common.client.gui.summary.Summary.Companion.iconCosmeticItemResource
@@ -140,7 +141,10 @@ class PCGUI(
         // Add Exit Button
         this.addRenderableWidget(
             ExitButton(pX = x + 320, pY = y + 186) {
-                if (::wallpaperWidget.isInitialized && wallpaperWidget.visible) {
+                if (storageWidget.editingPastureRange) {
+                    setPastureRangeEditing(false)
+                    playSound(CobblemonSounds.PC_CLICK)
+                } else if (::wallpaperWidget.isInitialized && wallpaperWidget.visible) {
                     wallpaperWidget.visible = false
                     configuration.showParty = true
                     for (button in optionButtons) button.highlighted = false
@@ -158,7 +162,7 @@ class PCGUI(
                 pX = x + 220,
                 pY = y + 16,
                 forward = true
-            ) { storageWidget.box += 1 }
+            ) { if (!storageWidget.editingPastureRange) storageWidget.box += 1 }
         )
 
         // Add Backwards Button
@@ -167,7 +171,7 @@ class PCGUI(
                 pX = x + 117,
                 pY = y + 16,
                 forward = false
-            ) { storageWidget.box -= 1 }
+            ) { if (!storageWidget.editingPastureRange) storageWidget.box -= 1 }
         )
 
         // Add Filter Widget
@@ -197,6 +201,8 @@ class PCGUI(
             storageWidget = storageWidget
         )
         this.addRenderableWidget(boxNameWidget)
+        filterWidget.active = !storageWidget.editingPastureRange
+        boxNameWidget.active = !storageWidget.editingPastureRange
 
         // Initialise box options if not pasture
         if (storageWidget.pastureWidget == null) {
@@ -711,9 +717,18 @@ class PCGUI(
         }
     }
 
+    fun setPastureRangeEditing(editing: Boolean) {
+        val pasture = configuration as? PasturePCGUIConfiguration ?: return
+        pasture.editingRange = editing
+        filterWidget.active = !editing
+        boxNameWidget.active = !editing
+        focused = null
+        storageWidget.resetSelected()
+    }
+
     override fun mouseClicked(mouseX: Double, mouseY: Double, button: Int): Boolean {
         // Trigger child component function as they will need to check the entire screen click area
-        if (::boxNameWidget.isInitialized) boxNameWidget.mouseClicked(mouseX, mouseY, button)
+        if (::boxNameWidget.isInitialized && !storageWidget.editingPastureRange) boxNameWidget.mouseClicked(mouseX, mouseY, button)
         return super.mouseClicked(mouseX, mouseY, button)
     }
 
@@ -721,7 +736,7 @@ class PCGUI(
         storageWidget.pastureWidget?.let { pasture ->
             if (pasture.pastureScrollList.isHovered) pasture.pastureScrollList.mouseScrolled(mouseX, mouseY, amount, verticalAmount)
         }
-        if (storageWidget.isHovered && mouseX < (storageWidget.x + StorageWidget.SCREEN_WIDTH)) this.storageWidget.box -= verticalAmount.toInt()
+        if (!storageWidget.editingPastureRange && storageWidget.isHovered && mouseX < (storageWidget.x + StorageWidget.SCREEN_WIDTH)) this.storageWidget.box -= verticalAmount.toInt()
         if (::wallpaperWidget.isInitialized && wallpaperWidget.isHovered) wallpaperWidget.mouseScrolled(mouseX, mouseY, amount, verticalAmount)
 
         val infoBoxX = ((width - BASE_WIDTH) / 2) + 9
@@ -744,6 +759,15 @@ class PCGUI(
     }
 
     override fun keyPressed(keyCode: Int, scanCode: Int, modifiers: Int): Boolean {
+        if (storageWidget.editingPastureRange) {
+            if (keyCode == InputConstants.KEY_ESCAPE) {
+                setPastureRangeEditing(false)
+                playSound(CobblemonSounds.PC_CLICK)
+                return true
+            }
+            if (storageWidget.pastureRangeWidget?.keyPressed(keyCode, scanCode, modifiers) == true) return true
+            if (keyCode == InputConstants.KEY_RIGHT || keyCode == InputConstants.KEY_LEFT) return true
+        }
         val boxNameFocused = this::boxNameWidget.isInitialized && boxNameWidget.isFocused
         val filterFocused = this::filterWidget.isInitialized && filterWidget.isFocused
 

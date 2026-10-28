@@ -19,6 +19,7 @@ import com.cobblemon.mod.common.client.CobblemonClient
 import com.cobblemon.mod.common.client.CobblemonResources
 import com.cobblemon.mod.common.client.gui.pasture.PasturePCGUIConfiguration
 import com.cobblemon.mod.common.client.gui.pasture.PastureWidget
+import com.cobblemon.mod.common.client.gui.pasture.PastureRangeWidget
 import com.cobblemon.mod.common.client.gui.summary.widgets.SoundlessWidget
 import com.cobblemon.mod.common.client.render.drawScaledText
 import com.cobblemon.mod.common.client.render.gui.PCBoxWallpaperRepository
@@ -74,6 +75,9 @@ class StorageWidget(
     private val releaseNoButton: ReleaseConfirmButton
 
     var pastureWidget: PastureWidget? = null
+    val pastureRangeWidget = (pcGui.configuration as? PasturePCGUIConfiguration)?.let { PastureRangeWidget(x, y, it) }
+    val editingPastureRange: Boolean
+        get() = (pcGui.configuration as? PasturePCGUIConfiguration)?.editingRange == true
 
     var displayConfirmRelease = false
     var screenLoaded = false
@@ -218,6 +222,11 @@ class StorageWidget(
     }
 
     override fun renderWidget(context: GuiGraphics, mouseX: Int, mouseY: Int, delta: Float) {
+        if (editingPastureRange) {
+            pastureRangeWidget?.render(context, mouseX, mouseY, delta)
+            pastureWidget?.render(context, mouseX, mouseY, delta)
+            return
+        }
         val matrices = context.pose()
         // Party  Label
         if (pcGui.configuration.showParty) {
@@ -340,6 +349,10 @@ class StorageWidget(
     }
 
     override fun mouseClicked(pMouseX: Double, pMouseY: Double, pButton: Int): Boolean {
+        if (editingPastureRange) {
+            return pastureRangeWidget?.mouseClicked(pMouseX, pMouseY, pButton) == true ||
+                pastureWidget?.mouseClicked(pMouseX, pMouseY, pButton) == true
+        }
         if (displayConfirmRelease) {
             if (releaseYesButton.isHovered(pMouseX, pMouseY)) releaseYesButton.mouseClicked(pMouseX, pMouseY, pButton)
             if (releaseNoButton.isHovered(pMouseX, pMouseY)) releaseNoButton.mouseClicked(pMouseX, pMouseY, pButton)
