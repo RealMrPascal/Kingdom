@@ -66,7 +66,6 @@ import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.phys.Vec3
 import org.joml.*
-import java.lang.Integer
 import kotlin.math.*
 
 class PokemonRenderer(

@@ -19,6 +19,8 @@ import java.nio.file.SimpleFileVisitor
 import java.nio.file.attribute.BasicFileAttributes
 import kotlin.io.path.toPath
 import net.minecraft.resources.ResourceLocation
+import kotlin.io.path.name
+import kotlin.text.endsWith
 
 /**
  * Basic functions for dealing with assets inside the mod, using the standard file visitor
@@ -29,7 +31,9 @@ import net.minecraft.resources.ResourceLocation
  */
 object AssetLoading {
     fun ResourceLocation.toPath() = toURL()?.toPath()
-    fun ResourceLocation.toURL() = Cobblemon::class.java.getResource(String.format("/assets/%s/%s", namespace, path))?.toURI()
+    fun ResourceLocation.toURL() =
+        Cobblemon::class.java.getResource(String.format("/assets/%s/%s", namespace, path))?.toURI()
+
     fun fileSearch(dir: Path, filter: (Path) -> Boolean, recursive: Boolean): List<Path> {
         val files = mutableListOf<Path>()
         Files.walkFileTree(dir, object : SimpleFileVisitor<Path>() {
@@ -58,4 +62,14 @@ object AssetLoading {
             }
         }
     }
+
+    /**
+     * very "clever" way to get all files in asset folder in loaded minecraft client env
+     *
+     */
+    fun allAtPath(dir: Path, recursive: Boolean = false, suffix: String = ".json", take: Int = 2) = fileSearch(
+        dir = dir,
+        recursive = recursive,
+        filter = { path -> path.name.endsWith(suffix) },
+    ).map { it.toString().removeSuffix(suffix).split("/").takeLast(take).joinToString("/") }
 }

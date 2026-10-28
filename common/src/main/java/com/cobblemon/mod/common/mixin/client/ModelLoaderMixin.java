@@ -51,7 +51,8 @@ public abstract class ModelLoaderMixin {
             at = @At(
                     value = "INVOKE",
                     target = "Lnet/minecraft/util/profiling/ProfilerFiller;popPush(Ljava/lang/String;)V",
-                    ordinal = 1
+                    ordinal = 1,
+                    shift = At.Shift.AFTER
             )
     )
     public void loadCustomItemModels(BlockColors blockColors,
@@ -76,7 +77,6 @@ public abstract class ModelLoaderMixin {
          * We also want to load different contexts (first/third person etc.) for poke ball models, so additional check was added for them.
          * - Gito
          */
-
         dynamicFolders.forEach(folder -> {
             Map<ResourceLocation, Resource> map = Minecraft.getInstance().getResourceManager().listResources("models/item/" + folder, (t) -> true);
             map.forEach((key, value) -> {

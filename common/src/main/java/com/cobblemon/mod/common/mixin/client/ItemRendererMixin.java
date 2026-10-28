@@ -74,13 +74,17 @@ public abstract class ItemRendererMixin {
 
         ResourceLocation resourceLocation = null;
         if (stack.getItem() instanceof PokeBallItem) {
-            if (shouldBe2d) resourceLocation = PokeBallComponent.getPokeBall(stack).getModel2d();
-            if (shouldBe3d) resourceLocation = PokeBallComponent.getPokeBall(stack).getModel3d();
+            if (shouldBe2d || renderMode == ItemDisplayContext.NONE) {
+                resourceLocation = PokeBallComponent.getPokeBall(stack).getModel2d();
+            }
+            if (shouldBe3d) {
+                resourceLocation = PokeBallComponent.getPokeBall(stack).getModel3d();
+            }
         }
 
         if (shouldBe2d) {
             if (stack.getItem() instanceof PokedexItem pokedexItem) resourceLocation = pokedexItem.getType().getItemSpritePath();
-            else if (stack.getItem() == CobblemonItems.TECHNICAL_MACHINE) {
+            if (stack.getItem() == CobblemonItems.TECHNICAL_MACHINE) {
                 TMMoveComponent component = stack.get(CobblemonItemComponents.TM_MOVE);
                 if (component != null) {
                     resourceLocation = new ResourceLocation(Cobblemon.MODID, "tm/" + component.getMove().getElementalType().showdownId() + "_tm");
@@ -92,6 +96,9 @@ public abstract class ItemRendererMixin {
         if (resourceLocation != null) {
             BakedModel replacementModel = this.itemModelShaper.getModelManager().getModel(new ModelResourceLocation(resourceLocation, "inventory"));
             if (!cobblemon$isSameModel(model, replacementModel)) {
+                if (stack.getItem() instanceof PokeBallItem) {
+                    ci.cancel();
+                }
                 ci.cancel();
                 render(stack, renderMode, leftHanded, matrices, multiBufferSource, light, overlay, replacementModel);
             }
@@ -126,10 +133,11 @@ public abstract class ItemRendererMixin {
     // this falls back to comparing the model contents (e.g. location of the texture, width and height)
     @Unique
     private static boolean cobblemon$isSameModel(BakedModel original, BakedModel replacement) {
-        return original.equals(replacement) ||
-                       (original.getParticleIcon().contents().name().equals(replacement.getParticleIcon().contents().name()) &&
-                                original.getParticleIcon().contents().width() == replacement.getParticleIcon().contents().width() &&
-                                original.getParticleIcon().contents().height() == replacement.getParticleIcon().contents().height());
+        return original.equals(replacement) || (
+            original.getParticleIcon().contents().name().equals(replacement.getParticleIcon().contents().name())
+            && original.getParticleIcon().contents().width() == replacement.getParticleIcon().contents().width()
+            && original.getParticleIcon().contents().height() == replacement.getParticleIcon().contents().height()
+        );
     }
 
 }

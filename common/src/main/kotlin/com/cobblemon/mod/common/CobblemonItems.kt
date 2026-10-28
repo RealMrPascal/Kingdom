@@ -75,105 +75,105 @@ object CobblemonItems : PlatformRegistry<Registry<Item>, ResourceKey<Registry<It
     val NPC_EDITOR = create("npc_editor", CobblemonItem(Item.Properties().stacksTo(1)))
 
     @JvmField
-    val pokeBalls = mutableListOf<PokeBallItem>()
+    val pokeBalls = mutableMapOf< ResourceLocation, PokeBallItem>()
     @JvmField
-    val POKE_BALL = pokeBallItem(PokeBalls.POKE_BALL)
+    val STRANGE_BALL = pokeBallItem("strange_ball")
     @JvmField
-    val CITRINE_BALL = pokeBallItem(PokeBalls.CITRINE_BALL)
+    val POKE_BALL = pokeBallItem("poke_ball")
     @JvmField
-    val VERDANT_BALL = pokeBallItem(PokeBalls.VERDANT_BALL)
+    val CITRINE_BALL = pokeBallItem("citrine_ball")
     @JvmField
-    val AZURE_BALL = pokeBallItem(PokeBalls.AZURE_BALL)
+    val VERDANT_BALL = pokeBallItem("verdant_ball")
     @JvmField
-    val ROSEATE_BALL = pokeBallItem(PokeBalls.ROSEATE_BALL)
+    val AZURE_BALL = pokeBallItem("azure_ball")
     @JvmField
-    val SLATE_BALL = pokeBallItem(PokeBalls.SLATE_BALL)
+    val ROSEATE_BALL = pokeBallItem("roseate_ball")
     @JvmField
-    val PREMIER_BALL = pokeBallItem(PokeBalls.PREMIER_BALL)
+    val SLATE_BALL = pokeBallItem("slate_ball")
     @JvmField
-    val GREAT_BALL = pokeBallItem(PokeBalls.GREAT_BALL)
+    val PREMIER_BALL = pokeBallItem("premier_ball")
     @JvmField
-    val ULTRA_BALL = pokeBallItem(PokeBalls.ULTRA_BALL)
+    val GREAT_BALL = pokeBallItem("great_ball")
     @JvmField
-    val SAFARI_BALL = pokeBallItem(PokeBalls.SAFARI_BALL)
+    val ULTRA_BALL = pokeBallItem("ultra_ball")
     @JvmField
-    val FAST_BALL = pokeBallItem(PokeBalls.FAST_BALL)
+    val SAFARI_BALL = pokeBallItem("safari_ball")
     @JvmField
-    val LEVEL_BALL = pokeBallItem(PokeBalls.LEVEL_BALL)
+    val FAST_BALL = pokeBallItem("fast_ball")
     @JvmField
-    val LURE_BALL = pokeBallItem(PokeBalls.LURE_BALL)
+    val LEVEL_BALL = pokeBallItem("level_ball")
     @JvmField
-    val HEAVY_BALL = pokeBallItem(PokeBalls.HEAVY_BALL)
+    val LURE_BALL = pokeBallItem("lure_ball")
     @JvmField
-    val LOVE_BALL = pokeBallItem(PokeBalls.LOVE_BALL)
+    val HEAVY_BALL = pokeBallItem("heavy_ball")
     @JvmField
-    val FRIEND_BALL = pokeBallItem(PokeBalls.FRIEND_BALL)
+    val LOVE_BALL = pokeBallItem("love_ball")
     @JvmField
-    val MOON_BALL = pokeBallItem(PokeBalls.MOON_BALL)
+    val FRIEND_BALL = pokeBallItem("friend_ball")
     @JvmField
-    val SPORT_BALL = pokeBallItem(PokeBalls.SPORT_BALL)
+    val MOON_BALL = pokeBallItem("moon_ball")
     @JvmField
-    val PARK_BALL = pokeBallItem(PokeBalls.PARK_BALL)
+    val SPORT_BALL = pokeBallItem("sport_ball")
     @JvmField
-    val NET_BALL = pokeBallItem(PokeBalls.NET_BALL)
+    val PARK_BALL = pokeBallItem("park_ball")
     @JvmField
-    val DIVE_BALL = pokeBallItem(PokeBalls.DIVE_BALL)
+    val NET_BALL = pokeBallItem("net_ball")
     @JvmField
-    val NEST_BALL = pokeBallItem(PokeBalls.NEST_BALL)
+    val DIVE_BALL = pokeBallItem("dive_ball")
     @JvmField
-    val REPEAT_BALL = pokeBallItem(PokeBalls.REPEAT_BALL)
+    val NEST_BALL = pokeBallItem("nest_ball")
     @JvmField
-    val TIMER_BALL = pokeBallItem(PokeBalls.TIMER_BALL)
+    val REPEAT_BALL = pokeBallItem("repeat_ball")
     @JvmField
-    val LUXURY_BALL = pokeBallItem(PokeBalls.LUXURY_BALL)
+    val TIMER_BALL = pokeBallItem("timer_ball")
     @JvmField
-    val DUSK_BALL = pokeBallItem(PokeBalls.DUSK_BALL)
+    val LUXURY_BALL = pokeBallItem("luxury_ball")
     @JvmField
-    val HEAL_BALL = pokeBallItem(PokeBalls.HEAL_BALL)
+    val DUSK_BALL = pokeBallItem("dusk_ball")
     @JvmField
-    val QUICK_BALL = pokeBallItem(PokeBalls.QUICK_BALL)
+    val HEAL_BALL = pokeBallItem("heal_ball")
     @JvmField
-    val DREAM_BALL = pokeBallItem(PokeBalls.DREAM_BALL)
+    val QUICK_BALL = pokeBallItem("quick_ball")
     @JvmField
-    val BEAST_BALL = pokeBallItem(PokeBalls.BEAST_BALL)
+    val DREAM_BALL = pokeBallItem("dream_ball")
     @JvmField
-    val MASTER_BALL = pokeBallItem(PokeBalls.MASTER_BALL)
+    val BEAST_BALL = pokeBallItem("beast_ball")
     @JvmField
-    val CHERISH_BALL = pokeBallItem(PokeBalls.CHERISH_BALL)
+    val MASTER_BALL = pokeBallItem("master_ball")
     @JvmField
-    val ANCIENT_POKE_BALL = pokeBallItem(PokeBalls.ANCIENT_POKE_BALL)
+    val CHERISH_BALL = pokeBallItem("cherish_ball")
     @JvmField
-    val ANCIENT_CITRINE_BALL = pokeBallItem(PokeBalls.ANCIENT_CITRINE_BALL)
+    val ANCIENT_POKE_BALL = pokeBallItem("ancient_poke_ball")
     @JvmField
-    val ANCIENT_VERDANT_BALL = pokeBallItem(PokeBalls.ANCIENT_VERDANT_BALL)
+    val ANCIENT_CITRINE_BALL = pokeBallItem("ancient_citrine_ball")
     @JvmField
-    val ANCIENT_AZURE_BALL = pokeBallItem(PokeBalls.ANCIENT_AZURE_BALL)
+    val ANCIENT_VERDANT_BALL = pokeBallItem("ancient_verdant_ball")
     @JvmField
-    val ANCIENT_ROSEATE_BALL = pokeBallItem(PokeBalls.ANCIENT_ROSEATE_BALL)
+    val ANCIENT_AZURE_BALL = pokeBallItem("ancient_azure_ball")
     @JvmField
-    val ANCIENT_SLATE_BALL = pokeBallItem(PokeBalls.ANCIENT_SLATE_BALL)
+    val ANCIENT_ROSEATE_BALL = pokeBallItem("ancient_roseate_ball")
     @JvmField
-    val ANCIENT_IVORY_BALL = pokeBallItem(PokeBalls.ANCIENT_IVORY_BALL)
+    val ANCIENT_SLATE_BALL = pokeBallItem("ancient_slate_ball")
     @JvmField
-    val ANCIENT_GREAT_BALL = pokeBallItem(PokeBalls.ANCIENT_GREAT_BALL)
+    val ANCIENT_IVORY_BALL = pokeBallItem("ancient_ivory_ball")
     @JvmField
-    val ANCIENT_ULTRA_BALL = pokeBallItem(PokeBalls.ANCIENT_ULTRA_BALL)
+    val ANCIENT_GREAT_BALL = pokeBallItem("ancient_great_ball")
     @JvmField
-    val ANCIENT_FEATHER_BALL = pokeBallItem(PokeBalls.ANCIENT_FEATHER_BALL)
+    val ANCIENT_ULTRA_BALL = pokeBallItem("ancient_ultra_ball")
     @JvmField
-    val ANCIENT_WING_BALL = pokeBallItem(PokeBalls.ANCIENT_WING_BALL)
+    val ANCIENT_FEATHER_BALL = pokeBallItem("ancient_feather_ball")
     @JvmField
-    val ANCIENT_JET_BALL = pokeBallItem(PokeBalls.ANCIENT_JET_BALL)
+    val ANCIENT_WING_BALL = pokeBallItem("ancient_wing_ball")
     @JvmField
-    val ANCIENT_HEAVY_BALL = pokeBallItem(PokeBalls.ANCIENT_HEAVY_BALL)
+    val ANCIENT_JET_BALL = pokeBallItem("ancient_jet_ball")
     @JvmField
-    val ANCIENT_LEADEN_BALL = pokeBallItem(PokeBalls.ANCIENT_LEADEN_BALL)
+    val ANCIENT_HEAVY_BALL = pokeBallItem("ancient_heavy_ball")
     @JvmField
-    val ANCIENT_GIGATON_BALL = pokeBallItem(PokeBalls.ANCIENT_GIGATON_BALL)
+    val ANCIENT_LEADEN_BALL = pokeBallItem("ancient_leaden_ball")
     @JvmField
-    val ANCIENT_ORIGIN_BALL = pokeBallItem(PokeBalls.ANCIENT_ORIGIN_BALL)
+    val ANCIENT_GIGATON_BALL = pokeBallItem("ancient_gigaton_ball")
     @JvmField
-    val STRANGE_BALL = pokeBallItem(PokeBalls.STRANGE_BALL)
+    val ANCIENT_ORIGIN_BALL = pokeBallItem("ancient_origin_ball")
 
     val pokedexes = mutableListOf<PokedexItem>()
     @JvmField
@@ -1408,102 +1408,102 @@ object CobblemonItems : PlatformRegistry<Registry<Item>, ResourceKey<Registry<It
     )
 
     val pokeRods = mutableListOf<PokerodItem>()
-    @JvmField
-    val POKE_ROD = pokerodItem(cobblemonResource("poke_rod"))
-    @JvmField
-    val CITRINE_ROD = pokerodItem(cobblemonResource("citrine_rod"))
-    @JvmField
-    val VERDANT_ROD = pokerodItem(cobblemonResource("verdant_rod"))
-    @JvmField
-    val AZURE_ROD = pokerodItem(cobblemonResource("azure_rod"))
-    @JvmField
-    val ROSEATE_ROD = pokerodItem(cobblemonResource("roseate_rod"))
-    @JvmField
-    val SLATE_ROD = pokerodItem(cobblemonResource("slate_rod"))
-    @JvmField
-    val PREMIER_ROD = pokerodItem(cobblemonResource("premier_rod"))
-    @JvmField
-    val GREAT_ROD = pokerodItem(cobblemonResource("great_rod"))
-    @JvmField
-    val ULTRA_ROD = pokerodItem(cobblemonResource("ultra_rod"))
-    @JvmField
-    val SAFARI_ROD = pokerodItem(cobblemonResource("safari_rod"))
-    @JvmField
-    val FAST_ROD = pokerodItem(cobblemonResource("fast_rod"))
-    @JvmField
-    val LEVEL_ROD = pokerodItem(cobblemonResource("level_rod"))
-    @JvmField
-    val LURE_ROD = pokerodItem(cobblemonResource("lure_rod"))
-    @JvmField
-    val HEAVY_ROD = pokerodItem(cobblemonResource("heavy_rod"))
-    @JvmField
-    val LOVE_ROD = pokerodItem(cobblemonResource("love_rod"))
-    @JvmField
-    val FRIEND_ROD = pokerodItem(cobblemonResource("friend_rod"))
-    @JvmField
-    val MOON_ROD = pokerodItem(cobblemonResource("moon_rod"))
-    @JvmField
-    val SPORT_ROD = pokerodItem(cobblemonResource("sport_rod"))
-    @JvmField
-    val PARK_ROD = pokerodItem(cobblemonResource("park_rod"))
-    @JvmField
-    val NET_ROD = pokerodItem(cobblemonResource("net_rod"))
-    @JvmField
-    val DIVE_ROD = pokerodItem(cobblemonResource("dive_rod"))
-    @JvmField
-    val NEST_ROD = pokerodItem(cobblemonResource("nest_rod"))
-    @JvmField
-    val REPEAT_ROD = pokerodItem(cobblemonResource("repeat_rod"))
-    @JvmField
-    val TIMER_ROD = pokerodItem(cobblemonResource("timer_rod"))
-    @JvmField
-    val LUXURY_ROD = pokerodItem(cobblemonResource("luxury_rod"))
-    @JvmField
-    val DUSK_ROD = pokerodItem(cobblemonResource("dusk_rod"))
-    @JvmField
-    val HEAL_ROD = pokerodItem(cobblemonResource("heal_rod"))
-    @JvmField
-    val QUICK_ROD = pokerodItem(cobblemonResource("quick_rod"))
-    @JvmField
-    val DREAM_ROD = pokerodItem(cobblemonResource("dream_rod"))
-    @JvmField
-    val BEAST_ROD = pokerodItem(cobblemonResource("beast_rod"), Rarity.RARE)
-    @JvmField
-    val MASTER_ROD = pokerodItem(cobblemonResource("master_rod"), Rarity.EPIC)
-    @JvmField
-    val CHERISH_ROD = pokerodItem(cobblemonResource("cherish_rod"), Rarity.EPIC)
-    @JvmField
-    val ANCIENT_POKE_ROD = pokerodItem(cobblemonResource("ancient_poke_rod"))
-    @JvmField
-    val ANCIENT_CITRINE_ROD = pokerodItem(cobblemonResource("ancient_citrine_rod"))
-    @JvmField
-    val ANCIENT_VERDANT_ROD = pokerodItem(cobblemonResource("ancient_verdant_rod"))
-    @JvmField
-    val ANCIENT_AZURE_ROD = pokerodItem(cobblemonResource("ancient_azure_rod"))
-    @JvmField
-    val ANCIENT_ROSEATE_ROD = pokerodItem(cobblemonResource("ancient_roseate_rod"))
-    @JvmField
-    val ANCIENT_SLATE_ROD = pokerodItem(cobblemonResource("ancient_slate_rod"))
-    @JvmField
-    val ANCIENT_IVORY_ROD = pokerodItem(cobblemonResource("ancient_ivory_rod"))
-    @JvmField
-    val ANCIENT_GREAT_ROD = pokerodItem(cobblemonResource("ancient_great_rod"))
-    @JvmField
-    val ANCIENT_ULTRA_ROD = pokerodItem(cobblemonResource("ancient_ultra_rod"))
-    @JvmField
-    val ANCIENT_FEATHER_ROD = pokerodItem(cobblemonResource("ancient_feather_rod"))
-    @JvmField
-    val ANCIENT_WING_ROD = pokerodItem(cobblemonResource("ancient_wing_rod"))
-    @JvmField
-    val ANCIENT_JET_ROD = pokerodItem(cobblemonResource("ancient_jet_rod"))
-    @JvmField
-    val ANCIENT_HEAVY_ROD = pokerodItem(cobblemonResource("ancient_heavy_rod"))
-    @JvmField
-    val ANCIENT_LEADEN_ROD = pokerodItem(cobblemonResource("ancient_leaden_rod"))
-    @JvmField
-    val ANCIENT_GIGATON_ROD = pokerodItem(cobblemonResource("ancient_gigaton_rod"))
-    @JvmField
-    val ANCIENT_ORIGIN_ROD = pokerodItem(cobblemonResource("ancient_origin_rod"), Rarity.EPIC)
+//    @JvmField
+//    val POKE_ROD = pokerodItem(cobblemonResource("poke_rod"))
+//    @JvmField
+//    val CITRINE_ROD = pokerodItem(cobblemonResource("citrine_rod"))
+//    @JvmField
+//    val VERDANT_ROD = pokerodItem(cobblemonResource("verdant_rod"))
+//    @JvmField
+//    val AZURE_ROD = pokerodItem(cobblemonResource("azure_rod"))
+//    @JvmField
+//    val ROSEATE_ROD = pokerodItem(cobblemonResource("roseate_rod"))
+//    @JvmField
+//    val SLATE_ROD = pokerodItem(cobblemonResource("slate_rod"))
+//    @JvmField
+//    val PREMIER_ROD = pokerodItem(cobblemonResource("premier_rod"))
+//    @JvmField
+//    val GREAT_ROD = pokerodItem(cobblemonResource("great_rod"))
+//    @JvmField
+//    val ULTRA_ROD = pokerodItem(cobblemonResource("ultra_rod"))
+//    @JvmField
+//    val SAFARI_ROD = pokerodItem(cobblemonResource("safari_rod"))
+//    @JvmField
+//    val FAST_ROD = pokerodItem(cobblemonResource("fast_rod"))
+//    @JvmField
+//    val LEVEL_ROD = pokerodItem(cobblemonResource("level_rod"))
+//    @JvmField
+//    val LURE_ROD = pokerodItem(cobblemonResource("lure_rod"))
+//    @JvmField
+//    val HEAVY_ROD = pokerodItem(cobblemonResource("heavy_rod"))
+//    @JvmField
+//    val LOVE_ROD = pokerodItem(cobblemonResource("love_rod"))
+//    @JvmField
+//    val FRIEND_ROD = pokerodItem(cobblemonResource("friend_rod"))
+//    @JvmField
+//    val MOON_ROD = pokerodItem(cobblemonResource("moon_rod"))
+//    @JvmField
+//    val SPORT_ROD = pokerodItem(cobblemonResource("sport_rod"))
+//    @JvmField
+//    val PARK_ROD = pokerodItem(cobblemonResource("park_rod"))
+//    @JvmField
+//    val NET_ROD = pokerodItem(cobblemonResource("net_rod"))
+//    @JvmField
+//    val DIVE_ROD = pokerodItem(cobblemonResource("dive_rod"))
+//    @JvmField
+//    val NEST_ROD = pokerodItem(cobblemonResource("nest_rod"))
+//    @JvmField
+//    val REPEAT_ROD = pokerodItem(cobblemonResource("repeat_rod"))
+//    @JvmField
+//    val TIMER_ROD = pokerodItem(cobblemonResource("timer_rod"))
+//    @JvmField
+//    val LUXURY_ROD = pokerodItem(cobblemonResource("luxury_rod"))
+//    @JvmField
+//    val DUSK_ROD = pokerodItem(cobblemonResource("dusk_rod"))
+//    @JvmField
+//    val HEAL_ROD = pokerodItem(cobblemonResource("heal_rod"))
+//    @JvmField
+//    val QUICK_ROD = pokerodItem(cobblemonResource("quick_rod"))
+//    @JvmField
+//    val DREAM_ROD = pokerodItem(cobblemonResource("dream_rod"))
+//    @JvmField
+//    val BEAST_ROD = pokerodItem(cobblemonResource("beast_rod"), Rarity.RARE)
+//    @JvmField
+//    val MASTER_ROD = pokerodItem(cobblemonResource("master_rod"), Rarity.EPIC)
+//    @JvmField
+//    val CHERISH_ROD = pokerodItem(cobblemonResource("cherish_rod"), Rarity.EPIC)
+//    @JvmField
+//    val ANCIENT_POKE_ROD = pokerodItem(cobblemonResource("ancient_poke_rod"))
+//    @JvmField
+//    val ANCIENT_CITRINE_ROD = pokerodItem(cobblemonResource("ancient_citrine_rod"))
+//    @JvmField
+//    val ANCIENT_VERDANT_ROD = pokerodItem(cobblemonResource("ancient_verdant_rod"))
+//    @JvmField
+//    val ANCIENT_AZURE_ROD = pokerodItem(cobblemonResource("ancient_azure_rod"))
+//    @JvmField
+//    val ANCIENT_ROSEATE_ROD = pokerodItem(cobblemonResource("ancient_roseate_rod"))
+//    @JvmField
+//    val ANCIENT_SLATE_ROD = pokerodItem(cobblemonResource("ancient_slate_rod"))
+//    @JvmField
+//    val ANCIENT_IVORY_ROD = pokerodItem(cobblemonResource("ancient_ivory_rod"))
+//    @JvmField
+//    val ANCIENT_GREAT_ROD = pokerodItem(cobblemonResource("ancient_great_rod"))
+//    @JvmField
+//    val ANCIENT_ULTRA_ROD = pokerodItem(cobblemonResource("ancient_ultra_rod"))
+//    @JvmField
+//    val ANCIENT_FEATHER_ROD = pokerodItem(cobblemonResource("ancient_feather_rod"))
+//    @JvmField
+//    val ANCIENT_WING_ROD = pokerodItem(cobblemonResource("ancient_wing_rod"))
+//    @JvmField
+//    val ANCIENT_JET_ROD = pokerodItem(cobblemonResource("ancient_jet_rod"))
+//    @JvmField
+//    val ANCIENT_HEAVY_ROD = pokerodItem(cobblemonResource("ancient_heavy_rod"))
+//    @JvmField
+//    val ANCIENT_LEADEN_ROD = pokerodItem(cobblemonResource("ancient_leaden_rod"))
+//    @JvmField
+//    val ANCIENT_GIGATON_ROD = pokerodItem(cobblemonResource("ancient_gigaton_rod"))
+//    @JvmField
+//    val ANCIENT_ORIGIN_ROD = pokerodItem(cobblemonResource("ancient_origin_rod"), Rarity.EPIC)
 
     // Misc
     @JvmField
@@ -1586,15 +1586,19 @@ object CobblemonItems : PlatformRegistry<Registry<Item>, ResourceKey<Registry<It
     private fun noSettingsItem(name: String): CobblemonItem = this.create(name, CobblemonItem(Item.Properties()))
 
     private fun itemWithRarity(name: String, rarity: Rarity): CobblemonItem = this.create(name, CobblemonItem(Item.Properties().rarity(rarity)))
-    
+
     fun berries() = this.berries.toMap()
 
     private fun mulchItem(name: String, mulchVariant: MulchVariant): MulchItem = this.create(name, MulchItem(mulchVariant))
 
-    private fun pokeBallItem(pokeBall: PokeBall): PokeBallItem {
-        val item = create(pokeBall.name.path, PokeBallItem(pokeBall))
-        pokeBall.stack = item.defaultInstance
-        pokeBalls.add(item)
+    private fun pokeBallItem(name: String): PokeBallItem {
+        // we attach strange ball by default to let registry load
+        // actual ball configurations will be attached on datapack loading stage
+        // see PokeBalls.reload
+        val ball = PokeBalls.STRANGE_BALL
+        val item = create(name, PokeBallItem(ball))
+        ball.stack = item.defaultInstance
+        pokeBalls.put(cobblemonResource(name), item)
         return item
     }
 

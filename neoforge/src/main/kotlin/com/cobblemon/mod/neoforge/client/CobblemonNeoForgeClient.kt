@@ -11,7 +11,6 @@ package com.cobblemon.mod.neoforge.client
 import com.cobblemon.mod.common.Cobblemon
 import com.cobblemon.mod.common.CobblemonClientImplementation
 import com.cobblemon.mod.common.CobblemonItems
-import com.cobblemon.mod.common.api.pokeball.PokeBalls
 import com.cobblemon.mod.common.client.CobblemonClient
 import com.cobblemon.mod.common.client.CobblemonClient.pokedexUsageContext
 import com.cobblemon.mod.common.client.CobblemonClient.reloadCodedAssets
@@ -25,6 +24,9 @@ import com.cobblemon.mod.common.data.CobblemonDataProvider
 import com.cobblemon.mod.common.item.PokedexItem
 import com.cobblemon.mod.common.particle.CobblemonParticles
 import com.cobblemon.mod.common.particle.SnowstormParticleType
+import com.cobblemon.mod.common.util.AssetLoading
+import com.cobblemon.mod.common.util.AssetLoading.toPath
+import com.cobblemon.mod.common.util.cobblemonResource
 import com.cobblemon.mod.common.util.isUsingPokedex
 import com.cobblemon.mod.neoforge.client.integration.appleskin.AppleSkinClientEventHandler
 import java.util.concurrent.CompletableFuture
@@ -170,9 +172,15 @@ object CobblemonNeoForgeClient : CobblemonClientImplementation {
     }
 
     private fun register3dModels(event: ModelEvent.RegisterAdditional) {
-        PokeBalls.all().forEach { pokeBall ->
-            event.register(ModelResourceLocation(pokeBall.model3d, "standalone"))
-        }
+        // yikes in neoforge
+        // we dont know which balls we have as of moment on client before world load
+        AssetLoading
+            .allAtPath(cobblemonResource("models/item/poke_ball").toPath()!!)
+            .forEach {
+                event.register(ModelResourceLocation(cobblemonResource(it), "standalone"))
+                event.register(ModelResourceLocation(cobblemonResource("item/$it"), "standalone"))
+            }
+
         PokedexType.entries.toList().forEach { pokedex ->
             event.register(ModelResourceLocation(pokedex.getItemModelPath(), "standalone"))
             event.register(ModelResourceLocation(pokedex.getItemModelPath("scanning"), "standalone"))
