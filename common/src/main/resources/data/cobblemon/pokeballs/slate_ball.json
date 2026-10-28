@@ -1,6 +1,6 @@
 {
-  "model_2d": "cobblemon:slate_ball",
-  "model_3d": "cobblemon:item/slate_ball_model",
+  "model_2d": "cobblemon:poke_ball/slate_ball",
+  "model_3d": "cobblemon:item/poke_ball/slate_ball_model",
   "water_drag": 0.8,
   "throw_power": 1.25,
   "modifier": {
