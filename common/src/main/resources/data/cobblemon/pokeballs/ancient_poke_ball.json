@@ -6,8 +6,8 @@
   "throw_power": 1.25,
   "ancient": true,
   "modifier": {
-    "variant": "expression",
-    "expression": "1.0"
+    "variant": "simple",
+    "value": 1.0
   },
   "effects": []
 }

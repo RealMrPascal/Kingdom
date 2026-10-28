@@ -5,8 +5,8 @@
   "water_drag": 0.8,
   "throw_power": 1.25,
   "modifier": {
-    "variant": "expression",
-    "expression": "1.0"
+    "variant": "simple",
+    "value": 1.0
   },
   "effects": []
 }
