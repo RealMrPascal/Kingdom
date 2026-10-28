@@ -10,15 +10,19 @@ package com.cobblemon.mod.common.pokeball
 
 import com.cobblemon.mod.common.api.molang.ExpressionLike
 import com.cobblemon.mod.common.api.molang.MoLangFunctions.addPokeBallFunctions
+import com.cobblemon.mod.common.api.molang.MoLangFunctions.asMoLangValue
 import com.cobblemon.mod.common.api.molang.ObjectValue
 import com.cobblemon.mod.common.api.pokeball.PokeBalls
 import com.cobblemon.mod.common.api.pokeball.catching.CaptureEffect
 import com.cobblemon.mod.common.api.pokeball.catching.CatchRateModifier
 import com.cobblemon.mod.common.item.PokeBallItem
 import com.cobblemon.mod.common.pokemon.Pokemon
+import com.cobblemon.mod.common.util.adapters.RegistryAccessResolver
 import com.cobblemon.mod.common.util.cobblemonResource
 import com.cobblemon.mod.common.util.codec.CodecUtils
 import com.mojang.serialization.Codec
+import net.minecraft.core.registries.BuiltInRegistries
+import net.minecraft.core.registries.Registries
 import net.minecraft.resources.ResourceLocation
 import net.minecraft.world.item.Item
 import net.minecraft.world.item.ItemStack
@@ -54,7 +58,7 @@ class PokeBall(
     @Transient
     val struct = ObjectValue(this)
         .addPokeBallFunctions(this)
-//        .addFunction("item") {  } // requires a registry which is hard
+        .addFunction("stack") { this.stack().asMoLangValue(RegistryAccessResolver.getAccess()) }
 
     // This gets attached during item registry
     @Transient
@@ -65,15 +69,9 @@ class PokeBall(
     fun stack(count: Int = 1): ItemStack =
         ItemStack(this.item(), count)
 
-    fun itemProperties(): Item.Properties {
-        var properties = Item.Properties().rarity(this.itemProperties.rarity)
-
-        if (this.itemProperties.fireResistant) {
-            properties = properties.fireResistant()
-        }
-
-        return properties
-    }
+    fun itemProperties(): Item.Properties = Item.Properties()
+        .rarity(this.itemProperties.rarity)
+        .let { if (itemProperties.fireResistant) it.fireResistant() else it }
 
     @Deprecated("This is a temporary solution for the safari ball dilemma", ReplaceWith("target.currentHealth"))
     internal fun hpForCalculation(target: Pokemon): Int =
