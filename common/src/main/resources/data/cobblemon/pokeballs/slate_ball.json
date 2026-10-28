@@ -1,0 +1,12 @@
+{
+  "name": "cobblemon:slate_ball",
+  "model_2d": "cobblemon:slate_ball",
+  "model_3d": "cobblemon:item/slate_ball_model",
+  "water_drag": 0.8,
+  "throw_power": 1.25,
+  "modifier": {
+    "variant": "expression",
+    "expression": "1.0"
+  },
+  "effects": []
+}

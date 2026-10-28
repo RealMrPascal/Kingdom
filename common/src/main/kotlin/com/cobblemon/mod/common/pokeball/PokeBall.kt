@@ -20,9 +20,8 @@ import com.cobblemon.mod.common.pokemon.Pokemon
 import com.cobblemon.mod.common.util.adapters.RegistryAccessResolver
 import com.cobblemon.mod.common.util.cobblemonResource
 import com.cobblemon.mod.common.util.codec.CodecUtils
+import com.google.gson.annotations.SerializedName
 import com.mojang.serialization.Codec
-import net.minecraft.core.registries.BuiltInRegistries
-import net.minecraft.core.registries.Registries
 import net.minecraft.resources.ResourceLocation
 import net.minecraft.world.item.Item
 import net.minecraft.world.item.ItemStack
@@ -45,15 +44,22 @@ import java.awt.Color
 class PokeBall(
     @Transient // Assigns in PokeBalls.reload
     var name: ResourceLocation = cobblemonResource("strange_ball"),
+    @SerializedName("modifier")
     val catchRateModifier: CatchRateModifier = CatchRateModifier.DUMMY,
     val effects: List<ExpressionLike> = listOf(),
+    @SerializedName("item_properties")
     val itemProperties: PokeBallProperties = PokeBallProperties(),
+    @SerializedName("water_drag")
     val waterDragValue: Float,
+    @SerializedName("model_2d")
     val model2d: ResourceLocation,
+    @SerializedName("model_3d")
     val model3d: ResourceLocation,
+    @SerializedName("throw_power")
     val throwPower: Float,
     val ancient: Boolean = false,
-    val beamColor: Color
+    @SerializedName("beam_color")
+    val beamColor: Color = Color.RED
 ) {
     @Transient
     val struct = ObjectValue(this)
