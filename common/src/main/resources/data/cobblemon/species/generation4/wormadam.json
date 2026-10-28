@@ -51,14 +51,15 @@
     "fixed": false
   },
   "drops": {
-    "amount": 1,
+    "amount": 3,
     "entries": [
       {
-        "type": "loot_table",
-        "percentage": 100,
-        "quantity": 1,
-        "maxSelectableTimes": 1,
-        "id": "cobblemon:pokemon/wormadam"
+        "item": "minecraft:string",
+        "quantityRange": "0-2"
+      },
+      {
+        "item": "cobblemon:occa_berry",
+        "percentage": 5.0
       }
     ]
   },
@@ -298,14 +299,19 @@
       "evolutions": [],
       "battleOnly": false,
       "drops": {
-        "amount": 1,
+        "amount": 4,
         "entries": [
           {
-            "type": "loot_table",
-            "percentage": 100,
-            "quantity": 1,
-            "maxSelectableTimes": 1,
-            "id": "cobblemon:pokemon/wormadam_sandy"
+            "item": "minecraft:string",
+            "quantityRange": "0-2"
+          },
+          {
+            "item": "cobblemon:shed_shell",
+            "percentage": 5.0
+          },
+          {
+            "item": "cobblemon:occa_berry",
+            "percentage": 5.0
           }
         ]
       }
@@ -446,14 +452,19 @@
       "evolutions": [],
       "battleOnly": false,
       "drops": {
-        "amount": 1,
+        "amount": 4,
         "entries": [
           {
-            "type": "loot_table",
-            "percentage": 100,
-            "quantity": 1,
-            "maxSelectableTimes": 1,
-            "id": "cobblemon:pokemon/wormadam_trash"
+            "item": "minecraft:string",
+            "quantityRange": "0-2"
+          },
+          {
+            "item": "cobblemon:shed_shell",
+            "percentage": 5.0
+          },
+          {
+            "item": "cobblemon:occa_berry",
+            "percentage": 5.0
           }
         ]
       }

@@ -85,14 +85,15 @@
     }
   },
   "drops": {
-    "amount": 1,
+    "amount": 2,
     "entries": [
       {
-        "type": "loot_table",
-        "percentage": 100,
-        "quantity": 1,
-        "maxSelectableTimes": 1,
-        "id": "cobblemon:pokemon/avalugg"
+        "item": "cobblemon:never_melt_ice",
+        "percentage": 5.0
+      },
+      {
+        "item": "cobblemon:aspear_berry",
+        "percentage": 5.0
       }
     ]
   },
@@ -242,14 +243,19 @@
         "speed": 38
       },
       "drops": {
-        "amount": 1,
+        "amount": 4,
         "entries": [
           {
-            "type": "loot_table",
-            "percentage": 100,
-            "quantity": 1,
-            "maxSelectableTimes": 1,
-            "id": "cobblemon:pokemon/avalugg_hisui"
+            "item": "minecraft:ice",
+            "quantityRange": "0-2"
+          },
+          {
+            "item": "cobblemon:never_melt_ice",
+            "percentage": 5.0
+          },
+          {
+            "item": "cobblemon:babiri_berry",
+            "percentage": 5.0
           }
         ]
       },

@@ -102,14 +102,14 @@
     }
   },
   "drops": {
-    "amount": 1,
+    "amount": 2,
     "entries": [
       {
-        "type": "loot_table",
-        "percentage": 100,
-        "quantity": 1,
-        "maxSelectableTimes": 1,
-        "id": "cobblemon:pokemon/floette"
+        "item": "minecraft:poppy"
+      },
+      {
+        "item": "cobblemon:kebia_berry",
+        "percentage": 5.0
       }
     ]
   },
@@ -257,14 +257,18 @@
       ],
       "battleOnly": false,
       "drops": {
-        "amount": 1,
+        "amount": 3,
         "entries": [
           {
-            "type": "loot_table",
-            "percentage": 100,
-            "quantity": 1,
-            "maxSelectableTimes": 1,
-            "id": "cobblemon:pokemon/floette_yellow"
+            "item": "minecraft:dandelion"
+          },
+          {
+            "item": "cobblemon:misty_seed",
+            "percentage": 5.0
+          },
+          {
+            "item": "cobblemon:kebia_berry",
+            "percentage": 5.0
           }
         ]
       }
@@ -298,14 +302,18 @@
       ],
       "battleOnly": false,
       "drops": {
-        "amount": 1,
+        "amount": 3,
         "entries": [
           {
-            "type": "loot_table",
-            "percentage": 100,
-            "quantity": 1,
-            "maxSelectableTimes": 1,
-            "id": "cobblemon:pokemon/floette_orange"
+            "item": "minecraft:orange_tulip"
+          },
+          {
+            "item": "cobblemon:misty_seed",
+            "percentage": 5.0
+          },
+          {
+            "item": "cobblemon:kebia_berry",
+            "percentage": 5.0
           }
         ]
       }
@@ -339,14 +347,18 @@
       ],
       "battleOnly": false,
       "drops": {
-        "amount": 1,
+        "amount": 3,
         "entries": [
           {
-            "type": "loot_table",
-            "percentage": 100,
-            "quantity": 1,
-            "maxSelectableTimes": 1,
-            "id": "cobblemon:pokemon/floette_blue"
+            "item": "minecraft:cornflower"
+          },
+          {
+            "item": "cobblemon:misty_seed",
+            "percentage": 5.0
+          },
+          {
+            "item": "cobblemon:kebia_berry",
+            "percentage": 5.0
           }
         ]
       }
@@ -380,14 +392,18 @@
       ],
       "battleOnly": false,
       "drops": {
-        "amount": 1,
+        "amount": 3,
         "entries": [
           {
-            "type": "loot_table",
-            "percentage": 100,
-            "quantity": 1,
-            "maxSelectableTimes": 1,
-            "id": "cobblemon:pokemon/floette_white"
+            "item": "minecraft:oxeye_daisy"
+          },
+          {
+            "item": "cobblemon:misty_seed",
+            "percentage": 5.0
+          },
+          {
+            "item": "cobblemon:kebia_berry",
+            "percentage": 5.0
           }
         ]
       }
@@ -420,14 +436,18 @@
       },
       "baseExperienceYield": 193,
       "drops": {
-        "amount": 1,
+        "amount": 3,
         "entries": [
           {
-            "type": "loot_table",
-            "percentage": 100,
-            "quantity": 1,
-            "maxSelectableTimes": 1,
-            "id": "cobblemon:pokemon/floette_eternal"
+            "item": "minecraft:wither_rose"
+          },
+          {
+            "item": "cobblemon:misty_seed",
+            "percentage": 5.0
+          },
+          {
+            "item": "cobblemon:kebia_berry",
+            "percentage": 5.0
           }
         ]
       },
