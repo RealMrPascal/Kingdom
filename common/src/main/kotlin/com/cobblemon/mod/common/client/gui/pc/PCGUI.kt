@@ -733,6 +733,8 @@ class PCGUI(
     }
 
     override fun mouseScrolled(mouseX: Double, mouseY: Double, amount: Double, verticalAmount: Double): Boolean {
+        if (storageWidget.editingPastureRange &&
+            storageWidget.pastureRangeWidget?.mouseScrolled(mouseX, mouseY, amount, verticalAmount) == true) return true
         storageWidget.pastureWidget?.let { pasture ->
             if (pasture.pastureScrollList.isHovered) pasture.pastureScrollList.mouseScrolled(mouseX, mouseY, amount, verticalAmount)
         }
@@ -760,12 +762,8 @@ class PCGUI(
 
     override fun keyPressed(keyCode: Int, scanCode: Int, modifiers: Int): Boolean {
         if (storageWidget.editingPastureRange) {
-            if (keyCode == InputConstants.KEY_ESCAPE) {
-                setPastureRangeEditing(false)
-                playSound(CobblemonSounds.PC_CLICK)
-                return true
-            }
-            if (storageWidget.pastureRangeWidget?.keyPressed(keyCode, scanCode, modifiers) == true) return true
+            if (keyCode != InputConstants.KEY_ESCAPE &&
+                storageWidget.pastureRangeWidget?.keyPressed(keyCode, scanCode, modifiers) == true) return true
             if (keyCode == InputConstants.KEY_RIGHT || keyCode == InputConstants.KEY_LEFT) return true
         }
         val boxNameFocused = this::boxNameWidget.isInitialized && boxNameWidget.isFocused

@@ -85,13 +85,20 @@ class PastureWidget(
         rangeButton.message = lang(if (pasturePCGUIConfiguration.editingRange) "ui.pasture.storage" else "ui.pasture.range")
         val buttonX = rangeButton.x
         val buttonY = rangeButton.y
-        val buttonOffset = if (rangeButton.isMouseOver(mouseX.toDouble(), mouseY.toDouble())) 17 else 0
+        val highlighted = pasturePCGUIConfiguration.editingRange || rangeButton.isMouseOver(mouseX.toDouble(), mouseY.toDouble())
         blitk(matrixStack = context.pose(), texture = buttonResource, x = buttonX, y = buttonY,
-            width = 23, height = 17, vOffset = buttonOffset, textureWidth = 70, textureHeight = 34)
+            width = 23, height = 17, textureWidth = 70, textureHeight = 34)
         blitk(matrixStack = context.pose(), texture = buttonResource, x = buttonX + 23, y = buttonY,
-            width = 4, height = 17, uOffset = 66, vOffset = buttonOffset, textureWidth = 70, textureHeight = 34)
+            width = 4, height = 17, uOffset = 66, textureWidth = 70, textureHeight = 34)
+        if (highlighted) context.fill(buttonX + 2, buttonY + 2, buttonX + 26, buttonY + 15, 0x88FFFFFF.toInt())
+        val gearSize = 11
+        val gearX = buttonX + (rangeButton.width - gearSize) / 2
+        val gearY = buttonY + (rangeButton.height - gearSize) / 2
+        if (highlighted) blitk(matrixStack = context.pose(), texture = gearResource,
+            x = gearX + 1, y = gearY + 1, width = gearSize, height = gearSize,
+            red = 0.2F, green = 0.2F, blue = 0.2F)
         blitk(matrixStack = context.pose(), texture = gearResource,
-            x = buttonX + 7, y = buttonY + 2, width = 13, height = 13)
+            x = gearX, y = gearY, width = gearSize, height = gearSize)
     }
 
     override fun mouseClicked(pMouseX: Double, pMouseY: Double, pButton: Int): Boolean {
