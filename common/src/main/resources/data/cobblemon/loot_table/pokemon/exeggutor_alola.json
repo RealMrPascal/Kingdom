@@ -6,33 +6,6 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:egg",
-          "functions": [
-            {
-              "function": "set_count",
-              "count": {
-                "min": 0,
-                "max": 3
-              }
-            },
-            {
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 1,
-                "min": 0
-              },
-              "enchantment": "minecraft:looting",
-              "function": "minecraft:enchanted_count_increase"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "rolls": 1,
-      "entries": [
-        {
-          "type": "minecraft:item",
           "name": "cobblemon:oval_stone",
           "functions": [
             {
@@ -59,7 +32,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "cobblemon:psychic_seed",
+          "name": "cobblemon:grassy_seed",
           "functions": [
             {
               "count": {
