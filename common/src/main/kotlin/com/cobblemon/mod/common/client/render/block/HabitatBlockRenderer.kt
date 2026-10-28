@@ -24,7 +24,6 @@ import kotlin.math.sin
 import net.minecraft.client.Minecraft
 import net.minecraft.client.multiplayer.ClientLevel
 import net.minecraft.client.renderer.LevelRenderer
-import net.minecraft.client.renderer.MultiBufferSource
 import net.minecraft.client.renderer.SubmitNodeCollector
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider
@@ -115,55 +114,55 @@ class HabitatBlockRenderer(ctx: BlockEntityRendererProvider.Context) : BlockEnti
         //}
     }
 
-    private fun renderSpawnerVisuals(
-        habitatEntity: HabitatBlockEntity,
-        partialTicks: Float,
-        poseStack: PoseStack,
-        bufferSource: MultiBufferSource,
-        packedLight: Int
-    ) {
-        val level = habitatEntity.level as? ClientLevel ?: return
-        val posKey = habitatEntity.blockPos.asLong()
-        val speciesIds = habitatEntity.displaySpeciesIds
-        if (speciesIds.isEmpty()) {
-            cachedDisplayPokemon.remove(posKey)
-            spinStateByPos.remove(posKey)
-            lastParticleGameTimeByPos.remove(posKey)
-            return
-        }
-
-        val cycleIndex = ((level.gameTime / SPECIES_CYCLE_TICKS) % speciesIds.size.toLong()).toInt()
-        val speciesId = speciesIds[cycleIndex]
-        val pokemonEntity = getOrCreateDisplayPokemon(level, posKey, speciesId) ?: return
-
-        val spinState = spinStateByPos.getOrPut(posKey) { SpawnerSpinState() }
-        tickSpinState(spinState, level.gameTime)
-        val interpolatedSpin = Mth.rotLerp(partialTicks, spinState.oSpin.toFloat(), spinState.spin.toFloat()) * 10.0F
-        pokemonEntity.tickCount = (level.gameTime and Int.MAX_VALUE.toLong()).toInt()
-        pokemonEntity.setPos(
-            habitatEntity.blockPos.x + 0.5,
-            habitatEntity.blockPos.y + VISUAL_Y_OFFSET + MODEL_Y_ADJUST + 0.4,
-            habitatEntity.blockPos.z + 0.5
-        )
-        //val entityLight = LevelRenderer.getLightColor(level, habitatEntity.blockPos.above())
-
-        poseStack.pushPose()
-        poseStack.translate(0.5, VISUAL_Y_OFFSET + MODEL_Y_ADJUST, 0.5)
-        val scale = computeFittedModelScale(pokemonEntity)
-        poseStack.translate(0.0, 0.4, 0.0)
-        poseStack.mulPose(Axis.YP.rotationDegrees(interpolatedSpin))
-        poseStack.translate(0.0, -0.2, 0.0)
-        poseStack.mulPose(Axis.XP.rotationDegrees(SPAWNER_X_TILT_DEGREES))
-        poseStack.scale(scale, scale, scale)
-
-        //val dispatcher = Minecraft.getInstance().entityRenderDispatcher
-        //dispatcher.setRenderShadow(false)
-        //dispatcher.render(pokemonEntity, 0.0, 0.0, 0.0, 0F, partialTicks, poseStack, bufferSource, entityLight)
-        //dispatcher.setRenderShadow(true)
-        poseStack.popPose()
-
-        emitSpawnerParticles(level, posKey, habitatEntity.blockPos.x, habitatEntity.blockPos.y, habitatEntity.blockPos.z)
-    }
+    //private fun renderSpawnerVisuals(
+    //    habitatEntity: HabitatBlockEntity,
+    //    partialTicks: Float,
+    //    poseStack: PoseStack,
+    //    bufferSource: MultiBufferSource,
+    //    packedLight: Int
+    //) {
+    //    val level = habitatEntity.level as? ClientLevel ?: return
+    //    val posKey = habitatEntity.blockPos.asLong()
+    //    val speciesIds = habitatEntity.displaySpeciesIds
+    //    if (speciesIds.isEmpty()) {
+    //        cachedDisplayPokemon.remove(posKey)
+    //        spinStateByPos.remove(posKey)
+    //        lastParticleGameTimeByPos.remove(posKey)
+    //        return
+    //    }
+//
+    //    val cycleIndex = ((level.gameTime / SPECIES_CYCLE_TICKS) % speciesIds.size.toLong()).toInt()
+    //    val speciesId = speciesIds[cycleIndex]
+    //    val pokemonEntity = getOrCreateDisplayPokemon(level, posKey, speciesId) ?: return
+//
+    //    val spinState = spinStateByPos.getOrPut(posKey) { SpawnerSpinState() }
+    //    tickSpinState(spinState, level.gameTime)
+    //    val interpolatedSpin = Mth.rotLerp(partialTicks, spinState.oSpin.toFloat(), spinState.spin.toFloat()) * 10.0F
+    //    pokemonEntity.tickCount = (level.gameTime and Int.MAX_VALUE.toLong()).toInt()
+    //    pokemonEntity.setPos(
+    //        habitatEntity.blockPos.x + 0.5,
+    //        habitatEntity.blockPos.y + VISUAL_Y_OFFSET + MODEL_Y_ADJUST + 0.4,
+    //        habitatEntity.blockPos.z + 0.5
+    //    )
+    //    //val entityLight = LevelRenderer.getLightColor(level, habitatEntity.blockPos.above())
+//
+    //    poseStack.pushPose()
+    //    poseStack.translate(0.5, VISUAL_Y_OFFSET + MODEL_Y_ADJUST, 0.5)
+    //    val scale = computeFittedModelScale(pokemonEntity)
+    //    poseStack.translate(0.0, 0.4, 0.0)
+    //    poseStack.rotate(Axis.YP.rotationDegrees(interpolatedSpin))
+    //    poseStack.translate(0.0, -0.2, 0.0)
+    //    poseStack.rotate(Axis.XP.rotationDegrees(SPAWNER_X_TILT_DEGREES))
+    //    poseStack.scale(scale, scale, scale)
+//
+    //    //val dispatcher = Minecraft.getInstance().entityRenderDispatcher
+    //    //dispatcher.setRenderShadow(false)
+    //    //dispatcher.render(pokemonEntity, 0.0, 0.0, 0.0, 0F, partialTicks, poseStack, bufferSource, entityLight)
+    //    //dispatcher.setRenderShadow(true)
+    //    poseStack.popPose()
+//
+    //    emitSpawnerParticles(level, posKey, habitatEntity.blockPos.x, habitatEntity.blockPos.y, habitatEntity.blockPos.z)
+    //}
 
     private fun getOrCreateDisplayPokemon(level: ClientLevel, posKey: Long, speciesId: Identifier): PokemonEntity? {
         val cached = cachedDisplayPokemon[posKey]

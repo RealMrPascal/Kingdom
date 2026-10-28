@@ -56,6 +56,7 @@ import net.minecraft.world.level.entity.EntityTypeTest
 import net.minecraft.world.level.storage.ValueInput
 import net.minecraft.world.level.storage.ValueOutput
 import net.minecraft.world.phys.AABB
+import net.minecraft.world.phys.Vec3
 import kotlin.jvm.optionals.getOrNull
 
 class PokemonPastureBlockEntity(pos: BlockPos, state: BlockState) :
@@ -77,7 +78,7 @@ class PokemonPastureBlockEntity(pos: BlockPos, state: BlockState) :
             return pc[pokemonId]
         }
         val box = AABB(minRoamPos.toVec3d(), maxRoamPos.toVec3d())
-        open fun canRoamTo(pos: BlockPos) = box.contains(pos.center)
+        open fun canRoamTo(pos: BlockPos) = box.contains(Vec3.atCenterOf(pos))
 
         fun toDTO(player: ServerPlayer): OpenPasturePacket.PasturePokemonDataDTO? {
             val pokemon = getPokemon() ?: return null
@@ -168,13 +169,13 @@ class PokemonPastureBlockEntity(pos: BlockPos, state: BlockState) :
         val width = entity.boundingBox.xsize
 
         val idealPlace = blockPos.offset(directionToBehind.unitVec3i.multiply(ceil(width).toInt() + 1))
-        var box = entity.getDimensions(Pose.STANDING).makeBoundingBox(idealPlace.center.subtract(0.0, 0.5, 0.0))
+        var box = entity.getDimensions(Pose.STANDING).makeBoundingBox(Vec3.atCenterOf(idealPlace).subtract(0.0, 0.5, 0.0))
 
         for (i in 0..5) {
             box = box.move(directionToBehind.unitVec3i.x.toDouble(), 0.0, directionToBehind.unitVec3i.z.toDouble())
             val fixedPosition = makeSuitableY(world, idealPlace.offset(directionToBehind.unitVec3i.multiply(i + 1)), entity, box)
             if (fixedPosition != null) {
-                entity.setPos(fixedPosition.center.subtract(0.0, 0.5, 0.0))
+                entity.setPos(Vec3.atCenterOf(fixedPosition).subtract(0.0, 0.5, 0.0))
                 val pc = Cobblemon.storage.getPC(player)
                 entity.beamMode = 2
                 afterOnServer(seconds = 0.5F) {

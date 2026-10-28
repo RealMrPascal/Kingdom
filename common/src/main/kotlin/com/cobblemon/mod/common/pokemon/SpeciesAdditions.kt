@@ -84,7 +84,7 @@ import com.cobblemon.mod.common.util.cobblemonResource
 import com.google.gson.*
 import com.google.gson.reflect.TypeToken
 import com.mojang.datafixers.util.Either
-import net.minecraft.advancements.criterion.ItemPredicate
+import net.minecraft.advancements.predicates.ItemPredicate
 import net.minecraft.core.HolderLookup
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.nbt.CompoundTag

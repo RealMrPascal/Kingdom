@@ -62,11 +62,6 @@ class StackableItemBlock(settings: Properties, val type: StackableItemBlockType)
         val MAX_AMOUNT: Int = 4
         val AMOUNT: IntegerProperty = IntegerProperty.create("amount", 1, MAX_AMOUNT)
 
-        val CODEC: MapCodec<StackableItemBlock> = RecordCodecBuilder.mapCodec { it.group(
-            propertiesCodec(),
-            StackableItemBlockType.CODEC.fieldOf("type").forGetter(StackableItemBlock::type)
-        ).apply(it, ::StackableItemBlock) }
-
         val northShapeMap: Map<StackableItemBlockType, List<VoxelShape>>
             get() = mapOf(
                 StackableItemBlockType.BATTLE_ITEM to listOf(
@@ -162,8 +157,6 @@ class StackableItemBlock(settings: Properties, val type: StackableItemBlockType)
             .setValue(AMOUNT, 1)
             .setValue(WATERLOGGED, false))
     }
-
-    override fun codec(): MapCodec<StackableItemBlock> = CODEC
 
     override fun createBlockStateDefinition(builder: StateDefinition.Builder<Block, BlockState>) {
         builder.add(HORIZONTAL_FACING, AMOUNT, WATERLOGGED)

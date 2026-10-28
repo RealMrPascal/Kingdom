@@ -37,6 +37,7 @@ import net.minecraft.world.level.LevelReader
 import net.minecraft.world.level.ScheduledTickAccess
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.Blocks
+import net.minecraft.world.level.block.BonemealSource
 import net.minecraft.world.level.block.BonemealableBlock
 import net.minecraft.world.level.block.HorizontalDirectionalBlock
 import net.minecraft.world.level.block.state.BlockState
@@ -132,11 +133,28 @@ class ApricornBlock(settings: Properties, val apricorn: Apricorn) : HorizontalDi
             else super.updateShape(state, world, scheduledTickAccess, pos, direction, neighborPos, neighborState, random)
     }
 
-    override fun isValidBonemealTarget(world: LevelReader, pos: BlockPos, state: BlockState) = state.getValue(AGE) < MAX_AGE
+    override fun isValidBonemealTarget(
+        world: LevelReader,
+        pos: BlockPos,
+        state: BlockState,
+        source: BonemealSource
+    ): Boolean = state.getValue(AGE) < MAX_AGE
 
-    override fun isBonemealSuccess(world: Level, random: RandomSource, pos: BlockPos, state: BlockState) = true
+    override fun isBonemealSuccess(
+        world: Level,
+        random: RandomSource,
+        pos: BlockPos,
+        state: BlockState,
+        source: BonemealSource
+    ): Boolean = true
 
-    override fun performBonemeal(world: ServerLevel, random: RandomSource, pos: BlockPos, state: BlockState) {
+    override fun performBonemeal(
+        world: ServerLevel,
+        random: RandomSource,
+        pos: BlockPos,
+        state: BlockState,
+        source: BonemealSource
+    ) {
         val curAge = state.getValue(AGE)
         val newAge = curAge + 1
         if (newAge > MAX_AGE) return
@@ -218,16 +236,8 @@ class ApricornBlock(settings: Properties, val apricorn: Apricorn) : HorizontalDi
         return true
     }
 
-    override fun codec(): MapCodec<out HorizontalDirectionalBlock> {
-        return CODEC
-    }
 
     companion object {
-        val CODEC: MapCodec<ApricornBlock> = RecordCodecBuilder.mapCodec { it.group(
-            propertiesCodec(),
-            Apricorn.CODEC.fieldOf("apricorn").forGetter(ApricornBlock::apricorn)
-        ).apply(it, ::ApricornBlock) }
-
         val AGE = BlockStateProperties.AGE_3
         const val MAX_AGE = BlockStateProperties.MAX_AGE_3
         const val MIN_AGE = 0

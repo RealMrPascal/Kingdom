@@ -46,20 +46,9 @@ class TypeGemClusterBlock(
     settings: Properties,
     val nextStage: Block,
     val dropItemId: Identifier
-) : DirectionalBlock(settings.pushReaction(PushReaction.DESTROY)) {
+) : DirectionalBlock(settings.pushReaction(PushReaction.POPPED)) {
 
     companion object {
-        val CODEC: MapCodec<TypeGemClusterBlock> = RecordCodecBuilder.mapCodec { instance ->
-            instance.group(
-                propertiesCodec(),
-                Block.CODEC.fieldOf("nextStage").forGetter { it.nextStage },
-                Identifier.CODEC.fieldOf("dropItem").forGetter { it.dropItemId }
-            ).apply(instance) { settings, nextStage, dropItemId ->
-                TypeGemClusterBlock(settings, nextStage, dropItemId).also {
-                    gemToClusterMap[nextStage] = it
-                }
-            }
-        }
         val gemToClusterMap: MutableMap<Block, TypeGemClusterBlock> = mutableMapOf()
 
         val FACING: EnumProperty<Direction> = DirectionalBlock.FACING
@@ -252,9 +241,6 @@ class TypeGemClusterBlock(
     override fun getShadeBrightness(state: BlockState, level: net.minecraft.world.level.BlockGetter, pos: BlockPos): Float = 1.0F
 
     override fun useShapeForLightOcclusion(state: BlockState): Boolean = false
-
-
-    override fun codec(): MapCodec<out DirectionalBlock> = CODEC
 
     override fun createBlockStateDefinition(builder: StateDefinition.Builder<Block, BlockState>) {
         super.createBlockStateDefinition(builder)

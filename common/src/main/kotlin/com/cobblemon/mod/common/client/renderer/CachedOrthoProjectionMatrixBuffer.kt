@@ -8,7 +8,7 @@
 
 package com.cobblemon.mod.common.client.renderer
 
-import com.mojang.blaze3d.buffers.GpuBufferSlice
+import com.mojang.renderpearl.api.buffers.GpuBufferSlice
 import net.minecraft.client.renderer.ProjectionMatrixBuffer
 import org.joml.Matrix4f
 

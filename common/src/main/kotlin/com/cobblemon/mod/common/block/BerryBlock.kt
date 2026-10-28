@@ -24,6 +24,8 @@ import com.mojang.serialization.codecs.RecordCodecBuilder
 import com.cobblemon.mod.common.util.sidedSuccess
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
+import net.minecraft.core.component.DataComponentType
+import net.minecraft.core.component.DataComponents
 import net.minecraft.resources.Identifier
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.sounds.SoundEvents
@@ -35,7 +37,7 @@ import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
-import net.minecraft.world.item.ShovelItem
+import net.minecraft.world.item.context.UseOnContext
 import net.minecraft.world.level.BlockGetter
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.LevelAccessor
@@ -78,9 +80,20 @@ class BerryBlock(private val berryIdentifier: Identifier, settings: Properties) 
 
     override fun newBlockEntity(pos: BlockPos, state: BlockState) = BerryBlockEntity(pos, state, berryIdentifier)
 
-    override fun isValidBonemealTarget(world: LevelReader, pos: BlockPos, state: BlockState) = !this.isMaxAge(state)
+    override fun isValidBonemealTarget(
+        world: LevelReader,
+        pos: BlockPos,
+        state: BlockState,
+        source: BonemealSource
+    ): Boolean = !this.isMaxAge(state)
 
-    override fun isBonemealSuccess(world: Level, random: RandomSource, pos: BlockPos, state: BlockState) = !this.isMaxAge(state)
+    override fun isBonemealSuccess(
+        world: Level,
+        random: RandomSource,
+        pos: BlockPos,
+        state: BlockState,
+        source: BonemealSource
+    ): Boolean = !this.isMaxAge(state)
 
     // Use Random Tick instead of BlockEntityTicker for performance optimization
     override fun <T : BlockEntity> getTicker(world: Level, blockState: BlockState, blockWithEntityType: BlockEntityType<T>): BlockEntityTicker<T>? = null
@@ -117,7 +130,13 @@ class BerryBlock(private val berryIdentifier: Identifier, settings: Properties) 
             .setValue(IS_ROOTED, false))
     }
 
-    override fun performBonemeal(world: ServerLevel, random: RandomSource, pos: BlockPos, state: BlockState) {
+    override fun performBonemeal(
+        world: ServerLevel,
+        random: RandomSource,
+        pos: BlockPos,
+        state: BlockState,
+        source: BonemealSource
+    ) {
         growHelper(world, random, pos, state, true)
     }
 
@@ -206,11 +225,18 @@ class BerryBlock(private val berryIdentifier: Identifier, settings: Properties) 
         blockHitResult: BlockHitResult
     ): InteractionResult {
         val treeEntity = world.getBlockEntity(pos) as BerryBlockEntity
-        if (player.getItemInHand(InteractionHand.MAIN_HAND).item is ShovelItem && getMulch(treeEntity) != MulchVariant.NONE) {
+        val itemInHand = player.getItemInHand(InteractionHand.MAIN_HAND)
+        if (itemInHand.get(DataComponents.BLOCK_TRANSFORMER)?.value()?.transformBlock(
+                UseOnContext(
+                    player,
+                    InteractionHand.MAIN_HAND,
+                    blockHitResult
+                )
+            ) == InteractionResult.SUCCESS && getMulch(treeEntity) != MulchVariant.NONE) {
             treeEntity.setMulch(MulchVariant.NONE, world, state, pos)
             treeEntity.setChanged()
             world.playSound(null, pos, CobblemonSounds.MULCH_REMOVE, SoundSource.BLOCKS, 0.6F, 1F)
-            this.spawnDestroyParticles(world, player, pos, state.setValue(AGE, 0))
+            this.spawnDestroyParticles(world, pos, state.setValue(AGE, 0))
             return InteractionResult.SUCCESS
         }
 
@@ -232,10 +258,6 @@ class BerryBlock(private val berryIdentifier: Identifier, settings: Properties) 
         return (state.getValue(WAS_GENERATED) && below.`is`(CobblemonBlockTags.BERRY_WILD_SOIL))
                 || below.`is`(CobblemonBlockTags.BERRY_SOIL)
                 || state.getValue(IS_ROOTED)
-    }
-
-    override fun codec(): MapCodec<out BaseEntityBlock> {
-        return CODEC
     }
 
     @Deprecated("Deprecated in Java")
@@ -288,11 +310,6 @@ class BerryBlock(private val berryIdentifier: Identifier, settings: Properties) 
     override fun getRenderShape(blockState: BlockState) = RenderShape.MODEL
 
     companion object {
-        val CODEC: MapCodec<BerryBlock> = RecordCodecBuilder.mapCodec { it.group(
-            Identifier.CODEC.fieldOf("berry").forGetter(BerryBlock::berryIdentifier),
-            propertiesCodec()
-        ).apply(it, ::BerryBlock) }
-
         const val MATURE_AGE = 3
         const val FLOWER_AGE = 4
         const val FRUIT_AGE = 5

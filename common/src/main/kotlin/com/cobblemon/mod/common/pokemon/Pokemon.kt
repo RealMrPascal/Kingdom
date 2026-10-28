@@ -160,6 +160,7 @@ import net.minecraft.world.entity.EntitySpawnReason
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.ItemStack
+import net.minecraft.world.item.component.SwingAnimation
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.CactusBlock
 import net.minecraft.world.level.block.CampfireBlock
@@ -842,7 +843,7 @@ open class Pokemon : ShowdownIdentifiable {
             sendOut(level, position, illusion) {
                 val owner = getOwnerEntity()
                 if (owner is LivingEntity) {
-                    owner.swing(InteractionHand.MAIN_HAND, true)
+                    owner.swing(InteractionHand.MAIN_HAND, SwingAnimation.DEFAULT, true)
                     val spawnDirection: Vec3
                     var spawnYaw: Double
                     if (battleId != null) {

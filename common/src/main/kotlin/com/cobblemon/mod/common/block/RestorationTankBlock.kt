@@ -253,13 +253,7 @@ class RestorationTankBlock(settings: Properties) : MultiblockBlock(settings), Wo
         return false
     }
 
-    override fun codec(): MapCodec<out BaseEntityBlock> {
-        return CODEC
-    }
-
     companion object {
-        val CODEC = simpleCodec(::RestorationTankBlock)
-
         val PART = EnumProperty.create("part", TankPart::class.java)
         val TRIGGERED = BlockStateProperties.TRIGGERED
         val ON = BooleanProperty.create("on")

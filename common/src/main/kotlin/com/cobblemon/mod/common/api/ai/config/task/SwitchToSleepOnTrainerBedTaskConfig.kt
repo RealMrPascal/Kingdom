@@ -21,6 +21,7 @@ import net.minecraft.world.entity.ai.behavior.declarative.Trigger
 import net.minecraft.world.entity.ai.memory.MemoryModuleType
 import net.minecraft.world.entity.ai.memory.WalkTarget
 import net.minecraft.world.level.block.BedBlock
+import net.minecraft.world.phys.Vec3
 
 class SwitchToSleepOnTrainerBedTaskConfig : SingleTaskConfig {
     override fun getVariables(entity: LivingEntity, behaviourConfigurationContext: BehaviourConfigurationContext) = emptyList<MoLangConfigVariable>()
@@ -59,9 +60,9 @@ class SwitchToSleepOnTrainerBedTaskConfig : SingleTaskConfig {
                     val blockState = entity.level().getBlockState(blockPos)
                     val bedPos = blockState.getOptionalValue(BedBlock.FACING).orElse(null)
                         ?.let { direction -> blockPos.relative(direction.opposite) }
-                        ?: BlockPos(blockPos)
+                        ?: BlockPos(blockPos.x, blockPos.y, blockPos.z)
 
-                    walkTarget.set(WalkTarget(bedPos.center, 0.35F, 0))
+                    walkTarget.set(WalkTarget(Vec3.atCenterOf(bedPos), 0.35F, 0))
                     entity.brain.setActiveActivityIfPossible(CobblemonActivities.POKEMON_SLEEP_ON_TRAINER_BED)
                     return@Trigger true
                 }

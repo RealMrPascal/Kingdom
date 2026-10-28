@@ -9,16 +9,16 @@
 package com.cobblemon.mod.fabric.mixin;
 
 import com.cobblemon.mod.common.client.CobblemonClient;
+import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.Gui;
+import net.minecraft.client.gui.Hud;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import org.objectweb.asm.Opcodes;
 
 /**
  * Mixin to give us a hook to extractRenderState the PartyOverlay below the Chat
@@ -26,19 +26,18 @@ import org.objectweb.asm.Opcodes;
  * @author Qu
  * @since 2022-02-22
  */
-@Mixin(Gui.class)
-public class GuiMixin {
+@Mixin(Hud.class)
+public class HudMixin {
     @Inject(method = "extractCameraOverlays", at = @At("HEAD"))
     private void beforeChatHook(GuiGraphicsExtractor context, DeltaTracker tickCounter, CallbackInfo ci) {
         CobblemonClient.INSTANCE.beforeChatRender(context, tickCounter);
     }
 
-    @ModifyExpressionValue(
-        method = "extractRenderState",
-        at = @At(value = "FIELD", target = "Lnet/minecraft/client/Options;hideGui:Z", opcode = Opcodes.GETFIELD)
+    @WrapMethod(
+        method = "isHidden"
     )
-    private boolean cobblemon$hideGuiWhileScanningPokedex(boolean original) {
-        if (original) {
+    private boolean cobblemon$hideGuiWhileScanningPokedex(Operation<Boolean> original) {
+        if (original.call()) {
             return true;
         }
 

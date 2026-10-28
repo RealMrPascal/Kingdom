@@ -25,9 +25,6 @@ import com.cobblemon.mod.common.util.toHex
 import com.mojang.blaze3d.ProjectionType
 import com.mojang.blaze3d.platform.Lighting
 import com.mojang.blaze3d.systems.RenderSystem
-import com.mojang.blaze3d.textures.FilterMode
-import com.mojang.blaze3d.textures.GpuTexture
-import com.mojang.blaze3d.textures.GpuTextureView
 import com.mojang.blaze3d.vertex.PoseStack
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.GuiGraphicsExtractor
@@ -35,6 +32,8 @@ import net.minecraft.client.gui.navigation.ScreenRectangle
 import net.minecraft.client.gui.render.TextureSetup
 import com.cobblemon.mod.common.client.renderer.CachedOrthoProjectionMatrixBuffer
 import com.cobblemon.mod.common.duck.GuiGraphicsExtractorDuck
+import com.mojang.renderpearl.api.textures.GpuTexture
+import com.mojang.renderpearl.api.textures.GpuTextureView
 import net.minecraft.client.renderer.RenderPipelines
 import net.minecraft.client.renderer.rendertype.RenderTypes
 import net.minecraft.client.renderer.texture.OverlayTexture
@@ -349,7 +348,7 @@ private object LegacyLitGuiPreviewRenderer {
                 }
             }
 
-            poseStack.mulPose(rotation)
+            poseStack.rotate(rotation)
             model.applyAnimations(null, state, 0F, 0F, ageInTicks, headYaw, headPitch)
             originalPose?.let(state::setPose)
 

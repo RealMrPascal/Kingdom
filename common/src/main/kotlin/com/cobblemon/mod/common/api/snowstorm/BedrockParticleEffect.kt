@@ -9,8 +9,12 @@
 package com.cobblemon.mod.common.api.snowstorm
 
 import com.cobblemon.mod.common.util.readIdentifier
+import com.cobblemon.mod.common.util.readList
+import com.cobblemon.mod.common.util.readMap
 import com.cobblemon.mod.common.util.readString
+import com.cobblemon.mod.common.util.writeCollection
 import com.cobblemon.mod.common.util.writeIdentifier
+import com.cobblemon.mod.common.util.writeMap
 import com.cobblemon.mod.common.util.writeString
 import com.mojang.serialization.Codec
 import com.mojang.serialization.codecs.PrimitiveCodec
@@ -70,8 +74,8 @@ class BedrockParticleOptions(
         id = buffer.readIdentifier()
         emitter.readFromBuffer(buffer)
         particle.readFromBuffer(buffer)
-        curves = buffer.readList { MoLangCurve.readFromBuffer(buffer) }
+        curves = buffer.readList { MoLangCurve.readFromBuffer(buffer) }.toMutableList()
         space.readFromBuffer(buffer)
-        events = buffer.readMap({ buffer.readString() }) { ParticleEvent().also { it.decode(buffer) } }
+        events = buffer.readMap({ buffer.readString() }) { ParticleEvent().also { it.decode(buffer) } }.toMutableMap()
     }
 }

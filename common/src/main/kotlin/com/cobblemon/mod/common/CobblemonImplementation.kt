@@ -171,14 +171,6 @@ interface CobblemonImplementation {
      * @return
      */
     fun server(): MinecraftServer?
-
-    /**
-     * Registers an item to the [ComposterBlock].
-     *
-     * @param item The [ItemLike] being registered.
-     * @param chance The chance % of increasing the composter level, 0 to 1 expected.
-     */
-    fun registerCompostable(item: ItemLike, chance: Float)
 }
 
 enum class ResourcePackActivationBehaviour {

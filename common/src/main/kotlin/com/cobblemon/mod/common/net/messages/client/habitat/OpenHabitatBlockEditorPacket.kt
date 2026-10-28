@@ -17,7 +17,9 @@ import com.cobblemon.mod.common.api.spawning.position.SpawnablePosition
 import com.cobblemon.mod.common.block.habitat.HabitatBlockEntity
 import com.cobblemon.mod.common.net.IntSize
 import com.cobblemon.mod.common.util.cobblemonResource
+import com.cobblemon.mod.common.util.readList
 import com.cobblemon.mod.common.util.readMapK
+import com.cobblemon.mod.common.util.writeCollection
 import com.cobblemon.mod.common.util.writeMapK
 import net.minecraft.core.BlockPos
 import net.minecraft.network.RegistryFriendlyByteBuf

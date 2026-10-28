@@ -232,7 +232,7 @@ class InfoWidget(
             val sizeLabel = if (pokemon.isAlpha) lang("ui.pokemon.alpha") else lang("size_category.prefix", PokemonSizeCategory.translationKey(pokemon.getSizeCategory()).text())
             context.tooltip( Minecraft.getInstance().font, listOf(ClientTooltipComponent.create(sizeLabel.visualOrderText)),
                 pMouseX, pMouseY,
-                DefaultTooltipPositioner.INSTANCE, null)
+                DefaultTooltipPositioner.INSTANCE, null, false)
         }
     }
 }

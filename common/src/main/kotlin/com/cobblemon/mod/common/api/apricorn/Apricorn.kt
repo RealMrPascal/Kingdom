@@ -11,14 +11,14 @@ package com.cobblemon.mod.common.api.apricorn
 import com.cobblemon.mod.common.CobblemonBlocks
 import com.cobblemon.mod.common.CobblemonItems
 import com.cobblemon.mod.common.block.ApricornBlock
-import com.cobblemon.mod.common.block.ApricornSaplingBlock
 import com.cobblemon.mod.common.item.ApricornItem
 import com.cobblemon.mod.common.world.feature.CobblemonConfiguredFeatures
 import com.mojang.serialization.Codec
 import net.minecraft.resources.ResourceKey
 import net.minecraft.util.StringRepresentable
 import net.minecraft.world.item.BlockItem
-import net.minecraft.world.level.levelgen.feature.ConfiguredFeature
+import net.minecraft.world.level.block.SaplingBlock
+import net.minecraft.world.level.levelgen.feature.Feature
 import net.minecraft.world.level.material.MapColor
 
 /**
@@ -66,7 +66,7 @@ enum class Apricorn : StringRepresentable {
         YELLOW -> CobblemonBlocks.YELLOW_APRICORN
     }
 
-    fun sapling(): ApricornSaplingBlock = when(this) {
+    fun sapling(): SaplingBlock = when(this) {
         BLACK -> CobblemonBlocks.BLACK_APRICORN_SAPLING
         BLUE -> CobblemonBlocks.BLUE_APRICORN_SAPLING
         GREEN -> CobblemonBlocks.GREEN_APRICORN_SAPLING
@@ -86,7 +86,7 @@ enum class Apricorn : StringRepresentable {
         YELLOW ->  MapColor.COLOR_YELLOW
     }
 
-    fun configuredFeature(): ResourceKey<ConfiguredFeature<*, *>> = when(this) {
+    fun feature(): ResourceKey<Feature> = when(this) {
         BLACK -> CobblemonConfiguredFeatures.BLACK_APRICORN_TREE_KEY
         BLUE -> CobblemonConfiguredFeatures.BLUE_APRICORN_TREE_KEY
         GREEN -> CobblemonConfiguredFeatures.GREEN_APRICORN_TREE_KEY

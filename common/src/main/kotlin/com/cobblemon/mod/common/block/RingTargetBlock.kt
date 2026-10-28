@@ -105,11 +105,6 @@ class RingTargetBlock(settings: Properties) : TargetBlock(settings), SimpleWater
     }
 
     companion object {
-        val CODEC: MapCodec<RingTargetBlock> = RecordCodecBuilder.mapCodec {
-            it.group(
-                propertiesCodec()
-        ).apply(it, ::RingTargetBlock) }
-
         val OUTPUT_POWER = BlockStateProperties.POWER;
 
         val FULL_PLANE_NORTH = Shapes.box(0.0, 0.0, 0.925, 1.0, 1.0, 1.0)

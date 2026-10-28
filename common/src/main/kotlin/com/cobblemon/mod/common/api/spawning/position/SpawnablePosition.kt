@@ -115,7 +115,8 @@ abstract class SpawnablePosition {
 
         fun loadStructures(structureAccess: StructureManager, pos: BlockPos) {
             val registry = structureAccess.registryAccess().lookupOrThrow(Registries.STRUCTURE)
-            structureAccess.startsForStructure(ChunkPos.containing(pos)) { structure ->
+            val chunkPos = ChunkPos.containing(pos)
+            structureAccess.startsForStructure(chunkPos.x, chunkPos.z) { structure ->
                 val entry = registry.wrapAsHolder(structure)
                 structures.add(entry)
                 foundIdentifiers.add(entry.unwrapKey().get().identifier())

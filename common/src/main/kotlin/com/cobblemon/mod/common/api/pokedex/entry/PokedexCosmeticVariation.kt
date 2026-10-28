@@ -9,7 +9,9 @@
 package com.cobblemon.mod.common.api.pokedex.entry
 
 import com.cobblemon.mod.common.util.cobblemonResource
+import com.cobblemon.mod.common.util.readList
 import com.cobblemon.mod.common.util.readString
+import com.cobblemon.mod.common.util.writeCollection
 import com.cobblemon.mod.common.util.writeString
 import net.minecraft.network.RegistryFriendlyByteBuf
 import net.minecraft.resources.Identifier

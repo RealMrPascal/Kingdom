@@ -131,7 +131,7 @@ class CobblemonFabricClient: ClientModInitializer, CobblemonClientImplementation
                     modelViewMatrix = context.poseStack().last().pose(),
                     projectionMatrix = context.levelState().cameraRenderState.projectionMatrix,
                     tickCounter = client.getDeltaTracker(),
-                    camera = client.gameRenderer.getMainCamera()
+                    camera = client.gameRenderer.mainCamera()
                 )
             )
         }

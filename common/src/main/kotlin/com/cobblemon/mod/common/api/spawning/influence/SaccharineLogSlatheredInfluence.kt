@@ -25,6 +25,7 @@ import net.minecraft.server.level.ServerLevel
 import net.minecraft.sounds.SoundEvents
 import net.minecraft.sounds.SoundSource
 import net.minecraft.world.entity.Entity
+import net.minecraft.world.entity.PositionPath
 import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.block.HorizontalDirectionalBlock
 import net.minecraft.world.level.block.RotatedPillarBlock
@@ -65,7 +66,8 @@ class SaccharineLogSlatheredInfluence(val pos: BlockPos? = null) : SpawningInflu
                     if (blockState.block == CobblemonBlocks.SACCHARINE_LOG_SLATHERED) {
                         val direction = blockState.getValue(HorizontalDirectionalBlock.FACING)
                         val safePos = attemptSafeMove(level, entity, logPos, direction)
-                        if (safePos != null) entity.moveOrInterpolateTo(safePos.toVec3d())
+
+                        if (safePos != null) entity.moveOrInterpolateTo(PositionPath.of(safePos.toVec3d()))
 
                         SaccharineLogBlockParticlesPacket(logPos, safePos).sendToPlayersAround(
                             logPos.x.toDouble(),

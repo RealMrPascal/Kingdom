@@ -12,9 +12,11 @@ import com.bedrockk.molang.runtime.MoLangRuntime
 import com.cobblemon.mod.common.api.molang.ExpressionLike
 import com.cobblemon.mod.common.util.asExpressionLike
 import com.cobblemon.mod.common.util.readExpressionLike
+import com.cobblemon.mod.common.util.readMap
 import com.cobblemon.mod.common.util.readString
 import com.cobblemon.mod.common.util.resolveInt
 import com.cobblemon.mod.common.util.writeExpressionLike
+import com.cobblemon.mod.common.util.writeMap
 import com.cobblemon.mod.common.util.writeString
 import net.minecraft.network.RegistryFriendlyByteBuf
 

@@ -26,7 +26,6 @@ import net.minecraft.client.renderer.state.level.CameraRenderState
 import net.minecraft.client.renderer.texture.OverlayTexture
 import net.minecraft.core.component.DataComponents
 import net.minecraft.world.item.BannerItem
-import net.minecraft.world.item.BedItem
 import net.minecraft.world.item.Item
 import net.minecraft.world.item.ItemDisplayContext
 import net.minecraft.world.item.ItemStack
@@ -85,8 +84,8 @@ class DisplayCaseRenderer(ctx: BlockEntityRendererProvider.Context) : BlockEntit
         poseStack.translate(0.5F, 0.4F, 0.5F)
         poseStack.scale(posType.scaleX, posType.scaleY, posType.scaleZ)
         poseStack.translate(posType.transX, posType.transY, posType.transZ)
-        poseStack.mulPose(Axis.YP.rotationDegrees(-renderState.yRot))
-        poseStack.mulPose(Axis.YP.rotationDegrees(posType.rotY))
+        poseStack.rotate(Axis.YP.rotationDegrees(-renderState.yRot))
+        poseStack.rotate(Axis.YP.rotationDegrees(posType.rotY))
         renderState.itemState.submit(
             poseStack,
             submitNodeCollector,

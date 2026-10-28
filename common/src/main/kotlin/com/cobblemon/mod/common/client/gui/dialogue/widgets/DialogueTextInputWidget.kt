@@ -22,7 +22,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.client.gui.components.EditBox
 import net.minecraft.client.input.KeyEvent
 import net.minecraft.client.input.MouseButtonEvent
-import org.lwjgl.glfw.GLFW
+import org.lwjgl.sdl.SDLKeycode
 
 class DialogueTextInputWidget(
     val dialogueScreen: DialogueScreen,
@@ -92,7 +92,7 @@ class DialogueTextInputWidget(
 
     override fun keyPressed(keyEvent: KeyEvent): Boolean {
         val keyCode = keyEvent.key()
-        if (keyCode == InputConstants.KEY_ESCAPE || keyCode == GLFW.GLFW_KEY_ENTER || keyCode == GLFW.GLFW_KEY_KP_ENTER) {
+        if (keyCode == InputConstants.KEY_ESCAPE || keyCode == InputConstants.KEY_NUMPADENTER) {
             this.dialogueScreen.sendToServer(InputToDialoguePacket(dialogueScreen.dialogueDTO.dialogueInput.inputId, value.trim()))
         }
         return super.keyPressed(keyEvent)

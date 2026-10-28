@@ -42,7 +42,7 @@ public abstract class AvatarRendererMixin {
 
     @ModifyExpressionValue(
         method = "getRenderOffset(Lnet/minecraft/client/renderer/entity/state/AvatarRenderState;)Lnet/minecraft/world/phys/Vec3;",
-        at = @At(value = "FIELD", target = "Lnet/minecraft/client/renderer/entity/state/HumanoidRenderState;isCrouching:Z", opcode = Opcodes.GETFIELD)
+        at = @At(value = "FIELD", target = "Lnet/minecraft/client/renderer/entity/state/AvatarRenderState;isCrouching:Z", opcode = Opcodes.GETFIELD)
     )
     private boolean cobblemon$disableMountedCrouchOffset(boolean isCrouching, AvatarRenderState state) {
         AvatarRenderStateDuck duck = (AvatarRenderStateDuck) state;

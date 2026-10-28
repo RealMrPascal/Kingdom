@@ -15,6 +15,7 @@ import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.protocol.Packet
 import net.minecraft.network.protocol.game.ClientGamePacketListener
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket
+import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.level.ClipContext
 import net.minecraft.world.level.Level
@@ -68,7 +69,7 @@ open class ViewerCountBlockEntity(type: BlockEntityType<*>, blockPos: BlockPos, 
 
     private fun isPlayerLookingAt(world: Level, player: Player, blockPos: BlockPos): Boolean {
         val vec3 = player.eyePosition
-        val vec32 = vec3.add(player.calculateViewVector(player.xRot, player.yRot).scale(player.blockInteractionRange()))
+        val vec32 = vec3.add(Entity.calculateViewVector(player.xRot, player.yRot).scale(player.blockInteractionRange()))
         val blockHitResult = world.clip(ClipContext(vec3, vec32, ClipContext.Block.OUTLINE, ClipContext.Fluid.ANY, player))
         return blockPos == blockHitResult.blockPos
     }

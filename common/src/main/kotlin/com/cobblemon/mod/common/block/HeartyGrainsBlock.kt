@@ -23,6 +23,7 @@ import net.minecraft.world.item.context.BlockPlaceContext
 import net.minecraft.world.level.*
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.Blocks
+import net.minecraft.world.level.block.BonemealSource
 import net.minecraft.world.level.block.CropBlock
 import net.minecraft.world.level.block.SimpleWaterloggedBlock
 import net.minecraft.world.level.block.SoundType
@@ -41,7 +42,6 @@ import net.minecraft.world.phys.shapes.VoxelShape
 @Suppress("OVERRIDE_DEPRECATION")
 class HeartyGrainsBlock(settings: Properties) : CropBlock(settings), SimpleWaterloggedBlock {
     companion object {
-        val CODEC = simpleCodec(::HeartyGrainsBlock)
         const val MATURE_AGE = 6
         const val AGE_AFTER_HARVEST = 3 // Last single block stage
         val AGE: IntegerProperty = IntegerProperty.create("age", 0, MATURE_AGE)
@@ -67,8 +67,6 @@ class HeartyGrainsBlock(settings: Properties) : CropBlock(settings), SimpleWater
             box(0.0, 0.0, 0.0, 16.0, 15.0, 16.0),  // Stage 6
         )
     }
-
-    override fun codec(): MapCodec<out CropBlock> = CODEC
 
     init {
         this.registerDefaultState(
@@ -143,7 +141,12 @@ class HeartyGrainsBlock(settings: Properties) : CropBlock(settings), SimpleWater
         return state
     }
 
-    override fun isValidBonemealTarget(level: LevelReader, pos: BlockPos, state: BlockState): Boolean {
+    override fun isValidBonemealTarget(
+        level: LevelReader,
+        pos: BlockPos,
+        state: BlockState,
+        source: BonemealSource
+    ): Boolean {
         val posAndState = getLowerHalf(level, pos, state)
         return if (posAndState == null) false else this.canGrow(
             level,
@@ -152,7 +155,13 @@ class HeartyGrainsBlock(settings: Properties) : CropBlock(settings), SimpleWater
         )
     }
 
-    override fun performBonemeal(level: ServerLevel, random: RandomSource, pos: BlockPos, state: BlockState) {
+    override fun performBonemeal(
+        level: ServerLevel,
+        random: RandomSource,
+        pos: BlockPos,
+        state: BlockState,
+        source: BonemealSource
+    ) {
         val posAndState = getLowerHalf(level, pos, state)
         if (posAndState != null) {
             grow(level, posAndState.first, posAndState.second, getBonemealAgeIncrease(level))

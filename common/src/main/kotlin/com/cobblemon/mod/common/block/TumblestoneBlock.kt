@@ -39,14 +39,6 @@ class TumblestoneBlock(
 ) : GrowableStoneBlock(settings, stage, height, xzOffset, nextStage), SimpleWaterloggedBlock {
 
     companion object {
-        val CODEC: MapCodec<TumblestoneBlock> = RecordCodecBuilder.mapCodec { it.group(
-            propertiesCodec(),
-            PrimitiveCodec.INT.fieldOf("stage").forGetter { it.stage },
-            PrimitiveCodec.INT.fieldOf("height").forGetter { it.height },
-            PrimitiveCodec.INT.fieldOf("xzOffset").forGetter { it.xzOffset },
-            Block.CODEC.codec().kotlinOptionalFieldOf("nextStage").forGetter { it.nextStage }
-        ).apply(it, ::TumblestoneBlock) }
-
         const val STAGE_0 = 0
         const val STAGE_1 = 1
         const val STAGE_2 = 2
@@ -79,10 +71,6 @@ class TumblestoneBlock(
     }
 
     override fun isRandomlyTicking(state: BlockState): Boolean = stage < MAX_STAGE
-
-    override fun codec(): MapCodec<out DirectionalBlock> {
-        return CODEC
-    }
 
     override fun getFluidState(state: BlockState): FluidState {
         return if (state.getValue(WATERLOGGED)) {

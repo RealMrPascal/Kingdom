@@ -16,7 +16,7 @@ import net.minecraft.util.RandomSource
 import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate
 import net.minecraft.world.level.levelgen.placement.PlacementContext
 import net.minecraft.world.level.levelgen.placement.PlacementModifier
-import net.minecraft.world.level.levelgen.placement.PlacementModifierType
+import java.util.function.Consumer
 import java.util.stream.Stream
 
 class LocatePredicatePlacementModifier(
@@ -24,7 +24,7 @@ class LocatePredicatePlacementModifier(
     val maxTries: Int,
     val xzRange: Int,
     val yRange: Int
-) : PlacementModifier() {
+) : PlacementModifier {
     companion object {
         val MODIFIER_CODEC: MapCodec<LocatePredicatePlacementModifier> = RecordCodecBuilder.mapCodec { instance ->
             instance.group(
@@ -38,19 +38,19 @@ class LocatePredicatePlacementModifier(
             }
         }
     }
-    override fun getPositions(
+    override fun modify(
         context: PlacementContext,
         random: RandomSource,
-        pos: BlockPos
-    ): Stream<BlockPos> {
+        origin: BlockPos,
+        output: Consumer<BlockPos>
+    ) {
         for (i in 0..maxTries) {
-            val newPos = pos.offset(random.nextIntBetweenInclusive(0, xzRange), random.nextIntBetweenInclusive(-yRange, yRange), random.nextIntBetweenInclusive(0, xzRange))
+            val newPos = origin.offset(random.nextIntBetweenInclusive(0, xzRange), random.nextIntBetweenInclusive(-yRange, yRange), random.nextIntBetweenInclusive(0, xzRange))
             if (predicate.test(context.level, newPos)) {
-                return Stream.of(newPos)
+                return output.accept(newPos)
             }
         }
-        return Stream.empty()
     }
 
-    override fun type(): PlacementModifierType<*> = CobblemonPlacementModifierTypes.LOCATE_PREDICATE
+    override fun codec(): MapCodec<out PlacementModifier> = MODIFIER_CODEC
 }

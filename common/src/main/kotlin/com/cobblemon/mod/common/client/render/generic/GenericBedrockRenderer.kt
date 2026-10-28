@@ -75,7 +75,7 @@ class GenericBedrockRenderer(context: EntityRendererProvider.Context) : EntityRe
             it.put(RenderContext.POSABLE_STATE, state)
             it.put(RenderContext.ASPECTS, renderState.aspects)
         }
-        val bufferSource = Minecraft.getInstance().renderBuffers().bufferSource()
+        val bufferSource = Minecraft.getInstance().gameRenderer.renderBuffers().bufferSource()
 
         state.currentAspects = renderState.aspects
         state.updatePartialTicks(renderState.partialTicks)
@@ -85,7 +85,7 @@ class GenericBedrockRenderer(context: EntityRendererProvider.Context) : EntityRe
         poseStack.pushPose()
         poseStack.scale(1F, -1F, 1F)
         poseStack.scale(renderState.scale, renderState.scale, renderState.scale)
-        poseStack.mulPose(Axis.YP.rotationDegrees(renderState.yaw))
+        poseStack.rotate(Axis.YP.rotationDegrees(renderState.yaw))
         model.withLayerContext(bufferSource, state, VaryingModelRepository.getLayers(category, state)) {
             val buffer = bufferSource.getBuffer(RenderTypes.entityCutout(renderState.texture))
             model.render(renderContext, poseStack, buffer, renderState.lightCoords, OverlayTexture.NO_OVERLAY, -0x1)

@@ -15,9 +15,11 @@ import com.cobblemon.mod.common.api.pokedex.entry.DexEvolutionDisplay
 import com.cobblemon.mod.common.api.pokedex.entry.DexEvolutionRequirementDisplay
 import com.cobblemon.mod.common.util.cobblemonResource
 import com.cobblemon.mod.common.util.readIdentifier
+import com.cobblemon.mod.common.util.readList
 import com.cobblemon.mod.common.util.readNullable
 import com.cobblemon.mod.common.util.readString
 import com.cobblemon.mod.common.util.readText
+import com.cobblemon.mod.common.util.writeCollection
 import com.cobblemon.mod.common.util.writeIdentifier
 import com.cobblemon.mod.common.util.writeNullable
 import com.cobblemon.mod.common.util.writeString
@@ -67,11 +69,11 @@ class DexEvolutionDisplaySyncPacket(entries: MutableList<DexEvolutionDisplay>)
     override fun decodeEntry(buffer: RegistryFriendlyByteBuf): DexEvolutionDisplay? {
         val fromSpecies = buffer.readIdentifier()
         val fromForm = buffer.readString()
-        val fromAspects = buffer.readCollection(Sets::newHashSetWithExpectedSize) { buffer.readString() }
+        val fromAspects = buffer.readList { buffer.readString() }.toSet()
         val toSpecies = buffer.readIdentifier()
         val toForm = buffer.readString()
-        val toAspects = buffer.readCollection(Sets::newHashSetWithExpectedSize) { buffer.readString() }
-        val requirements = buffer.readCollection(Lists::newArrayListWithExpectedSize) {
+        val toAspects = buffer.readList { buffer.readString() }.toSet()
+        val requirements = buffer.readList {
             val type = buffer.readByte().toInt()
             val icon = BuiltInRegistries.ITEM.get(buffer.readIdentifier()).get().value()
             val tooltip = buffer.readText().copy()

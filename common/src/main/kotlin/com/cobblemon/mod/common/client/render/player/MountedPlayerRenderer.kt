@@ -144,8 +144,8 @@ object MountedPlayerRenderer {
         val rootOffset = Vec3(-root.x.toDouble(), root.y.toDouble() + RIDING_SITTING_OFFSET, root.z.toDouble()).scale(1 / 16.0)
 
         stack.translate(rootOffset.x.toFloat(), rootOffset.y.toFloat(), rootOffset.z.toFloat())
-        stack.mulPose(Axis.ZP.rotation(root.zRot))
-        stack.mulPose(Axis.YP.rotation(root.yRot))
-        stack.mulPose(Axis.XP.rotation(root.xRot))
+        stack.rotate(Axis.ZP.rotation(root.zRot))
+        stack.rotate(Axis.YP.rotation(root.yRot))
+        stack.rotate(Axis.XP.rotation(root.xRot))
     }
 }

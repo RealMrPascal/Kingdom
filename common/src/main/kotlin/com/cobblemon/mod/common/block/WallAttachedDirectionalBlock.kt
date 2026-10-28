@@ -27,17 +27,11 @@ import net.minecraft.world.level.material.FluidState
 import net.minecraft.world.level.material.Fluids
 
 open class WallAttachedDirectionalBlock(settings: Properties): HorizontalDirectionalBlock(settings), SimpleWaterloggedBlock {
-    companion object {
-        val CODEC = simpleCodec(::WallAttachedDirectionalBlock)
-    }
-
     init {
         registerDefaultState(stateDefinition.any()
             .setValue(HORIZONTAL_FACING, Direction.NORTH)
             .setValue(WATERLOGGED, false))
     }
-
-    override fun codec(): MapCodec<out WallAttachedDirectionalBlock> = CODEC
 
     override fun createBlockStateDefinition(builder: StateDefinition.Builder<Block, BlockState>) {
         builder.add(HORIZONTAL_FACING, WATERLOGGED)

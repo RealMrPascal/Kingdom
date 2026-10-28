@@ -54,8 +54,6 @@ import net.minecraft.world.phys.shapes.VoxelShape
 @Suppress("DEPRECATED", "OVERRIDE_DEPRECATION")
 class HealingMachineBlock(settings: Properties) : BaseEntityBlock(settings) {
     companion object {
-        val CODEC: MapCodec<HealingMachineBlock> = simpleCodec(::HealingMachineBlock)
-
         private val NORTH_SOUTH_AABB = Shapes.or(
             Shapes.box(0.0, 0.0, 0.0, 1.0, 0.625, 1.0),
             Shapes.box(0.0625, 0.625, 0.0, 0.9375, 0.875, 0.125),
@@ -102,10 +100,6 @@ class HealingMachineBlock(settings: Properties) : BaseEntityBlock(settings) {
 
     override fun getStateForPlacement(blockPlaceContext: BlockPlaceContext): BlockState {
         return this.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, blockPlaceContext.horizontalDirection)
-    }
-
-    override fun codec(): MapCodec<out BaseEntityBlock> {
-        return CODEC
     }
 
     override fun isPathfindable(

@@ -12,27 +12,35 @@ import com.cobblemon.mod.common.api.berry.BerryHelper
 import com.cobblemon.mod.common.api.tags.CobblemonBlockTags
 import com.cobblemon.mod.common.block.BerryBlock
 import com.cobblemon.mod.common.util.weightedSelection
+import com.mojang.serialization.MapCodec
+import net.minecraft.core.BlockPos
 import net.minecraft.core.Vec3i
 import net.minecraft.data.worldgen.placement.PlacementUtils
+import net.minecraft.util.RandomSource
 import net.minecraft.util.valueproviders.ClampedNormalInt
 import net.minecraft.world.level.WorldGenLevel
 import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.block.GrassBlock
+import net.minecraft.world.level.chunk.ChunkGenerator
 import net.minecraft.world.level.chunk.status.ChunkStatus
 import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate
 import net.minecraft.world.level.levelgen.feature.Feature
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext
-import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration
-import net.minecraft.world.level.levelgen.feature.configurations.SimpleBlockConfiguration
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider
 import net.minecraft.world.level.levelgen.feature.stateproviders.RandomizedIntStateProvider
 import net.minecraft.world.level.levelgen.placement.BlockPredicateFilter
 
-class BerryGroveFeature : Feature<NoneFeatureConfiguration>(NoneFeatureConfiguration.CODEC){
-    override fun place(context: FeaturePlaceContext<NoneFeatureConfiguration>): Boolean {
-        val worldGenLevel: WorldGenLevel = context.level()
-        val random = context.random()
-        val origin = context.origin()
+class BerryGroveFeature : Feature{
+    override fun codec(): MapCodec<out Feature> {
+        TODO("Not yet implemented")
+    }
+
+    override fun place(
+        level: WorldGenLevel,
+        chunkGenerator: ChunkGenerator,
+        random: RandomSource,
+        origin: BlockPos
+    ): Boolean {
+        val worldGenLevel: WorldGenLevel = level
 
         val isGenerating = worldGenLevel.getChunk(origin).persistedStatus != ChunkStatus.FULL
 
@@ -48,7 +56,7 @@ class BerryGroveFeature : Feature<NoneFeatureConfiguration>(NoneFeatureConfigura
             (cond.getGroveSize(random).takeIf { cond.canSpawn(berry, biome) } ) ?: 0
         } ?: 0
         var numTreesLeftToGen = numTreesToGen
-        val defTreeState = BlockStateProvider.simple(pickedTree.defaultBlockState().setValue(BerryBlock.WAS_GENERATED, true))
+        val defTreeState = pickedTree.defaultBlockState().setValue(BerryBlock.WAS_GENERATED, true)
 
         val randomTreeStateProvider = RandomizedIntStateProvider(
             defTreeState, BerryBlock.AGE,

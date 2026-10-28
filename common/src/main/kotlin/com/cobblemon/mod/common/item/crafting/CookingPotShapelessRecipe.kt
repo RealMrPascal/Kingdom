@@ -12,7 +12,9 @@ import com.cobblemon.mod.common.CobblemonRecipeSerializers
 import com.cobblemon.mod.common.CobblemonRecipeTypes
 import com.cobblemon.mod.common.api.tags.CobblemonItemTags
 import com.cobblemon.mod.common.util.codec.CodecUtils.createByStringCodec
+import com.cobblemon.mod.common.util.readList
 import com.cobblemon.mod.common.util.readString
+import com.cobblemon.mod.common.util.writeCollection
 import com.cobblemon.mod.common.util.writeString
 import com.mojang.serialization.Codec
 import com.mojang.serialization.DataResult

@@ -98,7 +98,7 @@ abstract class ClientPlayerIcon(expiryTime: Int? = null) {
         poseStack.translate(-cameraPosition.x, -cameraPosition.y, -cameraPosition.z) // event posestack does not have PlayerRenderer context
 
         // billboard
-        poseStack.mulPose(Axis.YP.rotationDegrees(180f - camera.yRot()))
+        poseStack.rotate(Axis.YP.rotationDegrees(180f - camera.yRot()))
         poseStack.scale(SCALE, -SCALE, SCALE)
     }
 

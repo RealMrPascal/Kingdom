@@ -142,7 +142,7 @@ open class PokeSnackBlockEntityRenderer(ctx: BlockEntityRendererProvider.Context
             Direction.EAST -> -90F
             else -> 0F
         }
-        poseStack.mulPose(MojangAxis.YP.rotationDegrees(rotationAngle))
+        poseStack.rotate(MojangAxis.YP.rotationDegrees(rotationAngle))
         poseStack.translate(-0.5, -0.5, -0.5)
 
         renderState.candleState?.let { candleState ->

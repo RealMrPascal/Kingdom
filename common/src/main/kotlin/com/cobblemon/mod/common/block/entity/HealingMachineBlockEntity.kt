@@ -49,6 +49,7 @@ import kotlin.collections.isNotEmpty
 import kotlin.collections.set
 import kotlin.math.floor
 import net.minecraft.world.phys.AABB
+import net.minecraft.world.phys.Vec3
 import kotlin.jvm.optionals.getOrNull
 
 @Suppress("MemberVisibilityCanBePrivate", "unused")
@@ -126,7 +127,7 @@ class HealingMachineBlockEntity(
         updateBlockChargeLevel(HealingMachineBlock.MAX_CHARGE_LEVEL + 1)
         val world = level ?: return
         if (!world.isClientSide) world.playSoundServer(
-            position = blockPos.bottomCenter,
+            position = Vec3.atBottomCenterOf(blockPos),
             sound = CobblemonSounds.HEALING_MACHINE_ACTIVE,
             volume = 1F,
             pitch = 1F

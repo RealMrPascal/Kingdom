@@ -78,7 +78,7 @@ class PokeBallRenderer(context: EntityRendererProvider.Context) : EntityRenderer
         val partSnapshot = model.relevantPartsByName.values.distinct().map(ModelPartTransformation::derive)
 
         poseStack.pushPose()
-        poseStack.mulPose(Axis.YP.rotationDegrees(renderState.yaw))
+        poseStack.rotate(Axis.YP.rotationDegrees(renderState.yaw))
         poseStack.scale(0.7F, -0.7F, -0.7F)
         submitNodeCollector.submitCustomGeometry(poseStack, RenderTypes.entityCutout(renderState.texture)) { pose, consumer ->
             val renderStack = PoseStack()

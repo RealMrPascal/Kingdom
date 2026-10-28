@@ -47,7 +47,6 @@ import com.mojang.blaze3d.vertex.PoseStack
 import com.mojang.blaze3d.vertex.VertexConsumer
 import com.mojang.math.Axis
 import net.minecraft.client.model.geom.ModelPart
-import net.minecraft.client.renderer.MultiBufferSource
 import net.minecraft.client.renderer.rendertype.RenderType
 import net.minecraft.client.renderer.rendertype.RenderTypes
 import net.minecraft.client.renderer.texture.DynamicTexture
@@ -728,7 +727,7 @@ open class PosableModel(@Transient override val rootPart: ModelPart) : ModelFram
                 transformationMatrix.translate(center)
                 transformationMatrix.rotate(controller.getRenderOrientation(state.getPartialTicks()))
                 transformationMatrix.translate(center.negate())
-                matrixStack.mulPose(transformationMatrix)
+                matrixStack.rotate(transformationMatrix)
             } else {
                 yRot = Mth.lerp(state.getPartialTicks(), entity.yBodyRotO, entity.yBodyRot)
                 yRot = 180f - Mth.wrapDegrees(yRot)
@@ -746,10 +745,10 @@ open class PosableModel(@Transient override val rootPart: ModelPart) : ModelFram
         }
 
         matrixStack.scale(scale, scale, scale)
-        matrixStack.mulPose(Axis.YP.rotationDegrees(yRot))
+        matrixStack.rotate(Axis.YP.rotationDegrees(yRot))
 
         // Entities' locators are positioned upside-down so this fixes that
-        if(entity != null) matrixStack.mulPose(Axis.ZP.rotationDegrees(180f))
+        if(entity != null) matrixStack.rotate(Axis.ZP.rotationDegrees(180f))
 
         locatorAccess.update(matrixStack, entity, scale, state.locatorStates, isRoot = true)
     }

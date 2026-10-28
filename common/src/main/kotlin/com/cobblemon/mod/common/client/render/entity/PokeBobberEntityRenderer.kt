@@ -60,8 +60,15 @@ class PokeBobberEntityRenderer(context: EntityRendererProvider.Context) : Entity
 
     override fun createRenderState() = PokeBobberRenderState()
 
-    override fun shouldRender(entity: PokeRodFishingBobberEntity, frustum: Frustum, x: Double, y: Double, z: Double): Boolean {
-        return super.shouldRender(entity, frustum, x, y, z) && entity.playerOwner != null
+    override fun shouldRender(
+        entity: PokeRodFishingBobberEntity,
+        frustum: Frustum,
+        camX: Double,
+        camY: Double,
+        camZ: Double,
+        partialTicks: Float
+    ): Boolean {
+        return super.shouldRender(entity, frustum, camX, camY, camZ, partialTicks) && entity.playerOwner != null
     }
 
     override fun affectedByCulling(entity: PokeRodFishingBobberEntity) = false
@@ -105,7 +112,7 @@ class PokeBobberEntityRenderer(context: EntityRendererProvider.Context) : Entity
         val player = entity.playerOwner
         renderState.lineOriginOffset = Vec3.ZERO
         if (player != null) {
-            val swing: Float = player.getAttackAnim(partialTick)
+            val swing: Float = player.getSwingAnimation(partialTick)
             val swing2 = Mth.sin((Mth.sqrt(swing) * Math.PI.toFloat()).toDouble())
             val playerPos = this.getPlayerHandPos(player, swing2, partialTick)
             val hookPos = entity.getPosition(partialTick).add(0.0, 0.25, 0.0)
@@ -141,9 +148,9 @@ class PokeBobberEntityRenderer(context: EntityRendererProvider.Context) : Entity
     ) {
         poseStack.pushPose()
         poseStack.pushPose()
-        poseStack.mulPose(Axis.XN.rotationDegrees(renderState.randomPitch))
-        poseStack.mulPose(Axis.YN.rotationDegrees(renderState.randomYaw))
-        poseStack.mulPose(Axis.YN.rotationDegrees(renderState.spinAngle))
+        poseStack.rotate(Axis.XN.rotationDegrees(renderState.randomPitch))
+        poseStack.rotate(Axis.YN.rotationDegrees(renderState.randomYaw))
+        poseStack.rotate(Axis.YN.rotationDegrees(renderState.spinAngle))
         poseStack.scale(0.7F, 0.7F, 0.7F)
 
         poseStack.pushPose()

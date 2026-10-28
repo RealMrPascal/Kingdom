@@ -95,15 +95,15 @@ class HeldItemRenderer {
         when (displayContext) {
             ItemDisplayContext.FIXED -> {
                 poseStack.setOriginAndScale(0f, .5f, 0f, .5f)
-                poseStack.mulPose(Axis.XP.rotationDegrees(90.0f))
+                poseStack.rotate(Axis.XP.rotationDegrees(90.0f))
             }
             ItemDisplayContext.THIRD_PERSON_RIGHT_HAND, ItemDisplayContext.THIRD_PERSON_LEFT_HAND -> {
                 if (state is NPCClientDelegate) {
-                    poseStack.mulPose(Axis.XP.rotationDegrees(-90.0f))
+                    poseStack.rotate(Axis.XP.rotationDegrees(-90.0f))
                     poseStack.translate(0.025f * if (isLeft) 1 else -1, 0.0f, 0.0f)
                 } else if (state is PokemonClientDelegate || state is FloatingState) {
-                    poseStack.mulPose(Axis.YP.rotationDegrees(-90.0f * if (isLeft) -1f else 1f))
-                    poseStack.mulPose(Axis.ZP.rotationDegrees(90.0f * if (isLeft) -1f else 1f))
+                    poseStack.rotate(Axis.YP.rotationDegrees(-90.0f * if (isLeft) -1f else 1f))
+                    poseStack.rotate(Axis.ZP.rotationDegrees(90.0f * if (isLeft) -1f else 1f))
                     poseStack.translate(0.0f, 0.0f, -0.0625f)
                 }
             }

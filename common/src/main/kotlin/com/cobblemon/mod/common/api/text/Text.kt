@@ -43,13 +43,29 @@ class Text internal constructor() {
                 is ClickEvent -> style = style.withClickEvent(it)
                 is HoverEvent -> style = style.withHoverEvent(it)
                 is ChatFormatting -> {
-                    when {
-                        it.isColor -> style = style.withColor(it)
-                        it == ChatFormatting.UNDERLINE || it == UNDERLINED -> style = style.withUnderlined(true)
-                        it == ChatFormatting.BOLD || it == BOLD -> style = style.withBold(true)
-                        it == ChatFormatting.ITALIC || it == ITALIC -> style = style.withItalic(true)
-                        it == ChatFormatting.OBFUSCATED || it == OBFUSCATED -> style = style.withObfuscated(true)
-                        it == ChatFormatting.RESET || it == RESET -> style = Style.EMPTY
+                    when (it) {
+                        ChatFormatting.BLACK,
+                        ChatFormatting.DARK_BLUE,
+                        ChatFormatting.DARK_GREEN,
+                        ChatFormatting.DARK_AQUA,
+                        ChatFormatting.DARK_RED,
+                        ChatFormatting.DARK_PURPLE,
+                        ChatFormatting.GOLD,
+                        ChatFormatting.GRAY,
+                        ChatFormatting.DARK_GRAY,
+                        ChatFormatting.BLUE,
+                        ChatFormatting.GREEN,
+                        ChatFormatting.AQUA,
+                        ChatFormatting.RED,
+                        ChatFormatting.LIGHT_PURPLE,
+                        ChatFormatting.YELLOW,
+                        ChatFormatting.WHITE -> style.withColor(it)
+                        ChatFormatting.STRIKETHROUGH -> style.withStrikethrough(true)
+                        ChatFormatting.UNDERLINE, UNDERLINED -> style = style.withUnderlined(true)
+                        ChatFormatting.BOLD, BOLD -> style = style.withBold(true)
+                        ChatFormatting.ITALIC, ITALIC -> style = style.withItalic(true)
+                        ChatFormatting.OBFUSCATED, OBFUSCATED -> style = style.withObfuscated(true)
+                        ChatFormatting.RESET, RESET -> style = Style.EMPTY
                     }
                 }
                 else -> addComponent(resolveComponent(it).also { it.style = style.applyTo(it.style) })

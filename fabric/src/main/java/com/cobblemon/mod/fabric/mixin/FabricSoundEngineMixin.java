@@ -80,11 +80,9 @@ public class FabricSoundEngineMixin {
             )
     )
     private void cobblemon$applyAlphaReverb(
-            SoundInstance sound,
-            CallbackInfo ci,
-            @Local(name = "channelHandle") ChannelAccess.ChannelHandle handle
+            SoundInstance instance, CallbackInfoReturnable<SoundEngine.PlayResult> cir, @Local(name = "handle") ChannelAccess.ChannelHandle handle
     ) {
-        if (!(sound instanceof AlphaCrySoundInstance)) return;
+        if (!(instance instanceof AlphaCrySoundInstance)) return;
         if (handle == null) return;
 
         // TODO: probably not make these values hardcoded? Maybe add to alphaCrySoundInstance?

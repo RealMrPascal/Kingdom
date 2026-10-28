@@ -47,7 +47,7 @@ class PokemonItemSpecialModelRenderer : SpecialModelRenderer<RenderablePokemon> 
         val renderer = minecraft.entityRenderDispatcher.getRenderer(renderState) as? PokemonRenderer ?: return
 
         poseStack.pushPose()
-        poseStack.mulPose(Quaternionf().rotateY(Math.PI.toFloat()))
+        poseStack.rotate(Quaternionf().rotateY(Math.PI.toFloat()))
         poseStack.scale(0.16F, 0.16F, 0.16F)
         renderer.submit(renderState, poseStack, submitNodeCollector, CameraRenderState())
         poseStack.popPose()

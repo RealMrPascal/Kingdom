@@ -19,7 +19,9 @@ import com.cobblemon.mod.common.api.pokemon.PokemonSpecies
 import com.cobblemon.mod.common.pokedex.scanner.PokedexEntityData
 import com.cobblemon.mod.common.pokemon.Gender
 import com.cobblemon.mod.common.util.readEnumConstant
+import com.cobblemon.mod.common.util.readList
 import com.cobblemon.mod.common.util.readString
+import com.cobblemon.mod.common.util.writeCollection
 import com.cobblemon.mod.common.util.writeEnumConstant
 import com.cobblemon.mod.common.util.writeString
 import com.google.common.collect.Sets
@@ -193,8 +195,8 @@ class FormDexRecord {
     fun decode(buffer: RegistryFriendlyByteBuf) {
         genders.clear()
         seenShinyStates.clear()
-        genders.addAll(buffer.readCollection(Sets::newHashSetWithExpectedSize) { buffer.readEnumConstant(Gender::class.java) })
-        seenShinyStates.addAll(buffer.readCollection(Sets::newHashSetWithExpectedSize) { buffer.readString() })
+        genders.addAll(buffer.readList { buffer.readEnumConstant(Gender::class.java) })
+        seenShinyStates.addAll(buffer.readList { buffer.readString() })
         highestLevel = buffer.readInt()
         knowledge = buffer.readEnumConstant(PokedexEntryProgress::class.java)
     }

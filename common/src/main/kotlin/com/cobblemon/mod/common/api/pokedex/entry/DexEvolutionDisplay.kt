@@ -459,7 +459,7 @@ fun buildWeatherRequirement(weatherRequirement: WeatherRequirement): DexEvolutio
     val tooltip: MutableComponent
 
     if (weatherRequirement.isThundering == true) {
-        icon = Items.LIGHTNING_ROD
+        icon = Items.LIGHTNING_ROD.asList().first()
         tooltip = lang("ui.pokedex.requirement.weather.tooltip.thundering")
     } else {
         icon = Items.WATER_BUCKET

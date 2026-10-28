@@ -62,11 +62,6 @@ class DecorativeItemBlock(settings: Properties, val type: DecorativeItemBlockTyp
     }
 
     companion object {
-        val CODEC: MapCodec<DecorativeItemBlock> = RecordCodecBuilder.mapCodec { it.group(
-            propertiesCodec(),
-            DecorativeItemBlockType.CODEC.fieldOf("type").forGetter(DecorativeItemBlock::type)
-        ).apply(it, ::DecorativeItemBlock) }
-
         val CENTERED_8x = Shapes.box(0.25, 0.0, 0.25, 0.75, 0.5, 0.75)
         val CENTERED_6x = Shapes.box(0.3125, 0.0, 0.3125, 0.6875, 0.375, 0.6875)
         val FLAT6_HITBOX = Shapes.box(0.25, 0.0, 0.25, 0.75, 0.375, 0.75)
@@ -107,8 +102,6 @@ class DecorativeItemBlock(settings: Properties, val type: DecorativeItemBlockTyp
             .setValue(HORIZONTAL_FACING, Direction.NORTH)
             .setValue(WATERLOGGED, false))
     }
-
-    override fun codec(): MapCodec<DecorativeItemBlock> = CODEC
 
     override fun createBlockStateDefinition(builder: StateDefinition.Builder<Block, BlockState>) {
         builder.add(HORIZONTAL_FACING, WATERLOGGED)

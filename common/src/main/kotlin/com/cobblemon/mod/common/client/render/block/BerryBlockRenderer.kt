@@ -106,7 +106,7 @@ class BerryBlockRenderer(private val context: BlockEntityRendererProvider.Contex
 
         val mulchModel = renderState.mulchModel
         if (mulchModel != null && mulchModel != QuadCollection.EMPTY) {
-            submitNodeCollector.submitCustomGeometry(poseStack, Sheets.cutoutBlockSheet()) { pose, consumer ->
+            submitNodeCollector.submitCustomGeometry(poseStack, Sheets.cutoutBlockItemSheet()) { pose, consumer ->
                 val quadInstance = QuadInstance().apply {
                     setColor(-1)
                     setLightCoords(renderState.lightCoords)

@@ -53,8 +53,6 @@ import net.fabricmc.fabric.api.`object`.builder.v1.entity.FabricDefaultAttribute
 import net.fabricmc.fabric.api.`object`.builder.v1.entity.FabricEntityDataRegistry
 import net.fabricmc.fabric.api.`object`.builder.v1.world.poi.PoiHelper
 import net.fabricmc.fabric.api.resource.v1.pack.PackActivationType
-import net.fabricmc.fabric.api.registry.CompostableRegistry
-import net.fabricmc.fabric.api.registry.StrippableBlockRegistry
 import net.fabricmc.fabric.api.resource.v1.DataResourceLoader
 import net.fabricmc.fabric.api.resource.v1.ResourceLoader
 import net.fabricmc.fabric.impl.resource.ResourceLoaderImpl
@@ -274,7 +272,6 @@ object CobblemonFabric : CobblemonImplementation {
 
     override fun registerBlocks() {
         CobblemonBlocks.register { identifier, item -> Registry.register(CobblemonBlocks.registry, identifier, item) }
-        CobblemonBlocks.strippedBlocks().forEach(StrippableBlockRegistry::register)
     }
 
     override fun registerEntityTypes() {
@@ -376,10 +373,6 @@ object CobblemonFabric : CobblemonImplementation {
     }
 
     override fun server(): MinecraftServer? = if (this.environment() == Environment.CLIENT) Minecraft.getInstance().singleplayerServer else this.server
-
-    override fun registerCompostable(item: ItemLike, chance: Float) {
-        CompostableRegistry.INSTANCE.add(item, chance)
-    }
 
     override fun registerMobEffects() {
         CobblemonMobEffects.register { identifier, effect ->

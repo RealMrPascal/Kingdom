@@ -16,8 +16,8 @@ import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.LivingEntity
 
 class CleanseNegativeEffect : MobEffect(MobEffectCategory.BENEFICIAL, 0xFFFFFF) {
-    override fun isInstantenous() = true
-    override fun applyInstantenousEffect(serverLevel: ServerLevel,
+    override fun isInstantaneous() = true
+    override fun applyInstantaneousEffect(serverLevel: ServerLevel,
                                          source: Entity?,
                                          indirect: Entity?,
                                          target: LivingEntity,

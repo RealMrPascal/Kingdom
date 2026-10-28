@@ -102,11 +102,6 @@ class MintLitterBlock(properties: Properties) : Block(properties) {
     }
 
     companion object {
-        val CODEC: MapCodec<MintLitterBlock> = RecordCodecBuilder.mapCodec {
-            it.group(
-                propertiesCodec()
-            ).apply(it, ::MintLitterBlock) }
-
         val AMOUNT = IntegerProperty.create("amount", 1, 4)
         const val MAX_AMOUNT: Int = 4
 

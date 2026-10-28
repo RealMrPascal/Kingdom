@@ -12,14 +12,13 @@ import com.cobblemon.mod.common.entity.fishing.PokeRodFishingBobberEntity
 import com.mojang.serialization.Codec
 import com.mojang.serialization.MapCodec
 import com.mojang.serialization.codecs.RecordCodecBuilder
-import net.minecraft.advancements.criterion.EntitySubPredicate
+import net.minecraft.advancements.predicates.entity.EntitySubPredicate
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.phys.Vec3
 
 @Suppress("unused", "MemberVisibilityCanBePrivate")
 class FishingBobberPredicate(val inOpenWater: Boolean) : EntitySubPredicate {
-    override fun codec(): MapCodec<FishingBobberPredicate> = CODEC
     override fun matches(entity: Entity, serverLevel: ServerLevel, vec3: Vec3?): Boolean {
         return (entity as? PokeRodFishingBobberEntity)?.inOpenWater == this.inOpenWater
     }

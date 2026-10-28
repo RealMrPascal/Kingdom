@@ -48,13 +48,13 @@ import net.minecraft.world.level.material.FluidState
 import net.minecraft.world.level.material.Fluids
 import net.minecraft.world.level.pathfinder.PathComputationType
 import net.minecraft.world.phys.BlockHitResult
+import net.minecraft.world.phys.Vec3
 import net.minecraft.world.phys.shapes.CollisionContext
 import net.minecraft.world.phys.shapes.Shapes
 import net.minecraft.world.phys.shapes.VoxelShape
 
 class PCBlock(properties: Properties): BaseEntityBlock(properties), SimpleWaterloggedBlock {
     companion object {
-        val CODEC = simpleCodec(::PCBlock)
         val PART = EnumProperty.create("part", PCPart::class.java)
         val ON = BooleanProperty.create("on")
         val NATURAL = BooleanProperty.create("natural")
@@ -232,8 +232,6 @@ class PCBlock(properties: Properties): BaseEntityBlock(properties), SimpleWaterl
         return super.playerWillDestroy(world, pos, state, player)
     }
 
-    override fun codec() = CODEC
-
     @Deprecated("Deprecated in Java")
     override fun isPathfindable(
         blockState: BlockState,
@@ -285,7 +283,7 @@ class PCBlock(properties: Properties): BaseEntityBlock(properties), SimpleWaterl
         PCLinkManager.addLink(ProximityPCLink(pc, player.uuid, baseEntity))
         OpenPCPacket(pc).sendToPlayer(player)
         world.playSoundServer(
-            position = blockPos.bottomCenter,
+            position = Vec3.atBottomCenterOf(blockPos),
             sound = CobblemonSounds.PC_ON,
             volume = 0.5F,
             pitch = 1F

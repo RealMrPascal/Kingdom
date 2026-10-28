@@ -17,7 +17,6 @@ import com.mojang.blaze3d.vertex.VertexConsumer
 import com.mojang.math.Axis
 import net.minecraft.client.Minecraft
 import net.minecraft.client.renderer.LevelRenderer
-import net.minecraft.client.renderer.MultiBufferSource
 import net.minecraft.client.renderer.SubmitNodeCollector
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider
@@ -73,7 +72,7 @@ class DiscShelfBlockEntityRenderer(ctx: BlockEntityRendererProvider.Context) :
         val packedLight = state.lightCoords
         poseStack.pushPose()
         poseStack.translate(0.5, 0.5, 0.5)
-        //poseStack.mulPose(Axis.YP.rotationDegrees(rotation))
+        //poseStack.rotate(Axis.YP.rotationDegrees(rotation))
         poseStack.translate(-0.5, -0.5, -0.5)
 
         val slotWidth = slotWidthPixels / textureSize
@@ -134,54 +133,54 @@ class DiscShelfBlockEntityRenderer(ctx: BlockEntityRendererProvider.Context) :
         poseStack.popPose()
     }
 
-    private fun renderSlotQuad(
-            poseStack: PoseStack,
-            buffer: MultiBufferSource,
-            texture: Identifier,
-            color: Int,
-            light: Int,
-            width: Float,
-            height: Float,
-            tint: Boolean,
-            useTextRenderType: Boolean
-    ) {
-        val renderType = if (useTextRenderType) RenderTypes.text(texture) else RenderTypes.entityCutout(texture)
-        val consumer: VertexConsumer = buffer.getBuffer(renderType)
-        val matrix: Matrix4f = poseStack.last().pose()
-
-        val (rBase, gBase, bBase, a) = if (tint) {
-            listOf(
-                    ARGB.red(color) / 255f,
-                    ARGB.green(color) / 255f,
-                    ARGB.blue(color) / 255f,
-                    1.0f
-            )
-        } else listOf(1f, 1f, 1f, 1f)
-        val r = (rBase * slotBrightnessMultiplier).coerceIn(0f, 1f)
-        val g = (gBase * slotBrightnessMultiplier).coerceIn(0f, 1f)
-        val b = (bBase * slotBrightnessMultiplier).coerceIn(0f, 1f)
-
-        // The quad faces -Z, so a viewer looking at it sees +X on their left.
-        // U runs from slotUMax at x = 0 to 0 at x = width so the art is not mirrored.
-        consumer.addVertex(matrix, 0f, 0f, 0f).setColor(r, g, b, a).setUv(slotUMax, slotVMax)
-                .setUv1(0, 0).setUv2(light and 0xFFFF, light shr 16).setNormal(0f, 0f, -1f)
-        consumer.addVertex(matrix, 0f, height, 0f).setColor(r, g, b, a).setUv(slotUMax, 0f)
-                .setUv1(0, 0).setUv2(light and 0xFFFF, light shr 16).setNormal(0f, 0f, -1f)
-        consumer.addVertex(matrix, width, height, 0f).setColor(r, g, b, a).setUv(0f, 0f)
-                .setUv1(0, 0).setUv2(light and 0xFFFF, light shr 16).setNormal(0f, 0f, -1f)
-        consumer.addVertex(matrix, width, 0f, 0f).setColor(r, g, b, a).setUv(0f, slotVMax)
-                .setUv1(0, 0).setUv2(light and 0xFFFF, light shr 16).setNormal(0f, 0f, -1f)
-    }
-
-    private fun getItemTexture(itemStack: ItemStack): Identifier {
-        val id = BuiltInRegistries.ITEM.getKey(itemStack.item)
-        val resource = cobblemonResource("textures/block/disc_shelf/${id.path}.png")
-
-        val resourceManager = Minecraft.getInstance().resourceManager
-        if (resourceManager.getResource(resource).isEmpty) {
-            return musicDiscUnknownTexture
-        }
-
-        return resource
-    }
+    //private fun renderSlotQuad(
+    //        poseStack: PoseStack,
+    //        buffer: MultiBufferSource,
+    //        texture: Identifier,
+    //        color: Int,
+    //        light: Int,
+    //        width: Float,
+    //        height: Float,
+    //        tint: Boolean,
+    //        useTextRenderType: Boolean
+    //) {
+    //    val renderType = if (useTextRenderType) RenderTypes.text(texture) else RenderTypes.entityCutout(texture)
+    //    val consumer: VertexConsumer = buffer.getBuffer(renderType)
+    //    val matrix: Matrix4f = poseStack.last().pose()
+//
+    //    val (rBase, gBase, bBase, a) = if (tint) {
+    //        listOf(
+    //                ARGB.red(color) / 255f,
+    //                ARGB.green(color) / 255f,
+    //                ARGB.blue(color) / 255f,
+    //                1.0f
+    //        )
+    //    } else listOf(1f, 1f, 1f, 1f)
+    //    val r = (rBase * slotBrightnessMultiplier).coerceIn(0f, 1f)
+    //    val g = (gBase * slotBrightnessMultiplier).coerceIn(0f, 1f)
+    //    val b = (bBase * slotBrightnessMultiplier).coerceIn(0f, 1f)
+//
+    //    // The quad faces -Z, so a viewer looking at it sees +X on their left.
+    //    // U runs from slotUMax at x = 0 to 0 at x = width so the art is not mirrored.
+    //    consumer.addVertex(matrix, 0f, 0f, 0f).setColor(r, g, b, a).setUv(slotUMax, slotVMax)
+    //            .setUv1(0, 0).setUv2(light and 0xFFFF, light shr 16).setNormal(0f, 0f, -1f)
+    //    consumer.addVertex(matrix, 0f, height, 0f).setColor(r, g, b, a).setUv(slotUMax, 0f)
+    //            .setUv1(0, 0).setUv2(light and 0xFFFF, light shr 16).setNormal(0f, 0f, -1f)
+    //    consumer.addVertex(matrix, width, height, 0f).setColor(r, g, b, a).setUv(0f, 0f)
+    //            .setUv1(0, 0).setUv2(light and 0xFFFF, light shr 16).setNormal(0f, 0f, -1f)
+    //    consumer.addVertex(matrix, width, 0f, 0f).setColor(r, g, b, a).setUv(0f, slotVMax)
+    //            .setUv1(0, 0).setUv2(light and 0xFFFF, light shr 16).setNormal(0f, 0f, -1f)
+    //}
+//
+    //private fun getItemTexture(itemStack: ItemStack): Identifier {
+    //    val id = BuiltInRegistries.ITEM.getKey(itemStack.item)
+    //    val resource = cobblemonResource("textures/block/disc_shelf/${id.path}.png")
+//
+    //    val resourceManager = Minecraft.getInstance().resourceManager
+    //    if (resourceManager.getResource(resource).isEmpty) {
+    //        return musicDiscUnknownTexture
+    //    }
+//
+    //    return resource
+    //}
 }

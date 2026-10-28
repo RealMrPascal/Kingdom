@@ -54,9 +54,10 @@ import com.mojang.blaze3d.platform.Lighting
 import com.mojang.blaze3d.vertex.PoseStack
 import com.mojang.math.Axis
 import net.minecraft.client.gui.GuiGraphicsExtractor
+import net.minecraft.client.gui.Hud
 import net.minecraft.util.LightCoordsUtil
 
-class BattleOverlay : Gui(Minecraft.getInstance()), Schedulable {
+class BattleOverlay : Hud(Minecraft.getInstance()), Schedulable {
     companion object {
         const val MAX_OPACITY = 1.0
         const val MIN_OPACITY = 0.5
@@ -124,7 +125,7 @@ class BattleOverlay : Gui(Minecraft.getInstance()), Schedulable {
         } else {
             min(opacity + tickDelta * OPACITY_CHANGE_PER_SECOND, MAX_OPACITY)
         }
-        val currentScreen = Minecraft.getInstance().screen
+        val currentScreen = Minecraft.getInstance().gui.screen()
         if (!hidePortraits) {
             val playerUUID = Minecraft.getInstance().player?.uuid ?: return
             val side1 = if (battle.side1.actors.any { it.uuid == playerUUID }) battle.side1 else battle.side2
@@ -138,7 +139,7 @@ class BattleOverlay : Gui(Minecraft.getInstance()), Schedulable {
             side2.activeClientBattlePokemon.forEachIndexed { index, activeClientBattlePokemon -> drawTile(context, tickDelta, activeClientBattlePokemon, false, side2.activeClientBattlePokemon.count() - index - 1, battle.knowledge, false, false, battle.battleFormat.battleType.pokemonPerSide > 1) }
         }
 
-        if (Minecraft.getInstance().screen !is BattleGUI && battle.mustChoose) {
+        if (Minecraft.getInstance().gui.screen() !is BattleGUI && battle.mustChoose) {
             val textOpacity = PROMPT_TEXT_OPACITY_CURVE(passedSeconds)
             drawScaledText(
                 context = context,
@@ -508,12 +509,12 @@ class BattleOverlay : Gui(Minecraft.getInstance()), Schedulable {
         poseStack.translate(0.0, 5.5, -4.0)
         poseStack.pushPose()
         poseStack.scale(scale * state.scale, scale * state.scale, 0.1F)
-        poseStack.mulPose(quaternion1)
-        poseStack.mulPose(quaternion2)
+        poseStack.rotate(quaternion1)
+        poseStack.rotate(quaternion2)
 
-        val immediate = mc.renderBuffers().bufferSource()
+        val immediate = mc.gameRenderer.renderBuffers().bufferSource()
         val packedLight = LightCoordsUtil.pack(11, 7)
-        mc.gameRenderer.getLighting().setupFor(Lighting.Entry.ENTITY_IN_UI)
+        mc.gameRenderer.lighting().setupFor(Lighting.Entry.ENTITY_IN_UI)
         model.render(context, poseStack, immediate.getBuffer(renderType), packedLight, OverlayTexture.NO_OVERLAY, -0x1)
         immediate.endBatch()
         poseStack.popPose()

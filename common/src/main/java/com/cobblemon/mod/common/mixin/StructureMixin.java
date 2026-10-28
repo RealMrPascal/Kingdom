@@ -19,6 +19,7 @@ import net.minecraft.world.level.LevelHeightAccessor;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.BiomeSource;
+import net.minecraft.world.level.biome.Climate;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece;
@@ -56,13 +57,11 @@ public abstract class StructureMixin {
 			cancellable = true
 	)
 	private void cobblemon$rejectStartsOutsideHeightRange(
-			Holder<Structure> selected,
-			ResourceKey<Level> dimension,
-			RegistryAccess registryAccess, ChunkGenerator chunkGenerator, BiomeSource biomeSource,
+			Holder<Structure> selected, ResourceKey<Level> dimension, RegistryAccess registryAccess,
+			ChunkGenerator chunkGenerator, BiomeSource biomeSource, Climate.Sampler climateSampler,
 			RandomState randomState, StructureTemplateManager structureTemplateManager, long seed,
 			ChunkPos sourceChunkPos, int references, LevelHeightAccessor heightAccessor,
-			Predicate<Holder<Biome>> validBiome,
-			CallbackInfoReturnable<StructureStart> cir,
+			Predicate<Holder<Biome>> validBiome, CallbackInfoReturnable<StructureStart> cir,
 			@Local StructureStart structureStart
 	) {
 		for (StructurePiece piece : structureStart.getPieces()) {

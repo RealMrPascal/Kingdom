@@ -89,9 +89,9 @@ class FossilAnalyzerRenderer(ctx: BlockEntityRendererProvider.Context) : BlockEn
         renderState.fossils.forEach { fossil ->
             poseStack.pushPose()
             poseStack.translate(0.5 + dirOffset.x, 0.4 + fossil.index * 0.1 + dirOffset.y, 0.5 + dirOffset.z)
-            poseStack.mulPose(Axis.YP.rotationDegrees(yRot))
-            poseStack.mulPose(Axis.ZP.rotationDegrees(180F))
-            poseStack.mulPose(Axis.XP.rotationDegrees(90F))
+            poseStack.rotate(Axis.YP.rotationDegrees(yRot))
+            poseStack.rotate(Axis.ZP.rotationDegrees(180F))
+            poseStack.rotate(Axis.XP.rotationDegrees(90F))
             poseStack.scale(0.7F, 0.7F, 0.7F)
             fossil.itemState.submit(
                 poseStack,

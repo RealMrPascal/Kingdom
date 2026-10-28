@@ -9,7 +9,9 @@
 package com.cobblemon.mod.common.api.pokedex.entry
 
 import com.cobblemon.mod.common.util.readIdentifier
+import com.cobblemon.mod.common.util.readList
 import com.cobblemon.mod.common.util.readString
+import com.cobblemon.mod.common.util.writeCollection
 import com.cobblemon.mod.common.util.writeIdentifier
 import com.cobblemon.mod.common.util.writeString
 import net.minecraft.network.RegistryFriendlyByteBuf
@@ -87,8 +89,8 @@ class PokedexEntry(
                 form.displayForm = buffer.readString()
                 form.unlockForms.addAll(buffer.readList { buffer.readString() })
                 form
-            }
-            val variations = buffer.readList { PokedexCosmeticVariation().also { it.decode(buffer) } }
+            }.toMutableList()
+            val variations = buffer.readList { PokedexCosmeticVariation().also { it.decode(buffer) } }.toMutableList()
             return PokedexEntry(id, entryId, displayAspects, conditionAspects, forms, variations)
         }
     }

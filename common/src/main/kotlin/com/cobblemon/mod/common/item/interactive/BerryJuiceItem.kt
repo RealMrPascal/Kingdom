@@ -22,6 +22,7 @@ import com.cobblemon.mod.common.pokemon.Pokemon
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.ItemStack
 import net.minecraft.server.level.ServerPlayer
+import net.minecraft.util.Prediction
 import net.minecraft.world.InteractionHand
 import net.minecraft.world.InteractionResult
 import net.minecraft.world.level.Level
@@ -66,7 +67,7 @@ class BerryJuiceItem(properties: Properties) : CobblemonItem(properties), Pokemo
             val woodenBowlItemStack = ItemStack(Items.BOWL)
             if (!player.inventory.add(woodenBowlItemStack)) {
                 // Drop the item into the world if the inventory is full
-                player.drop(woodenBowlItemStack, false)
+                player.drop(woodenBowlItemStack, false, Prediction.PREDICTED)
             }
         }
         return InteractionResult.SUCCESS
@@ -79,7 +80,7 @@ class BerryJuiceItem(properties: Properties) : CobblemonItem(properties), Pokemo
             val woodenBowlItemStack = ItemStack(Items.BOWL)
             if (!player.inventory.add(woodenBowlItemStack)) {
                 // Drop the item into the world if the inventory is full
-                player.drop(woodenBowlItemStack, false)
+                player.drop(woodenBowlItemStack, false, Prediction.PREDICTED)
             }
         }
     }

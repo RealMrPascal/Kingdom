@@ -28,12 +28,6 @@ import net.minecraft.world.level.material.FluidState
 import net.minecraft.world.level.material.Fluids
 
 open class SixFaceRotationalBlock(properties : Properties) : FaceAttachedHorizontalDirectionalBlock(properties), SimpleWaterloggedBlock {
-    companion object {
-        val CODEC = simpleCodec(::SixFaceRotationalBlock)
-    }
-
-    override fun codec(): MapCodec<out SixFaceRotationalBlock> = CODEC
-
     override fun createBlockStateDefinition(builder: StateDefinition.Builder<Block, BlockState>) {
         builder.add(FACING, FACE, WATERLOGGED)
     }

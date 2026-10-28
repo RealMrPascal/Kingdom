@@ -39,9 +39,11 @@ import net.minecraft.world.level.Level
 import net.minecraft.world.level.LevelAccessor
 import net.minecraft.world.level.LevelReader
 import net.minecraft.world.level.block.Block
+import net.minecraft.world.level.block.BonemealSource
 import net.minecraft.world.level.block.BonemealableBlock
 import net.minecraft.world.level.block.DispenserBlock
 import net.minecraft.world.level.block.LeavesBlock
+import net.minecraft.world.level.block.sounds.AmbientLeavesBlockSoundPlayer
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.block.state.StateDefinition
 import net.minecraft.world.level.block.state.properties.BlockStateProperties
@@ -57,9 +59,8 @@ import net.minecraft.world.phys.shapes.EntityCollisionContext
 import net.minecraft.world.phys.shapes.Shapes
 import net.minecraft.world.phys.shapes.VoxelShape
 
-class SaccharineLeafBlock(settings: Properties) : LeavesBlock(0.0F, settings), BonemealableBlock {
+class SaccharineLeafBlock(settings: Properties) : LeavesBlock(AmbientLeavesBlockSoundPlayer.noAmbientSound(), settings), BonemealableBlock {
     companion object {
-        val CODEC: MapCodec<SaccharineLeafBlock> = simpleCodec(::SaccharineLeafBlock)
         val AGE: IntegerProperty = BlockStateProperties.AGE_2
         val DISTANCE: IntegerProperty = BlockStateProperties.DISTANCE
         val PERSISTENT: BooleanProperty = BlockStateProperties.PERSISTENT
@@ -139,8 +140,6 @@ class SaccharineLeafBlock(settings: Properties) : LeavesBlock(0.0F, settings), B
         )
     }
 
-    override fun codec(): MapCodec<SaccharineLeafBlock> = CODEC
-
     override fun getCollisionShape(
         state: BlockState,
         level: BlockGetter,
@@ -189,12 +188,29 @@ class SaccharineLeafBlock(settings: Properties) : LeavesBlock(0.0F, settings), B
         super.randomTick(state, world, pos, random)
     }
 
-    override fun isValidBonemealTarget(level: LevelReader, pos: BlockPos, state: BlockState): Boolean =
+    override fun isValidBonemealTarget(
+        level: LevelReader,
+        pos: BlockPos,
+        state: BlockState,
+        source: BonemealSource
+    ): Boolean =
         state.getValue(AGE) < MAX_AGE && !state.getValue(BlockStateProperties.WATERLOGGED)
 
-    override fun isBonemealSuccess(level: Level, random: RandomSource, pos: BlockPos, state: BlockState) = true
+    override fun isBonemealSuccess(
+        level: Level,
+        random: RandomSource,
+        pos: BlockPos,
+        state: BlockState,
+        source: BonemealSource
+    ): Boolean = true
 
-    override fun performBonemeal(level: ServerLevel, random: RandomSource, pos: BlockPos, state: BlockState) {
+    override fun performBonemeal(
+        level: ServerLevel,
+        random: RandomSource,
+        pos: BlockPos,
+        state: BlockState,
+        source: BonemealSource
+    ) {
         level.setBlock(pos, changeAge(state, 1), UPDATE_CLIENTS)
     }
 
@@ -362,11 +378,8 @@ class SaccharineLeafBlock(settings: Properties) : LeavesBlock(0.0F, settings), B
         }
     }
 
-    override fun spawnDestroyParticles(level: Level, player: Player, pos: BlockPos, state: BlockState) {
+    override fun spawnDestroyParticles(level: Level, pos: BlockPos, state: BlockState) {
         spawnDestroyHoneyParticles(level, pos, state)
-        super.spawnDestroyParticles(level, player, pos, state.setValue(AGE, state.getValue(AGE)))
-    }
-
-    override fun spawnFallingLeavesParticle(level: Level, blockPos: BlockPos, randomSource: RandomSource) {
+        super.spawnDestroyParticles(level, pos, state.setValue(AGE, state.getValue(AGE)))
     }
 }

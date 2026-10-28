@@ -54,8 +54,10 @@ import net.minecraft.resources.Identifier
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.sounds.SoundSource
 import net.minecraft.stats.Stats
+import net.minecraft.util.Prediction
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.ItemStack
+import net.minecraft.world.item.component.SwingAnimation
 import net.minecraft.world.level.GameType
 import kotlin.jvm.optionals.getOrNull
 
@@ -140,7 +142,7 @@ object PlayerMoLangFunctions : AbstractMoLangFunctionHolder<Player>() {
 
             if (freeSlot == -1) {
                 if (dropIfFull) {
-                    player.drop(stack, false)
+                    player.drop(stack, false, Prediction.SERVER_ONLY)
                     return@giveItem DoubleValue.ONE
                 } else {
                     return@giveItem DoubleValue.ZERO
@@ -158,7 +160,7 @@ object PlayerMoLangFunctions : AbstractMoLangFunctionHolder<Player>() {
                 ),
             )
         }
-        functions["swing_hand"] = { player.swing(player.usedItemHand) }
+        functions["swing_hand"] = { player.swing(player.usedItemHand, SwingAnimation.DEFAULT, true) }
         functions["food_level"] = { DoubleValue(player.foodData.foodLevel) }
         functions["saturation_level"] = { DoubleValue(player.foodData.saturationLevel) }
         functions["tell"] = { params ->
@@ -171,7 +173,7 @@ object PlayerMoLangFunctions : AbstractMoLangFunctionHolder<Player>() {
             val y = params.getDouble(1)
             val z = params.getDouble(2)
             val playParticleOptions = params.getBooleanOrNull(3) ?: false
-            player.randomTeleport(x, y, z, playParticleOptions)
+            player.randomTeleport(x, y, z, playParticleOptions) { false }
         }
         functions["heal"] = { params ->
             val amount = params.getDoubleOrNull(0) ?: player.maxHealth

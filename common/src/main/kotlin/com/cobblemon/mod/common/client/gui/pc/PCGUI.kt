@@ -707,7 +707,7 @@ class PCGUI(
 
     fun closeNormally(unlink: Boolean = true) {
         if (!silent) playSound(CobblemonSounds.PC_OFF)
-        Minecraft.getInstance().setScreen(null)
+        Minecraft.getInstance().gui.setScreen(null)
         if (unlink) {
             UnlinkPlayerFromPCPacket().sendToServer()
         }
@@ -766,7 +766,6 @@ class PCGUI(
 
     override fun keyPressed(keyEvent: KeyEvent): Boolean {
         val keyCode = keyEvent.key()
-        val scanCode = keyEvent.scancode()
         val boxNameFocused = this::boxNameWidget.isInitialized && boxNameWidget.isFocused
         val filterFocused = this::filterWidget.isInitialized && filterWidget.isFocused
 
@@ -774,7 +773,7 @@ class PCGUI(
             saveMarkings(isPreviewInParty ?: false)
             if (!silent) playSound(CobblemonSounds.PC_OFF)
             UnlinkPlayerFromPCPacket().sendToServer()
-            Minecraft.getInstance().setScreen(null)
+            Minecraft.getInstance().gui.setScreen(null)
             return true
         }
 

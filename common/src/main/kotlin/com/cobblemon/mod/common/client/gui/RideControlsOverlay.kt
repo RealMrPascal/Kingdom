@@ -25,8 +25,8 @@ import com.cobblemon.mod.common.util.asTranslated
 import com.cobblemon.mod.common.util.cobblemonResource
 import net.minecraft.client.DeltaTracker
 import net.minecraft.client.Minecraft
-import net.minecraft.client.gui.Gui
 import net.minecraft.client.gui.GuiGraphicsExtractor
+import net.minecraft.client.gui.Hud
 import net.minecraft.client.gui.screens.ChatScreen
 import net.minecraft.client.gui.screens.Screen
 import net.minecraft.client.player.ClientInput
@@ -35,7 +35,7 @@ import net.minecraft.resources.Identifier
 import net.minecraft.util.Mth
 import kotlin.math.max
 
-class RideControlsOverlay : Gui(Minecraft.getInstance()) {
+class RideControlsOverlay : Hud(Minecraft.getInstance()) {
 
     companion object {
         private const val CONTROLS_FADE_FRAMES = 20F
@@ -82,11 +82,11 @@ class RideControlsOverlay : Gui(Minecraft.getInstance()) {
         val minecraft = Minecraft.getInstance()
 
         // Hiding if a Screen is open and not exempt
-        minecraft.screen?.let { screen ->
+        minecraft.gui.screen()?.let { screen ->
             if ((!screenExemptions.contains(screen.javaClass as Class<out Screen>))) return
         }
 
-        if (minecraft.options.hideGui || minecraft.debugEntries.isOverlayVisible()) return
+        if (minecraft.gui.hud.isHidden || minecraft.debugEntries.isOverlayVisible()) return
 
         minecraft.player?.let { player ->
             val riddenEntity = player.vehicle

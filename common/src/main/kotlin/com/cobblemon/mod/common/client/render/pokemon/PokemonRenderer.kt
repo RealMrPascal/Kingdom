@@ -8,8 +8,6 @@
 
 package com.cobblemon.mod.common.client.render.pokemon
 
-import com.mojang.blaze3d.buffers.GpuBuffer
-import com.mojang.blaze3d.buffers.GpuBufferSlice
 import com.mojang.blaze3d.buffers.Std140Builder
 import com.mojang.blaze3d.buffers.Std140SizeCalculator
 import com.mojang.blaze3d.systems.RenderSystem
@@ -56,7 +54,6 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider
 import net.minecraft.client.renderer.entity.LivingEntityRenderer
 import net.minecraft.client.renderer.entity.MobRenderer
 import net.minecraft.client.renderer.feature.ItemFeatureRenderer
-import net.minecraft.client.renderer.MultiBufferSource
 import net.minecraft.client.renderer.rendertype.RenderTypes
 import net.minecraft.client.renderer.state.level.CameraRenderState
 import net.minecraft.network.chat.Component
@@ -80,6 +77,8 @@ import kotlin.math.min
 import kotlin.math.max
 import kotlin.math.sqrt
 import com.cobblemon.mod.common.client.render.AnimatedModelTextureSupplier
+import com.mojang.renderpearl.api.buffers.GpuBuffer
+import com.mojang.renderpearl.api.buffers.GpuBufferSlice
 import net.minecraft.util.LightCoordsUtil
 
 internal object LegacyGuiPreviewLights {
@@ -493,12 +492,12 @@ class PokemonRenderer(
 
         val dir = beamSourcePosition.subtract(entity.position()).normalize()
         val angle = Mth.atan2(dir.z, dir.x) - Mth.PI / 2
-        poseMatrix.mulPose(Axis.YP.rotation(-angle.toFloat() + Mth.PI.toFloat()))
+        poseMatrix.rotate(Axis.YP.rotation(-angle.toFloat() + Mth.PI.toFloat()))
 
         if (beamMode == 1 && !clientDelegate.ballDone) {
             if (entity.pokemon.caughtBall.name.toString().contains("beast")) {
                 val xAngleFacingDir = Mth.atan2(facingDir.y, sqrt(facingDir.x * facingDir.x + facingDir.z * facingDir.z))
-                poseMatrix.mulPose(Axis.XP.rotation(-xAngleFacingDir.toFloat()))
+                poseMatrix.rotate(Axis.XP.rotation(-xAngleFacingDir.toFloat()))
             }
             drawPokeBall(
                 state = ClientBallDisplay(entity.pokemon.caughtBall, setOf()),
@@ -586,7 +585,7 @@ class PokemonRenderer(
         val dot = direction.dot(yAxis)
         val cross = yAxis.cross(direction)
         val q = Quaternionf(cross.x, cross.y, cross.z, 1 + dot).normalize()
-        matrixStack.mulPose(q)
+        matrixStack.rotate(q)
 
         renderBeaconBeam(
             matrixStack = matrixStack,
@@ -640,7 +639,7 @@ class PokemonRenderer(
 
         poseStack.pushPose()
         poseStack.translate(0.0, entityHeight.toDouble(), 0.0)
-        poseStack.mulPose(cameraRenderState.orientation)
+        poseStack.rotate(cameraRenderState.orientation)
         poseStack.translate(0.0, offsetScale / 2.0, -(scale + offsetScale))
         poseStack.scale((0.025 * sizeScale).toFloat(), (-0.025 * sizeScale).toFloat(), sizeScale.toFloat())
 
@@ -708,9 +707,9 @@ class PokemonRenderer(
             matrixStack.translate(0.0, -0.2, 0.0)
             val rotation = 360F * distance
             if (ball.name.toString().contains("beast")) {
-                matrixStack.mulPose(Axis.ZN.rotationDegrees(Mth.lerp(scale, 0F, rotation)))
+                matrixStack.rotate(Axis.ZN.rotationDegrees(Mth.lerp(scale, 0F, rotation)))
             } else {
-                matrixStack.mulPose(Axis.XN.rotationDegrees(Mth.lerp(scale, 0F, rotation)))
+                matrixStack.rotate(Axis.XN.rotationDegrees(Mth.lerp(scale, 0F, rotation)))
             }
             matrixStack.translate(0.0, 0.2, 0.0)
         }

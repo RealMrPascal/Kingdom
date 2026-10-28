@@ -8,18 +8,14 @@
 
 package com.cobblemon.mod.common.client.particle
 
-import com.mojang.blaze3d.buffers.GpuBufferSlice
-import com.mojang.blaze3d.systems.RenderPass
 import com.mojang.blaze3d.systems.RenderSystem
 import com.mojang.blaze3d.vertex.BufferBuilder
 import com.mojang.blaze3d.vertex.ByteBufferBuilder
 import com.mojang.blaze3d.vertex.DefaultVertexFormat
 import com.mojang.blaze3d.vertex.MeshData
 import com.mojang.blaze3d.vertex.VertexConsumer
-import com.mojang.blaze3d.vertex.VertexFormat
 import net.minecraft.client.particle.SingleQuadParticle
 import net.minecraft.client.renderer.SubmitNodeCollector
-import net.minecraft.client.renderer.feature.ParticleFeatureRenderer
 import net.minecraft.client.renderer.state.level.CameraRenderState
 import net.minecraft.client.renderer.state.level.ParticleGroupRenderState
 import net.minecraft.client.renderer.state.level.QuadParticleRenderState
@@ -29,7 +25,7 @@ import org.joml.Quaternionf
 import org.joml.Vector3f
 import org.joml.Vector4f
 
-class SnowstormParticleRenderState : ParticleGroupRenderState, SubmitNodeCollector.ParticleGroupRenderer {
+class SnowstormParticleRenderState : QuadParticleRenderState() {
     private val particles = HashMap<SingleQuadParticle.Layer, Storage>()
     private var particleCount = 0
 

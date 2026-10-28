@@ -39,12 +39,12 @@ class PlayerRecallBallRenderer(
 
         poseStack.pushPose()
         parentModel.translateToHand(state, HumanoidArm.RIGHT, poseStack)
-        poseStack.mulPose(Axis.XP.rotationDegrees(-90F))
-        poseStack.mulPose(Axis.YP.rotationDegrees(180F))
+        poseStack.rotate(Axis.XP.rotationDegrees(-90F))
+        poseStack.rotate(Axis.YP.rotationDegrees(180F))
         poseStack.translate(0.0625, 0.125, -0.625)
         poseStack.scale(0.54F, -0.54F, -0.54F)
         poseStack.translate(0.0, 0.5, 0.0)
-        poseStack.mulPose(Axis.YP.rotationDegrees(180F))
+        poseStack.rotate(Axis.YP.rotationDegrees(180F))
 
         RecallArmAnimationTracker.renderBall(anim, poseStack, submitNodeCollector, lightCoords, 0.0F)
 
@@ -53,7 +53,7 @@ class PlayerRecallBallRenderer(
             poseStack.mulPose(beam.matrix)
             val offset = poseStack.last().pose().transformPosition(Vector3f(0F, 0.18F, -0.3F))
             poseStack.popPose()
-            anim.beamOrigin = mc.gameRenderer.mainCamera.position().add(Vec3(offset))
+            anim.beamOrigin = mc.gameRenderer.mainCamera().position().add(Vec3(offset))
         }
         poseStack.popPose()
     }

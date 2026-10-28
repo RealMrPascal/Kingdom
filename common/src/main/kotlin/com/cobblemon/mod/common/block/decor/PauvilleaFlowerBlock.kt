@@ -23,6 +23,7 @@ import net.minecraft.world.level.LevelReader
 import net.minecraft.world.level.ScheduledTickAccess
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.Blocks
+import net.minecraft.world.level.block.BonemealSource
 import net.minecraft.world.level.block.BonemealableBlock
 import net.minecraft.world.level.block.DirectionalBlock
 import net.minecraft.world.level.block.state.BlockState
@@ -75,8 +76,6 @@ class PauvilleaFlowerBlock(properties: Properties) : DirectionalBlock(properties
         return blockState.isCollisionShapeFullBlock(level, pos) or blockState.canOcclude()
     }
 
-    override fun codec(): MapCodec<PauvilleaFlowerBlock> = CODEC
-
     override fun getShape(state: BlockState, blockGetter: BlockGetter, pos: BlockPos, collisionContext: CollisionContext): VoxelShape {
         return when (state.getValue(FACING)) {
             Direction.DOWN -> CEILING
@@ -89,9 +88,6 @@ class PauvilleaFlowerBlock(properties: Properties) : DirectionalBlock(properties
     }
 
     companion object {
-        val CODEC: MapCodec<PauvilleaFlowerBlock> = RecordCodecBuilder.mapCodec {
-            it.group(propertiesCodec()).apply(it, ::PauvilleaFlowerBlock)
-        }
         val FLOOR = Shapes.box(0.075, 0.0, 0.075, 0.925, 0.4375, 0.925)
         val WALL_NORTH = Shapes.box(0.0, 0.0, 0.8125, 1.0, 1.0, 1.0)
         val WALL_EAST = Shapes.box(0.0, 0.0, 0.0, 0.1875, 1.0, 1.0)
@@ -100,15 +96,32 @@ class PauvilleaFlowerBlock(properties: Properties) : DirectionalBlock(properties
         val CEILING = Shapes.box(0.075, 0.0, 0.075, 0.925, 1.0, 0.925)
     }
 
-    override fun isValidBonemealTarget(level: LevelReader, pos: BlockPos, state: BlockState): Boolean {
+    override fun isValidBonemealTarget(
+        level: LevelReader,
+        pos: BlockPos,
+        state: BlockState,
+        source: BonemealSource
+    ): Boolean {
         return true
     }
 
-    override fun isBonemealSuccess(level: Level, random: RandomSource, pos: BlockPos, state: BlockState): Boolean {
+    override fun isBonemealSuccess(
+        level: Level,
+        random: RandomSource,
+        pos: BlockPos,
+        state: BlockState,
+        source: BonemealSource
+    ): Boolean {
         return true
     }
 
-    override fun performBonemeal(level: ServerLevel, random: RandomSource, pos: BlockPos, state: BlockState) {
+    override fun performBonemeal(
+        level: ServerLevel,
+        random: RandomSource,
+        pos: BlockPos,
+        state: BlockState,
+        source: BonemealSource
+    ) {
         popResource(level, pos, ItemStack(this))
     }
 }

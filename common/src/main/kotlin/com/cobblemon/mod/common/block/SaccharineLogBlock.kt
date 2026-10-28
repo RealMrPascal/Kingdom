@@ -19,6 +19,7 @@ import net.minecraft.core.dispenser.DispenseItemBehavior
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.sounds.SoundEvents
 import net.minecraft.sounds.SoundSource
+import net.minecraft.util.Prediction
 import net.minecraft.world.Containers
 import net.minecraft.world.InteractionHand
 import net.minecraft.world.InteractionResult
@@ -108,7 +109,7 @@ class SaccharineLogBlock(properties: Properties) : RotatedPillarBlock(properties
 
                 // Give glass bottle
                 val glassBottle = ItemStack(Items.GLASS_BOTTLE)
-                if (!player.addItem(glassBottle)) player.drop(glassBottle, false)
+                if (!player.addItem(glassBottle)) player.drop(glassBottle, false, Prediction.PREDICTED)
             }
         }
     }

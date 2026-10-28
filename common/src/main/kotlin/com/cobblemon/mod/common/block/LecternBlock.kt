@@ -40,13 +40,13 @@ import net.minecraft.world.level.block.state.StateDefinition
 import net.minecraft.world.level.block.state.properties.BooleanProperty
 import net.minecraft.world.level.pathfinder.PathComputationType
 import net.minecraft.world.phys.BlockHitResult
+import net.minecraft.world.phys.Vec3
 import net.minecraft.world.phys.shapes.CollisionContext
 import net.minecraft.world.phys.shapes.VoxelShape
 import net.minecraft.world.level.block.LecternBlock as MinecraftLecternBlock
 
 class LecternBlock(properties: Properties): BaseEntityBlock(properties) {
     companion object {
-        val CODEC: MapCodec<LecternBlock> = simpleCodec(::LecternBlock)
         val EMIT_LIGHT: BooleanProperty = BooleanProperty.create("emit_light")
     }
 
@@ -57,8 +57,6 @@ class LecternBlock(properties: Properties): BaseEntityBlock(properties) {
                 .setValue(EMIT_LIGHT, false)
         )
     }
-
-    override fun codec() = CODEC
 
     override fun <T : BlockEntity> getTicker(world: Level, blockState: BlockState, BlockWithEntityType: BlockEntityType<T>) = createTickerHelper(BlockWithEntityType, CobblemonBlockEntities.LECTERN, ViewerCountBlockEntity.TICKER::tick)
 
@@ -136,7 +134,7 @@ class LecternBlock(properties: Properties): BaseEntityBlock(properties) {
                     else {
                         blockEntity.incrementViewerCount()
                         PokedexUIPacket(type = (blockEntity.getItemStack().item as PokedexItem).type, blockPos = blockPos).sendToPlayer(player as ServerPlayer)
-                        level.playSoundServer(position = blockPos.bottomCenter, sound = CobblemonSounds.POKEDEX_OPEN, volume = 0.25F)
+                        level.playSoundServer(position = Vec3.atBottomCenterOf(blockPos), sound = CobblemonSounds.POKEDEX_OPEN, volume = 0.25F)
                     }
                 }
             }

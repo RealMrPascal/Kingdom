@@ -9,12 +9,12 @@
 package com.cobblemon.mod.common.item
 
 import com.cobblemon.mod.common.block.ApricornBlock
-import com.cobblemon.mod.common.block.ApricornSaplingBlock
 import net.minecraft.world.item.BlockItem
 import net.minecraft.world.item.context.BlockPlaceContext
+import net.minecraft.world.level.block.SaplingBlock
 import net.minecraft.world.level.block.state.BlockState
 
-class ApricornSeedItem(block: ApricornSaplingBlock, val apricornBlock: ApricornBlock, properties: Properties) : BlockItem(block, properties) {
+class ApricornSeedItem(block: SaplingBlock, val apricornBlock: ApricornBlock, properties: Properties) : BlockItem(block, properties) {
 
     // TODO (techdaan): ensure this is ported properly
     override fun getPlacementState(context: BlockPlaceContext): BlockState? {

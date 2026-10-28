@@ -65,10 +65,6 @@ class CoinPouchBlock(settings: Properties, val small: Boolean) : HorizontalDirec
         return null
     }
 
-    override fun codec(): MapCodec<out HorizontalDirectionalBlock> {
-        return CODEC
-    }
-
     @Deprecated("Deprecated in Java")
     override fun updateShape(
         state: BlockState,
@@ -105,11 +101,6 @@ class CoinPouchBlock(settings: Properties, val small: Boolean) : HorizontalDirec
 
     companion object {
         val NATURAL: BooleanProperty = BooleanProperty.create("natural")
-
-        val CODEC: MapCodec<CoinPouchBlock> = RecordCodecBuilder.mapCodec { it.group(
-            propertiesCodec(),
-            PrimitiveCodec.BOOL.fieldOf("small").forGetter(CoinPouchBlock::small)
-        ).apply(it, ::CoinPouchBlock) }
 
         private val SMALL_SHAPE = Shapes.box(0.3125, 0.0, 0.3125, 0.6875, 0.3125, 0.6875)
     }

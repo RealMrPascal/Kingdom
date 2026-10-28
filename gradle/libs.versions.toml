@@ -13,11 +13,11 @@ loom = "1.17-SNAPSHOT"
 
 # Common
 molang = "1.1.20"
-jei-api = "29.5.0.26"
+jei-api = "31.17.0.95"
 mixin = "0.8.5"
 mixinExtras = "0.5.3"
 asm = "9.9"
-appleskin-api = "mc26.1-3.0.9"
+appleskin-api = "mc26.3-3.0.10"
 
 # Graal
 graal = "25.0.2"
@@ -25,17 +25,17 @@ icu4j = "71.1"
 
 # Fabric
 fabric-loader = "0.18.5"
-fabric-api = "0.145.4+26.1.2"
-fabric-kotlin = "1.13.10+kotlin.2.3.20"
+fabric-api = "0.165.0+26.3"
+fabric-kotlin = "1.14.2+kotlin.2.4.21"
 fabric-permissions-api = "0.7.0"
-lambDynamicLights = "4.10.0+26.1"
-mod-menu = "18.0.0-alpha.8"
-c2me-fabric = "0.3.7+alpha.0.64+26.1.2-rc-1"
+lambDynamicLights = "4.13.0+26.3"
+mod-menu = "21.0.0"
+c2me-fabric = "0.4.2-alpha.0.104+26.3"
 
 # NeoForge
-neoforge = "26.1.2.1-beta"
-neo-kotlin-for-forge = "6.2.0"
-c2me-neoforge = "0.3.7+alpha.0.85+26.1.1"
+neoforge = "26.3.0.99"
+neo-kotlin-for-forge = "6.4.0"
+c2me-neoforge = "0.4.2-alpha.0.104+26.3"
 
 # Data Storage
 mongo = "4.10.2"
@@ -60,7 +60,7 @@ kotlin-stdlib = { group = "org.jetbrains.kotlin", name = "kotlin-stdlib-jdk8", v
 kotlin-reflect = { group = "org.jetbrains.kotlin", name = "kotlin-reflect", version.ref = "kotlin" }
 
 # Common
-jei-api = { group = "mezz.jei", name = "jei-26.1.2-common-api", version.ref = "jei-api"}
+jei-api = { group = "mezz.jei", name = "jei-26.3-common-api", version.ref = "jei-api"}
 molang = { group = "local.com.bedrockk", name = "molang", version.ref = "molang" }
 mixin = { group = "org.spongepowered", name = "mixin", version.ref = "mixin" }
 mixinExtras-common = { group = "io.github.llamalad7", name = "mixinextras-common", version.ref = "mixinExtras" }
@@ -90,7 +90,7 @@ fabric-kotlin = { group = "net.fabricmc", name = "fabric-language-kotlin", versi
 fabric-permissions = { group = "me.lucko", name = "fabric-permissions-api", version.ref = "fabric-permissions-api" }
 adorn-fabric = { group = "maven.modrinth", name = "adorn", version = "QbzMhTAO"}
 lambDynamicLights = { group = "dev.lambdaurora.lambdynamiclights", name = "lambdynamiclights-api", version.ref = "lambDynamicLights"}
-jei-fabric = { group = "mezz.jei", name = "jei-26.1.2-fabric", version.ref = "jei-api"}
+jei-fabric = { group = "mezz.jei", name = "jei-26.3-fabric", version.ref = "jei-api"}
 mod-menu = { group = "com.terraformersmc", name = "modmenu", version.ref = "mod-menu" }
 c2me-fabric = { group = "maven.modrinth", name = "c2me-fabric", version.ref = "c2me-fabric" }
 appleskin-api-fabric = { group = "squeek.appleskin", name = "appleskin-fabric", version.ref = "appleskin-api" }
@@ -98,7 +98,7 @@ appleskin-api-fabric = { group = "squeek.appleskin", name = "appleskin-fabric", 
 # NeoForge
 neoforge-api = { group = "net.neoforged", name = "neoforge", version.ref = "neoforge" }
 neo-kotlin-forge = { group = "thedarkcolour", name = "kotlinforforge-neoforge", version.ref = "neo-kotlin-for-forge" }
-jei-neoforge = { group = "mezz.jei", name = "jei-26.1.2-neoforge", version.ref = "jei-api"}
+jei-neoforge = { group = "mezz.jei", name = "jei-26.3-neoforge", version.ref = "jei-api"}
 c2me-neoforge = { group = "maven.modrinth", name = "c2me-neoforge", version.ref = "c2me-neoforge" }
 appleskin-api-neoforge = { group = "squeek.appleskin", name = "appleskin-neoforge", version.ref = "appleskin-api" }
 

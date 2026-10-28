@@ -86,10 +86,10 @@ class GildedChestBlockRenderer(context: BlockEntityRendererProvider.Context) : B
         renderContext.put(RenderContext.POSABLE_STATE, state)
 
         poseStack.pushPose()
-        poseStack.mulPose(Axis.ZP.rotationDegrees(180F))
+        poseStack.rotate(Axis.ZP.rotationDegrees(180F))
         poseStack.translate(-0.5, 0.0, 0.5)
-        poseStack.mulPose(Axis.YP.rotationDegrees(renderState.yRot))
-        poseStack.mulPose(Axis.YP.rotationDegrees(180F))
+        poseStack.rotate(Axis.YP.rotationDegrees(renderState.yRot))
+        poseStack.rotate(Axis.YP.rotationDegrees(180F))
 
         model.applyAnimations(
             entity = null,

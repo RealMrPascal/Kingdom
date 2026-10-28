@@ -16,6 +16,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.server.level.ServerLevel
+import net.minecraft.server.level.ServerPlayer
 import net.minecraft.util.RandomSource
 import net.minecraft.util.StringRepresentable
 import net.minecraft.world.entity.player.Player
@@ -37,10 +38,6 @@ import net.minecraft.world.phys.shapes.VoxelShape
 @Suppress("OVERRIDE_DEPRECATION")
 class TerrainSeedBlock(private val terrainSeedType: TerrainSeedType, settings: Properties) : CropBlock(settings) {
     companion object {
-        val CODEC: MapCodec<TerrainSeedBlock> = RecordCodecBuilder.mapCodec { it.group(
-            TerrainSeedType.CODEC.fieldOf("terrainSeedType").forGetter(TerrainSeedBlock::terrainSeedType),
-            propertiesCodec()
-        ).apply(it, ::TerrainSeedBlock) }
         const val MATURE_AGE = 4
         val AGE: IntegerProperty = IntegerProperty.create("age", 0, MATURE_AGE)
         val HALF: EnumProperty<DoubleBlockHalf> = BlockStateProperties.DOUBLE_BLOCK_HALF
@@ -60,10 +57,6 @@ class TerrainSeedBlock(private val terrainSeedType: TerrainSeedType, settings: P
             box(2.0, 0.0, 2.0, 14.0, 16.0, 14.0), // Stage 3
             box(2.0, 0.0, 2.0, 14.0, 16.0, 14.0),  // Stage 4
         )
-    }
-
-    override fun codec(): MapCodec<out CropBlock> {
-        return CODEC
     }
 
     init {
@@ -121,7 +114,12 @@ class TerrainSeedBlock(private val terrainSeedType: TerrainSeedType, settings: P
         }
     }
 
-    override fun isValidBonemealTarget(level: LevelReader, pos: BlockPos, state: BlockState): Boolean {
+    override fun isValidBonemealTarget(
+        level: LevelReader,
+        pos: BlockPos,
+        state: BlockState,
+        source: BonemealSource
+    ): Boolean {
         val posAndState = getLowerHalf(level, pos, state)
         return if (posAndState == null) false else this.canGrow(
             level,
@@ -130,7 +128,13 @@ class TerrainSeedBlock(private val terrainSeedType: TerrainSeedType, settings: P
         )
     }
 
-    override fun performBonemeal(level: ServerLevel, random: RandomSource, pos: BlockPos, state: BlockState) {
+    override fun performBonemeal(
+        level: ServerLevel,
+        random: RandomSource,
+        pos: BlockPos,
+        state: BlockState,
+        source: BonemealSource
+    ) {
         val posAndState = getLowerHalf(level, pos, state)
         if (posAndState != null) {
             grow(level, posAndState.first, posAndState.second, getBonemealAgeIncrease(level))
@@ -255,8 +259,8 @@ class TerrainSeedBlock(private val terrainSeedType: TerrainSeedType, settings: P
     }
 
     override fun playerDestroy(
-        level: Level,
-        player: Player,
+        level: ServerLevel,
+        player: ServerPlayer,
         pos: BlockPos,
         state: BlockState,
         blockEntity: BlockEntity?,

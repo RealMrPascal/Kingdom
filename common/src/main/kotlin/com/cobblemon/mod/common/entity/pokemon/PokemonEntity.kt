@@ -760,11 +760,11 @@ open class PokemonEntity(
             if (state.block == CobblemonBlocks.PASTURE) {
                 val direction = state.getValue(HorizontalDirectionalBlock.FACING)
                 val width = this.boundingBox.xsize
-                val tpPos = pastureBlockPos.offset(direction.unitVec3i.multiply(ceil(width).toInt() + 1)).center
+                val tpPos = Vec3.atCenterOf(pastureBlockPos.offset(direction.unitVec3i.multiply(ceil(width).toInt() + 1)))
                 val heightAllowance = 4.0 // Allow spawning up to x blocks above the pastureBlock y level
 
                 // Attempt tp and recall if it fails
-                if (!this.randomTeleport(tpPos.x, tpPos.y + heightAllowance, tpPos.z, false)) {
+                if (!this.randomTeleport(tpPos.x, tpPos.y + heightAllowance, tpPos.z, false) { false }) {
                     // If the teleport was not successful then recall the mon
                     this.tethering = null
                     this.pokemon.recall()
@@ -791,7 +791,7 @@ open class PokemonEntity(
         //return this.position().subtract(prevPosition)
     }
 
-    fun setMoveControl(moveControl: MoveControl) {
+    fun setMoveControl(moveControl: MoveControl<PokemonEntity>) {
         this.moveControl = moveControl
     }
 
@@ -2151,22 +2151,22 @@ open class PokemonEntity(
         for (j in 0..i) {
             val color = this.pokemon.getFeature<StringSpeciesFeature>(DataKeys.CAN_BE_COLORED)?.value ?: "white"
             val woolItem = when (color) {
-                "black" -> Items.BLACK_WOOL
-                "blue" -> Items.BLUE_WOOL
-                "brown" -> Items.BROWN_WOOL
-                "cyan" -> Items.CYAN_WOOL
-                "gray" -> Items.GRAY_WOOL
-                "green" -> Items.GREEN_WOOL
-                "light_blue" -> Items.LIGHT_BLUE_WOOL
-                "light_gray" -> Items.LIGHT_GRAY_WOOL
-                "lime" -> Items.LIME_WOOL
-                "magenta" -> Items.MAGENTA_WOOL
-                "orange" -> Items.ORANGE_WOOL
-                "purple" -> Items.PURPLE_WOOL
-                "red" -> Items.RED_WOOL
-                "yellow" -> Items.YELLOW_WOOL
-                "pink" -> Items.PINK_WOOL
-                else -> Items.WHITE_WOOL
+                "black" -> Items.WOOL.white
+                "blue" -> Items.WOOL.blue
+                "brown" -> Items.WOOL.brown
+                "cyan" -> Items.WOOL.cyan
+                "gray" -> Items.WOOL.gray
+                "green" -> Items.WOOL.green
+                "light_blue" -> Items.WOOL.lightBlue
+                "light_gray" -> Items.WOOL.lightGray
+                "lime" -> Items.WOOL.lime
+                "magenta" -> Items.WOOL.magenta
+                "orange" -> Items.WOOL.orange
+                "purple" -> Items.WOOL.purple
+                "red" -> Items.WOOL.red
+                "yellow" -> Items.WOOL.yellow
+                "pink" -> Items.WOOL.pink
+                else -> Items.WOOL.white
             }
             val itemEntity = this.spawnAtLocation(serverLevel, woolItem) ?: return
             jitterDropItem(itemEntity)
@@ -2376,7 +2376,7 @@ open class PokemonEntity(
                     //val velocity = Vec3d(-sin(f) * jumpVector.x, jumpVector.y, cos(f) * jumpVector.z)
 
                     this.addDeltaMovement(velocity)
-                    hurtMarked = true
+                    syncVelocity = true
                     jumping = false
                 }
 

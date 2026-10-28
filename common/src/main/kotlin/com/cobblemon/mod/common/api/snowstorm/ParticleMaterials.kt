@@ -14,10 +14,10 @@ import net.minecraft.client.particle.ParticleRenderType
 import net.minecraft.client.renderer.texture.TextureAtlas
 
 object ParticleMaterials {
-    val ALPHA: ParticleRenderType = ParticleRenderType("cobblemon:alpha")
-    val ADD: ParticleRenderType = ParticleRenderType("cobblemon:add")
-    val BLEND: ParticleRenderType = ParticleRenderType("cobblemon:blend")
-    val OPAQUE: ParticleRenderType = ParticleRenderType("cobblemon:opaque")
+    val ALPHA: ParticleRenderType = ParticleRenderType("cobblemon:alpha", "cobblemon:alpha")
+    val ADD: ParticleRenderType = ParticleRenderType("cobblemon:add", "cobblemon:add")
+    val BLEND: ParticleRenderType = ParticleRenderType("cobblemon:blend", "cobblemon:blend")
+    val OPAQUE: ParticleRenderType = ParticleRenderType("cobblemon:opaque", "cobblemon:opaque")
 
     private val ALPHA_LAYER = SingleQuadParticle.Layer(false, TextureAtlas.LOCATION_PARTICLES, CobblemonShaders.PARTICLE_ALPHA)
     private val ADD_LAYER = SingleQuadParticle.Layer(false, TextureAtlas.LOCATION_PARTICLES, CobblemonShaders.PARTICLE_ADD)

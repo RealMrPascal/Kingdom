@@ -34,7 +34,6 @@ import net.minecraft.world.phys.shapes.VoxelShape
 class CampfirePotBlock(settings: Properties) : HorizontalDirectionalBlock(settings), SimpleWaterloggedBlock {
 
     companion object {
-        val CODEC: MapCodec<CampfirePotBlock> = RecordCodecBuilder.mapCodec { it.group(propertiesCodec()).apply(it, ::CampfirePotBlock) }
         val OPEN = BlockStateProperties.OPEN
         val OCCUPIED = BlockStateProperties.OCCUPIED
 
@@ -106,8 +105,6 @@ class CampfirePotBlock(settings: Properties) : HorizontalDirectionalBlock(settin
         }
         return null
     }
-
-    override fun codec(): MapCodec<out HorizontalDirectionalBlock> = CODEC
 
     override fun updateShape(
         state: BlockState,

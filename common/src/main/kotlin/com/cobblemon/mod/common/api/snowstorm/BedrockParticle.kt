@@ -177,8 +177,8 @@ class BedrockParticle(
         sizeY = MoLang.createParser(buffer.readString()).parseExpression()
         maxAge = MoLang.createParser(buffer.readString()).parseExpression()
         killExpression = MoLang.createParser(buffer.readString()).parseExpression()
-        updateExpressions = buffer.readList { MoLang.createParser(it.readString()).parseExpression() }
-        renderExpressions = buffer.readList { MoLang.createParser(it.readString()).parseExpression() }
+        updateExpressions = buffer.readList { MoLang.createParser(it.readString()).parseExpression() }.toMutableList()
+        renderExpressions = buffer.readList { MoLang.createParser(it.readString()).parseExpression() }.toMutableList()
         motion = ParticleMotion.readFromBuffer(buffer)
         rotation = ParticleRotation.readFromBuffer(buffer)
         viewDirection = ParticleViewDirection.readFromBuffer(buffer)
@@ -186,8 +186,8 @@ class BedrockParticle(
         tinting = ParticleTinting.readFromBuffer(buffer)
         collision.readFromBuffer(buffer)
         environmentLighting = buffer.readBoolean()
-        creationEvents = buffer.readList { SimpleEventTrigger("").also { it.decode(buffer) } }
-        expirationEvents = buffer.readList { SimpleEventTrigger("").also { it.decode(buffer) } }
+        creationEvents = buffer.readList { SimpleEventTrigger("").also { it.decode(buffer) } }.toMutableList()
+        expirationEvents = buffer.readList { SimpleEventTrigger("").also { it.decode(buffer) } }.toMutableList()
         timeline.decode(buffer)
     }
 }

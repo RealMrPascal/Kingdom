@@ -25,8 +25,8 @@ object CobblemonProcessorTypes {
     @JvmField
     val HEIGHT_RANGE = register("height_range", HeightRangeStructureProcessor.CODEC)
 
-    fun <T : StructureProcessor> register(id: String, codec: MapCodec<T>): StructureProcessorType<T> {
-        return Registry.register(registry, cobblemonResource(id), StructureProcessorType { codec })
+    fun <T : StructureProcessor> register(id: String, codec: MapCodec<T>): MapCodec<T> {
+        return Registry.register(registry, cobblemonResource(id), codec)
     }
 
     fun touch() = Unit

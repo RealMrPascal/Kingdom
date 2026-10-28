@@ -58,13 +58,12 @@ import net.minecraft.world.phys.shapes.VoxelShape
 import java.util.*
 import net.minecraft.world.level.block.state.properties.BlockStateProperties.WATERLOGGED
 import net.minecraft.world.level.gameevent.GameEvent
+import net.minecraft.world.phys.Vec3
 import java.util.function.BiConsumer
 
 @Suppress("OVERRIDE_DEPRECATION", "DEPRECATION")
 class PastureBlock(settings: Properties): BaseEntityBlock(settings), SimpleWaterloggedBlock {
     companion object {
-        val CODEC = simpleCodec(::PastureBlock)
-
         val PART: EnumProperty<PasturePart> = EnumProperty.create("part", PasturePart::class.java)
         val ON: BooleanProperty = BooleanProperty.create("on")
 
@@ -174,10 +173,6 @@ class PastureBlock(settings: Properties): BaseEntityBlock(settings), SimpleWater
     }
 
     private fun isBase(state: BlockState): Boolean = state.hasProperty(PART) && state.getValue(PART) == PasturePart.BOTTOM
-
-    override fun codec(): MapCodec<out BaseEntityBlock> {
-        return CODEC
-    }
 
     override fun isPathfindable(
         blockState: BlockState,
@@ -291,7 +286,7 @@ class PastureBlock(settings: Properties): BaseEntityBlock(settings), SimpleWater
             PastureLinkManager.createLink(player.uuid, PastureLink(linkId, pcId, Identifier.tryParse(world.dimensionTypeRegistration().registeredName)!!, getBasePosition(state, pos), perms))
 
             world.playSoundServer(
-                position = pos.bottomCenter,
+                position = Vec3.atBottomCenterOf(pos),
                 sound = CobblemonSounds.PC_ON,
                 volume = 0.5F,
                 pitch = 1F

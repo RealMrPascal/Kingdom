@@ -104,7 +104,7 @@ class NPCRenderer(context: Context) : LivingEntityRenderer<NPCEntity, NPCRenderS
             it.put(RenderContext.ASPECTS, state.aspects)
             it.put(RenderContext.TEXTURE, state.texture)
         }
-        val bufferSource = Minecraft.getInstance().renderBuffers().bufferSource()
+        val bufferSource = Minecraft.getInstance().gameRenderer.renderBuffers().bufferSource()
 
         poseState.currentModel = modelNow
         poseState.currentAspects = state.aspects

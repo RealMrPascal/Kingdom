@@ -11,7 +11,9 @@ package com.cobblemon.mod.common.api.storage.player.client
 import com.cobblemon.mod.common.api.storage.player.PlayerInstancedDataStoreTypes
 import com.cobblemon.mod.common.client.CobblemonClient
 import com.cobblemon.mod.common.net.messages.client.SetClientPlayerDataPacket
+import com.cobblemon.mod.common.util.readList
 import com.cobblemon.mod.common.util.readString
+import com.cobblemon.mod.common.util.writeCollection
 import com.cobblemon.mod.common.util.writeString
 import net.minecraft.network.RegistryFriendlyByteBuf
 import net.minecraft.resources.Identifier
@@ -26,10 +28,10 @@ class ClientTMMoveManager(
 
     companion object {
         fun decode(buf: RegistryFriendlyByteBuf): SetClientPlayerDataPacket {
-            val tms = buf.readCollection(
-                { mutableSetOf<Identifier>() },
-                { buf.readString().let(Identifier::tryParse) ?: Identifier.fromNamespaceAndPath("minecraft", "empty") }
-            )
+            val tms = buf.readList {
+                buf.readString().let(Identifier::tryParse) ?: Identifier.fromNamespaceAndPath("minecraft", "empty")
+            }.toMutableSet()
+
             return SetClientPlayerDataPacket(
                 PlayerInstancedDataStoreTypes.TM_MOVES,
                 ClientTMMoveManager(tms)

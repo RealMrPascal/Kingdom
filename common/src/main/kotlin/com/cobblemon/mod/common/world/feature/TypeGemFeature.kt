@@ -12,20 +12,28 @@ import com.cobblemon.mod.common.Cobblemon
 import com.cobblemon.mod.common.CobblemonBlocks.TYPE_GEM_CORE
 import com.cobblemon.mod.common.CobblemonBlocks.typeGemBlocks
 import com.cobblemon.mod.common.block.TypeGemCoreBlock
+import com.mojang.serialization.MapCodec
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
+import net.minecraft.core.Holder
 import net.minecraft.tags.BlockTags
+import net.minecraft.util.RandomSource
 import net.minecraft.world.level.WorldGenLevel
 import net.minecraft.world.level.block.Block.UPDATE_ALL
+import net.minecraft.world.level.chunk.ChunkGenerator
 import net.minecraft.world.level.levelgen.feature.Feature
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext
-import net.minecraft.world.level.levelgen.feature.configurations.BlockStateConfiguration
+import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider
 
-class TypeGemFeature : Feature<BlockStateConfiguration>(BlockStateConfiguration.CODEC) {
-    override fun place(context: FeaturePlaceContext<BlockStateConfiguration>): Boolean {
-        val worldGenLevel = context.level()
-        val random = context.random()
-        val origin = context.origin()
+class TypeGemFeature : Feature {
+    override fun codec(): MapCodec<out Feature> = MapCodec.unit(this)
+
+    override fun place(
+        level: WorldGenLevel,
+        chunkGenerator: ChunkGenerator,
+        random: RandomSource,
+        origin: BlockPos
+    ): Boolean {
+        val worldGenLevel = level
 
         val originBlock = worldGenLevel.getBlockState(origin)
         if (!originBlock.`is`(BlockTags.DEEPSLATE_ORE_REPLACEABLES)) {

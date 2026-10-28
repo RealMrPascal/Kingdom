@@ -16,7 +16,10 @@ import net.minecraft.resources.Identifier
 import net.minecraft.world.level.storage.loot.BuiltInLootTables
 import net.minecraft.world.level.storage.loot.LootPool
 import net.minecraft.world.level.storage.loot.entries.NestedLootTable
-import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator
+import net.minecraft.world.level.storage.loot.providers.number.floats.ConstantValue
+import net.minecraft.world.level.storage.loot.providers.number.floats.ContextFloatProvider
+import net.minecraft.world.level.storage.loot.providers.number.floats.ContextFloatProviderTypes
+import net.minecraft.world.level.storage.loot.providers.number.floats.UniformGenerator
 import org.jetbrains.annotations.ApiStatus
 
 /**
@@ -108,7 +111,7 @@ object LootInjector {
                     .lootTableReference(ResourceKey.create(Registries.LOOT_TABLE, resulting))
                     .setWeight(1)
             )
-            .setBonusRolls(UniformGenerator.between(0F, 1F))
+            .setBonusRolls(UniformGenerator(ConstantValue(0F), ConstantValue(1F)))
     }
 
 }

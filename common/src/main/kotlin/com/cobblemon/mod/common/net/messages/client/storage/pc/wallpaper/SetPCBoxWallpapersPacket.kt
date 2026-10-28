@@ -11,6 +11,8 @@ package com.cobblemon.mod.common.net.messages.client.storage.pc.wallpaper
 import com.cobblemon.mod.common.api.net.NetworkPacket
 import com.cobblemon.mod.common.api.net.UnsplittablePacket
 import com.cobblemon.mod.common.util.cobblemonResource
+import com.cobblemon.mod.common.util.readList
+import com.cobblemon.mod.common.util.writeCollection
 import net.minecraft.network.RegistryFriendlyByteBuf
 import net.minecraft.resources.Identifier
 

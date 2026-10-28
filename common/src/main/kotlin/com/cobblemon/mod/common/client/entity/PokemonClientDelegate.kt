@@ -53,6 +53,7 @@ import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.Entity.MoveFunction
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.player.Player
+import net.minecraft.world.item.component.SwingAnimation
 import net.minecraft.world.phys.Vec3
 import org.joml.AxisAngle4f
 import org.joml.Vector3f
@@ -168,7 +169,7 @@ class PokemonClientDelegate : PosableState(), PokemonSideDelegate {
                                         newOffset = newOffset.scale((distance / 10.0) * 5)
                                         soundPos = currentEntity.position().add(newOffset)
                                     }
-                                    it.swing(it.usedItemHand)
+                                    it.swing(it.usedItemHand, SwingAnimation.DEFAULT, true)
                                 }
                             }
                             val client = Minecraft.getInstance()

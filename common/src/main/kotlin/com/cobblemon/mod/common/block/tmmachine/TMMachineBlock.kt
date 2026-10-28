@@ -45,6 +45,7 @@ import net.minecraft.world.level.gameevent.GameEvent
 import net.minecraft.world.level.material.FluidState
 import net.minecraft.world.level.material.Fluids
 import net.minecraft.world.phys.BlockHitResult
+import net.minecraft.world.phys.Vec3
 import net.minecraft.world.phys.shapes.CollisionContext
 import net.minecraft.world.phys.shapes.Shapes
 import net.minecraft.world.phys.shapes.VoxelShape
@@ -103,12 +104,6 @@ class TMMachineBlock(properties: Properties) : BaseEntityBlock(properties), Simp
             Shapes.box(0.3125, 0.8125, 0.0, 0.4375, 0.9375, 1.0),
             Shapes.box(0.3125, 0.9375, 0.0, 0.375, 1.0, 1.0)
         )
-
-        val CODEC: MapCodec<TMMachineBlock> = RecordCodecBuilder.mapCodec { instance ->
-            instance.group(
-                Properties.CODEC.fieldOf("properties").forGetter { it.properties }
-            ).apply(instance, ::TMMachineBlock)
-        }
     }
 
     init {
@@ -136,7 +131,7 @@ class TMMachineBlock(properties: Properties) : BaseEntityBlock(properties), Simp
             state.hasProperty(OPEN) && state.getValue(OPEN)
         ) {
             level.setBlockAndUpdate(pos, state.setValue(OPEN, false))
-            level.playSoundServer(position = pos.bottomCenter, sound = CobblemonSounds.TM_MACHINE_CLOSE, volume = 1F, pitch = 1F)
+            level.playSoundServer(position = Vec3.atBottomCenterOf(pos), sound = CobblemonSounds.TM_MACHINE_CLOSE, volume = 1F, pitch = 1F)
         }
     }
 
@@ -159,7 +154,7 @@ class TMMachineBlock(properties: Properties) : BaseEntityBlock(properties), Simp
                     val isOpen = state.getValue(OPEN)
                     level.setBlockAndUpdate(pos, state.setValue(OPEN, !isOpen))
                     level.playSoundServer(
-                        position = pos.bottomCenter,
+                        position = Vec3.atBottomCenterOf(pos),
                         sound = if (isOpen) CobblemonSounds.TM_MACHINE_CLOSE else CobblemonSounds.TM_MACHINE_OPEN,
                         volume = 1F,
                         pitch = 1F
@@ -189,8 +184,6 @@ class TMMachineBlock(properties: Properties) : BaseEntityBlock(properties), Simp
     override fun createBlockStateDefinition(builder: StateDefinition.Builder<Block, BlockState>) {
         builder.add(FACING, WATERLOGGED, EMPTY, ACTIVE, OPEN, DISPENSED)
     }
-
-    override fun codec(): MapCodec<TMMachineBlock> = CODEC
 
     override fun getRenderShape(state: BlockState): RenderShape = RenderShape.MODEL
 

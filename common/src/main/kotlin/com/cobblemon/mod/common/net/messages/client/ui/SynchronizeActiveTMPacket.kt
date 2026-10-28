@@ -13,6 +13,8 @@ import com.cobblemon.mod.common.api.tms.TechnicalMachine
 import com.cobblemon.mod.common.api.tms.TechnicalMachines
 import com.cobblemon.mod.common.item.crafting.tm.TechnicalMachineIngredient
 import com.cobblemon.mod.common.util.cobblemonResource
+import com.cobblemon.mod.common.util.readList
+import com.cobblemon.mod.common.util.writeCollection
 import net.minecraft.network.RegistryFriendlyByteBuf
 import net.minecraft.world.item.crafting.Ingredient
 

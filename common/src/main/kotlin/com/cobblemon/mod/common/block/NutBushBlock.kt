@@ -41,11 +41,10 @@ import net.minecraft.world.phys.Vec3
 import net.minecraft.world.phys.shapes.CollisionContext
 import net.minecraft.world.phys.shapes.VoxelShape
 import com.cobblemon.mod.common.util.sidedSuccess
+import net.minecraft.world.entity.EntityTypes
+import net.minecraft.world.level.block.BonemealSource
 
 class NutBushBlock(properties: Properties) : BushBlock(properties), BonemealableBlock {
-
-    @Suppress("UNCHECKED_CAST")
-    override fun codec(): MapCodec<BushBlock> = CODEC as MapCodec<BushBlock>
 
     override fun getCloneItemStack(level: LevelReader, pos: BlockPos, state: BlockState, includeData: Boolean): ItemStack {
         return ItemStack(CobblemonItems.GALARICA_NUTS)
@@ -80,7 +79,7 @@ class NutBushBlock(properties: Properties) : BushBlock(properties), Bonemealable
         insideBlockEffectApplier: InsideBlockEffectApplier,
         bl: Boolean
     ) {
-        if (entity is LivingEntity && entity.type !== EntityType.FOX && entity.type !== EntityType.BEE) {
+        if (entity is LivingEntity && entity.type !== EntityTypes.FOX && entity.type !== EntityTypes.BEE) {
             entity.makeStuckInBlock(state, Vec3(0.8, 0.75, 0.8))
         }
     }
@@ -94,7 +93,7 @@ class NutBushBlock(properties: Properties) : BushBlock(properties), Bonemealable
         hand: InteractionHand,
         hitResult: BlockHitResult
     ): InteractionResult {
-        return if (isValidBonemealTarget(level, pos, state) && stack.`is`(Items.BONE_MEAL))
+        return if (isValidBonemealTarget(level, pos, state, BonemealSource.INTERACTION) && stack.`is`(Items.BONE_MEAL))
             InteractionResult.PASS
         else super.useItemOn(stack, state, level, pos, player, hand, hitResult)
     }
@@ -124,15 +123,32 @@ class NutBushBlock(properties: Properties) : BushBlock(properties), Bonemealable
         builder.add(AGE)
     }
 
-    override fun isValidBonemealTarget(level: LevelReader, pos: BlockPos, state: BlockState): Boolean {
+    override fun isValidBonemealTarget(
+        level: LevelReader,
+        pos: BlockPos,
+        state: BlockState,
+        source: BonemealSource
+    ): Boolean {
         return state.getValue(AGE) < MAX_AGE
     }
 
-    override fun isBonemealSuccess(level: Level, random: RandomSource, pos: BlockPos, state: BlockState): Boolean {
+    override fun isBonemealSuccess(
+        level: Level,
+        random: RandomSource,
+        pos: BlockPos,
+        state: BlockState,
+        source: BonemealSource
+    ): Boolean {
         return true
     }
 
-    override fun performBonemeal(level: ServerLevel, random: RandomSource, pos: BlockPos, state: BlockState) {
+    override fun performBonemeal(
+        level: ServerLevel,
+        random: RandomSource,
+        pos: BlockPos,
+        state: BlockState,
+        source: BonemealSource
+    ) {
         level.setBlock(
             pos,
             state.setValue(AGE, (state.getValue(AGE) + 1).coerceAtMost(MAX_AGE)),
@@ -152,8 +168,6 @@ class NutBushBlock(properties: Properties) : BushBlock(properties), Bonemealable
     }
 
     companion object {
-        val CODEC: MapCodec<NutBushBlock> = simpleCodec(::NutBushBlock)
-
         const val MAX_AGE: Int = 3
         val AGE: IntegerProperty = BlockStateProperties.AGE_3
         private val SAPLING_SHAPE =

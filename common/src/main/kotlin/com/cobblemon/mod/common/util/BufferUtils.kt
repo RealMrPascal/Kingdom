@@ -67,8 +67,7 @@ fun ByteBuf.readEntityDimensions(): EntityDimensions {
     }
 }
 
-
-fun <T> ByteBuf.writeCollection(collection: Collection<T> , writer: (ByteBuf, T) -> Unit) {
+fun <T> FriendlyByteBuf.writeCollection(collection: Collection<T> , writer: (FriendlyByteBuf, T) -> Unit) {
     this.writeInt(collection.size)
     collection.forEach {
         writer(this, it)
@@ -93,8 +92,12 @@ fun ByteBuf.writeString(string: String): ByteBuf {
     return this
 }
 
-fun <T : Any> RegistryFriendlyByteBuf.readList(reader: StreamDecoder<FriendlyByteBuf, T>): List<T> =
-    readCollection(Lists::newArrayListWithCapacity, reader)
+fun <T : Any> FriendlyByteBuf.readList(reader: StreamDecoder<FriendlyByteBuf, T>): List<T> {
+    val result = mutableListOf<T>()
+    readWithCount { result.add(reader.decode(this)) }
+    return result
+}
+
 
 fun ByteBuf.readString(): String {
     return Utf8String.read(this, 32767)

@@ -12,7 +12,11 @@ import com.cobblemon.mod.common.api.net.Decodable
 import com.cobblemon.mod.common.api.net.Encodable
 import com.cobblemon.mod.common.client.particle.ParticleStorm
 import com.cobblemon.mod.common.client.render.SnowstormParticle
+import com.cobblemon.mod.common.util.readList
+import com.cobblemon.mod.common.util.readMap
 import com.cobblemon.mod.common.util.readString
+import com.cobblemon.mod.common.util.writeCollection
+import com.cobblemon.mod.common.util.writeMap
 import com.cobblemon.mod.common.util.writeString
 import com.mojang.serialization.codecs.PrimitiveCodec
 import com.mojang.serialization.codecs.RecordCodecBuilder
@@ -69,11 +73,11 @@ class EventTriggerTimeline(var map: MutableMap<Double, MutableList<String>>): En
     }
 
     override fun encode(buffer: RegistryFriendlyByteBuf) {
-        buffer.writeMap(map, { pb, k -> pb.writeDouble(k) }, { pb, v -> pb.writeCollection(v) { _, s -> pb.writeString(s) } })
+        buffer.writeMap(map, { pb, k -> pb.writeDouble(k) }, { pb, v -> buffer.writeCollection(v) { _, s -> buffer.writeString(s) } })
     }
 
     override fun decode(buffer: RegistryFriendlyByteBuf) {
-        map = buffer.readMap({ pb -> pb.readDouble() }, { pb -> pb.readList { pb.readString() }.toMutableList() }).toMutableMap()
+        map = buffer.readMap({ pb -> pb.readDouble() }, { pb -> buffer.readList { buffer.readString() }.toMutableList() }).toMutableMap()
     }
 
     fun check(storm: ParticleStorm, particle: SnowstormParticle?, previousTime: Double, newTime: Double) {

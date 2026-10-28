@@ -64,13 +64,6 @@ class GildedChestBlock(settings: Properties, val type: Type = Type.RED) : BaseEn
     }
 
     companion object {
-        val CODEC: MapCodec<GildedChestBlock> = RecordCodecBuilder.mapCodec {
-            it.group(
-                propertiesCodec(),
-                Type.CODEC.fieldOf("chestType").forGetter(GildedChestBlock::type)
-            ).apply(it, ::GildedChestBlock)
-        }
-
         val POKEMON_ARGS = "gimmighoul"
         val LEVEL_RANGE = 5..30
 
@@ -261,10 +254,6 @@ class GildedChestBlock(settings: Properties, val type: Type = Type.RED) : BaseEn
     @Deprecated("Deprecated in Java")
     override fun isPathfindable(state: BlockState, type: PathComputationType): Boolean {
         return false
-    }
-
-    override fun codec(): MapCodec<out BaseEntityBlock> {
-        return CODEC
     }
 
     override fun setPlacedBy(

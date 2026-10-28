@@ -23,10 +23,6 @@ import net.minecraft.world.phys.shapes.VoxelShape
 
 class GalaricaWreathBlock(properties: Properties) : SixFaceRotationalBlock(properties) {
     companion object {
-        val CODEC: MapCodec<GalaricaWreathBlock> = RecordCodecBuilder.mapCodec {
-            it.group(propertiesCodec()).apply(it, ::GalaricaWreathBlock)
-        }
-
         val FLOOR_NORTH = Shapes.box(0.125, 0.0, 0.125, 0.875, 0.25, 0.875)
         val WALL_NORTH = Shapes.box(0.125, 0.125, 0.75, 0.875, 0.875, 1.0)
         val CEILING_NORTH = Shapes.box(0.125, 0.125, 0.375, 0.875, 0.625, 0.5625)
@@ -39,8 +35,6 @@ class GalaricaWreathBlock(properties: Properties) : SixFaceRotationalBlock(prope
             .setValue(WATERLOGGED, false)
         )
     }
-
-    override fun codec(): MapCodec<GalaricaWreathBlock> = CODEC
 
     override fun getShape(state: BlockState, blockGetter: BlockGetter, pos: BlockPos, collisionContext: CollisionContext): VoxelShape {
         val direction = state.getValue(FACING)

@@ -52,10 +52,6 @@ class ActivatableDecorationBlock(settings: Properties, val type: ActivatableDeco
     }
 
     companion object {
-        val CODEC: MapCodec<ActivatableDecorationBlock> = RecordCodecBuilder.mapCodec { it.group(
-            propertiesCodec(),
-            ActivatableDecorationBlockType.CODEC.fieldOf("type").forGetter(ActivatableDecorationBlock::type)
-        ).apply(it, ::ActivatableDecorationBlock) }
         val ACTIVE = BooleanProperty.create("active")
 
         val CENTERED_8x = Shapes.box(0.25, 0.0, 0.25, 0.75, 0.5, 0.75)
@@ -76,8 +72,6 @@ class ActivatableDecorationBlock(settings: Properties, val type: ActivatableDeco
             .setValue(WATERLOGGED, false)
         )
     }
-
-    override fun codec(): MapCodec<ActivatableDecorationBlock> = CODEC
 
     override fun createBlockStateDefinition(builder: StateDefinition.Builder<Block, BlockState>) {
         builder.add(HORIZONTAL_FACING, ACTIVE, WATERLOGGED)

@@ -360,7 +360,7 @@ class StarterSelectionScreen(private val categories: List<RenderableStarterCateg
 
     override fun keyPressed(keyEvent: KeyEvent): Boolean {
         if (isInventoryKeyPressed(minecraft, keyEvent)|| SummaryBinding.matches(keyEvent)) {
-            Minecraft.getInstance().setScreen(null)
+            Minecraft.getInstance().gui.setScreen(null)
             return true
         }
 

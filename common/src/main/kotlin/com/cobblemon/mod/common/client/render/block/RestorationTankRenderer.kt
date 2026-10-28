@@ -111,7 +111,7 @@ class RestorationTankRenderer(ctx: BlockEntityRendererProvider.Context) : BlockE
 
         val connectorModel = currentConnectorModel()
         if (connectionDir != null && connectorModel != QuadCollection.EMPTY) {
-            submitNodeCollector.submitCustomGeometry(poseStack, Sheets.cutoutBlockSheet()) { pose, consumer ->
+            submitNodeCollector.submitCustomGeometry(poseStack, Sheets.cutoutBlockItemSheet()) { pose, consumer ->
                 val quadInstance = QuadInstance().apply {
                     setColor(ARGB.colorFromFloat(1F, 0.75F, 0.75F, 0.75F))
                     setLightCoords(renderState.lightCoords)
@@ -211,13 +211,13 @@ class RestorationTankRenderer(ctx: BlockEntityRendererProvider.Context) : BlockE
 
             poseStack.pushPose()
             poseStack.translate(0.5, 1.0 + fossilFetusModel.yTranslation, 0.5)
-            poseStack.mulPose(Axis.ZP.rotationDegrees(180F))
+            poseStack.rotate(Axis.ZP.rotationDegrees(180F))
             if (tankDirection.counterClockWise == connectionDir) {
-                poseStack.mulPose(Axis.YP.rotationDegrees(-90F))
+                poseStack.rotate(Axis.YP.rotationDegrees(-90F))
             } else if (tankDirection == connectionDir) {
-                poseStack.mulPose(Axis.YP.rotationDegrees(180F))
+                poseStack.rotate(Axis.YP.rotationDegrees(180F))
             } else if (tankDirection.opposite != connectionDir) {
-                poseStack.mulPose(Axis.YP.rotationDegrees(90F))
+                poseStack.rotate(Axis.YP.rotationDegrees(90F))
             }
 
             poseStack.pushPose()

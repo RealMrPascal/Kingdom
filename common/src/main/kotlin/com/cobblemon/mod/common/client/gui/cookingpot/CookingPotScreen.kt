@@ -179,7 +179,6 @@ class CookingPotScreen(
         }
 
         this.extractCarriedItem(context, mouseX, mouseY)
-        this.extractSnapbackItem(context)
         this.extractTooltip(context, mouseX, mouseY)
         this.recipeBookComponent.extractTooltip(context, mouseX, mouseY, null)
     }

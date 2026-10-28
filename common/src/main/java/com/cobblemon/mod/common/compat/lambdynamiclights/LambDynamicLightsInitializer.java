@@ -16,6 +16,7 @@ import dev.lambdaurora.lambdynlights.api.entity.luminance.EntityLuminance;
 import dev.lambdaurora.lambdynlights.api.item.ItemLightSourceManager;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 
 public class LambDynamicLightsInitializer implements DynamicLightsInitializer {
     public static final EntityLuminance.Type POKEMON_LUMINANCE = EntityLuminance.Type.registerSimple(
@@ -32,7 +33,7 @@ public class LambDynamicLightsInitializer implements DynamicLightsInitializer {
         Cobblemon.LOGGER.info("Lamb Dynamic Lights compatibility enabled");
 
         context.entityLightSourceManager().onRegisterEvent().register(ctx -> {
-            ctx.register(EntityType.PLAYER, PlayerLuminance.INSTANCE);
+            ctx.register(EntityTypes.PLAYER, PlayerLuminance.INSTANCE);
             ctx.register(CobblemonEntities.POKEMON, PokemonLuminance.INSTANCE);
         });
     }

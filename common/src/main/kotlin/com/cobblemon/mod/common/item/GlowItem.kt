@@ -18,17 +18,18 @@ import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.entity.SignBlockEntity
 import net.minecraft.world.level.block.entity.SignText
+import net.minecraft.world.level.block.entity.SignTextSlot
 
 class GlowItem(block: Block, settings: Properties) : BlockItem(block, settings.useItemDescriptionPrefix()), SignApplicator {
 
     override fun tryApplyToSign(
         level: Level,
         sign: SignBlockEntity,
-        isFront: Boolean,
+        slot: SignTextSlot,
         item: ItemStack,
         player: Player
     ): Boolean {
-        if (sign.updateText({ signText: SignText? -> signText!!.setHasGlowingText(true) }, isFront)) {
+        if (sign.updateText({ signText: SignText? -> signText!!.withGlowingText(true) }, slot)) {
             level.playSound(
                 null as Player?,
                 sign.blockPos,

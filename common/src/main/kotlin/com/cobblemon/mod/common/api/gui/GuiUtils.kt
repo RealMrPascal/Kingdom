@@ -25,9 +25,6 @@ import com.cobblemon.mod.common.util.toHex
 import com.mojang.blaze3d.ProjectionType
 import com.mojang.blaze3d.platform.Lighting
 import com.mojang.blaze3d.systems.RenderSystem
-import com.mojang.blaze3d.textures.FilterMode
-import com.mojang.blaze3d.textures.GpuTexture
-import com.mojang.blaze3d.textures.GpuTextureView
 import com.mojang.blaze3d.vertex.PoseStack
 import com.mojang.math.Axis
 import net.minecraft.client.Minecraft
@@ -35,6 +32,8 @@ import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.client.gui.render.TextureSetup
 import com.cobblemon.mod.common.client.renderer.CachedOrthoProjectionMatrixBuffer
 import com.cobblemon.mod.common.duck.GuiGraphicsExtractorDuck
+import com.mojang.renderpearl.api.textures.GpuTexture
+import com.mojang.renderpearl.api.textures.GpuTextureView
 import net.minecraft.client.renderer.RenderPipelines
 import net.minecraft.client.renderer.rendertype.RenderTypes
 import net.minecraft.client.renderer.texture.OverlayTexture
@@ -540,8 +539,8 @@ private object DialogueNpcPortraitRenderer {
                 model.portraitTranslation.z - 4.0
             )
             poseStack.scale(model.portraitScale, model.portraitScale, 1F / model.portraitScale)
-            poseStack.mulPose(Axis.YP.rotationDegrees(if (reversed) 32F else -32F))
-            poseStack.mulPose(Axis.XP.rotationDegrees(5F))
+            poseStack.rotate(Axis.YP.rotationDegrees(if (reversed) 32F else -32F))
+            poseStack.rotate(Axis.XP.rotationDegrees(5F))
 
             val minecraft = Minecraft.getInstance()
             minecraft.gameRenderer.getLighting().setupFor(Lighting.Entry.ENTITY_IN_UI)
@@ -691,8 +690,8 @@ private fun drawGenericPosablePortrait(
             model.portraitTranslation.z - 4.0
         )
         matrixStack.scale(model.portraitScale, model.portraitScale, 1F / model.portraitScale)
-        matrixStack.mulPose(Axis.YP.rotationDegrees(if (reversed) 32F else -32F))
-        matrixStack.mulPose(Axis.XP.rotationDegrees(5F))
+        matrixStack.rotate(Axis.YP.rotationDegrees(if (reversed) 32F else -32F))
+        matrixStack.rotate(Axis.XP.rotationDegrees(5F))
 
         val minecraft = Minecraft.getInstance()
         val modelViewStack = RenderSystem.getModelViewStack()
@@ -847,8 +846,8 @@ private fun drawGenericProfile(
             model.profileTranslation.z - 4.0
         )
         matrixStack.scale(model.profileScale, model.profileScale, 1 / model.profileScale)
-        matrixStack.mulPose(Axis.YP.rotationDegrees(-32F))
-        matrixStack.mulPose(Axis.XP.rotationDegrees(5F))
+        matrixStack.rotate(Axis.YP.rotationDegrees(-32F))
+        matrixStack.rotate(Axis.XP.rotationDegrees(5F))
 
         val minecraft = Minecraft.getInstance()
         minecraft.gameRenderer.getLighting().setupFor(Lighting.Entry.ENTITY_IN_UI)

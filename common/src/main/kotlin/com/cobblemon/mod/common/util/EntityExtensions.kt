@@ -274,7 +274,7 @@ fun Entity.closestPosition(positions: Iterable<BlockPos>, filter: (BlockPos) -> 
         if (filter(position)) {
             val distance = distanceTo(position)
             if (distance < closestDistance) {
-                closest = BlockPos(position)
+                closest = BlockPos(position.x, position.y, position.z)
                 closestDistance = distance
             }
         }

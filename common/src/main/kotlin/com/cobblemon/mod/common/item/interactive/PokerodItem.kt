@@ -30,6 +30,7 @@ import net.minecraft.sounds.SoundSource
 import net.minecraft.stats.Stats
 import net.minecraft.world.InteractionHand
 import com.cobblemon.mod.common.util.sidedSuccess
+import net.minecraft.util.Prediction
 import net.minecraft.world.InteractionResult
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.SlotAccess
@@ -165,7 +166,7 @@ class PokerodItem(val pokeRodId: Identifier, settings: Properties) : FishingRodI
                 val baitStack = getBaitStackOnRod(itemStack)
 
                 if (baitStack != ItemStack.EMPTY && offHandItem.item != baitStack.item) {
-                    user.drop(baitStack, true) // Drop the full stack
+                    user.drop(baitStack, true, Prediction.PREDICTED) // Drop the full stack
 
                     // apply single bait item from offhand
                     val singleBait = offHandItem.copy()

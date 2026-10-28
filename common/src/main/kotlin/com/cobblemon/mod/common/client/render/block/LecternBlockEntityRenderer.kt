@@ -66,8 +66,8 @@ class LecternBlockEntityRenderer(ctx: BlockEntityRendererProvider.Context) : Blo
 
         poseStack.pushPose()
         poseStack.translate(0.5, 1.17, 0.5)
-        poseStack.mulPose(Axis.YP.rotationDegrees(-renderState.yRot))
-        poseStack.mulPose(Axis.XP.rotationDegrees(22.5F))
+        poseStack.rotate(Axis.YP.rotationDegrees(-renderState.yRot))
+        poseStack.rotate(Axis.XP.rotationDegrees(22.5F))
         poseStack.translate(0.0, 0.0, 0.13)
         renderState.itemState.submit(
             poseStack,

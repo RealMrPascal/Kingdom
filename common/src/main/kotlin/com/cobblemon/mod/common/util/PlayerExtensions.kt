@@ -39,6 +39,7 @@ import net.minecraft.server.level.ServerPlayer
 import net.minecraft.sounds.SoundEvents
 import net.minecraft.sounds.SoundSource
 import net.minecraft.util.Mth
+import net.minecraft.util.Prediction
 import net.minecraft.world.InteractionHand
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.LivingEntity
@@ -386,7 +387,7 @@ fun ServerPlayer.raycastSafeSendout(pokemon: Pokemon, maxDistance: Double, dropH
         }
 
         // If a valid block was found below the player's aim, return the location directly above it
-        return fallLoc?.blockPos?.above()?.center
+        return fallLoc?.blockPos?.above()?.let { Vec3.atCenterOf(it) }
     } else if (result.direction != Direction.UP) {
         // If the player targets the side or bottom of a block, try to find a valid spot in front of / below that block
         val offset: Double = if (result.direction == Direction.DOWN) {
@@ -464,7 +465,7 @@ fun Player.giveOrDropItemStack(stack: ItemStack, playSound: Boolean = true) {
         }
         this.containerMenu.broadcastChanges()
     } else {
-        this.drop(stack, false)?.let { itemEntity ->
+        this.drop(stack, false, Prediction.PREDICTED)?.let { itemEntity ->
             itemEntity.setNoPickUpDelay()
             itemEntity.setTarget(this.uuid)
         }

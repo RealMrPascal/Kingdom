@@ -40,8 +40,6 @@ import kotlin.random.Random
 class SaccharineLogSlatheredBlock(properties: Properties) : HorizontalDirectionalBlock(properties) {
     companion object {
         const val HONEY_TYPE_MAX = 5
-
-        val CODEC: MapCodec<SaccharineLogSlatheredBlock> = simpleCodec(::SaccharineLogSlatheredBlock)
         val HONEY_TYPE: IntegerProperty = IntegerProperty.create("honey_type", 0, HONEY_TYPE_MAX)
 
         fun createBehavior(): DispenseItemBehavior {
@@ -70,8 +68,6 @@ class SaccharineLogSlatheredBlock(properties: Properties) : HorizontalDirectiona
                 .setValue(HONEY_TYPE, 0)
         )
     }
-
-    override fun codec() = CODEC
 
     override fun useItemOn(stack: ItemStack, state: BlockState, level: Level, pos: BlockPos, player: Player, hand: InteractionHand, hitResult: BlockHitResult): InteractionResult {
         val itemStack = player.getItemInHand(hand)

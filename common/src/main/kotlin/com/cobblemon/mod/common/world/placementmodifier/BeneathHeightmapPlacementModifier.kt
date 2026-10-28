@@ -17,6 +17,7 @@ import net.minecraft.world.level.levelgen.Heightmap
 import net.minecraft.world.level.levelgen.placement.PlacementContext
 import net.minecraft.world.level.levelgen.placement.PlacementModifier
 import java.util.*
+import java.util.function.Consumer
 import java.util.stream.Stream
 
 /**
@@ -26,7 +27,7 @@ import java.util.stream.Stream
  * @author Hiroku
  * @since June 4th, 2023
  */
-class BeneathHeightmapPlacementModifier(val heightmap: Heightmap.Types, val offset: Int, val reach: Int?) : PlacementModifier() {
+class BeneathHeightmapPlacementModifier(val heightmap: Heightmap.Types, val offset: Int, val reach: Int?) : PlacementModifier {
     companion object {
         val MODIFIER_CODEC: MapCodec<BeneathHeightmapPlacementModifier> = RecordCodecBuilder.mapCodec { instance ->
             instance
@@ -45,20 +46,18 @@ class BeneathHeightmapPlacementModifier(val heightmap: Heightmap.Types, val offs
         }
     }
 
-    override fun type() = CobblemonPlacementModifierTypes.BENEATH_HEIGHTMAP
+    override fun codec(): MapCodec<out PlacementModifier> = MODIFIER_CODEC
 
-    override fun getPositions(context: PlacementContext, random: RandomSource, pos: BlockPos): Stream<BlockPos> {
+    override fun modify(context: PlacementContext, random: RandomSource, origin: BlockPos, output: Consumer<BlockPos>) {
         var z: Int
-        val x = pos.x
-        val topY = context.getHeight(heightmap, x, pos.z.also { z = it }) + offset
+        val x = origin.x
+        val topY = context.getHeight(heightmap, x, origin.z.also { z = it }) + offset
         val positions = mutableListOf<BlockPos>()
 
         var y = topY
         while (y > context.minY && (reach == null || topY - y < reach)) {
-            positions.add(BlockPos(x, y, z))
+            output.accept(BlockPos(x, y, z))
             y--
         }
-
-        return positions.stream()
     }
 }

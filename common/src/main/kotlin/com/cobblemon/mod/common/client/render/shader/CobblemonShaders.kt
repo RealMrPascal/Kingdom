@@ -10,15 +10,14 @@ package com.cobblemon.mod.common.client.render.shader
 
 import com.cobblemon.mod.common.util.ShaderRegistryData
 import com.cobblemon.mod.common.util.cobblemonResource
-import com.mojang.blaze3d.pipeline.BlendFunction
-import com.mojang.blaze3d.pipeline.ColorTargetState
-import com.mojang.blaze3d.pipeline.DepthStencilState
-import com.mojang.blaze3d.pipeline.RenderPipeline
-import com.mojang.blaze3d.platform.DestFactor
-import com.mojang.blaze3d.platform.SourceFactor
-import com.mojang.blaze3d.shaders.UniformType
 import com.mojang.blaze3d.vertex.DefaultVertexFormat
-import com.mojang.blaze3d.vertex.VertexFormat
+import com.mojang.renderpearl.api.pipeline.BlendFactor
+import com.mojang.renderpearl.api.pipeline.BlendFunction
+import com.mojang.renderpearl.api.pipeline.ColorTargetState
+import com.mojang.renderpearl.api.pipeline.DepthStencilState
+import com.mojang.renderpearl.api.pipeline.RenderPipeline
+import com.mojang.renderpearl.api.pipeline.UniformType
+import com.mojang.renderpearl.api.vertex.VertexFormat
 import net.minecraft.server.packs.resources.ResourceProvider
 
 /**
@@ -46,7 +45,7 @@ object CobblemonShaders {
         location = cobblemonResource("particle_add"),
         vertexShader = PARTICLE_VERTEX,
         fragmentShader = PARTICLE_ADD_FRAGMENT,
-        blend = BlendFunction(SourceFactor.SRC_ALPHA, DestFactor.ONE)
+        blend = BlendFunction(BlendFactor.SRC_ALPHA, BlendFactor.ONE)
     )
 
     val PARTICLE_BLEND: RenderPipeline = particlePipeline(
@@ -60,7 +59,7 @@ object CobblemonShaders {
         location = cobblemonResource("particle_opaque"),
         vertexShader = PARTICLE_VERTEX,
         fragmentShader = PARTICLE_ADD_FRAGMENT,
-        blend = BlendFunction(SourceFactor.SRC_COLOR, DestFactor.ZERO)
+        blend = BlendFunction(BlendFactor.SRC_COLOR, BlendFactor.ZERO)
     )
 
     fun init() {

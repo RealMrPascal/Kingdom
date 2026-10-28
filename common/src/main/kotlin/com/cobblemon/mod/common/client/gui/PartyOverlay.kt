@@ -36,6 +36,7 @@ import net.minecraft.client.DeltaTracker
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.Gui
 import net.minecraft.client.gui.GuiGraphicsExtractor
+import net.minecraft.client.gui.Hud
 import net.minecraft.client.gui.components.toasts.AdvancementToast
 import net.minecraft.client.gui.components.toasts.Toast
 import net.minecraft.client.gui.screens.ChatScreen
@@ -45,7 +46,7 @@ import net.minecraft.util.RandomSource
 import kotlin.math.ceil
 import kotlin.math.floor
 
-class PartyOverlay : Gui(Minecraft.getInstance()) {
+class PartyOverlay : Hud(Minecraft.getInstance()) {
 
     companion object {
         private const val SLOT_HEIGHT = 30
@@ -74,11 +75,11 @@ class PartyOverlay : Gui(Minecraft.getInstance()) {
         fun canRender(): Boolean {
             val minecraft = Minecraft.getInstance()
             // Hiding if a Screen is open and not exempt
-            if (minecraft.screen != null) {
-                if (!screenExemptions.contains(minecraft.screen?.javaClass as Class<out Screen>))
+            if (minecraft.gui.screen() != null) {
+                if (!screenExemptions.contains(minecraft.gui.screen()?.javaClass as Class<out Screen>))
                     return false
             }
-            if (minecraft.options.hideGui || minecraft.debugEntries.isOverlayVisible()) {
+            if (minecraft.gui.hud.isHidden || minecraft.debugEntries.isOverlayVisible) {
                 return false
             }
             // Hiding if toggled via Keybind
@@ -106,7 +107,7 @@ class PartyOverlay : Gui(Minecraft.getInstance()) {
 
     fun resetAttachedToast() {
         val minecraft = Minecraft.getInstance()
-        minecraft.toastManager.clear()
+        minecraft.gui.toastManager().clear()
         starterToast.nextVisibility = Toast.Visibility.SHOW
         attachedToast = false
     }
@@ -127,7 +128,7 @@ class PartyOverlay : Gui(Minecraft.getInstance()) {
             return
         }
 
-        Minecraft.getInstance().toastManager.addToast(this.starterToast)
+        Minecraft.getInstance().gui.toastManager().addToast(this.starterToast)
         this.attachedToast = true
     }
 
@@ -157,7 +158,7 @@ class PartyOverlay : Gui(Minecraft.getInstance()) {
                 !CobblemonClient.clientPlayerData.starterSelected
             ) {
                 // Adding starter toast on start and connect of client to server.
-                minecraft.toastManager.addToast(this.starterToast)
+                minecraft.gui.toastManager().addToast(this.starterToast)
                 this.attachedToast = true
             }
             return // Don't extractRenderState the stuff below if no Pokémon in party

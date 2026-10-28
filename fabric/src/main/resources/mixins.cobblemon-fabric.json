@@ -6,7 +6,7 @@
   "plugin": "com.cobblemon.mod.fabric.mixin.CobblemonFabricMixinConfigPlugin",
   "client": [
     "FabricCameraMixin",
-    "GuiMixin"
+    "HudMixin"
   ],
   "mixins": [
     "EntityMixin",

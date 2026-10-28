@@ -13,7 +13,9 @@ import com.bedrockk.molang.runtime.value.DoubleValue
 import com.cobblemon.mod.common.api.molang.MoLangFunctions.addStandardFunctions
 import com.cobblemon.mod.common.pokedex.scanner.PokedexEntityData
 import com.cobblemon.mod.common.pokemon.Pokemon
+import com.cobblemon.mod.common.util.readList
 import com.cobblemon.mod.common.util.readString
+import com.cobblemon.mod.common.util.writeCollection
 import com.cobblemon.mod.common.util.writeString
 import com.google.common.collect.Sets
 import com.mojang.serialization.Codec
@@ -170,7 +172,7 @@ class SpeciesDexRecord {
 
     fun decode(buffer: RegistryFriendlyByteBuf) {
         aspects.clear()
-        aspects.addAll(buffer.readCollection(Sets::newHashSetWithExpectedSize) { buffer.readString() })
+        aspects.addAll(buffer.readList { buffer.readString() })
         highestLevel = buffer.readInt()
         formRecords.clear()
         val numForms = buffer.readInt()

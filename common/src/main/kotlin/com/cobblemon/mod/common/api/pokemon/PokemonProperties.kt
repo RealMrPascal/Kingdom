@@ -573,9 +573,9 @@ open class PokemonProperties {
 
             if (!pokemon.heldItem.`is`(result.item)) return@takeIf true
 
-            for (entry in result.components.entrySet()) {
-                val targetPropValue = pokemon.heldItem.get(entry.key)
-                if (targetPropValue != entry.value.get()) {
+            for (entry in result.components.split().added.stream().map { it.type to it.value }) {
+                val targetPropValue = pokemon.heldItem.get(entry.first)
+                if (targetPropValue != entry.second) {
                     return@takeIf true
                 }
             }

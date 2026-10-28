@@ -70,6 +70,7 @@ import net.minecraft.world.level.block.entity.BlockEntityTicker
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.phys.AABB
 import net.minecraft.world.phys.BlockHitResult
+import net.minecraft.world.phys.Vec3
 import java.util.Optional
 
 class FossilMultiblockStructure (
@@ -230,13 +231,13 @@ class FossilMultiblockStructure (
         val directionVector = directionToBehind.unitVec3i
 
         val idealPlace = pos.offset(directionVector.multiply(ceil(width / 2.0).toInt() + 1))
-        var box = entity.getDimensions(Pose.STANDING).makeBoundingBox(idealPlace.center.subtract(0.0, 0.5, 0.0))
+        var box = entity.getDimensions(Pose.STANDING).makeBoundingBox(Vec3.atCenterOf(idealPlace).subtract(0.0, 0.5, 0.0))
 
         for (i in 0..5) {
             box = box.move(directionVector.x.toDouble(), 0.0, directionVector.z.toDouble())
             val fixedPosition = makeSuitableY(world, idealPlace.offset(directionVector.multiply(i + 1)), entity, box)
             if (fixedPosition != null) {
-                entity.setPos(fixedPosition.center.subtract(0.0, 0.5, 0.0))
+                entity.setPos(Vec3.atCenterOf(fixedPosition).subtract(0.0, 0.5, 0.0))
                 // TODO: Find a correct way to set the new entity's Yaw rotation. (Face away from the machine)
                 if (world.addFreshEntity(entity)) {
                     pokemon.state = SentOutState(entity)

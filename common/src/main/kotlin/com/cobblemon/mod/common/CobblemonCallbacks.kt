@@ -28,6 +28,7 @@ import net.minecraft.resources.Identifier
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.server.packs.PackType
 import net.minecraft.server.packs.resources.ResourceManager
+import net.minecraft.world.item.Items
 
 /**
  * Holds all the callbacks that are loaded from the server's data packs. A callback is foldered under the event identifier,
@@ -57,8 +58,9 @@ object CobblemonCallbacks : DataRegistry {
 
         val unsortedCallbacks = mutableMapOf<Identifier, MutableList<Pair<String, ExpressionLike>>>()
         val folderBeforeNameRegex = ".*\\/([^\\/]+)\\/[^\\/]+\$".toRegex()
-        val predicate: Predicate<Identifier> = Predicate { path -> path.endsWith(CobblemonScripts.MOLANG_EXTENSION) }
+        val predicate: ResourceManager.Selector = ResourceManager.Selector { path -> path.endsWith(CobblemonScripts.MOLANG_EXTENSION) }
 
+        Items.BAMBOO_SIGN
         manager.listResources("callbacks", predicate)
             .plus(manager.listResources("flows", predicate)) // old name
             .forEach { (identifier, resource) ->

@@ -15,7 +15,9 @@ import net.minecraft.core.BlockPos
 import net.minecraft.util.RandomSource
 import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate
 import net.minecraft.world.level.levelgen.placement.PlacementContext
+import net.minecraft.world.level.levelgen.placement.PlacementFilter
 import net.minecraft.world.level.levelgen.placement.PlacementModifier
+import java.util.function.Consumer
 import java.util.stream.Stream
 
 /**
@@ -27,7 +29,7 @@ import java.util.stream.Stream
 class ConditionalCountPlacementModifier(
     val predicate: BlockPredicate,
     val count: Int
-) : PlacementModifier() {
+) : PlacementModifier {
     companion object {
         val MODIFIER_CODEC: MapCodec<ConditionalCountPlacementModifier> = RecordCodecBuilder.mapCodec { instance ->
             instance
@@ -39,15 +41,13 @@ class ConditionalCountPlacementModifier(
         }
     }
 
-    override fun type() = CobblemonPlacementModifierTypes.CONDITIONAL_COUNT
+    override fun codec(): MapCodec<out PlacementModifier> = MODIFIER_CODEC
 
-    override fun getPositions(context: PlacementContext, random: RandomSource, pos: BlockPos): Stream<BlockPos> {
-        return if (predicate.test(context.level, pos)) {
+    override fun modify(context: PlacementContext, random: RandomSource, origin: BlockPos, output: Consumer<BlockPos>) {
+        if (predicate.test(context.level, origin)) {
             val new = mutableListOf<BlockPos>()
-            repeat(times = count) { new.add(pos) }
-            new.stream()
-        } else {
-            Stream.of(pos)
+            repeat(times = count) { new.add(origin) }
+            new.forEach(output::accept)
         }
     }
 }

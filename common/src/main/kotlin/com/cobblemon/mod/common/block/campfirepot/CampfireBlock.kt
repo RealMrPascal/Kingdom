@@ -50,6 +50,7 @@ import net.minecraft.world.level.material.Fluids
 import net.minecraft.world.level.pathfinder.PathComputationType
 import net.minecraft.world.level.redstone.Orientation
 import net.minecraft.world.phys.BlockHitResult
+import net.minecraft.world.phys.Vec3
 import net.minecraft.world.phys.shapes.CollisionContext
 import net.minecraft.world.phys.shapes.Shapes
 import net.minecraft.world.phys.shapes.VoxelShape
@@ -58,12 +59,6 @@ import net.minecraft.world.level.block.CampfireBlock as MCCampfireBlock
 @Suppress("OVERRIDE_DEPRECATION")
 class CampfireBlock(settings: Properties, val isSoul: Boolean) : BaseEntityBlock(settings), SimpleWaterloggedBlock {
     companion object {
-        val CODEC: MapCodec<CampfireBlock> = RecordCodecBuilder.mapCodec {
-            it.group(
-                propertiesCodec(),
-                Codec.BOOL.fieldOf("isSoul").forGetter(CampfireBlock::isSoul)
-            ).apply(it, ::CampfireBlock)
-        }
         val ITEM_DIRECTION: EnumProperty<Direction> = EnumProperty.create("item_facing", Direction::class.java)
         val POWERED = BlockStateProperties.POWERED
         val COOKING = BooleanProperty.create("cooking")
@@ -139,7 +134,7 @@ class CampfireBlock(settings: Properties, val isSoul: Boolean) : BaseEntityBlock
             blockEntity.setPotItem(heldItem.split(1))
 
             level.playSoundServer(
-                position = pos.bottomCenter,
+                position = Vec3.atBottomCenterOf(pos),
                 sound = CobblemonSounds.CAMPFIRE_POT_PLACE,
             )
 
@@ -155,7 +150,7 @@ class CampfireBlock(settings: Properties, val isSoul: Boolean) : BaseEntityBlock
             if (level is Level) {
                 if (!level.isClientSide) {
                     removePotItem(blockEntity, state, level, pos, null, true)
-                    level.playSoundServer(pos.center, SoundEvents.GENERIC_EXTINGUISH_FIRE, SoundSource.BLOCKS, 1.0F, 1.0F)
+                    level.playSoundServer(Vec3.atCenterOf(pos), SoundEvents.GENERIC_EXTINGUISH_FIRE, SoundSource.BLOCKS, 1.0F, 1.0F)
                 }
 
                 if (level.isClientSide) for (i in 0..19) MCCampfireBlock.makeParticles(level, pos, false, true)
@@ -187,7 +182,7 @@ class CampfireBlock(settings: Properties, val isSoul: Boolean) : BaseEntityBlock
         }
 
         blockEntity.setPotItem(ItemStack.EMPTY)
-        level.playSoundServer(blockPos.bottomCenter, CobblemonSounds.CAMPFIRE_POT_RETRIEVE)
+        level.playSoundServer(Vec3.atBottomCenterOf(blockPos), CobblemonSounds.CAMPFIRE_POT_RETRIEVE)
 
         Containers.dropContents(level, blockPos, blockEntity)
 
@@ -230,10 +225,6 @@ class CampfireBlock(settings: Properties, val isSoul: Boolean) : BaseEntityBlock
     }
 
     override fun hasAnalogOutputSignal(state: BlockState): Boolean = true
-
-    override fun codec(): MapCodec<out BaseEntityBlock> {
-        return CODEC
-    }
 
     override fun isPathfindable(state: BlockState, type: PathComputationType): Boolean = false
 

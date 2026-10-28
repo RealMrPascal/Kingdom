@@ -21,6 +21,7 @@ import net.minecraft.world.level.LevelAccessor
 import net.minecraft.world.level.LevelReader
 import net.minecraft.world.level.ScheduledTickAccess
 import net.minecraft.world.level.block.Block
+import net.minecraft.world.level.block.BonemealSource
 import net.minecraft.world.level.block.GrowingPlantHeadBlock
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.block.state.StateDefinition
@@ -31,12 +32,8 @@ import kotlin.math.min
 //TODO: Root/connection shit
 class WistensuFlowerHeadBlock(properties: Properties) : GrowingPlantHeadBlock(properties, Direction.DOWN, SHAPE, false, 0.1), WistensuFlowerBlock {
     companion object {
-        val CODEC: MapCodec<WistensuFlowerHeadBlock> = RecordCodecBuilder.mapCodec {
-            it.group(propertiesCodec()).apply(it, ::WistensuFlowerHeadBlock)
-        }
         val SHAPE: VoxelShape = box(1.0, 2.0, 1.0, 15.0, 16.0, 15.0)
     }
-    override fun codec(): MapCodec<WistensuFlowerHeadBlock> = CODEC
 
     override fun getBlocksToGrowWhenBonemealed(random: RandomSource): Int {
         var d = 1.0
@@ -96,7 +93,13 @@ class WistensuFlowerHeadBlock(properties: Properties) : GrowingPlantHeadBlock(pr
         return copyStateValues(body, head)
     }
 
-    override fun performBonemeal(level: ServerLevel, random: RandomSource, pos: BlockPos, state: BlockState) {
+    override fun performBonemeal(
+        level: ServerLevel,
+        random: RandomSource,
+        pos: BlockPos,
+        state: BlockState,
+        source: BonemealSource
+    ) {
         var blockPos = pos.relative(growthDirection)
         var i = min(state.getValue(AGE), MAX_AGE)
         val j = getBlocksToGrowWhenBonemealed(random)

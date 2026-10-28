@@ -44,6 +44,7 @@ import net.minecraft.world.InteractionResult
 import net.minecraft.world.InteractionHand
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.Pose
+import net.minecraft.world.entity.PositionPath
 import net.minecraft.world.entity.item.ItemEntity
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.ItemStack
@@ -630,11 +631,12 @@ open class FossilMultiblockEntity(
         val spawnPos = findSafeSpawnPos(world, entity, blockPos, spawnDirection) ?: return
 
         entity.moveOrInterpolateTo(
+            PositionPath.of(
             Vec3(
                 spawnPos.x + 0.5,
                 spawnPos.y.toDouble(),
                 spawnPos.z +0.5
-            )
+            ))
         )
 
         world.addFreshEntity(entity)

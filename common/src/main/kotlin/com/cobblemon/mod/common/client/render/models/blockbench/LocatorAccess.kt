@@ -76,7 +76,7 @@ class LocatorAccess(
 
         if (isRoot) {
             matrixStack.pushPose()
-            matrixStack.mulPose(Axis.ZP.rotationDegrees(180f)) //Undo rotation from previous flip
+            matrixStack.rotate(Axis.ZP.rotationDegrees(180f)) //Undo rotation from previous flip
             state.getOrPut("root") { MatrixWrapper() }.updateMatrix(matrixStack.last().pose())
             matrixStack.popPose()
 
@@ -84,7 +84,7 @@ class LocatorAccess(
                 // Put in an approximation of the target locator. If the model has one defined,
                 // this will be overridden.
                 matrixStack.pushPose()
-                matrixStack.mulPose(Axis.ZP.rotationDegrees(180f)) //Undo rotation from previous flip
+                matrixStack.rotate(Axis.ZP.rotationDegrees(180f)) //Undo rotation from previous flip
                 matrixStack.translate(0.0, entity.boundingBox.ysize / 2.0 / scale, -entity.bbWidth * 0.6 / scale)
                 state.getOrPut("target") { MatrixWrapper() }.updateMatrix(matrixStack.last().pose())
                 state.getOrPut("special_attack") { MatrixWrapper() }.updateMatrix(matrixStack.last().pose())
@@ -93,14 +93,14 @@ class LocatorAccess(
                 // If we have the entity, put in a "middle" locator for center of mass
                 // this will be overridden.
                 matrixStack.pushPose()
-                matrixStack.mulPose(Axis.ZP.rotationDegrees(180f)) //Undo rotation from previous flip
+                matrixStack.rotate(Axis.ZP.rotationDegrees(180f)) //Undo rotation from previous flip
                 matrixStack.translate(0.0, entity.boundingBox.ysize / 2.0 / scale, 0.0)
                 state.getOrPut("middle") { MatrixWrapper() }.updateMatrix(matrixStack.last().pose())
                 matrixStack.popPose()
 
                 // If we have the entity, put in a "top" locator for top center of hitbox.
                 matrixStack.pushPose()
-                matrixStack.mulPose(Axis.ZP.rotationDegrees(180f)) //Undo rotation from previous flip
+                matrixStack.rotate(Axis.ZP.rotationDegrees(180f)) //Undo rotation from previous flip
                 matrixStack.translate(0.0, entity.boundingBox.ysize / scale, 0.0)
                 state.getOrPut("top") { MatrixWrapper() }.updateMatrix(matrixStack.last().pose())
                 matrixStack.popPose()
@@ -110,7 +110,7 @@ class LocatorAccess(
         for ((name, locator) in locators) {
             matrixStack.pushPose()
             locator.translateAndRotate(matrixStack)
-            matrixStack.mulPose(Axis.ZP.rotationDegrees(180f)) //Undo rotation from previous flip
+            matrixStack.rotate(Axis.ZP.rotationDegrees(180f)) //Undo rotation from previous flip
             state.getOrPut(name) { MatrixWrapper() }.updateMatrix(matrixStack.last().pose())
             matrixStack.popPose()
         }

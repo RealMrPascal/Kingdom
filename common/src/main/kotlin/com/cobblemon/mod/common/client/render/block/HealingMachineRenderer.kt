@@ -94,7 +94,7 @@ class HealingMachineRenderer<T : BlockEntity>(ctx: BlockEntityRendererProvider.C
 
         poseStack.pushPose()
         poseStack.translate(0.5, 0.5, 0.5)
-        poseStack.mulPose(Axis.YP.rotationDegrees(-yRot))
+        poseStack.rotate(Axis.YP.rotationDegrees(-yRot))
         poseStack.scale(0.65F, 0.65F, 0.65F)
 
         renderState.pokeBalls.forEach { pokeBall ->

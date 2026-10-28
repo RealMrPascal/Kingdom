@@ -1,0 +1,26 @@
+
+Cast Pokerod advancements may not work anymore
+CaughtPokemonCriterion may not work anymore
+Same for LearnTM criterion
+and levelup criterion
+and party check criterion
+and pokemoncriterion
+and pokemon interaction criterion
+and reelinpokemon criterion
+and ridingstatboostcriterion
+and tradepokemoncriterion
+
+mulching needs more work now with blocktransformer components
+
+PomohanaFlowerBlock has new param that I just set to 1
+
+All the rendering is fucked because of vulkan refactoring
+
+(Configured)Features got refactored a lot and I may have broken shit
+
+convert blocks/strippedblocks into datapack stuff
+same for compostable
+
+remove brewing mixins infavour of datapack
+
+pottery sherd mixin and registry can get nuked as its datapackable now

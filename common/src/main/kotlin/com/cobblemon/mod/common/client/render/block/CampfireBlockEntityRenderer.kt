@@ -106,7 +106,7 @@ class CampfireBlockEntityRenderer(ctx: BlockEntityRendererProvider.Context) : Bl
             Direction.EAST -> -90F
             else -> 0F
         }
-        poseStack.mulPose(Axis.YP.rotationDegrees(rotationAngle))
+        poseStack.rotate(Axis.YP.rotationDegrees(rotationAngle))
         poseStack.translate(-0.5, -0.5, -0.5)
 
         val potState = renderState.potState ?: return
@@ -132,9 +132,9 @@ class CampfireBlockEntityRenderer(ctx: BlockEntityRendererProvider.Context) : Bl
             val jumpOffset = (sin(gameTime * JUMP_SPEED + index * 2F) * JUMP_AMPLITUDE).toDouble()
             poseStack.translate((1F + xOffset).toDouble(), 1.24 + jumpOffset, (1F + zOffset).toDouble())
             val lookYaw = (-Math.toDegrees(atan2(zOffset.toDouble(), xOffset.toDouble())) + 90.0).toFloat()
-            poseStack.mulPose(Axis.YP.rotationDegrees(lookYaw))
+            poseStack.rotate(Axis.YP.rotationDegrees(lookYaw))
             poseStack.pushPose()
-            poseStack.mulPose(Axis.XP.rotationDegrees(22.5F))
+            poseStack.rotate(Axis.XP.rotationDegrees(22.5F))
             seasoning.submit(
                 poseStack,
                 submitNodeCollector,
