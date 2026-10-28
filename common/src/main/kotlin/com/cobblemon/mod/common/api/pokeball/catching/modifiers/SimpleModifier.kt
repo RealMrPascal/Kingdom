@@ -12,14 +12,14 @@ import com.cobblemon.mod.common.api.pokeball.catching.CatchRateModifier
 import com.cobblemon.mod.common.pokemon.Pokemon
 import net.minecraft.world.entity.LivingEntity
 
-data class SimpleModifier(val multiplier: Float) : CatchRateModifier {
+data class SimpleModifier(val value: Float) : CatchRateModifier {
     companion object {
         const val VARIANT = "simple"
     }
 
     override fun isGuaranteed(): Boolean = false
 
-    override fun value(thrower: LivingEntity, pokemon: Pokemon): Float = this.multiplier
+    override fun value(thrower: LivingEntity, pokemon: Pokemon): Float = this.value
 
     override fun behavior(thrower: LivingEntity, pokemon: Pokemon): CatchRateModifier.Behavior =
         CatchRateModifier.Behavior.MULTIPLY
