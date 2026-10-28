@@ -29,6 +29,7 @@ import net.minecraft.tags.FluidTags
 import net.minecraft.util.Mth
 import net.minecraft.world.entity.ai.attributes.Attributes
 import net.minecraft.world.entity.ai.control.MoveControl
+import net.minecraft.world.entity.ai.memory.MemoryModuleType
 import net.minecraft.world.level.material.FluidState
 import net.minecraft.world.level.pathfinder.PathType
 import net.minecraft.world.phys.AABB
@@ -279,6 +280,16 @@ class PokemonMoveControl(val pokemonEntity: PokemonEntity) : MoveControl(pokemon
                     }
                 }
             }
+        }
+        val tethering = pokemonEntity.tethering
+        val motion = mob.deltaMovement
+        if (tethering?.canRoamTo(mob.x, mob.z) == true &&
+            !tethering.canRoamTo(mob.x + motion.x, mob.z + motion.z)) {
+            mob.navigation.stop()
+            pokemonEntity.brain.eraseMemory(MemoryModuleType.WALK_TARGET)
+            stop()
+            stopBanking()
+            mob.deltaMovement = Vec3(0.0, motion.y, 0.0)
         }
     }
 

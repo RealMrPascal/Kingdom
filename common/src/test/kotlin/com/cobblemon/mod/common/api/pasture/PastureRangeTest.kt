@@ -58,6 +58,28 @@ class PastureRangeTest {
     }
 
     @Test
+    fun `a zero length facing side still offers spawn blocks elsewhere in the minimum range`() {
+        val range = PastureRange(0, 8, 8, 0)
+        val candidates = range.nearbyBlocks(BlockPos.ZERO, BlockPos(0, 0, -4), 1.0).toList()
+        assertEquals(BlockPos.ZERO, candidates.first())
+        assertTrue(BlockPos(7, 0, 7) in candidates)
+        assertTrue(candidates.all { it.x in 0..7 && it.z in 0..7 })
+    }
+
+    @Test
+    fun `return search starts at the nearest block that fits the pokemon inside the edge`() {
+        val range = PastureRange(4, 4, 4, 4)
+        val candidates = range.nearbyBlocks(BlockPos.ZERO, BlockPos(99, 0, 1), 2.0).toList()
+        assertEquals(BlockPos(2, 0, 1), candidates.first())
+        assertTrue(candidates.all { it.x in -3..2 && it.z in -3..2 })
+    }
+
+    @Test
+    fun `a pokemon wider than the entire range has no safe center`() {
+        assertTrue(PastureRange(0, 8, 8, 0).nearbyBlocks(BlockPos.ZERO, BlockPos.ZERO, 9.0).none())
+    }
+
+    @Test
     fun `pasture bounds constrain horizontal movement without a ceiling`() {
         val tether = tether()
         assertTrue(tether.canRoamTo(BlockPos(0, -10000, 0)))

@@ -215,7 +215,7 @@ class PokemonPastureBlockEntity(pos: BlockPos, state: BlockState) :
         val world = level ?: return false
         val entity = PokemonEntity(world, pokemon = pokemon)
         entity.refreshDimensions()
-        val position = findSpawnPosition(entity, directionToBehind) ?: return false
+        val position = findSpawnPosition(entity, tethering.lastEntityPos, directionToBehind) ?: return false
         entity.setPos(position)
         entity.beamMode = 2
         entity.tethering = tethering
@@ -236,19 +236,18 @@ class PokemonPastureBlockEntity(pos: BlockPos, state: BlockState) :
         return true
     }
 
-    fun findSpawnPosition(entity: PokemonEntity, direction: Direction = blockState.getValue(HorizontalDirectionalBlock.FACING)): Vec3? {
+    fun findSpawnPosition(entity: PokemonEntity, preferred: BlockPos? = null, direction: Direction = blockState.getValue(HorizontalDirectionalBlock.FACING)): Vec3? {
         val world = level ?: return null
-        val width = entity.boundingBox.xsize
-        val idealPlace = blockPos.offset(direction.normal.multiply(ceil(width).toInt() + 1))
-        for (i in 0..5) {
-            val candidate = idealPlace.offset(direction.normal.multiply(i + 1))
+        val dimensions = entity.getDimensions(Pose.STANDING)
+        val idealPlace = preferred ?: blockPos.offset(direction.normal.multiply(ceil(dimensions.width / 2.0).toInt() + 1))
+        for (candidate in getRange().nearbyBlocks(blockPos, idealPlace, dimensions.width.toDouble())) {
             if (!world.hasChunkAt(candidate)) continue
-            val box = entity.getDimensions(Pose.STANDING).makeBoundingBox(candidate.center.subtract(0.0, 0.5, 0.0))
+            val box = dimensions.makeBoundingBox(candidate.center.subtract(0.0, 0.5, 0.0))
             val fixedPosition = makeSuitableY(world, candidate, entity, box) ?: continue
             val position = fixedPosition.center.subtract(0.0, 0.5, 0.0)
-            if (position.x >= minRoamPos.x && position.x < maxRoamPos.x &&
-                position.z >= minRoamPos.z && position.z < maxRoamPos.z &&
-                world.noCollision(entity, entity.getDimensions(Pose.STANDING).makeBoundingBox(position))) {
+            val spawnBox = dimensions.makeBoundingBox(position)
+            if (world.noCollision(entity, spawnBox) &&
+                world.getEntitiesOfClass(PokemonEntity::class.java, spawnBox) { it != entity }.isEmpty()) {
                 return position
             }
         }

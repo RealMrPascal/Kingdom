@@ -303,6 +303,7 @@ open class PokemonEntity(
     var drops: DropTable? = null
 
     var tethering: PokemonPastureBlockEntity.Tethering? = null
+    private var nextPastureReturnAttempt = 0
 
     // TODO review if we still want this
     var queuedToDespawn = false
@@ -744,16 +745,23 @@ open class PokemonEntity(
             pasture?.tetheredPokemon?.find { it.tetheringId == currentTethering.tetheringId }?.let { tethering = it }
         }
         if (tethering!!.canRoamTo(x, z) || !world.hasChunkAt(currentTethering.pasturePos)) return
+        if (ticksLived < nextPastureReturnAttempt) return
         val pasture = world.getBlockEntity(currentTethering.pasturePos) as? PokemonPastureBlockEntity
-        val position = pasture?.findSpawnPosition(this)
+        val position = pasture?.findSpawnPosition(this, blockPosition())
         if (position != null) {
             teleportTo(position.x, position.y, position.z)
-            navigation.stop()
-            brain.eraseMemory(MemoryModuleType.WALK_TARGET)
-        } else {
-            if (pasture == null) tethering = null
+            nextPastureReturnAttempt = 0
+        } else if (pasture == null) {
+            tethering = null
             pokemon.recall()
+            return
+        } else {
+            nextPastureReturnAttempt = ticksLived + 20
         }
+        navigation.stop()
+        (moveControl as? PokemonMoveControl)?.apply { stop(); stopBanking() }
+        brain.eraseMemory(MemoryModuleType.WALK_TARGET)
+        deltaMovement = Vec3.ZERO
     }
 
     override fun customServerAiStep() {
