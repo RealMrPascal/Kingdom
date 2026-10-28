@@ -107,7 +107,14 @@ class PokemonMoveControl(val pokemonEntity: PokemonEntity) : MoveControl(pokemon
 
         if (banking) {
             pokemonEntity.yRot += bankRightDegreesPerTick
-            pokemonEntity.travel(Vec3(0.0, bankUpwardsBlocksPerTick.toDouble(), bankForwardBlocksPerTick.toDouble()).scale(mediumSpeed.toDouble()))
+            val forward = bankForwardBlocksPerTick * mediumSpeed
+            val tethering = pokemonEntity.tethering
+            if (tethering?.canRoamTo(
+                    pokemonEntity.x - Mth.sin(pokemonEntity.yRot.toRadians()) * forward,
+                    pokemonEntity.z + Mth.cos(pokemonEntity.yRot.toRadians()) * forward
+                ) != false) {
+                pokemonEntity.travel(Vec3(0.0, bankUpwardsBlocksPerTick.toDouble(), bankForwardBlocksPerTick.toDouble()).scale(mediumSpeed.toDouble()))
+            }
             if (bankDurationTicks > 0) {
                 bankDurationTicks--
             }

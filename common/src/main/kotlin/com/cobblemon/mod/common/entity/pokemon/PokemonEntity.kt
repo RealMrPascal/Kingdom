@@ -745,6 +745,10 @@ open class PokemonEntity(
             pasture?.tetheredPokemon?.find { it.tetheringId == currentTethering.tetheringId }?.let { tethering = it }
         }
         if (tethering!!.canRoamTo(x, z) || !world.hasChunkAt(currentTethering.pasturePos)) return
+        navigation.stop()
+        (moveControl as? PokemonMoveControl)?.apply { stop(); stopBanking() }
+        brain.eraseMemory(MemoryModuleType.WALK_TARGET)
+        deltaMovement = Vec3.ZERO
         if (ticksLived < nextPastureReturnAttempt) return
         val pasture = world.getBlockEntity(currentTethering.pasturePos) as? PokemonPastureBlockEntity
         val position = pasture?.findSpawnPosition(this, blockPosition())
@@ -758,10 +762,6 @@ open class PokemonEntity(
         } else {
             nextPastureReturnAttempt = ticksLived + 20
         }
-        navigation.stop()
-        (moveControl as? PokemonMoveControl)?.apply { stop(); stopBanking() }
-        brain.eraseMemory(MemoryModuleType.WALK_TARGET)
-        deltaMovement = Vec3.ZERO
     }
 
     override fun customServerAiStep() {
