@@ -41,7 +41,9 @@ class OpenPasturePacket(val pcId: UUID, val pastureId: UUID, val limit: Int, val
         val heldItem: ItemStack,
         val level: Int,
         val entityKnown: Boolean,
-        var behaviourFlags: Set<PokemonBehaviourFlag> = emptySet()
+        var behaviourFlags: Set<PokemonBehaviourFlag> = emptySet(),
+        var healingAfterFaint: Boolean = false,
+        var respawnAt: Long = 0L
     ) {
         companion object {
             fun decode(buffer: RegistryFriendlyByteBuf): PasturePokemonDataDTO {
@@ -55,6 +57,8 @@ class OpenPasturePacket(val pcId: UUID, val pastureId: UUID, val limit: Int, val
                 val level = buffer.readSizedInt(IntSize.U_SHORT)
                 val entityKnown = buffer.readBoolean()
                 val behaviourFlags = buffer.readList { it.readEnumConstant(PokemonBehaviourFlag::class.java) }.toSet()
+                val healingAfterFaint = buffer.readBoolean()
+                val respawnAt = buffer.readLong()
 
                 return PasturePokemonDataDTO(
                     pokemonId = pokemonId,
@@ -66,7 +70,9 @@ class OpenPasturePacket(val pcId: UUID, val pastureId: UUID, val limit: Int, val
                     heldItem = heldItem,
                     level = level,
                     entityKnown = entityKnown,
-                    behaviourFlags = behaviourFlags
+                    behaviourFlags = behaviourFlags,
+                    healingAfterFaint = healingAfterFaint,
+                    respawnAt = respawnAt
                 )
             }
         }
@@ -82,6 +88,8 @@ class OpenPasturePacket(val pcId: UUID, val pastureId: UUID, val limit: Int, val
             buffer.writeSizedInt(IntSize.U_SHORT, level)
             buffer.writeBoolean(entityKnown)
             buffer.writeCollection(behaviourFlags) { _, flag -> buffer.writeEnumConstant(flag) }
+            buffer.writeBoolean(healingAfterFaint)
+            buffer.writeLong(respawnAt)
         }
     }
 

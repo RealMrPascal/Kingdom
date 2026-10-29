@@ -697,6 +697,10 @@ class PCGUI(
 
         super.render(context, mouseX, mouseY, delta)
 
+        if (!storageWidget.editingPastureRange && filterWidget.iconHovered(mouseX, mouseY)) {
+            context.renderTooltip(Minecraft.getInstance().font, lang("ui.pc.filter.tooltip"), mouseX, mouseY)
+        }
+
         // Item Tooltip
         if (pokemon != null) {
             val displayedItem = if (showCosmeticItem) pokemon.cosmeticItem else pokemon.heldItemNoCopy()
@@ -720,6 +724,7 @@ class PCGUI(
     fun setPastureRangeEditing(editing: Boolean) {
         val pasture = configuration as? PasturePCGUIConfiguration ?: return
         pasture.editingRange = editing
+        if (!editing) storageWidget.pastureRangeWidget?.closeInfo()
         filterWidget.active = !editing
         boxNameWidget.active = !editing
         focused = null
@@ -727,6 +732,11 @@ class PCGUI(
     }
 
     override fun mouseClicked(mouseX: Double, mouseY: Double, button: Int): Boolean {
+        val rangeWidget = storageWidget.pastureRangeWidget
+        if (storageWidget.editingPastureRange && rangeWidget?.isInfoOpen == true &&
+            children().none { it is ExitButton && it.isHovered(mouseX, mouseY) }) {
+            return rangeWidget.mouseClicked(mouseX, mouseY, button)
+        }
         // Trigger child component function as they will need to check the entire screen click area
         if (::boxNameWidget.isInitialized && !storageWidget.editingPastureRange) boxNameWidget.mouseClicked(mouseX, mouseY, button)
         return super.mouseClicked(mouseX, mouseY, button)

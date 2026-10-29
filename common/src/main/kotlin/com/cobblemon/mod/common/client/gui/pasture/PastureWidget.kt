@@ -95,7 +95,7 @@ class PastureWidget(
         val gearX = buttonX + (rangeButton.width - gearSize) / 2
         val gearY = buttonY + (rangeButton.height - gearSize) / 2
         if (highlighted) blitk(matrixStack = context.pose(), texture = gearResource,
-            x = gearX + 1, y = gearY + 1, width = gearSize, height = gearSize,
+            x = gearX + 1, y = gearY, width = gearSize, height = gearSize,
             red = 0.2F, green = 0.2F, blue = 0.2F)
         blitk(matrixStack = context.pose(), texture = gearResource,
             x = gearX, y = gearY, width = gearSize, height = gearSize)
