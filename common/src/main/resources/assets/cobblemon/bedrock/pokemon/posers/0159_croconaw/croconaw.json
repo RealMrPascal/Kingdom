@@ -1,0 +1,152 @@
+{
+  "rootBone": "croconaw",
+  "portraitScale": 1.3,
+  "portraitTranslation": [
+    -0.2,
+    1,
+    0
+  ],
+  "profileScale": 0.6,
+  "profileTranslation": [
+    0,
+    0.76,
+    0
+  ],
+  "animations": {
+    "cry": "q.bedrock_stateful('croconaw', 'cry')",
+    "faint": "q.bedrock_stateful('croconaw', 'faint')"
+  },
+  "poses": {
+    "standing": {
+      "poseTypes": [
+        "PROFILE",
+        "PORTRAIT",
+        "STAND"
+      ],
+      "isBattle": false,
+      "isInWaterOrRain": false,
+      "isUnderWater": false,
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('croconaw', 'ground_idle')"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('croconaw', 'blink')"
+      ]
+    },
+    "walk": {
+      "poseTypes": [
+        "WALK"
+      ],
+      "isInWaterOrRain": false,
+      "isUnderWater": false,
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('croconaw', 'ground_walk')"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('croconaw', 'blink')"
+      ]
+    },
+    "float": {
+      "poseTypes": [
+        "FLOAT"
+      ],
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('croconaw', 'water_idle')"
+      ],
+      "isUnderWater": true,
+      "quirks": [
+        "q.bedrock_quirk('croconaw', 'blink')"
+      ]
+    },
+    "swim": {
+      "poseTypes": [
+        "SWIM"
+      ],
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('croconaw', 'water_swim')"
+      ],
+      "isUnderWater": true,
+      "transformTicks": 10,
+      "quirks": [
+        "q.bedrock_quirk('croconaw', 'blink')"
+      ]
+    },
+    "battle_idle": {
+      "poseTypes": [
+        "STAND", "FLOAT", "HOVER"
+      ],
+      "isBattle": true,
+      "isTouchingWater": false,
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('croconaw', 'battle_idle')"
+      ],
+      "transformTicks": 10,
+      "quirks": [
+        "q.bedrock_quirk('croconaw', 'blink')"
+      ]
+    },
+    "surface_idle": {
+      "poseTypes": [
+        "STAND", "FLOAT", "HOVER"
+      ],
+      "isUnderWater": false,
+      "isTouchingWater": true,
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('croconaw', 'surfacewater_idle')"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('croconaw', 'blink')"
+      ],
+      "transformedParts": [
+        {
+          "part": "croconaw",
+          "position": [0, -10, 0]
+        }
+      ]
+    },
+    "surface_swim": {
+      "poseTypes": [
+        "WALK", "SWIM", "FLY"
+      ],
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('croconaw', 'surfacewater_swim')"
+      ],
+      "isUnderWater": false,
+      "isTouchingWater": true,
+      "quirks": [
+        "q.bedrock_quirk('croconaw', 'blink')"
+      ],
+      "transformedParts": [
+        {
+          "part": "croconaw",
+          "position": [0, -10, 0]
+        }
+      ]
+    },
+    "sleep": {
+      "poseTypes": [
+        "SLEEP"
+      ],
+      "isTouchingWater": false,
+      "animations": [
+        "q.bedrock('croconaw', 'sleep')"
+      ]
+    },
+    "water_sleep": {
+      "poseTypes": [
+        "SLEEP"
+      ],
+      "isTouchingWater": true,
+      "animations": [
+        "q.bedrock('croconaw', 'water_sleep')"
+      ]
+    }
+  }
+}

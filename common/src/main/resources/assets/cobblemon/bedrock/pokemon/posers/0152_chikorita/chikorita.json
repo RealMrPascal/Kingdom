@@ -1,0 +1,66 @@
+{
+  "rootBone": "chikorita",
+  "portraitScale": 1.7,
+  "portraitTranslation": [
+    -0.1,
+    -0.32,
+    0
+  ],
+  "profileScale": 0.71,
+  "profileTranslation": [
+    0,
+    0.67,
+    0
+  ],
+  "animations": {
+    "cry": "q.bedrock_stateful('chikorita', 'cry')"
+  },
+  "poses": {
+    "sleep": {
+      "poseTypes": [
+        "SLEEP"
+      ],
+      "animations": [
+        "q.bedrock('chikorita', 'sleep')"
+      ]
+    },
+    "standing": {
+      "poseTypes": [
+        "STAND", "FLOAT", "HOVER", "PROFILE", "PORTRAIT"
+      ],
+      "isBattle": false,
+      "animations": [
+        "q.bedrock('chikorita', 'ground_idle')"
+      ],
+      "transformTicks": 10,
+      "quirks": [
+        "q.bedrock_quirk('chikorita', 'blink')"
+      ]
+    },
+    "walking": {
+      "poseTypes": [
+        "WALK", "SWIM", "FLY"
+      ],
+      "animations": [
+        "q.bedrock('chikorita', 'ground_walk')"
+      ],
+      "transformTicks": 10,
+      "quirks": [
+        "q.bedrock_quirk('chikorita', 'blink')"
+      ]
+    },
+    "battle_idle": {
+      "poseTypes": [
+        "STAND", "FLOAT", "HOVER"
+      ],
+      "isBattle": true,
+      "animations": [
+        "q.bedrock('chikorita', 'battle_idle')"
+      ],
+      "transformTicks": 10,
+      "quirks": [
+        "q.bedrock_quirk('chikorita', 'blink')"
+      ]
+    }
+  }
+}
