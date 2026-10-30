@@ -4,6 +4,7 @@
 ### Additions
 
 ### Changes
+- Amethyst now grows from Typegem core blocks like typegems do
 
 ### Fixes
 - Fixed Ponigiri food values for AppleSkin integration
