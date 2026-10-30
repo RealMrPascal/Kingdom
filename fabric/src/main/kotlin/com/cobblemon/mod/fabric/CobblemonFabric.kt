@@ -14,6 +14,7 @@ import com.cobblemon.mod.common.advancement.predicate.CobblemonEntitySubPredicat
 import com.cobblemon.mod.common.CobblemonMobEffects
 import com.cobblemon.mod.common.api.net.serializers.*
 import com.cobblemon.mod.common.item.group.CobblemonItemGroups
+import com.cobblemon.mod.common.loot.CobblemonLootItemConditions
 import com.cobblemon.mod.common.loot.LootInjector
 import com.cobblemon.mod.common.particle.CobblemonParticles
 import com.cobblemon.mod.common.platform.events.*
@@ -346,6 +347,12 @@ object CobblemonFabric : CobblemonImplementation {
     override fun registerEntitySubPredicates() {
         CobblemonEntitySubPredicates.register { resourceLocation, mapCodec ->
             Registry.register(BuiltInRegistries.ENTITY_SUB_PREDICATE_TYPE, resourceLocation, mapCodec)
+        }
+    }
+
+    override fun registerLootItemConditions() {
+        CobblemonLootItemConditions.register { id, obj ->
+            Registry.register(CobblemonLootItemConditions.registry, id, obj)
         }
     }
 

@@ -19,6 +19,7 @@ import com.cobblemon.mod.common.advancement.predicate.CobblemonEntitySubPredicat
 import com.cobblemon.mod.common.CobblemonMobEffects
 import com.cobblemon.mod.common.api.net.serializers.*
 import com.cobblemon.mod.common.item.group.CobblemonItemGroups
+import com.cobblemon.mod.common.loot.CobblemonLootItemConditions
 import com.cobblemon.mod.common.loot.LootInjector
 import com.cobblemon.mod.common.particle.CobblemonParticles
 import com.cobblemon.mod.common.sherds.CobblemonSherds
@@ -500,6 +501,14 @@ class CobblemonNeoForge : CobblemonImplementation {
                 CobblemonMobEffects.register { identifier, effect ->
                     helper.register(identifier, effect)
                 }
+            }
+        }
+    }
+
+    override fun registerLootItemConditions() {
+        MOD_BUS.addListener<RegisterEvent> { event ->
+            event.register(CobblemonLootItemConditions.resourceKey) { helper ->
+                CobblemonLootItemConditions.register { identifier, condition -> helper.register(identifier, condition) }
             }
         }
     }
