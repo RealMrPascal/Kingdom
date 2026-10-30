@@ -1,0 +1,7 @@
+{
+  "order": 5,
+  "icon": "cobblemon:textures/item/relic_coin_pouch.png",
+  "whiteListTag": "cobblemon:bag/whitelist_currency",
+  "blackListTag": "cobblemon:bag/blacklist_currency",
+  "maxCount": 1024
+}
