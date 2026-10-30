@@ -9,6 +9,7 @@
 
 ### Fixes
 - Fixed Ponigiri food values for AppleSkin integration
+- Fixed errors emitted by typos in Parched Peat bog structure files
 
 ### Developer
 
