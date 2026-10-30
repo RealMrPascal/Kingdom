@@ -59,7 +59,7 @@
       "entries": [
         {
           "type": "minecraft:tag",
-          "name": "cobblemon:apricorn_sprouts",
+          "name": "cobblemon:drops/apricorn_sprouts",
           "expand": true,
           "functions": [
             {

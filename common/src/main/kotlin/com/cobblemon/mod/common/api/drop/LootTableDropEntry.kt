@@ -16,9 +16,9 @@ import net.minecraft.world.phys.Vec3
  * A drop entry that points to a vanilla loot table.
  */
 class LootTableDropEntry(
-    override val percentage: Float,
-    override val quantity: Int,
-    override val maxSelectableTimes: Int,
+    override var percentage: Float,
+    override var quantity: Int,
+    override var maxSelectableTimes: Int,
     val id: ResourceLocation
 ) : DropEntry {
     override fun drop(
