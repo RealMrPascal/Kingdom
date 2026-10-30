@@ -50,7 +50,6 @@ class DropsScrollingWidget(val pX: Int, val pY: Int): ScrollingWidget<DropsScrol
 ) {
 
     var dropTable: DropTable = DropTable()
-    var form: FormData? = null
     var aspects: Set<String> = emptySet()
 
     companion object {
