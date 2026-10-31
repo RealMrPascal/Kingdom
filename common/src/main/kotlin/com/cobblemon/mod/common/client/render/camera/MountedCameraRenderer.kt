@@ -39,6 +39,8 @@ import org.joml.Vector3d
 import org.joml.Vector3f
 import kotlin.math.asin
 import kotlin.math.atan2
+import kotlin.math.abs
+import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.sign
 import kotlin.math.sqrt
@@ -271,15 +273,20 @@ object MountedCameraRenderer {
             seedLook(driver, playerRotater, newRotation)
             state.lookSeeded = true
         } else {
-            val carry = ride?.let { pokemon ->
+            val lookSettings = ride?.let { pokemon ->
                 pokemon.ifRidingAvailableSupply(RideLookSettings.DEFAULT) { behaviour, settings, rideState ->
                     behaviour.lookSettings(settings, rideState, pokemon)
-                }.carry
-            } ?: RideLookSettings.FULL_CARRY
+                }
+            } ?: RideLookSettings.DEFAULT
             val previousBase = context.previousBase
             // Full carry is exactly what the look angles already do so skip the work
-            if (carry < RideLookSettings.FULL_CARRY && previousBase != null) {
-                carryLook(playerRotater, previousBase, newRotation, carry)
+            if (lookSettings.carry < RideLookSettings.FULL_CARRY && previousBase != null) {
+                val oldYaw = playerRotater.`cobblemon$getRideYRot`()
+                val oldPitch = playerRotater.`cobblemon$getRideXRot`()
+                carryLook(playerRotater, previousBase, newRotation, lookSettings.carry)
+                // The base turning drags the look along at its limits but never pushes it further out than it was
+                playerRotater.`cobblemon$setRideYRot`(clampOutward(playerRotater.`cobblemon$getRideYRot`(), oldYaw, lookSettings.maxYaw))
+                playerRotater.`cobblemon$setRideXRot`(clampOutward(playerRotater.`cobblemon$getRideXRot`(), oldPitch, lookSettings.maxPitch))
             }
         }
         context.finishFrame(newRotation)
@@ -319,6 +326,12 @@ object MountedCameraRenderer {
         Quaternionf().slerp(baseDelta, carry).mul(worldLook, worldLook)
         val local = Quaternionf(base).invert().transform(FORWARDS.rotate(worldLook, Vector3f()))
         setLookFromLocal(rotater, local)
+    }
+
+    /** Keeps [angle] within [limit] either side, or within [previous] if that was already further out */
+    private fun clampOutward(angle: Float, previous: Float, limit: Float): Float {
+        val bound = max(limit, abs(previous))
+        return angle.coerceIn(-bound, bound)
     }
 
     /** Look as a rotation relative to the base. */

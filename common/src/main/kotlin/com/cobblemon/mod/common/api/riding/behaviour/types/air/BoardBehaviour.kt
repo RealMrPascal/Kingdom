@@ -21,6 +21,10 @@ import com.cobblemon.mod.common.api.riding.behaviour.RidingBehaviourSettings
 import com.cobblemon.mod.common.api.riding.behaviour.RidingBehaviourState
 import com.cobblemon.mod.common.api.riding.behaviour.Side
 import com.cobblemon.mod.common.api.riding.behaviour.ridingState
+import com.cobblemon.mod.common.api.riding.camera.RideCameraContext
+import com.cobblemon.mod.common.api.riding.camera.RideLookInput
+import com.cobblemon.mod.common.api.riding.camera.RideLookSettings
+import com.cobblemon.mod.common.api.riding.camera.RideLookTake
 import com.cobblemon.mod.common.api.riding.posing.PoseOption
 import com.cobblemon.mod.common.api.riding.posing.PoseProvider
 import com.cobblemon.mod.common.api.riding.sound.RideSoundSettingsList
@@ -44,19 +48,22 @@ import com.cobblemon.mod.common.util.resolveDouble
 import com.cobblemon.mod.common.util.resolveFloat
 import com.cobblemon.mod.common.util.writeNullableExpression
 import com.cobblemon.mod.common.util.writeRidingStats
-import net.minecraft.client.Minecraft
+import com.cobblemon.mod.common.util.math.QuatSpring
+import com.cobblemon.mod.common.util.math.simpleSpringDamperQuat
 import kotlin.math.abs
+import kotlin.math.acos
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.pow
 import kotlin.math.sign
 import kotlin.math.sqrt
+import kotlin.math.tan
+import net.minecraft.client.Minecraft
 import net.minecraft.core.Direction
 import net.minecraft.core.particles.ParticleTypes
 import net.minecraft.network.FriendlyByteBuf
 import net.minecraft.network.RegistryFriendlyByteBuf
 import net.minecraft.util.Mth
-import net.minecraft.util.SmoothDouble
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.ai.attributes.Attributes
 import net.minecraft.world.entity.player.Player
@@ -71,6 +78,44 @@ import org.joml.Vector3f
 class BoardBehaviour : RidingBehaviour<BoardSettings, BoardState> {
     companion object {
         val KEY = cobblemonResource("air/board")
+        // Ticks for a turn to build to full rate and to settle once A or D is let go
+        private const val TURN_RAMP_TICKS = 5.5
+        private const val TURN_RELEASE_TICKS = 7.3
+        // Share of the speed above top speed lost each tick, like just after letting go of sprint
+        private const val OVERSPEED_DRAG = 0.05
+        // Stamina has to refill past this after running dry before sprinting works again
+        private const val SPRINT_RESUME_STAMINA = 0.33f
+        // Braking against the way the board is moving is this many times stronger than speeding up
+        private const val BRAKE_STRENGTH = 2.0
+        // Share of speed lost each tick with no forward or back held. Raise for a shorter glide
+        private const val COAST_DRAG = 0.01
+        // Fastest backwards as a share of top speed
+        private const val REVERSE_SHARE = 1.0 / 3.0
+        private const val NANOS_PER_SECOND = 1.0E9
+        // Blocks above the hover height where the hover takes hold of a falling board
+        private const val HOVER_RANGE = 2.0f
+        // Share of the height gap the hover pushes back each tick. Raise for a stiffer, bouncier hover
+        private const val HOVER_STIFFNESS = 0.15
+        // Share of vertical speed the hover soaks up each tick so it settles instead of bouncing forever
+        private const val HOVER_DAMPING = 0.36
+        // Within this many blocks above hover height the board counts as on the ground for jumping
+        private const val GROUND_MARGIN = 1.0f
+        // Share of hover height the board sinks to while a jump is held
+        private const val CROUCH_HOVER_SHARE = 0.5f
+        // Share of the full jump height a quick tap gives
+        private const val MIN_JUMP_SHARE = 0.3
+        // Ticks ahead the board looks at the ground so it can rise before reaching a slope
+        private const val LOOKAHEAD_TICKS = 6.0
+        // Furthest ahead in blocks the board looks
+        private const val MAX_LOOKAHEAD_DISTANCE = 6.0
+        // Degrees past maxTilt a slope can be and still get climbed instead of hit like a wall
+        private const val CLIMB_TILT_MARGIN = 10f
+        // Share of the remaining gap to the ground's up the board closes each tick. Raise for snappier tilting
+        private const val UP_ALIGN_RATE_PER_TICK = 0.25
+        // Keeps speed shares from dividing by zero
+        private const val MIN_TOP_SPEED = 0.01
+        // Forward this close to straight along the camera up can't give the camera a heading
+        private const val MIN_FLAT_FORWARD_LENGTH_SQ = 1.0E-4f
     }
 
     override val key = KEY
@@ -130,8 +175,10 @@ class BoardBehaviour : RidingBehaviour<BoardSettings, BoardState> {
         input: Vec3
     ) {
         if (vehicle.level().isClientSide) {
-            handleSprinting(state, driver)
             inAirCheck(state, vehicle)
+            if (driver.isLocalPlayer) {
+                updateSprint(settings, state, vehicle, driver)
+            }
             tickStamina(settings, state, vehicle)
             state.walking.set(state.rideVelocity.get().horizontalDistance() > 0.1 || driver.zza != 0.0f)
             //surfDistCheck(state, vehicle)
@@ -204,42 +251,17 @@ class BoardBehaviour : RidingBehaviour<BoardSettings, BoardState> {
         state.inAir.set(true)
     }
 
-    fun handleSprinting(
-        state: BoardState,
-        driver: Player
-    ) {
-        val sprintTimerTickLength = 7 // Emulate vanillas tick timer length
-        var hasDoubleTapped = false
-
-        // If you are not sprinting and you just pressed down and theres no
-        if (!state.forwardHeldLastTick.get() && Minecraft.getInstance().options.keyUp.isDown() && !state.sprinting.get() && state.sprintTickTimer.get() == 0) {
-            state.sprintTickTimer.set(sprintTimerTickLength)
-        } else if (!state.forwardHeldLastTick.get() && Minecraft.getInstance().options.keyUp.isDown() && state.sprintTickTimer.get() != 0) { // If has double tapped
-            hasDoubleTapped = true
-        }else if(!state.sprinting.get() && state.sprintTickTimer.get() > 0) {
-            state.sprintTickTimer.set(state.sprintTickTimer.get() - 1)
-        } else {
-            state.sprintTickTimer.set(0)
-        }
-
-        val tryingToSprint = (Minecraft.getInstance().options.keySprint.isDown() && Minecraft.getInstance().options.keyUp.isDown()) || hasDoubleTapped
-
-        if (state.stamina.get() <= 0.0f || !Minecraft.getInstance().options.keyUp.isDown()) {
-            // If stamina runs out or the player is not holding forward then stop sprinting
-            state.sprinting.set(false)
-            if (state.stamina.get() <= 0.0f) {
-                state.sprintToggleable.set(false)
-            }
-        } else if (!state.sprinting.get() && !state.sprintToggleable.get() && state.stamina.get() > 0.33f) {
-            // If you are not sprinting and sprint is not toggleable and you're not trying to sprint and stamina is above 0.3 then enable the toggle
+    // Sprint needs forward held, the sprint key and stamina. Once stamina runs dry it has to refill a bit first
+    private fun updateSprint(settings: BoardSettings, state: BoardState, vehicle: PokemonEntity, driver: Player) {
+        val canSprint = vehicle.runtime.resolveBoolean(settings.canSprint ?: globalBoard.canSprint!!)
+        val wantsSprint = canSprint && driver.zza > 0f && Minecraft.getInstance().options.keySprint.isDown
+        val stamina = state.stamina.get()
+        if (stamina <= 0f) {
+            state.sprintToggleable.set(false)
+        } else if (!state.sprintToggleable.get() && stamina > SPRINT_RESUME_STAMINA) {
             state.sprintToggleable.set(true)
-        } else if (tryingToSprint && state.sprintToggleable.get()) {
-            // If you are trying to sprint and the toggle allows it then start sprinting and disable toggle
-            state.sprinting.set(true)
         }
-
-        // Take not of whether forward was held last tick
-        state.forwardHeldLastTick.set(Minecraft.getInstance().options.keyUp.isDown())
+        state.sprinting.set(wantsSprint && state.sprintToggleable.get() && stamina > 0f)
     }
 
     fun tickStamina(
@@ -346,18 +368,11 @@ class BoardBehaviour : RidingBehaviour<BoardSettings, BoardState> {
     }
 
 
-    // This ride works along its yaw so its velocity gets turned into world space here
-    override fun velocity(
-        settings: BoardSettings,
-        state: BoardState,
-        vehicle: PokemonEntity,
-        driver: Player,
-        input: Vec3
-    ): Vec3 {
-        return RideFrame.yawToWorld(localVelocity(settings, state, vehicle, driver, input), vehicle.yRot)
-    }
+    // Every board number is per tick so velocity only runs once a tick
+    override fun velocityRunsTwicePerTick(settings: BoardSettings, state: BoardState, vehicle: PokemonEntity) = false
 
-    private fun localVelocity(
+    // Board velocity lives in world space so turning only changes where the push goes
+    override fun velocity(
         settings: BoardSettings,
         state: BoardState,
         vehicle: PokemonEntity,
@@ -374,14 +389,14 @@ class BoardBehaviour : RidingBehaviour<BoardSettings, BoardState> {
         vehicle: PokemonEntity,
         driver: Player
     ): Vec3 {
-        val canSprint = vehicle.runtime.resolveBoolean(settings.canSprint ?: globalBoard.canSprint!!)
         val canJump = vehicle.runtime.resolveBoolean(settings.canJump ?: globalBoard.canJump!!)
-        val jumpForce = vehicle.runtime.resolveDouble(settings.jumpExpr ?: globalBoard.jumpExpr!!) * 0.75
-        val rideTopSpeed = vehicle.runtime.resolveDouble(settings.speedExpr ?: globalBoard.speedExpr!!)
-        val walkSpeed = getWalkSpeed(vehicle)
-        val topSpeed = if(canSprint && state.sprinting.get()) rideTopSpeed else walkSpeed
-        val accelTime = if(state.sprinting.get()) (vehicle.runtime.resolveDouble(settings.accelerationExpr ?: globalBoard.accelerationExpr!!) * 20.0) else 0.5 * 20.0
-        val accel = topSpeed / accelTime
+        val jumpHeight = vehicle.runtime.resolveDouble(settings.jumpExpr ?: globalBoard.jumpExpr!!)
+        val hoverHeight = vehicle.runtime.resolveFloat(settings.hoverHeight ?: globalBoard.hoverHeight!!)
+        val cruiseSpeed = vehicle.runtime.resolveDouble(settings.speedExpr ?: globalBoard.speedExpr!!)
+        val sprintSpeedFactor = vehicle.runtime.resolveDouble(settings.sprintSpeedFactor ?: globalBoard.sprintSpeedFactor!!)
+        val topSpeed = if (state.sprinting.get()) cruiseSpeed * sprintSpeedFactor else cruiseSpeed
+        // Scales with top speed so sprint gets there in the same time
+        val accel = topSpeed / (vehicle.runtime.resolveDouble(settings.accelerationExpr ?: globalBoard.accelerationExpr!!) * 20.0)
         var activeInput = false
 
         /******************************************************
@@ -403,36 +418,36 @@ class BoardBehaviour : RidingBehaviour<BoardSettings, BoardState> {
         /******************************************************
          * Speed up and slow down based on input
          *****************************************************/
+        // Split the speed into along the board's heading and across it
+        val heading = RideFrame.yawToWorld(Vec3(0.0, 0.0, 1.0), vehicle.yRot)
+        var forwardSpeed = newVelocity.x * heading.x + newVelocity.z * heading.z
+        val sideX = newVelocity.x - heading.x * forwardSpeed
+        val sideZ = newVelocity.z - heading.z * forwardSpeed
+
         if (driver.zza != 0.0f) {
-
-            // If on a tight turn then do not speed up past half of top speed in order to turn quicker
-            // Also determine how fast to be slowing down based on how far turned you are
-            val lookYawLimit = vehicle.runtime.resolveFloat(settings.lookYawLimit ?: globalBoard.lookYawLimit!!)
-            val percOfMaxTurnSpeed = abs(Mth.wrapDegrees(driver.yRot - vehicle.yRot) / lookYawLimit) * 100.0f
-            val turnPercThresh = 0.0f
-            val s = min(((percOfMaxTurnSpeed - turnPercThresh) / (100.0f - turnPercThresh)).pow(1),1.0f)
-            val effectiveTopSpeed = if (percOfMaxTurnSpeed > turnPercThresh) topSpeed / max(2.0f*s,1.0f) else topSpeed
-            val turningSlowDown = s * 0.1
-
-            //make sure it can't exceed top speed
             val forwardInput = when {
-                driver.zza > 0 && newVelocity.z > effectiveTopSpeed -> 0.0
-                driver.zza < 0 && newVelocity.z < (-effectiveTopSpeed / 3.0) -> 0.0
-                else -> driver.zza.sign
+                driver.zza > 0 && forwardSpeed > topSpeed -> 0.0
+                driver.zza < 0 && forwardSpeed < -topSpeed * REVERSE_SHARE -> 0.0
+                else -> driver.zza.sign.toDouble()
             }
-
-            // Add extra friction if trying to slow down to turn faster
-            if (newVelocity.z > effectiveTopSpeed) {
-                newVelocity = newVelocity.subtract(0.0, 0.0, min(turningSlowDown * newVelocity.z.sign, newVelocity.z))
-            }
-
-            newVelocity = Vec3(
-                newVelocity.x,
-                newVelocity.y,
-                (newVelocity.z + (accel * forwardInput.toDouble())))
-
+            val braking = forwardInput * forwardSpeed < 0.0
+            forwardSpeed += accel * forwardInput * if (braking) BRAKE_STRENGTH else 1.0
             activeInput = true
+        } else {
+            // Hovering has little to slow it so the board glides a while
+            forwardSpeed *= 1.0 - COAST_DRAG
         }
+        if (forwardSpeed > topSpeed) {
+            forwardSpeed -= (forwardSpeed - topSpeed) * OVERSPEED_DRAG
+        }
+
+        // Speed across the board bleeds off much faster than along it so a turn carves the momentum round to the new heading
+        val sideKeep = 1.0 - vehicle.runtime.resolveDouble(settings.sideGrip ?: globalBoard.sideGrip!!).coerceIn(0.0, 1.0)
+        newVelocity = Vec3(
+            heading.x * forwardSpeed + sideX * sideKeep,
+            newVelocity.y,
+            heading.z * forwardSpeed + sideZ * sideKeep
+        )
 
         /******************************************************
          * Gravity logic
@@ -459,10 +474,19 @@ class BoardBehaviour : RidingBehaviour<BoardSettings, BoardState> {
         val verticalRange = 4.0;
         val level = vehicle.level()
 
-        // Take a cubic area around the vehicle and gather SDF primitives from it.
+        // Where the board will be in a few ticks so slopes get seen before they're hit
+        val horizontalSpeed = newVelocity.horizontalDistance()
+        val lookaheadDistance = min(horizontalSpeed * LOOKAHEAD_TICKS, MAX_LOOKAHEAD_DISTANCE)
+        val aheadPos = if (horizontalSpeed > 0.0) {
+            center.add(Vec3(newVelocity.x, 0.0, newVelocity.z).scale(lookaheadDistance / horizontalSpeed))
+        } else {
+            center
+        }
+
+        // Take a cubic area around the vehicle and where it's heading and gather SDF primitives from it.
         val searchBox = AABB(
-            center.x - horizontalRadius, center.y - verticalRange, center.z - horizontalRadius,
-            center.x + horizontalRadius, center.y + vehicle.bbHeight, center.z + horizontalRadius
+            min(center.x, aheadPos.x) - horizontalRadius, center.y - verticalRange, min(center.z, aheadPos.z) - horizontalRadius,
+            max(center.x, aheadPos.x) + horizontalRadius, center.y + vehicle.bbHeight + verticalRange, max(center.z, aheadPos.z) + horizontalRadius
         )
         val primitives = collectPrimitivesFromBlocks(level,
             searchBox,
@@ -475,6 +499,9 @@ class BoardBehaviour : RidingBehaviour<BoardSettings, BoardState> {
         val currentDist = sampleField(primitives, currentPos.x.toFloat(), currentPos.y.toFloat(), currentPos.z.toFloat(), tuning)
         val normal = estimateGradient(primitives, currentPos, tuning)
         state.surfaceNormal.set(normal)
+        val aheadDist = sampleField(primitives, aheadPos.x.toFloat(), aheadPos.y.toFloat(), aheadPos.z.toFloat(), tuning)
+        val aheadNormal = estimateGradient(primitives, aheadPos, tuning)
+        state.aheadNormal.set(aheadNormal)
         //spawnGradientDebugParticles(vehicle, normal) // LETS SEE IT!
 
         // Only correct when under the hover surface.
@@ -496,28 +523,61 @@ class BoardBehaviour : RidingBehaviour<BoardSettings, BoardState> {
         /******************************************************
          * Hover logic
          *****************************************************/
-        val hoverActivationDist = 3.0f
-        val targetHoverDist = 1.0f
+        val hoverActivationDist = hoverHeight + HOVER_RANGE
         val hoverCoolnessLowGravFactor = 0.70
-        val gravity = (9.8 / 20.0) * 0.2 * 0.6 * hoverCoolnessLowGravFactor
+        val gravity = (9.8 / 20.0) * 0.2 * 0.6 * hoverCoolnessLowGravFactor * 2.0
         val terminalVel = 2.0 * hoverCoolnessLowGravFactor
-//        val repelStrength = 0.05 // tested and was alright
-//        val hoverDamping = 0.15
-        val repelStrength = 0.1
-        val hoverDamping = 0.2
 
         val surfDist = currentDist
+        val grounded = !state.launched.get() && surfDist <= hoverHeight + GROUND_MARGIN
 
-        if (surfDist > hoverActivationDist) {
-            // Free fall - no surface influence yet, same as before.
+        // Holding jump crouches the board lower and charges, letting go launches it
+        val charging = canJump && grounded && driver.jumping
+        if (charging) {
+            val chargeSeconds = vehicle.runtime.resolveDouble(settings.jumpChargeSeconds ?: globalBoard.jumpChargeSeconds!!)
+            state.jumpCharge.set((state.jumpCharge.get() + 1.0 / (chargeSeconds * 20.0)).coerceAtMost(1.0))
+        } else if (grounded && state.jumpCharge.get() > 0.0) {
+            // Launch speed that reaches the charged height against gravity, v = sqrt(2gh)
+            val height = jumpHeight * (MIN_JUMP_SHARE + (1.0 - MIN_JUMP_SHARE) * state.jumpCharge.get())
+            newVelocity = Vec3(newVelocity.x, sqrt(2.0 * gravity * height), newVelocity.z)
+            state.launched.set(true)
+            state.jumpCharge.set(0.0)
+        } else {
+            state.jumpCharge.set(0.0)
+        }
+        val targetHoverDist = if (charging) hoverHeight * CROUCH_HOVER_SHARE else hoverHeight
+
+        // Hover lets go on the way up from a jump and catches the board again once it's falling
+        if (state.launched.get() && newVelocity.y <= 0.0) {
+            state.launched.set(false)
+        }
+
+        if (state.launched.get() || surfDist > hoverActivationDist) {
             newVelocity = Vec3(newVelocity.x, max(newVelocity.y - gravity, -terminalVel), newVelocity.z)
         } else {
-            // Getting close - push back toward targetHoverDist, harder the nearer we are.
-            val closeness = ((hoverActivationDist - surfDist) / (hoverActivationDist - targetHoverDist)).coerceIn(0f, 1.5f)
-            val repelForce = closeness * repelStrength
-            val dampingForce = -newVelocity.y * hoverDamping // resists overshoot/bounce
+            // Spring toward hover height. It holds the board up by itself so gravity is left out here
+            val push = (targetHoverDist - surfDist) * HOVER_STIFFNESS
+            newVelocity = Vec3(newVelocity.x, newVelocity.y + push - newVelocity.y * HOVER_DAMPING, newVelocity.z)
+        }
 
-            newVelocity = Vec3(newVelocity.x, newVelocity.y + repelForce + dampingForce - gravity * 0.3, newVelocity.z)
+        /******************************************************
+         * Climbing
+         *****************************************************/
+        // Ground rising ahead gets climbed in time instead of hit. Rise whatever's needed to be at hover
+        // height by the time the board gets there. Slopes too steep to ride stay walls
+        if (!state.launched.get() && horizontalSpeed > 0.0 && aheadDist < targetHoverDist && surfDist <= hoverActivationDist) {
+            val maxTilt = frameTuning(settings, state, vehicle).maxTilt
+            val aheadUp = if (aheadNormal.lengthSqr() > 0.0) aheadNormal.normalize() else Vec3(0.0, 1.0, 0.0)
+            val aheadTilt = acos(aheadUp.y.coerceIn(-1.0, 1.0)) * Mth.RAD_TO_DEG
+            if (aheadTilt <= maxTilt + CLIMB_TILT_MARGIN) {
+                val ticksToAhead = lookaheadDistance / horizontalSpeed
+                val neededRise = (targetHoverDist - aheadDist) / ticksToAhead
+                val maxRise = horizontalSpeed * tan((maxTilt + CLIMB_TILT_MARGIN) * Mth.DEG_TO_RAD)
+                val climbSpeed = min(neededRise, maxRise)
+                if (newVelocity.y < climbSpeed) {
+                    newVelocity = Vec3(newVelocity.x, climbSpeed, newVelocity.z)
+                }
+            }
         }
 
 
@@ -528,30 +588,6 @@ class BoardBehaviour : RidingBehaviour<BoardSettings, BoardState> {
 //        if( (newVelocity.horizontalDistance() > 0 && vehicle.onGround() && !activeInput) || newVelocity.horizontalDistance() > topSpeed) {
 //            newVelocity = newVelocity.subtract(0.0, 0.0, min(0.03 * newVelocity.z.sign, newVelocity.z))
 //        }
-
-        /******************************************************
-         * Jump Logic
-         *****************************************************/
-        if (state.jumpTicks.get() > 0 || (state.jumpTicks.get() >= 0 && driver.jumping && vehicle.onGround() && canJump && driver.deltaMovement.y <= 0.1)) {
-            // Spread out jumpforce so that variable height jumps are possible
-            val jumpInputTicks = 6
-            if (driver.jumping && (state.jumpTicks.get() >= 0 && state.jumpTicks.get() < jumpInputTicks)) {
-                val appliedJumpForce = ((jumpForce*1.5) / jumpInputTicks) //* (1 - state.jumpTicks.get() / jumpInputTicks)
-                newVelocity = Vec3(newVelocity.x, newVelocity.y + appliedJumpForce, newVelocity.z)
-                state.jumpTicks.set(state.jumpTicks.get() + 1)
-            } else {
-                // Set delay before next jump is possible after hitting ground
-                val tickJumpDelay = 3
-                state.jumpTicks.set(-tickJumpDelay)
-            }
-        } else if (vehicle.onGround() && state.jumpTicks.get() < 0) {
-            // Tick off the delay once reaching the ground
-            state.jumpTicks.set(state.jumpTicks.get() + 1)
-        }
-
-        // Zero out lateral velocity possibly picked up from a controller transition
-        newVelocity = Vec3(0.0, newVelocity.y, newVelocity.z)
-
 
         return newVelocity
     }
@@ -574,12 +610,16 @@ class BoardBehaviour : RidingBehaviour<BoardSettings, BoardState> {
         if (vehicle !is OrientationControllable) return
         val controller = (vehicle as OrientationControllable).orientationController
 
-        // turning
-        val turnMaxRate = 5.5
-        val turnAccel = 1.0
-        val turnFriction = 0.75
+        // Handling is degrees per second. Sprinting turns less
+        val tuning = frameTuning(settings, state, vehicle)
+        val turnMaxRate = tuning.handling / 20.0 * if (state.sprinting.get()) tuning.sprintTurnShare else 1.0
+        val turnAccel = turnMaxRate / TURN_RAMP_TICKS
+        val turnFriction = turnMaxRate / TURN_RELEASE_TICKS
 
-        val targetYawRate = -driver.xxa.toDouble() * turnMaxRate
+        // Turning eases off as speed builds so fast turns are wider and have to be committed to
+        val speedShare = (state.rideVelocity.get().horizontalDistance() / tuning.topSpeed).coerceIn(0.0, 1.0)
+        val turnShare = 1.0 - (1.0 - tuning.topSpeedTurnShare) * speedShare * speedShare * (3.0 - 2.0 * speedShare)
+        val targetYawRate = -driver.xxa.toDouble() * turnMaxRate * turnShare
         val currentYawRate = state.yawAngularVelocity.get()
         val newYawRate = if (abs(targetYawRate) > 0.001) {
             moveToward(currentYawRate, targetYawRate, turnAccel * deltaTime * 20.0)
@@ -589,10 +629,11 @@ class BoardBehaviour : RidingBehaviour<BoardSettings, BoardState> {
         state.yawAngularVelocity.set(newYawRate)
         controller.applyGlobalYaw((newYawRate * deltaTime * 20.0).toFloat())
 
-        // up-vector alignment framerate-independent
-        val upAlignmentRatePerTick = 0.1 // fraction of the remaining gap closed per tick
-        val frameBlend = 1.0 - (1.0 - upAlignmentRatePerTick).pow(deltaTime * 20.0)
-        alignUpToSurfaceNormal(controller, state.surfaceNormal.get(), frameBlend.toFloat())
+        // Tilts toward the ground here and ahead together so it's already pitching up as a slope arrives
+        val frameBlend = 1.0 - (1.0 - UP_ALIGN_RATE_PER_TICK).pow(deltaTime * 20.0)
+        val maxTilt = frameTuning(settings, state, vehicle).maxTilt
+        val groundUp = state.surfaceNormal.get().add(state.aheadNormal.get())
+        alignUpToSurfaceNormal(controller, limitTilt(groundUp, maxTilt), frameBlend.toFloat())
 
         // lean into turns (cosmetic local roll)
         val maxLeanDeg = 35.0
@@ -604,6 +645,30 @@ class BoardBehaviour : RidingBehaviour<BoardSettings, BoardState> {
         val leanError = controller.roll.angleDifference(desiredLean.toFloat())
         controller.rotateRoll((leanError * leanFrameBlend).toFloat())
 
+        // Nothing tips the board further than maxTilt from upright
+        controller.updateOrientation { current ->
+            val up = current.transform(Vector3f(OrientationController.UP), Vector3f()).normalize()
+            val limited = limitTilt(up, maxTilt)
+            if (limited === up) return@updateOrientation current
+            Matrix3f().set(Quaternionf().rotationTo(up, limited)).mul(current, Matrix3f())
+        }
+    }
+
+    /** [up] tipped back toward world up so it's at most [maxTilt] degrees from it */
+    private fun limitTilt(up: Vector3f, maxTilt: Float): Vector3f {
+        val tilt = acos(up.y.coerceIn(-1f, 1f))
+        val max = maxTilt * Mth.DEG_TO_RAD
+        if (tilt <= max) return up
+        val axis = Vector3f(0f, 1f, 0f).cross(up)
+        if (axis.lengthSquared() < MIN_FLAT_FORWARD_LENGTH_SQ) return Vector3f(0f, 1f, 0f)
+        axis.normalize()
+        return Vector3f(0f, 1f, 0f).rotateAxis(max, axis.x, axis.y, axis.z)
+    }
+
+    private fun limitTilt(up: Vec3, maxTilt: Float): Vec3 {
+        if (up.lengthSqr() < 1e-6) return up
+        val limited = limitTilt(Vector3f(up.x.toFloat(), up.y.toFloat(), up.z.toFloat()).normalize(), maxTilt)
+        return Vec3(limited.x.toDouble(), limited.y.toDouble(), limited.z.toDouble())
     }
 
     private fun moveToward(current: Double, target: Double, maxDelta: Double): Double {
@@ -636,29 +701,111 @@ class BoardBehaviour : RidingBehaviour<BoardSettings, BoardState> {
         driver: Player,
         input: RideSteerInput
     ) {
-        input.rotate(mouseRotation(settings, state, vehicle, driver, input.mousePitch, input.mouseYaw, input.mouseYSmoother, input.mouseXSmoother, input.sensitivity, input.deltaTime))
         rotateOverTime(settings, state, vehicle, driver, input.deltaTime)
     }
 
-    private fun mouseRotation(
+    // The mouse only looks around and A and D steer. Leave the mouse alone a moment and the look swings back behind the board
+    override fun consumeLook(
         settings: BoardSettings,
         state: BoardState,
         vehicle: PokemonEntity,
-        driver: Player,
-        mouseY: Double,
-        mouseX: Double,
-        mouseYSmoother: SmoothDouble,
-        mouseXSmoother: SmoothDouble,
-        sensitivity: Double,
-        deltaTime: Double
-    ): Vec3 {
-        //Smooth out mouse input.
-        val smoothingSpeed = 4
-        val xInput = mouseXSmoother.getNewDeltaValue(mouseX * 0.1, deltaTime * smoothingSpeed);
-        val yInput = mouseYSmoother.getNewDeltaValue(mouseY * 0.1, deltaTime * smoothingSpeed);
+        input: RideLookInput
+    ): RideLookTake {
+        val now = System.nanoTime()
+        if (input.yawDelta != 0f || input.pitchDelta != 0f) {
+            state.lastLookMoveNanos.set(now)
+            return RideLookTake.NONE
+        }
+        val idleSeconds = (now - state.lastLookMoveNanos.get()) / NANOS_PER_SECOND
+        if (idleSeconds < frameTuning(settings, state, vehicle).lookRecenterDelay) return RideLookTake.NONE
+        return RideLookTake(0f, 0f, recenterYaw = true, recenterPitch = false)
+    }
 
-        //yaw, pitch, roll
-        return Vec3(0.0, yInput, xInput)
+    // The camera follows the board round
+    override fun lookSettings(
+        settings: BoardSettings,
+        state: BoardState,
+        vehicle: PokemonEntity
+    ): RideLookSettings {
+        return RideLookSettings(maxYaw = frameTuning(settings, state, vehicle).lookYawLimit)
+    }
+
+    /**
+     * Camera heads the way the board does with world up, and tilts with the surface once it's steeper than the engage angle.
+     * The board's lean into turns stays out of it.
+     */
+    override fun cameraBase(
+        settings: BoardSettings,
+        state: BoardState,
+        vehicle: PokemonEntity,
+        context: RideCameraContext
+    ): Quaternionf {
+        val tuning = frameTuning(settings, state, vehicle)
+        val camera = context.data as? BoardCamera ?: BoardCamera().also { context.data = it }
+
+        val surface = state.surfaceNormal.get()
+        val normal = Vector3f(surface.x.toFloat(), surface.y.toFloat(), surface.z.toFloat())
+        if (normal.lengthSquared() > 0f) normal.normalize() else normal.set(0f, 1f, 0f)
+        normal.set(limitTilt(normal, tuning.maxTilt))
+        // Capped so rounding can't take it past maxTilt
+        val tilt = min(acos(normal.y.coerceIn(-1f, 1f)) * Mth.RAD_TO_DEG, tuning.maxTilt)
+        if (camera.tilted && tilt < tuning.cameraTiltRelease) {
+            camera.tilted = false
+        } else if (!camera.tilted && tilt > tuning.cameraTiltEngage) {
+            camera.tilted = true
+        }
+        val up = if (camera.tilted) normal else Vector3f(0f, 1f, 0f)
+
+        val forward = OrientationController.FORWARDS.rotate(context.defaultBase(), Vector3f())
+        forward.sub(Vector3f(up).mul(forward.dot(up)))
+        if (forward.lengthSquared() < MIN_FLAT_FORWARD_LENGTH_SQ) {
+            forward.set(camera.lastForward ?: Vector3f(OrientationController.FORWARDS))
+            forward.sub(Vector3f(up).mul(forward.dot(up)))
+        }
+        forward.normalize()
+        camera.lastForward = Vector3f(forward)
+
+        val target = RideCameraContext.frameOf(forward, up)
+        if (!camera.started) {
+            camera.spring.quat.set(target)
+            camera.started = true
+        } else if (context.frameSeconds > 0f) {
+            simpleSpringDamperQuat(camera.spring, target, tuning.cameraHalflife, context.frameSeconds)
+        }
+        return Quaternionf(camera.spring.quat)
+    }
+
+    override fun firstPersonHandRoll(
+        settings: BoardSettings,
+        state: BoardState,
+        vehicle: PokemonEntity,
+        context: RideCameraContext
+    ): Float {
+        return context.rideRollAroundView() * frameTuning(settings, state, vehicle).handRollShare
+    }
+
+    /** Knobs read every frame, resolved at most once a tick so MoLang doesn't run per frame */
+    private fun frameTuning(settings: BoardSettings, state: BoardState, vehicle: PokemonEntity): BoardTuning {
+        val cached = state.frameTuning.get()
+        if (cached != null && cached.tick == vehicle.tickCount) return cached
+        val runtime = vehicle.runtime
+        return BoardTuning(
+            tick = vehicle.tickCount,
+            lookYawLimit = runtime.resolveFloat(settings.lookYawLimit ?: globalBoard.lookYawLimit!!),
+            handRollShare = runtime.resolveFloat(settings.handRollShare ?: globalBoard.handRollShare!!),
+            cameraTiltEngage = runtime.resolveFloat(settings.cameraTiltEngage ?: globalBoard.cameraTiltEngage!!),
+            cameraTiltRelease = runtime.resolveFloat(settings.cameraTiltRelease ?: globalBoard.cameraTiltRelease!!),
+            cameraHalflife = runtime.resolveFloat(settings.cameraHalflife ?: globalBoard.cameraHalflife!!),
+            maxTilt = runtime.resolveFloat(settings.maxTilt ?: globalBoard.maxTilt!!),
+            topSpeed = runtime.resolveDouble(settings.speedExpr ?: globalBoard.speedExpr!!).coerceAtLeast(MIN_TOP_SPEED),
+            topSpeedTurnShare = runtime.resolveDouble(settings.topSpeedTurnShare ?: globalBoard.topSpeedTurnShare!!),
+            topSpeedFovBoost = runtime.resolveFloat(settings.topSpeedFovBoost ?: globalBoard.topSpeedFovBoost!!),
+            lookRecenterDelay = runtime.resolveDouble(settings.lookRecenterDelay ?: globalBoard.lookRecenterDelay!!),
+            handling = runtime.resolveDouble(settings.handlingExpr ?: globalBoard.handlingExpr!!),
+            sprintTurnShare = runtime.resolveDouble(settings.sprintTurnShare ?: globalBoard.sprintTurnShare!!),
+            sprintSpeedFactor = runtime.resolveDouble(settings.sprintSpeedFactor ?: globalBoard.sprintSpeedFactor!!).coerceAtLeast(1.0),
+            sprintFovBump = runtime.resolveFloat(settings.sprintFovBump ?: globalBoard.sprintFovBump!!)
+        ).also { state.frameTuning.set(it) }
     }
 
     override fun canJump(
@@ -704,7 +851,11 @@ class BoardBehaviour : RidingBehaviour<BoardSettings, BoardState> {
         vehicle: PokemonEntity,
         driver: Player
     ): Float {
-        return if (state.sprinting.get()) 1.15f else 1.0f
+        // Jumps out as soon as sprint starts then widens more as the board nears sprint speed
+        val tuning = frameTuning(settings, state, vehicle)
+        val speedShare = (state.rideVelocity.get().horizontalDistance() / (tuning.topSpeed * tuning.sprintSpeedFactor)).coerceIn(0.0, 1.0).toFloat()
+        val sprintBump = if (state.sprinting.get()) tuning.sprintFovBump else 0f
+        return 1f + sprintBump + tuning.topSpeedFovBoost * speedShare * speedShare * (3f - 2f * speedShare)
     }
 
     override fun inertia(
@@ -813,11 +964,67 @@ class BoardSettings : RidingBehaviourSettings {
     var staminaExpr: Expression? = null
         private set
 
-    //Between a one block jump and a six block jump
+    // Blocks the board jumps above its hover height at full charge
     var jumpExpr: Expression? = null
         private set
 
+    // Blocks the board hovers above the ground
+    var hoverHeight: Expression? = null
+        private set
+
+    // Seconds of holding jump to reach full charge
+    var jumpChargeSeconds: Expression? = null
+        private set
+
+    // Top speed while sprinting as a multiple of normal top speed
+    var sprintSpeedFactor: Expression? = null
+        private set
+
+    // Share of the turn rate left while sprinting, 0 to 1
+    var sprintTurnShare: Expression? = null
+        private set
+
+    // Extra field of view the moment sprint starts, 0.1 is 10% wider
+    var sprintFovBump: Expression? = null
+        private set
+
     var handlingExpr: Expression? = null
+        private set
+
+    // Share of the board's roll the first person hands lean with, 0 to 1
+    var handRollShare: Expression? = null
+        private set
+
+    // Surface tilt in degrees before the camera tilts with it
+    var cameraTiltEngage: Expression? = null
+        private set
+
+    // Surface tilt in degrees the camera goes back to world up under. Keep it below engage
+    var cameraTiltRelease: Expression? = null
+        private set
+
+    // Seconds the camera spring takes to settle
+    var cameraHalflife: Expression? = null
+        private set
+
+    // Furthest the board tips from upright in degrees, from slopes and leaning together
+    var maxTilt: Expression? = null
+        private set
+
+    // Share of the speed across the board lost each tick, 0 to 1. Lower lets it slide more in turns
+    var sideGrip: Expression? = null
+        private set
+
+    // Share of the full turn rate left at top speed, 0 to 1. Lower makes fast turns wider
+    var topSpeedTurnShare: Expression? = null
+        private set
+
+    // Extra field of view at top speed, 0.15 is 15% wider
+    var topSpeedFovBoost: Expression? = null
+        private set
+
+    // Seconds without moving the mouse before the look swings back behind the board
+    var lookRecenterDelay: Expression? = null
         private set
 
     var rideSounds: RideSoundSettingsList = RideSoundSettingsList()
@@ -836,6 +1043,20 @@ class BoardSettings : RidingBehaviourSettings {
         buffer.writeNullableExpression(handlingExpr)
         buffer.writeNullableExpression(canJump)
         buffer.writeNullableExpression(canSprint)
+        buffer.writeNullableExpression(handRollShare)
+        buffer.writeNullableExpression(cameraTiltEngage)
+        buffer.writeNullableExpression(cameraTiltRelease)
+        buffer.writeNullableExpression(cameraHalflife)
+        buffer.writeNullableExpression(maxTilt)
+        buffer.writeNullableExpression(sideGrip)
+        buffer.writeNullableExpression(topSpeedTurnShare)
+        buffer.writeNullableExpression(topSpeedFovBoost)
+        buffer.writeNullableExpression(lookRecenterDelay)
+        buffer.writeNullableExpression(hoverHeight)
+        buffer.writeNullableExpression(jumpChargeSeconds)
+        buffer.writeNullableExpression(sprintSpeedFactor)
+        buffer.writeNullableExpression(sprintTurnShare)
+        buffer.writeNullableExpression(sprintFovBump)
     }
 
     override fun decode(buffer: RegistryFriendlyByteBuf) {
@@ -854,6 +1075,20 @@ class BoardSettings : RidingBehaviourSettings {
         handlingExpr = buffer.readNullableExpression()
         canJump = buffer.readNullableExpression()
         canSprint = buffer.readNullableExpression()
+        handRollShare = buffer.readNullableExpression()
+        cameraTiltEngage = buffer.readNullableExpression()
+        cameraTiltRelease = buffer.readNullableExpression()
+        cameraHalflife = buffer.readNullableExpression()
+        maxTilt = buffer.readNullableExpression()
+        sideGrip = buffer.readNullableExpression()
+        topSpeedTurnShare = buffer.readNullableExpression()
+        topSpeedFovBoost = buffer.readNullableExpression()
+        lookRecenterDelay = buffer.readNullableExpression()
+        hoverHeight = buffer.readNullableExpression()
+        jumpChargeSeconds = buffer.readNullableExpression()
+        sprintSpeedFactor = buffer.readNullableExpression()
+        sprintTurnShare = buffer.readNullableExpression()
+        sprintFovBump = buffer.readNullableExpression()
     }
 }
 
@@ -867,7 +1102,17 @@ class BoardState : RidingBehaviourState() {
     var forwardHeldLastTick = ridingState(false, Side.CLIENT)
     var surfDist = ridingState(Float.POSITIVE_INFINITY, Side.BOTH)
     var surfaceNormal = ridingState(Vec3(0.0, 1.0, 0.0), Side.CLIENT)
+    // Ground up where the board is heading, client only
+    var aheadNormal = ridingState(Vec3(0.0, 1.0, 0.0), Side.CLIENT)
     var yawAngularVelocity = ridingState(0.0, Side.CLIENT)
+    // Client only cache of the knobs read every frame, never synced
+    var frameTuning = ridingState<BoardTuning?>(null, Side.CLIENT)
+    // When the rider last moved the mouse, client only
+    var lastLookMoveNanos = ridingState(0L, Side.CLIENT)
+    // 0 to 1 how charged the held jump is, client only
+    var jumpCharge = ridingState(0.0, Side.CLIENT)
+    // True on the way up from a jump while the hover lets go, client only
+    var launched = ridingState(false, Side.CLIENT)
 
     override fun encode(buffer: FriendlyByteBuf) {
         super.encode(buffer)
@@ -908,7 +1153,12 @@ class BoardState : RidingBehaviourState() {
         forwardHeldLastTick.set(false, forced = true)
         surfDist.set(Float.POSITIVE_INFINITY, forced = true)
         surfaceNormal.set(Vec3(0.0, 1.0, 0.0), forced = true)
+        aheadNormal.set(Vec3(0.0, 1.0, 0.0), forced = true)
         yawAngularVelocity.set(0.0, forced = true)
+        frameTuning.set(null, forced = true)
+        lastLookMoveNanos.set(0L, forced = true)
+        jumpCharge.set(0.0, forced = true)
+        launched.set(false, forced = true)
     }
 
     override fun copy() = BoardState().also {
@@ -935,4 +1185,31 @@ class BoardState : RidingBehaviourState() {
         if (previous.surfDist.get() != surfDist.get()) return true
         return super.shouldSync(previous)
     }
+}
+
+/** Board knobs resolved for one tick */
+data class BoardTuning(
+    val tick: Int,
+    val lookYawLimit: Float,
+    val handRollShare: Float,
+    val cameraTiltEngage: Float,
+    val cameraTiltRelease: Float,
+    val cameraHalflife: Float,
+    val maxTilt: Float,
+    val topSpeed: Double,
+    val topSpeedTurnShare: Double,
+    val topSpeedFovBoost: Float,
+    val lookRecenterDelay: Double,
+    val handling: Double,
+    val sprintTurnShare: Double,
+    val sprintSpeedFactor: Double,
+    val sprintFovBump: Float
+)
+
+/** Board camera smoothing kept in the camera context between frames */
+class BoardCamera {
+    var started = false
+    var tilted = false
+    var lastForward: Vector3f? = null
+    val spring = QuatSpring()
 }

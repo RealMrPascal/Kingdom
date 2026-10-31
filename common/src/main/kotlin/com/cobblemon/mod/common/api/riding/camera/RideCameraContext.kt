@@ -11,6 +11,7 @@ package com.cobblemon.mod.common.api.riding.camera
 import com.cobblemon.mod.common.api.orientation.OrientationController.Companion.FORWARDS
 import com.cobblemon.mod.common.api.orientation.OrientationController.Companion.UP
 import net.minecraft.util.Mth
+import org.joml.Matrix3f
 import org.joml.Quaternionf
 import org.joml.Vector3f
 import kotlin.math.atan2
@@ -23,6 +24,13 @@ class RideCameraContext {
     companion object {
         // Ride up this close to the view direction has no readable roll
         private const val MIN_FLAT_LENGTH_SQ = 1.0E-6f
+
+        /** Rotation whose forward is [forward] and up is [up]. Both unit length and perpendicular */
+        @JvmStatic
+        fun frameOf(forward: Vector3f, up: Vector3f): Quaternionf {
+            val right = Vector3f(forward).cross(up)
+            return Quaternionf().setFromNormalized(Matrix3f(right, up, Vector3f(forward).negate()))
+        }
     }
 
     /** Ride orientation exactly as the driver sets it */
