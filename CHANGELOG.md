@@ -3,6 +3,7 @@
 
 ### Additions
 - Added the `healersSetSpawn` gamerule. When enabled, using a healing machine will set your spawnpoint.
+- A Pokémon holding a Power item now gains 1 point in the corresponding riding stat every two minutes while being ridden.
 
 ### Changes
 - Amethyst now grows from Typegem core blocks like typegems do
