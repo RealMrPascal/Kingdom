@@ -6,6 +6,7 @@
 
 ### Changes
 - Amethyst now grows from Typegem core blocks like typegems do
+- Mooshtanks can now be sheared to collect 1-2 mushrooms matching their color.
 
 ### Fixes
 - Fixed Ponigiri food values for AppleSkin integration
