@@ -224,19 +224,8 @@ open class PokemonEntity(
         const val FALL_DAMAGE_MULT_FLYINGTYPE = 0.5f
         const val FALL_DAMAGE_MULT_MOVEMENT_FLY = 0.2f
 
-        /** ticks between held item ride stat gains (+1 per 120s) */
-        const val RIDE_STAT_GAIN_INTERVAL_TICKS = 2400L
         /** ride boost applied per training interval */
         const val RIDE_STAT_GAIN_AMOUNT = 1F
-
-        /** power items -> ride stat trained while ridden */
-        internal val RIDE_TRAINING_ITEMS = mapOf(
-            CobblemonItemTags.POWER_WEIGHT to RidingStat.STAMINA,
-            CobblemonItemTags.POWER_ANKLET to RidingStat.SPEED,
-            CobblemonItemTags.POWER_BRACER to RidingStat.ACCELERATION,
-            CobblemonItemTags.POWER_BELT to RidingStat.SKILL,
-            CobblemonItemTags.POWER_BAND to RidingStat.JUMP
-        )
 
         fun createAttributes(): AttributeSupplier.Builder = createLivingAttributes()
             .add(Attributes.FOLLOW_RANGE, 32.0)
@@ -2295,8 +2284,8 @@ open class PokemonEntity(
         if (anchor == null || anchor == pos || passengers.isEmpty()) return
         val held = pokemon.heldItemNoCopy()
         if (held.isEmpty) return
-        
-        val (_, stat) = RIDE_TRAINING_ITEMS.entries.firstOrNull { held.`is`(it.key) } ?: return
+
+        val stat = RidingStat.entries.firstOrNull { held.`is`(it.powerItem) } ?: return
         pokemon.addRideBoost(stat, RIDE_STAT_GAIN_AMOUNT)
     }
 

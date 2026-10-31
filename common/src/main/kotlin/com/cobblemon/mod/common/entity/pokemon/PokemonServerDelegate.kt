@@ -355,8 +355,12 @@ class PokemonServerDelegate : PokemonSideDelegate {
             }
         }
 
-        if (entity.level().gameTime % PokemonEntity.RIDE_STAT_GAIN_INTERVAL_TICKS == 0L) {
-            entity.trainRideStats()
+        val rideStatGainIntervalSeconds = Cobblemon.config.powerItemRideStatGainIntervalSeconds
+        if (rideStatGainIntervalSeconds > 0) {
+            val rideStatGainIntervalTicks = rideStatGainIntervalSeconds * 20L
+            if (entity.level().gameTime % rideStatGainIntervalTicks == 0L) {
+                entity.trainRideStats()
+            }
         }
 
         updateTrackedValues()
