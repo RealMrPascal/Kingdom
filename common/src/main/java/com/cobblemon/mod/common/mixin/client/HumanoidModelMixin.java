@@ -19,6 +19,7 @@ import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.phys.Vec2;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -71,17 +72,18 @@ public class HumanoidModelMixin {
                     behaviour.shouldRotateRiderHead(settings, state, pokemonEntity)
             );
 
-            // If the player is on a rollable ride then use the ride local rotations to rotate the head
-            // This is to allow the player head to face the correct direction when "freelooking"
-            // TODO: find a way for this to work on built jars without borking head rotations.
-//            if (entity instanceof RidePassenger playerRotater &&
-//                vehicle instanceof OrientationControllable controller &&
-//                controller.getOrientationController().isActive()) {
-//                this.head.xRot = playerRotater.cobblemon$getRideXRot();
-//                headPitch = playerRotater.cobblemon$getRideXRot();
-//                this.head.yRot = playerRotater.cobblemon$getRideYRot();
-//                netHeadYaw = playerRotater.cobblemon$getRideYRot();
-//            }
+            // Vanilla's head angles are world yaw but the body sits on a seat that can be on its side, so measure the real look against the seat
+            if (shouldRotatePlayerHead) {
+                Vec2 riderHead = MountedPlayerRenderer.riderHeadAngles(pokemonEntity, entity, Mth.clamp(ageInTicks - entity.tickCount, 0f, 1f));
+                if (riderHead != null) {
+                    netHeadYaw = riderHead.x;
+                    headPitch = riderHead.y;
+                    if (this.head != null) {
+                        this.head.yRot = netHeadYaw * Mth.DEG_TO_RAD;
+                        this.head.xRot = headPitch * Mth.DEG_TO_RAD;
+                    }
+                }
+            }
 
             if (!shouldRotatePlayerHead) {
                 netHeadYaw = 0f;

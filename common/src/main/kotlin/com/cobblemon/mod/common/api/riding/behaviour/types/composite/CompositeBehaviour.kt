@@ -31,6 +31,7 @@ import net.minecraft.world.entity.player.Player
 import net.minecraft.world.phys.Vec2
 import net.minecraft.world.phys.Vec3
 import org.joml.Quaternionf
+import org.joml.Vector3f
 
 class CompositeBehaviour : RidingBehaviour<CompositeSettings, CompositeState> {
     companion object {
@@ -254,6 +255,17 @@ class CompositeBehaviour : RidingBehaviour<CompositeSettings, CompositeState> {
         }
     }
 
+    override fun travel(
+        settings: CompositeSettings,
+        state: CompositeState,
+        vehicle: PokemonEntity,
+        driver: Player
+    ): Boolean {
+        return chooseBehaviour(settings, state) { behaviour, behaviourSettings, behaviourState ->
+            behaviour.travel(behaviourSettings, behaviourState, vehicle, driver)
+        }
+    }
+
     override fun velocityRunsTwicePerTick(
         settings: CompositeSettings,
         state: CompositeState,
@@ -368,6 +380,27 @@ class CompositeBehaviour : RidingBehaviour<CompositeSettings, CompositeState> {
     ): Float {
         return chooseBehaviour(settings, state) { behaviour, behaviourSettings, behaviourState ->
             behaviour.firstPersonHandRoll(behaviourSettings, behaviourState, vehicle, context)
+        }
+    }
+
+    override fun renderOffset(
+        settings: CompositeSettings,
+        state: CompositeState,
+        vehicle: PokemonEntity,
+        orientation: Quaternionf
+    ): Vector3f {
+        return chooseBehaviour(settings, state) { behaviour, behaviourSettings, behaviourState ->
+            behaviour.renderOffset(behaviourSettings, behaviourState, vehicle, orientation)
+        }
+    }
+
+    override fun renderHalflife(
+        settings: CompositeSettings,
+        state: CompositeState,
+        vehicle: PokemonEntity
+    ): Float? {
+        return chooseBehaviour(settings, state) { behaviour, behaviourSettings, behaviourState ->
+            behaviour.renderHalflife(behaviourSettings, behaviourState, vehicle)
         }
     }
 

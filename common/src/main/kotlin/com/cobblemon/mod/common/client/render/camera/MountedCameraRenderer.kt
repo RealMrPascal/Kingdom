@@ -31,6 +31,7 @@ import net.minecraft.client.Minecraft
 import net.minecraft.util.Mth
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.level.ClipContext
+import net.minecraft.world.phys.AABB
 import net.minecraft.world.phys.HitResult
 import net.minecraft.world.phys.Vec3
 import org.joml.Matrix3f
@@ -39,6 +40,7 @@ import org.joml.Vector3d
 import org.joml.Vector3f
 import kotlin.math.asin
 import kotlin.math.atan2
+import kotlin.math.ceil
 import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.min
@@ -51,6 +53,12 @@ object MountedCameraRenderer {
     private const val MIN_HORIZONTAL_LENGTH_SQ = 1.0E-6f
     // Entity.turn clamps pitch to this
     private const val VANILLA_MAX_PITCH = 90f
+    // Camera.getMaxZoom checks this far either side on each axis, so it reads a wall as hit if it starts closer than this
+    private const val VANILLA_CAMERA_PROBE = 0.1
+    // Extra gap past vanilla's probe the camera keeps from walls. Raise if the view still starts inside blocks
+    private const val CAMERA_WALL_CLEARANCE = 0.02
+    // Longest step of the camera sweep. Lower follows the straight line more closely round corners but costs more
+    private const val CAMERA_SWEEP_STEP = 0.25
 
     private var lastHandledRotationTime: Double = Double.MIN_VALUE
     private var frameTime: Double = 0.0
@@ -140,19 +148,38 @@ object MountedCameraRenderer {
             pivot.add(entityPos.toVector3f())
         } */
 
-        val offsetDistance = offset.length()
-        val offsetDirection = safeDirection(offset, offsetDistance)
-
         val eyeOffsetDistance = eyeOffset.length()
         val eyeOffsetDirection = safeDirection(eyeOffset, eyeOffsetDistance)
 
         // Use getMaxZoom to calculate clipping
-        val maxZoom: Double = getMaxZoom(offsetDistance, offsetDirection, pos, instance)
         val eyeMaxZoom: Double = getMaxZoom(eyeOffsetDistance, eyeOffsetDirection, eyePos, instance)
 
         val playerRotater = driver as RidePassenger
         playerRotater.`cobblemon$setRideEyePos`(eyeOffsetDirection.scale(eyeMaxZoom).add(eyePos))
-        return offsetDirection.scale(maxZoom).add(pos)
+        // The seat can swing into a wall round corners so clipping from it isn't safe. Come out from the hitbox instead
+        return sweepFromBody(vehicle, entityPos, offset.add(pos))
+    }
+
+    /**
+     * Slides a small box from the middle of the ride's hitbox out to [target] and returns where it ends up.
+     * The hitbox never sits in blocks so this never starts inside a wall, and the box keeps vanilla's
+     * zoom clipping from starting inside one either
+     */
+    private fun sweepFromBody(vehicle: Entity, lerpedPos: Vec3, target: Vec3): Vec3 {
+        val level = vehicle.level()
+        val halfSize = VANILLA_CAMERA_PROBE + CAMERA_WALL_CLEARANCE
+        var start = lerpedPos.add(0.0, vehicle.bbHeight * 0.5, 0.0)
+        // Lerping between ticks can cut across a corner the ride went round, so fall back to where it really is
+        if (level.getBlockCollisions(null, AABB(start, start).inflate(halfSize)).any()) start = vehicle.boundingBox.center
+        var box = AABB(start, start).inflate(halfSize)
+        val path = target.subtract(start)
+        // Small steps so it slides along the straight line instead of going one axis at a time
+        val steps = max(1, ceil(path.length() / CAMERA_SWEEP_STEP).toInt())
+        val step = path.scale(1.0 / steps)
+        repeat(steps) {
+            box = box.move(Entity.collideBoundingBox(null, step, box, level, emptyList()))
+        }
+        return box.center
     }
 
     // Return value is false if the vanilla camera rotations should be applied.

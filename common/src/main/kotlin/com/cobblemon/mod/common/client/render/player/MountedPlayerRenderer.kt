@@ -19,9 +19,16 @@ import net.minecraft.client.model.AnimationUtils
 import net.minecraft.client.model.HumanoidModel
 import net.minecraft.client.model.geom.ModelPart
 import net.minecraft.client.player.AbstractClientPlayer
+import net.minecraft.util.Mth
 import net.minecraft.world.InteractionHand
 import net.minecraft.world.entity.HumanoidArm
+import net.minecraft.world.entity.LivingEntity
+import net.minecraft.world.phys.Vec2
 import net.minecraft.world.phys.Vec3
+import org.joml.Quaternionf
+import org.joml.Vector3f
+import kotlin.math.atan2
+import kotlin.math.hypot
 
 /**
  * @author landonjw
@@ -29,6 +36,9 @@ import net.minecraft.world.phys.Vec3
 object MountedPlayerRenderer {
     @JvmField
     var shouldApplyRootAnimation = false
+
+    // Furthest a passenger's head turns from its body either way. From LivingEntityRenderer.render
+    private const val VANILLA_PASSENGER_HEAD_YAW_LIMIT = 85f
 
     @JvmField
     val relevantPartsByName = mutableMapOf(
@@ -138,6 +148,28 @@ object MountedPlayerRenderer {
         }
 
         model.hat.copyFrom(model.head)
+    }
+
+    /**
+     * Rider head yaw and pitch in degrees like vanilla hands them to setupAnim, but measured against the seat
+     * the body is drawn on instead of world yaw. Null if the rider has no seat locator
+     */
+    @JvmStatic
+    fun riderHeadAngles(pokemon: PokemonEntity, rider: LivingEntity, partialTicks: Float): Vec2? {
+        val delegate = pokemon.delegate as? PokemonClientDelegate ?: return null
+        val locator = delegate.getSeatLocator(rider)?.let { delegate.locatorStates[it] } ?: return null
+        // MountedLivingEntityRenderer cancels the body yaw so the seat's rotation is the whole body frame
+        val seat = locator.matrix.getNormalizedRotation(Quaternionf())
+        val forward = seat.transform(Vector3f(0f, 0f, -1f))
+        val up = seat.transform(Vector3f(0f, 1f, 0f))
+        // Way a positive head yaw turns
+        val side = Vector3f(forward).cross(up)
+        val view = rider.getViewVector(partialTicks).toVector3f()
+        val ahead = view.dot(forward)
+        val across = view.dot(side)
+        val yaw = atan2(across, ahead) * Mth.RAD_TO_DEG
+        val pitch = atan2(-view.dot(up), hypot(across, ahead)) * Mth.RAD_TO_DEG
+        return Vec2(yaw.coerceIn(-VANILLA_PASSENGER_HEAD_YAW_LIMIT, VANILLA_PASSENGER_HEAD_YAW_LIMIT), pitch)
     }
 
     const val RIDING_SITTING_OFFSET = -10.0

@@ -9,8 +9,12 @@
 package com.cobblemon.mod.common.api.riding.util
 
 import net.minecraft.core.BlockPos
+import net.minecraft.world.entity.Entity
 import net.minecraft.world.level.BlockGetter
 import net.minecraft.world.phys.AABB
+import net.minecraft.world.phys.shapes.BooleanOp
+import net.minecraft.world.phys.shapes.Shapes
+import net.minecraft.world.phys.shapes.VoxelShape
 import kotlin.math.floor
 
 /**
@@ -59,4 +63,23 @@ fun collectPrimitivesFromBlocks(
     }
 
     return primitives
+}
+
+/**
+ * Real collision boxes in [searchBox] as [PrimitiveShape.BOX] primitives, so slabs, stairs and fences
+ * keep their actual shape. Merged first so a flat wall comes out as one box with no seams to dip the field
+ */
+fun collectCollisionPrimitives(entity: Entity, searchBox: AABB): List<FieldPrimitive> {
+    var merged: VoxelShape = Shapes.empty()
+    for (shape in entity.level().getBlockCollisions(entity, searchBox)) {
+        merged = Shapes.joinUnoptimized(merged, shape, BooleanOp.OR)
+    }
+    return merged.optimize().toAabbs().map {
+        val center = it.center
+        FieldPrimitive(
+            shape = PrimitiveShape.BOX,
+            centerX = center.x.toFloat(), centerY = center.y.toFloat(), centerZ = center.z.toFloat(),
+            halfWidth = (it.xsize * 0.5).toFloat(), halfHeight = (it.ysize * 0.5).toFloat(), halfDepth = (it.zsize * 0.5).toFloat()
+        )
+    }
 }

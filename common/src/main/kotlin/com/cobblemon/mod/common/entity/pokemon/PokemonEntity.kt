@@ -1900,40 +1900,46 @@ open class PokemonEntity(
             if (!this.hasRider() || this.controllingPassenger == null) {
                 super.travel(movementInput)
             } else {
-                // movementInput is the world space velocity getRiddenInput already got from the ride this tick
-                val v = ifRidingAvailableSupply(fallback = Vec3.ZERO) { behaviour, settings, state ->
-                    if (behaviour.velocityRunsTwicePerTick(settings, state, this)) {
-                        behaviour.velocity(settings, state, this, this.controllingPassenger as Player, deltaMovement)
-                    } else {
-                        movementInput
+                // Some rides move themselves, like climbers going over every surface
+                val travelled = ifRidingAvailableSupply(fallback = false) { behaviour, settings, state ->
+                    behaviour.travel(settings, state, this, this.controllingPassenger as Player)
+                }
+                if (!travelled) {
+                    // movementInput is the world space velocity getRiddenInput already got from the ride this tick
+                    val v = ifRidingAvailableSupply(fallback = Vec3.ZERO) { behaviour, settings, state ->
+                        if (behaviour.velocityRunsTwicePerTick(settings, state, this)) {
+                            behaviour.velocity(settings, state, this, this.controllingPassenger as Player, deltaMovement)
+                        } else {
+                            movementInput
+                        }
                     }
-                }
 
-                val diff = v.subtract(this.deltaMovement)
+                    val diff = v.subtract(this.deltaMovement)
 
-                val inertia = ifRidingAvailableSupply(fallback = 0.5) { behaviour, settings, state ->
-                    behaviour.inertia(settings, state,this)
-                }
+                    val inertia = ifRidingAvailableSupply(fallback = 0.5) { behaviour, settings, state ->
+                        behaviour.inertia(settings, state,this)
+                    }
 
-                this.deltaMovement = this.deltaMovement.add( diff.scale(inertia) )
-                val triedMovement = this.deltaMovement
+                    this.deltaMovement = this.deltaMovement.add( diff.scale(inertia) )
+                    val triedMovement = this.deltaMovement
 
-                this.move(MoverType.SELF, this.deltaMovement)
+                    this.move(MoverType.SELF, this.deltaMovement)
 
-                if (this.horizontalCollision && this.isControlledByLocalInstance) {
-                    ifRidingAvailable { behaviour, settings, state ->
-                        // Tried minus performed = vector pointing at where we *couldn't* go
-                        val delta = triedMovement.subtract(this.deltaMovement)
-                        if (behaviour.damageOnCollision(settings, state, this, delta)) {
-                            DamageOnCollisionPacket(delta).sendToServer()
+                    if (this.horizontalCollision && this.isControlledByLocalInstance) {
+                        ifRidingAvailable { behaviour, settings, state ->
+                            // Tried minus performed = vector pointing at where we *couldn't* go
+                            val delta = triedMovement.subtract(this.deltaMovement)
+                            if (behaviour.damageOnCollision(settings, state, this, delta)) {
+                                DamageOnCollisionPacket(delta).sendToServer()
 
-                            for (passenger in this.passengers) {
-                                passenger.deltaMovement = this.deltaMovement
+                                for (passenger in this.passengers) {
+                                    passenger.deltaMovement = this.deltaMovement
+                                }
+                                DismountPokemonPacket().sendToServer()
+
+                                // Reset ride velocity
+                                state.rideVelocity.set(state.rideVelocity.get().multiply(0.0, 1.0, 0.0))
                             }
-                            DismountPokemonPacket().sendToServer()
-
-                            // Reset ride velocity
-                            state.rideVelocity.set(state.rideVelocity.get().multiply(0.0, 1.0, 0.0))
                         }
                     }
                 }

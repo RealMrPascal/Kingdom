@@ -199,11 +199,16 @@ class PokemonRenderer(
             val matrix = poseMatrix.last().pose()
             val yaw = Mth.rotLerp(partialTicks, entity.yBodyRotO, entity.yBodyRot)
             val center = Vector3f(0f, entity.bbHeight/2, 0f)
+            val orientation = controller.getRenderOrientation(partialTicks)
             val transformationMatrix = Matrix4f()
+            // Lets the ride slide the model onto what it's standing on
+            transformationMatrix.translate(entity.ifRidingAvailableSupply(fallback = Vector3f()) { behaviour, settings, state ->
+                behaviour.renderOffset(settings, state, entity, orientation)
+            })
             //Move origin to center of Pokemon
             transformationMatrix.translate(center)
 
-            transformationMatrix.rotate(controller.getRenderOrientation(partialTicks))
+            transformationMatrix.rotate(orientation)
             //Move origin to base of the entity
             transformationMatrix.translate(center.negate(Vector3f()))
 

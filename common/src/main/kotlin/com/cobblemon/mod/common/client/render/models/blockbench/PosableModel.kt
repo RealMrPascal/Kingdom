@@ -770,8 +770,13 @@ open class PosableModel(@Transient override val rootPart: Bone) : ModelFrame {
                 val controller = entity.orientationController
                 val transformationMatrix = Matrix4f()
                 val center = Vector3f(0f, entity.bbHeight/2, 0f)
+                val orientation = controller.getRenderOrientation(state.getPartialTicks())
+                // Same shift the renderer gives the model so seats stay on it
+                transformationMatrix.translate(entity.ifRidingAvailableSupply(fallback = Vector3f()) { behaviour, settings, rideState ->
+                    behaviour.renderOffset(settings, rideState, entity, orientation)
+                })
                 transformationMatrix.translate(center)
-                transformationMatrix.rotate(controller.getRenderOrientation(state.getPartialTicks()))
+                transformationMatrix.rotate(orientation)
                 transformationMatrix.translate(center.negate())
                 matrixStack.mulPose(transformationMatrix)
             } else {

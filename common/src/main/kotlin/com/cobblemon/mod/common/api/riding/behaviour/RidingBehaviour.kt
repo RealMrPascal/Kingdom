@@ -26,6 +26,7 @@ import net.minecraft.world.entity.player.Player
 import net.minecraft.world.phys.Vec2
 import net.minecraft.world.phys.Vec3
 import org.joml.Quaternionf
+import org.joml.Vector3f
 
 /**
  * Represents the behaviour of a Pokemon when being ridden.
@@ -73,6 +74,9 @@ interface RidingBehaviour<Settings : RidingBehaviourSettings, State : RidingBeha
      * numbers are tuned around running twice a tick. Return false once a ride is retuned for a single run.
      */
     fun velocityRunsTwicePerTick(settings: Settings, state: State, vehicle: PokemonEntity): Boolean = true
+
+    /** Moves the ride itself this tick instead of the shared velocity and inertia. True if it did */
+    fun travel(settings: Settings, state: State, vehicle: PokemonEntity, driver: Player): Boolean = false
 
     /**
      * Turns the ride for one frame while it rolls. Runs every frame on the client that's driving with the mouse
@@ -136,6 +140,12 @@ interface RidingBehaviour<Settings : RidingBehaviourSettings, State : RidingBeha
 
     /** Degrees to roll the first person hands and held items */
     fun firstPersonHandRoll(settings: Settings, state: State, vehicle: PokemonEntity, context: RideCameraContext): Float = 0f
+
+    /** Blocks to shift the model and its locators by once [orientation] has turned it, so a ride can keep its model on what it's standing on */
+    fun renderOffset(settings: Settings, state: State, vehicle: PokemonEntity, orientation: Quaternionf): Vector3f = Vector3f()
+
+    /** Seconds the drawn orientation takes to close half the gap to the real one. Null keeps the controller's default */
+    fun renderHalflife(settings: Settings, state: State, vehicle: PokemonEntity): Float? = null
 
     /** Look limits and carry for riders while the ride rolls. */
     fun lookSettings(settings: Settings, state: State, vehicle: PokemonEntity): RideLookSettings = RideLookSettings.DEFAULT
