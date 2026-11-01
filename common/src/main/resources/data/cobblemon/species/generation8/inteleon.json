@@ -76,18 +76,6 @@
       "willFlee": false
     }
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "type": "loot_table",
-        "percentage": 100,
-        "quantity": 1,
-        "maxSelectableTimes": 1,
-        "id": "cobblemon:pokemon/inteleon"
-      }
-    ]
-  },
   "moves": [
     "1:snipeshot",
     "1:acrobatics",
@@ -219,5 +207,17 @@
       "evolutions": [],
       "battleOnly": true
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/inteleon"
+      }
+    ]
+  }
 }

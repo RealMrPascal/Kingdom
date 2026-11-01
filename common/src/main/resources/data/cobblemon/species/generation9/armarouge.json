@@ -87,18 +87,6 @@
     },
     "fireImmune": true
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "type": "loot_table",
-        "percentage": 100,
-        "quantity": 1,
-        "maxSelectableTimes": 1,
-        "id": "cobblemon:pokemon/armarouge"
-      }
-    ]
-  },
   "moves": [
     "1:psyshock",
     "1:leer",
@@ -199,5 +187,17 @@
   "lightingData": {
     "lightLevel": 10,
     "liquidGlowMode": "LAND"
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/armarouge"
+      }
+    ]
   }
 }

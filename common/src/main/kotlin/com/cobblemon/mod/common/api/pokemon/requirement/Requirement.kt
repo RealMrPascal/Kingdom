@@ -8,9 +8,14 @@
 
 package com.cobblemon.mod.common.api.pokemon.requirement
 
+import com.cobblemon.mod.common.api.pokemon.PokemonSpecies
 import com.cobblemon.mod.common.api.pokemon.evolution.ContextEvolution
 import com.cobblemon.mod.common.api.pokemon.evolution.Evolution
 import com.cobblemon.mod.common.pokemon.Pokemon
+import com.mojang.serialization.Codec
+import com.mojang.serialization.DataResult
+import com.mojang.serialization.Dynamic
+import com.mojang.serialization.JsonOps
 import net.minecraft.resources.ResourceLocation
 import java.util.WeakHashMap
 
@@ -40,5 +45,26 @@ fun interface Requirement {
     companion object {
         val pokedexIconOverrides = WeakHashMap<Requirement, ResourceLocation>()
         val pokedexTooltipOverrides = WeakHashMap<Requirement, String>()
+
+        val CODEC: Codec<Requirement> = Codec.PASSTHROUGH.comapFlatMap(
+            { dynamic ->
+                try {
+                    val json = dynamic.convert(JsonOps.INSTANCE).value
+                    DataResult.success(
+                        PokemonSpecies.gson.fromJson(json, Requirement::class.java)
+                    )
+                } catch (e: Exception) {
+                    DataResult.error {
+                        "Failed to decode Requirement: ${e.message}"
+                    }
+                }
+            },
+            { requirement ->
+                Dynamic(
+                    JsonOps.INSTANCE,
+                    PokemonSpecies.gson.toJsonTree(requirement, Requirement::class.java)
+                )
+            }
+        )
     }
 }

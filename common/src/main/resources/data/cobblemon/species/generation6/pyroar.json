@@ -89,18 +89,6 @@
     },
     "fireImmune": true
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "type": "loot_table",
-        "percentage": 100,
-        "quantity": 1,
-        "maxSelectableTimes": 1,
-        "id": "cobblemon:pokemon/pyroar"
-      }
-    ]
-  },
   "moves": [
     "1:hyperbeam",
     "1:tackle",
@@ -211,5 +199,17 @@
     "legacy:toxic"
   ],
   "preEvolution": "litleo",
-  "evolutions": []
+  "evolutions": [],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/pyroar"
+      }
+    ]
+  }
 }

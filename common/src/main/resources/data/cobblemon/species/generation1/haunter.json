@@ -90,18 +90,6 @@
       "willFlee": false
     }
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "type": "loot_table",
-        "percentage": 100,
-        "quantity": 1,
-        "maxSelectableTimes": 1,
-        "id": "cobblemon:pokemon/haunter"
-      }
-    ]
-  },
   "moves": [
     "1:hypnosis",
     "1:lick",
@@ -264,5 +252,17 @@
       ],
       "requirements": []
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/haunter"
+      }
+    ]
+  }
 }

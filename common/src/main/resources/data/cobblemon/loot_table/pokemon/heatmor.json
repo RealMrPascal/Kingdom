@@ -77,8 +77,11 @@
                 "condition": "minecraft:any_of",
                 "terms": [
                   {
-                    "condition": "cobblemon:biome",
-                    "biome": "#cobblemon:nether/is_mountain"
+                    "condition": "cobblemon:requirement",
+                    "requirement": {
+                      "variant": "biome",
+                      "biomeCondition": "#cobblemon:nether/is_mountain"
+                    }
                   }
                 ]
               }
@@ -113,8 +116,11 @@
               "condition": "minecraft:all_of",
               "terms": [
                 {
-                  "condition": "cobblemon:biome",
-                  "biome": "#cobblemon:nether/is_mountain"
+                  "condition": "cobblemon:requirement",
+                  "requirement": {
+                    "variant": "biome",
+                    "biomeCondition": "#cobblemon:nether/is_mountain"
+                  }
                 }
               ]
             },

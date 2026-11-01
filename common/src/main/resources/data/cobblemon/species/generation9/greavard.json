@@ -41,18 +41,6 @@
   "catchRate": 120,
   "eggCycles": 20,
   "baseFriendship": 50,
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "type": "loot_table",
-        "percentage": 100,
-        "quantity": 1,
-        "maxSelectableTimes": 1,
-        "id": "cobblemon:pokemon/greavard"
-      }
-    ]
-  },
   "moves": [
     "1:tackle",
     "1:growl",
@@ -198,5 +186,17 @@
     "height": 1,
     "fixed": false
   },
-  "standingEyeHeight": 0.65
+  "standingEyeHeight": 0.65,
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/greavard"
+      }
+    ]
+  }
 }

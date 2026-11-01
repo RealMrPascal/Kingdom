@@ -52,18 +52,6 @@
     "height": 2.3,
     "fixed": false
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "type": "loot_table",
-        "percentage": 100,
-        "quantity": 1,
-        "maxSelectableTimes": 1,
-        "id": "cobblemon:pokemon/lilligant"
-      }
-    ]
-  },
   "moves": [
     "1:growth",
     "1:leechseed",
@@ -213,18 +201,6 @@
         "width": 0.5,
         "height": 2.1,
         "fixed": false
-      },
-      "drops": {
-        "amount": 1,
-        "entries": [
-          {
-            "type": "loot_table",
-            "percentage": 100,
-            "quantity": 1,
-            "maxSelectableTimes": 1,
-            "id": "cobblemon:pokemon/lilligant_hisui"
-          }
-        ]
       },
       "moves": [
         "1:leafblade",
@@ -387,6 +363,18 @@
           "drowsyChance": 0.0333,
           "rouseChance": 0.0042
         }
+      },
+      "drops": {
+        "amount": 1,
+        "entries": [
+          {
+            "type": "loot_table",
+            "percentage": 100,
+            "quantity": 1,
+            "maxSelectableTimes": 1,
+            "id": "cobblemon:pokemon/lilligant_hisui"
+          }
+        ]
       }
     }
   ],
@@ -412,5 +400,17 @@
       "drowsyChance": 0.0333,
       "rouseChance": 0.0042
     }
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/lilligant"
+      }
+    ]
   }
 }

@@ -83,18 +83,6 @@
       "willDefendOwner": true
     }
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "type": "loot_table",
-        "percentage": 100,
-        "quantity": 1,
-        "maxSelectableTimes": 1,
-        "id": "cobblemon:pokemon/lombre"
-      }
-    ]
-  },
   "moves": [
     "1:astonish",
     "1:growl",
@@ -233,5 +221,17 @@
       "requirements": [],
       "requiredContext": "cobblemon:water_stone"
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/lombre"
+      }
+    ]
+  }
 }

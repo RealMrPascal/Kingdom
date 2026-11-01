@@ -100,18 +100,6 @@
       ]
     }
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "type": "loot_table",
-        "percentage": 100,
-        "quantity": 1,
-        "maxSelectableTimes": 1,
-        "id": "cobblemon:pokemon/goodra"
-      }
-    ]
-  },
   "moves": [
     "1:feint",
     "1:tackle",
@@ -299,18 +287,6 @@
           }
         ]
       },
-      "drops": {
-        "amount": 1,
-        "entries": [
-          {
-            "type": "loot_table",
-            "percentage": 100,
-            "quantity": 1,
-            "maxSelectableTimes": 1,
-            "id": "cobblemon:pokemon/goodra_hisui"
-          }
-        ]
-      },
       "moves": [
         "1:bubble",
         "1:irontail",
@@ -451,10 +427,34 @@
             }
           ]
         }
+      },
+      "drops": {
+        "amount": 1,
+        "entries": [
+          {
+            "type": "loot_table",
+            "percentage": 100,
+            "quantity": 1,
+            "maxSelectableTimes": 1,
+            "id": "cobblemon:pokemon/goodra_hisui"
+          }
+        ]
       }
     }
   ],
   "features": [
     "hisuian"
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/goodra"
+      }
+    ]
+  }
 }

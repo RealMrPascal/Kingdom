@@ -21,8 +21,7 @@
 - Added a `loot_table` drop entry type. 
   - Accepts an `id` field, pointing to a vanilla loot table.
   - All base mod Pokémon have been moved to this new system.
-- Added the `cobblemon:biome` and `cobblemon:pokemon_properties` loot conditions.
-  - `cobblemon:biome` returns true if the biome of death matches the `biome` field.
-  - `cobblemon:pokemon_properties` returns true if the Pokémon matches the `properties` field.
+- Added the `cobblemon:requirement` loot item condition.
+  - Accepts a `requirement` field, containing a Requirement, using the existing Cobblemon requirement system.
 
 ### Localization

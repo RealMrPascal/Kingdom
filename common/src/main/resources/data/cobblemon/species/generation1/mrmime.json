@@ -93,18 +93,6 @@
       "rouseChance": 0.0042
     }
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "type": "loot_table",
-        "percentage": 100,
-        "quantity": 1,
-        "maxSelectableTimes": 1,
-        "id": "cobblemon:pokemon/mrmime"
-      }
-    ]
-  },
   "moves": [
     "1:powerswap",
     "1:guardswap",
@@ -345,18 +333,6 @@
         "width": 0.8
       },
       "riding": {},
-      "drops": {
-        "amount": 1,
-        "entries": [
-          {
-            "type": "loot_table",
-            "percentage": 100,
-            "quantity": 1,
-            "maxSelectableTimes": 1,
-            "id": "cobblemon:pokemon/mrmime_galar"
-          }
-        ]
-      },
       "moves": [
         "1:copycat",
         "1:encore",
@@ -579,10 +555,34 @@
             }
           ]
         }
+      },
+      "drops": {
+        "amount": 1,
+        "entries": [
+          {
+            "type": "loot_table",
+            "percentage": 100,
+            "quantity": 1,
+            "maxSelectableTimes": 1,
+            "id": "cobblemon:pokemon/mrmime_galar"
+          }
+        ]
       }
     }
   ],
   "features": [
     "galarian"
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/mrmime"
+      }
+    ]
+  }
 }

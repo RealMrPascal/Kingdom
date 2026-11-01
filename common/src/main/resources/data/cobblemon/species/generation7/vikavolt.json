@@ -101,18 +101,6 @@
   "standingEyeHeight": 0.65,
   "swimmingEyeHeight": 0.65,
   "flyingEyeHeight": 0.65,
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "type": "loot_table",
-        "percentage": 100,
-        "quantity": 1,
-        "maxSelectableTimes": 1,
-        "id": "cobblemon:pokemon/vikavolt"
-      }
-    ]
-  },
   "moves": [
     "1:thunderbolt",
     "1:airslash",
@@ -262,5 +250,17 @@
         }
       ]
     }
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/vikavolt"
+      }
+    ]
   }
 }

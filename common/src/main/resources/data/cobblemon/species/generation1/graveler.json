@@ -92,18 +92,6 @@
     },
     "fireImmune": true
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "type": "loot_table",
-        "percentage": 100,
-        "quantity": 1,
-        "maxSelectableTimes": 1,
-        "id": "cobblemon:pokemon/graveler"
-      }
-    ]
-  },
   "moves": [
     "1:tackle",
     "1:defensecurl",
@@ -270,18 +258,6 @@
         "sturdy",
         "h:galvanize"
       ],
-      "drops": {
-        "amount": 1,
-        "entries": [
-          {
-            "type": "loot_table",
-            "percentage": 100,
-            "quantity": 1,
-            "maxSelectableTimes": 1,
-            "id": "cobblemon:pokemon/graveler_alola"
-          }
-        ]
-      },
       "moves": [
         "1:tackle",
         "1:defensecurl",
@@ -460,6 +436,18 @@
           "willFlee": false
         },
         "fireImmune": true
+      },
+      "drops": {
+        "amount": 1,
+        "entries": [
+          {
+            "type": "loot_table",
+            "percentage": 100,
+            "quantity": 1,
+            "maxSelectableTimes": 1,
+            "id": "cobblemon:pokemon/graveler_alola"
+          }
+        ]
       }
     }
   ],
@@ -485,5 +473,17 @@
     "behaviour": {
       "key": "cobblemon:land/horse"
     }
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/graveler"
+      }
+    ]
   }
 }

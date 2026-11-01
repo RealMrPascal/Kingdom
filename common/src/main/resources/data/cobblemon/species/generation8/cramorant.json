@@ -78,18 +78,6 @@
       "rouseChance": 0.0042
     }
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "type": "loot_table",
-        "percentage": 100,
-        "quantity": 1,
-        "maxSelectableTimes": 1,
-        "id": "cobblemon:pokemon/cramorant"
-      }
-    ]
-  },
   "moves": [
     "1:belch",
     "1:peck",
@@ -220,5 +208,17 @@
       "evolutions": [],
       "battleOnly": true
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/cramorant"
+      }
+    ]
+  }
 }

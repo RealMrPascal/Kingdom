@@ -85,18 +85,6 @@
       "willDefendOwner": true
     }
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "type": "loot_table",
-        "percentage": 100,
-        "quantity": 1,
-        "maxSelectableTimes": 1,
-        "id": "cobblemon:pokemon/munna"
-      }
-    ]
-  },
   "moves": [
     "1:psywave",
     "1:defensecurl",
@@ -223,5 +211,17 @@
       "requirements": [],
       "requiredContext": "cobblemon:moon_stone"
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/munna"
+      }
+    ]
+  }
 }

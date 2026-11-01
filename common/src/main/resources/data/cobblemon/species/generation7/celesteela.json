@@ -48,18 +48,6 @@
     "height": 1,
     "fixed": false
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "type": "loot_table",
-        "percentage": 100,
-        "quantity": 1,
-        "maxSelectableTimes": 1,
-        "id": "cobblemon:pokemon/celesteela"
-      }
-    ]
-  },
   "moves": [
     "1:absorb",
     "1:tackle",
@@ -188,5 +176,17 @@
     "herd": {
       "maxSize": 3
     }
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/celesteela"
+      }
+    ]
   }
 }

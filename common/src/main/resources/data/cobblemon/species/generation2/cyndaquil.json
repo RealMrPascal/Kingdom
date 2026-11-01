@@ -94,18 +94,6 @@
     },
     "fireImmune": true
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "type": "loot_table",
-        "percentage": 100,
-        "quantity": 1,
-        "maxSelectableTimes": 1,
-        "id": "cobblemon:pokemon/cyndaquil"
-      }
-    ]
-  },
   "moves": [
     "1:tackle",
     "1:leer",
@@ -262,5 +250,17 @@
         }
       ]
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/cyndaquil"
+      }
+    ]
+  }
 }

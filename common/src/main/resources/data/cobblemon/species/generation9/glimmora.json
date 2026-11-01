@@ -88,18 +88,6 @@
       "willFlee": false
     }
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "type": "loot_table",
-        "percentage": 100,
-        "quantity": 1,
-        "maxSelectableTimes": 1,
-        "id": "cobblemon:pokemon/glimmora"
-      }
-    ]
-  },
   "moves": [
     "1:mortalspin",
     "1:smackdown",
@@ -183,5 +171,17 @@
     "tutor:stoneedge"
   ],
   "preEvolution": "glimmet",
-  "evolutions": []
+  "evolutions": [],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/glimmora"
+      }
+    ]
+  }
 }

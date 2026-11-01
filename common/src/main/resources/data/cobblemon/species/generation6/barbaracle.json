@@ -75,18 +75,6 @@
       "rouseChance": 0.0042
     }
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "type": "loot_table",
-        "percentage": 100,
-        "quantity": 1,
-        "maxSelectableTimes": 1,
-        "id": "cobblemon:pokemon/barbaracle"
-      }
-    ]
-  },
   "moves": [
     "1:skullbash",
     "1:scratch",
@@ -235,5 +223,17 @@
     "legacy:toxic"
   ],
   "preEvolution": "binacle",
-  "evolutions": []
+  "evolutions": [],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/barbaracle"
+      }
+    ]
+  }
 }

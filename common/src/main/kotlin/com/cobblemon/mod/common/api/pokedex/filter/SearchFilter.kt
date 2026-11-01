@@ -9,6 +9,7 @@
 package com.cobblemon.mod.common.api.pokedex.filter
 
 import com.cobblemon.mod.common.api.drop.ItemDropEntry
+import com.cobblemon.mod.common.api.drop.LootTableDropEntry
 import com.cobblemon.mod.common.api.moves.MoveTemplate
 import com.cobblemon.mod.common.api.pokedex.AbstractPokedexManager
 import com.cobblemon.mod.common.api.pokedex.PokedexEntryProgress
@@ -17,14 +18,22 @@ import com.cobblemon.mod.common.api.pokemon.PokemonSpecies
 import com.cobblemon.mod.common.api.pokemon.evolution.Evolution
 import com.cobblemon.mod.common.api.tms.TechnicalMachines
 import com.cobblemon.mod.common.client.CobblemonClient
+import com.cobblemon.mod.common.client.gui.pokedex.widgets.DropsScrollingWidget.DropWidgetEntry
 import com.cobblemon.mod.common.pokemon.abilities.HiddenAbility
 import com.cobblemon.mod.common.pokemon.FormData
 import com.cobblemon.mod.common.util.asIdentifierDefaultingNamespace
 import com.cobblemon.mod.common.util.asTranslated
 import com.cobblemon.mod.common.util.itemRegistry
+import com.cobblemon.mod.common.util.server
+import com.google.gson.JsonArray
+import com.google.gson.JsonParser
 import net.minecraft.client.Minecraft
+import net.minecraft.core.registries.Registries
 import net.minecraft.resources.ResourceLocation
+import net.minecraft.tags.TagKey
 import net.minecraft.world.item.ItemStack
+import java.util.Locale
+import java.util.Locale.getDefault
 
 /**
  * A Pokedex [EntryFilter] that filters out entries that do not contain the current search.
@@ -75,11 +84,59 @@ class SearchFilter(val pokedexManager: AbstractPokedexManager, val searchString:
                 if (pokedexManager.getHighestKnowledgeFor(entry) == PokedexEntryProgress.UNREGISTERED) return false
                 val dropsList = mutableListOf<String>()
                 val formsList = if (species.forms.isEmpty()) mutableListOf(species.standardForm) else species.forms
-                formsList.forEach {
-                    it.drops.entries.forEach {
-                        if (it is ItemDropEntry) {
-                            val itemStack = Minecraft.getInstance().player?.level()?.itemRegistry?.get(it.item)?.defaultInstance ?: ItemStack.EMPTY
+                formsList.forEach { formData ->
+                    formData.drops.entries.forEach { dropEntry ->
+                        if (dropEntry is ItemDropEntry) {
+                            val itemStack = Minecraft.getInstance().player?.level()?.itemRegistry?.get(dropEntry.item)?.defaultInstance ?: ItemStack.EMPTY
                             if (!itemStack.isEmpty) dropsList.add(itemStack.displayName.string.lowercase())
+                        } else if (dropEntry is LootTableDropEntry) {
+                            val server = server() ?: return@forEach
+
+                            val lootTableResource = ResourceLocation.fromNamespaceAndPath(
+                                dropEntry.id.namespace,
+                                "loot_table/${dropEntry.id.path}.json"
+                            )
+
+                            val resource = server.resourceManager
+                                .getResource(lootTableResource)
+                                .orElse(null)
+                                ?: return@forEach
+
+                            val json = resource.openAsReader().use { reader ->
+                                JsonParser.parseReader(reader).asJsonObject
+                            }
+
+                            json.getAsJsonArray("pools")?.forEach { poolElement ->
+                                val pool = poolElement.asJsonObject
+                                val entries = pool.getAsJsonArray("entries") ?: return@forEach
+
+                                for (entry in entries.map { it.asJsonObject }) {
+                                    val items = mutableSetOf<String>()
+
+                                    if (entry["type"].asString == "minecraft:tag") {
+                                        val itemRegistry = Minecraft.getInstance()
+                                            .level!!
+                                            .registryAccess()
+                                            .lookupOrThrow(Registries.ITEM)
+                                        val tagKey = TagKey.create(Registries.ITEM, ResourceLocation.parse(entry["name"].asString))
+
+                                        val tagItems = itemRegistry.getOrThrow(tagKey)
+                                            .stream()
+                                            .map { holder ->
+                                                holder.unwrapKey().map {
+                                                    val itemStack = Minecraft.getInstance().player?.level()?.itemRegistry?.get(it.location())?.defaultInstance ?: ItemStack.EMPTY
+                                                    itemStack.displayName.string.lowercase()
+                                                }.orElse(null)
+                                            }.toList().filterNotNull()
+
+                                        items.addAll(tagItems)
+                                    } else if (entry["type"].asString == "minecraft:item") {
+                                        val itemStack = Minecraft.getInstance().player?.level()?.itemRegistry?.get(ResourceLocation.parse(entry["name"].asString))?.defaultInstance ?: ItemStack.EMPTY
+                                        items.add(itemStack.displayName.string.lowercase())
+                                    }
+                                    dropsList.addAll(items.map { it })
+                                }
+                            }
                         }
                     }
                 }

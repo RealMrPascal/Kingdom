@@ -88,18 +88,6 @@
       "willDefendOwner": true
     }
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "type": "loot_table",
-        "percentage": 100,
-        "quantity": 1,
-        "maxSelectableTimes": 1,
-        "id": "cobblemon:pokemon/eldegoss"
-      }
-    ]
-  },
   "moves": [
     "1:cottonspore",
     "1:leafage",
@@ -166,5 +154,17 @@
     "legacy:snore"
   ],
   "preEvolution": "gossifleur",
-  "evolutions": []
+  "evolutions": [],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/eldegoss"
+      }
+    ]
+  }
 }

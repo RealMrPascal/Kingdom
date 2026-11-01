@@ -134,18 +134,6 @@
     },
     "fireImmune": true
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "type": "loot_table",
-        "percentage": 100,
-        "quantity": 1,
-        "maxSelectableTimes": 1,
-        "id": "cobblemon:pokemon/moltres"
-      }
-    ]
-  },
   "moves": [
     "1:gust",
     "1:leer",
@@ -307,18 +295,6 @@
         "speed": 0
       },
       "eggCycles": 120,
-      "drops": {
-        "amount": 1,
-        "entries": [
-          {
-            "type": "loot_table",
-            "percentage": 100,
-            "quantity": 1,
-            "maxSelectableTimes": 1,
-            "id": "cobblemon:pokemon/moltres_galar"
-          }
-        ]
-      },
       "moves": [
         "1:gust",
         "1:leer",
@@ -442,11 +418,35 @@
       "lightingData": {
         "lightLevel": 12,
         "liquidGlowMode": "LAND"
+      },
+      "drops": {
+        "amount": 1,
+        "entries": [
+          {
+            "type": "loot_table",
+            "percentage": 100,
+            "quantity": 1,
+            "maxSelectableTimes": 1,
+            "id": "cobblemon:pokemon/moltres_galar"
+          }
+        ]
       }
     }
   ],
   "lightingData": {
     "lightLevel": 15,
     "liquidGlowMode": "LAND"
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/moltres"
+      }
+    ]
   }
 }

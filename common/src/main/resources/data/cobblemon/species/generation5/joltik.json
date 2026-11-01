@@ -51,18 +51,6 @@
     "fixed": false
   },
   "standingEyeHeight": 0.3,
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "type": "loot_table",
-        "percentage": 100,
-        "quantity": 1,
-        "maxSelectableTimes": 1,
-        "id": "cobblemon:pokemon/joltik"
-      }
-    ]
-  },
   "moves": [
     "1:spiderweb",
     "1:furycutter",
@@ -234,5 +222,17 @@
     "blockInteract": {
       "immuneToCobwebBlock": true
     }
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/joltik"
+      }
+    ]
   }
 }

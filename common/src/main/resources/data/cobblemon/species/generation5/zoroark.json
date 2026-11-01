@@ -51,18 +51,6 @@
     "height": 2.9,
     "fixed": false
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "type": "loot_table",
-        "percentage": 100,
-        "quantity": 1,
-        "maxSelectableTimes": 1,
-        "id": "cobblemon:pokemon/zoroark"
-      }
-    ]
-  },
   "moves": [
     "1:uturn",
     "1:scratch",
@@ -243,18 +231,6 @@
         "height": 3.3,
         "fixed": false
       },
-      "drops": {
-        "amount": 1,
-        "entries": [
-          {
-            "type": "loot_table",
-            "percentage": 100,
-            "quantity": 1,
-            "maxSelectableTimes": 1,
-            "id": "cobblemon:pokemon/zoroark_hisui"
-          }
-        ]
-      },
       "moves": [
         "1:shadowclaw",
         "1:scratch",
@@ -377,7 +353,19 @@
       ],
       "preEvolution": "zorua hisuian",
       "evolutions": [],
-      "battleOnly": false
+      "battleOnly": false,
+      "drops": {
+        "amount": 1,
+        "entries": [
+          {
+            "type": "loot_table",
+            "percentage": 100,
+            "quantity": 1,
+            "maxSelectableTimes": 1,
+            "id": "cobblemon:pokemon/zoroark_hisui"
+          }
+        ]
+      }
     }
   ],
   "behaviour": {
@@ -407,5 +395,17 @@
       "willDefendOwner": true,
       "willFlee": false
     }
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/zoroark"
+      }
+    ]
   }
 }

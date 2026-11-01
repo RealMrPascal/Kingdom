@@ -90,18 +90,6 @@
       ]
     }
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "type": "loot_table",
-        "percentage": 100,
-        "quantity": 1,
-        "maxSelectableTimes": 1,
-        "id": "cobblemon:pokemon/slowbro"
-      }
-    ]
-  },
   "moves": [
     "1:curse",
     "1:tackle",
@@ -587,5 +575,17 @@
         ]
       }
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/slowbro"
+      }
+    ]
+  }
 }

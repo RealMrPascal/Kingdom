@@ -106,18 +106,6 @@
       "willDefendOwner": true
     }
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "type": "loot_table",
-        "percentage": 100,
-        "quantity": 1,
-        "maxSelectableTimes": 1,
-        "id": "cobblemon:pokemon/buneary"
-      }
-    ]
-  },
   "moves": [
     "1:splash",
     "1:pound",
@@ -268,5 +256,17 @@
         }
       ]
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/buneary"
+      }
+    ]
+  }
 }

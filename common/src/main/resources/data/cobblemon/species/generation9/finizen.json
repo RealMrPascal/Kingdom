@@ -87,18 +87,6 @@
       "rouseChance": 0.0042
     }
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "type": "loot_table",
-        "percentage": 100,
-        "quantity": 1,
-        "maxSelectableTimes": 1,
-        "id": "cobblemon:pokemon/finizen"
-      }
-    ]
-  },
   "moves": [
     "1:supersonic",
     "1:watergun",
@@ -183,5 +171,17 @@
         }
       ]
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/finizen"
+      }
+    ]
+  }
 }

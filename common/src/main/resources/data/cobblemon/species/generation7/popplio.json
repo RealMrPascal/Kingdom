@@ -112,18 +112,6 @@
       "willDefendOwner": true
     }
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "type": "loot_table",
-        "percentage": 100,
-        "quantity": 1,
-        "maxSelectableTimes": 1,
-        "id": "cobblemon:pokemon/popplio"
-      }
-    ]
-  },
   "moves": [
     "1:pound",
     "1:growl",
@@ -233,5 +221,17 @@
         }
       ]
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/popplio"
+      }
+    ]
+  }
 }

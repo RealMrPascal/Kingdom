@@ -103,18 +103,6 @@
       "rouseChance": 0.0042
     }
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "type": "loot_table",
-        "percentage": 100,
-        "quantity": 1,
-        "maxSelectableTimes": 1,
-        "id": "cobblemon:pokemon/piloswine"
-      }
-    ]
-  },
   "moves": [
     "1:ancientpower",
     "1:peck",
@@ -254,5 +242,17 @@
       "result": "mamoswine",
       "variant": "level_up"
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/piloswine"
+      }
+    ]
+  }
 }

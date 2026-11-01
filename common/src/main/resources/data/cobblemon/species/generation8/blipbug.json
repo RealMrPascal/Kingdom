@@ -47,18 +47,6 @@
     "height": 1,
     "fixed": false
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "type": "loot_table",
-        "percentage": 100,
-        "quantity": 1,
-        "maxSelectableTimes": 1,
-        "id": "cobblemon:pokemon/blipbug"
-      }
-    ]
-  },
   "moves": [
     "1:strugglebug",
     "egg:infestation",
@@ -119,5 +107,17 @@
         }
       ]
     }
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/blipbug"
+      }
+    ]
   }
 }

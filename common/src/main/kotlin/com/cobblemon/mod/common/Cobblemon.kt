@@ -225,6 +225,7 @@ object Cobblemon {
         implementation.registerEntityDataSerializers()
         implementation.registerCriteria()
         implementation.registerEntitySubPredicates()
+        implementation.registerLootItemConditions()
         implementation.registerMobEffects()
         DispenserBehaviorRegistry.registerDispenserBehaviors()
         CobblemonLootItemConditions.touch()

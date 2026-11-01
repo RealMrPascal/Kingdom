@@ -87,18 +87,6 @@
       "willDefendOwner": true
     }
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "type": "loot_table",
-        "percentage": 100,
-        "quantity": 1,
-        "maxSelectableTimes": 1,
-        "id": "cobblemon:pokemon/lanturn"
-      }
-    ]
-  },
   "moves": [
     "1:bubble",
     "1:supersonic",
@@ -223,5 +211,17 @@
   "lightingData": {
     "lightLevel": 15,
     "liquidGlowMode": "BOTH"
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/lanturn"
+      }
+    ]
   }
 }

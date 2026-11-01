@@ -81,18 +81,6 @@
       "willDefendOwner": true
     }
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "type": "loot_table",
-        "percentage": 100,
-        "quantity": 1,
-        "maxSelectableTimes": 1,
-        "id": "cobblemon:pokemon/noctowl"
-      }
-    ]
-  },
   "moves": [
     "1:skyattack",
     "1:tackle",
@@ -233,5 +221,17 @@
     "legacy:toxic"
   ],
   "preEvolution": "hoothoot",
-  "evolutions": []
+  "evolutions": [],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/noctowl"
+      }
+    ]
+  }
 }

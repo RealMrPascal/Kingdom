@@ -83,18 +83,6 @@
     },
     "fireImmune": true
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "type": "loot_table",
-        "percentage": 100,
-        "quantity": 1,
-        "maxSelectableTimes": 1,
-        "id": "cobblemon:pokemon/ninetales"
-      }
-    ]
-  },
   "moves": [
     "1:nastyplot",
     "1:ember",
@@ -283,18 +271,6 @@
         "special_defence": 0,
         "speed": 2
       },
-      "drops": {
-        "amount": 1,
-        "entries": [
-          {
-            "type": "loot_table",
-            "percentage": 100,
-            "quantity": 1,
-            "maxSelectableTimes": 1,
-            "id": "cobblemon:pokemon/ninetales_alola"
-          }
-        ]
-      },
       "moves": [
         "1:dazzlinggleam",
         "1:imprison",
@@ -464,7 +440,31 @@
           "willDefendOwner": true,
           "willFlee": false
         }
+      },
+      "drops": {
+        "amount": 1,
+        "entries": [
+          {
+            "type": "loot_table",
+            "percentage": 100,
+            "quantity": 1,
+            "maxSelectableTimes": 1,
+            "id": "cobblemon:pokemon/ninetales_alola"
+          }
+        ]
       }
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/ninetales"
+      }
+    ]
+  }
 }

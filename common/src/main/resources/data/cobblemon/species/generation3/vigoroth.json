@@ -79,18 +79,6 @@
       "willFlee": false
     }
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "type": "loot_table",
-        "percentage": 100,
-        "quantity": 1,
-        "maxSelectableTimes": 1,
-        "id": "cobblemon:pokemon/vigoroth"
-      }
-    ]
-  },
   "moves": [
     "1:scratch",
     "1:focusenergy",
@@ -283,5 +271,17 @@
         }
       ]
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/vigoroth"
+      }
+    ]
+  }
 }

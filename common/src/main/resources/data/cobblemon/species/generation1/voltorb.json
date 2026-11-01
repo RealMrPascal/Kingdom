@@ -82,18 +82,6 @@
       "willDefendOwner": true
     }
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "type": "loot_table",
-        "percentage": 100,
-        "quantity": 1,
-        "maxSelectableTimes": 1,
-        "id": "cobblemon:pokemon/voltorb"
-      }
-    ]
-  },
   "moves": [
     "1:charge",
     "1:tackle",
@@ -232,18 +220,6 @@
       "aspects": [
         "hisuian"
       ],
-      "drops": {
-        "amount": 1,
-        "entries": [
-          {
-            "type": "loot_table",
-            "percentage": 100,
-            "quantity": 1,
-            "maxSelectableTimes": 1,
-            "id": "cobblemon:pokemon/voltorb_hisui"
-          }
-        ]
-      },
       "moves": [
         "1:charge",
         "1:tackle",
@@ -338,7 +314,31 @@
           "requiredContext": "cobblemon:leaf_stone"
         }
       ],
-      "battleOnly": false
+      "battleOnly": false,
+      "drops": {
+        "amount": 1,
+        "entries": [
+          {
+            "type": "loot_table",
+            "percentage": 100,
+            "quantity": 1,
+            "maxSelectableTimes": 1,
+            "id": "cobblemon:pokemon/voltorb_hisui"
+          }
+        ]
+      }
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/voltorb"
+      }
+    ]
+  }
 }

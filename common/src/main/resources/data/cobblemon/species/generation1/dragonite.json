@@ -192,18 +192,6 @@
       ]
     }
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "type": "loot_table",
-        "percentage": 100,
-        "quantity": 1,
-        "maxSelectableTimes": 1,
-        "id": "cobblemon:pokemon/dragonite"
-      }
-    ]
-  },
   "moves": [
     "1:firepunch",
     "1:thunderpunch",
@@ -405,5 +393,17 @@
     "special:healbell"
   ],
   "preEvolution": "dragonair",
-  "evolutions": []
+  "evolutions": [],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/dragonite"
+      }
+    ]
+  }
 }

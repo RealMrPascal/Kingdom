@@ -76,18 +76,6 @@
       "willFlee": false
     }
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "type": "loot_table",
-        "percentage": 100,
-        "quantity": 1,
-        "maxSelectableTimes": 1,
-        "id": "cobblemon:pokemon/beartic"
-      }
-    ]
-  },
   "moves": [
     "1:aquajet",
     "1:powdersnow",
@@ -232,5 +220,17 @@
     "legacy:toxic"
   ],
   "preEvolution": "cubchoo",
-  "evolutions": []
+  "evolutions": [],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/beartic"
+      }
+    ]
+  }
 }

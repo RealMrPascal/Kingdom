@@ -48,18 +48,6 @@
     "fixed": false
   },
   "standingEyeHeight": 0.74,
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "type": "loot_table",
-        "percentage": 100,
-        "quantity": 1,
-        "maxSelectableTimes": 1,
-        "id": "cobblemon:pokemon/simisear"
-      }
-    ]
-  },
   "moves": [
     "1:leer",
     "1:lick",
@@ -227,5 +215,17 @@
       "rouseChance": 0.0042
     },
     "fireImmune": true
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/simisear"
+      }
+    ]
   }
 }

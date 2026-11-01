@@ -51,18 +51,6 @@
     "height": 1,
     "fixed": false
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "type": "loot_table",
-        "percentage": 100,
-        "quantity": 1,
-        "maxSelectableTimes": 1,
-        "id": "cobblemon:pokemon/igglybuff"
-      }
-    ]
-  },
   "moves": [
     "1:sing",
     "1:pound",
@@ -245,5 +233,17 @@
         "canFly": false
       }
     }
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/igglybuff"
+      }
+    ]
   }
 }

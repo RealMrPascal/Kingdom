@@ -89,18 +89,6 @@
       "willDefendOwner": true
     }
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "type": "loot_table",
-        "percentage": 100,
-        "quantity": 1,
-        "maxSelectableTimes": 1,
-        "id": "cobblemon:pokemon/phantump"
-      }
-    ]
-  },
   "moves": [
     "1:tackle",
     "1:astonish",
@@ -234,5 +222,17 @@
       ],
       "requirements": []
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/phantump"
+      }
+    ]
+  }
 }

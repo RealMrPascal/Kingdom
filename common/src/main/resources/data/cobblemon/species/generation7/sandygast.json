@@ -48,18 +48,6 @@
     "height": 0.9,
     "fixed": false
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "type": "loot_table",
-        "percentage": 100,
-        "quantity": 1,
-        "maxSelectableTimes": 1,
-        "id": "cobblemon:pokemon/sandygast"
-      }
-    ]
-  },
   "moves": [
     "1:harden",
     "1:absorb",
@@ -217,5 +205,17 @@
       "drowsyChance": 0.0033,
       "rouseChance": 0.0042
     }
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/sandygast"
+      }
+    ]
   }
 }

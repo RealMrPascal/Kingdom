@@ -112,18 +112,6 @@
       ]
     }
   ],
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "type": "loot_table",
-        "percentage": 100,
-        "quantity": 1,
-        "maxSelectableTimes": 1,
-        "id": "cobblemon:pokemon/vulpix"
-      }
-    ]
-  },
   "moves": [
     "1:ember",
     "1:tailwhip",
@@ -284,18 +272,6 @@
         "snowcloak",
         "h:snowwarning"
       ],
-      "drops": {
-        "amount": 1,
-        "entries": [
-          {
-            "type": "loot_table",
-            "percentage": 100,
-            "quantity": 1,
-            "maxSelectableTimes": 1,
-            "id": "cobblemon:pokemon/vulpix_alola"
-          }
-        ]
-      },
       "moves": [
         "1:powdersnow",
         "1:tailwhip",
@@ -470,7 +446,31 @@
         "combat": {
           "willDefendOwner": true
         }
+      },
+      "drops": {
+        "amount": 1,
+        "entries": [
+          {
+            "type": "loot_table",
+            "percentage": 100,
+            "quantity": 1,
+            "maxSelectableTimes": 1,
+            "id": "cobblemon:pokemon/vulpix_alola"
+          }
+        ]
       }
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/vulpix"
+      }
+    ]
+  }
 }

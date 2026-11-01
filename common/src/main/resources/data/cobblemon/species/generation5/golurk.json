@@ -157,18 +157,6 @@
       ]
     }
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "type": "loot_table",
-        "percentage": 100,
-        "quantity": 1,
-        "maxSelectableTimes": 1,
-        "id": "cobblemon:pokemon/golurk"
-      }
-    ]
-  },
   "moves": [
     "1:pound",
     "1:astonish",
@@ -338,5 +326,17 @@
     "lightLevel": 10,
     "liquidGlowMode": "BOTH"
   },
-  "standingEyeHeight": 0.98
+  "standingEyeHeight": 0.98,
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/golurk"
+      }
+    ]
+  }
 }

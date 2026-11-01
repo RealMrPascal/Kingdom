@@ -84,18 +84,6 @@
       "willFlee": false
     }
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "type": "loot_table",
-        "percentage": 100,
-        "quantity": 1,
-        "maxSelectableTimes": 1,
-        "id": "cobblemon:pokemon/nidoking"
-      }
-    ]
-  },
   "moves": [
     "1:peck",
     "1:focusenergy",
@@ -294,5 +282,17 @@
     "legacy:watergun"
   ],
   "preEvolution": "nidorino",
-  "evolutions": []
+  "evolutions": [],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/nidoking"
+      }
+    ]
+  }
 }

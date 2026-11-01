@@ -83,18 +83,6 @@
       "willFlee": false
     }
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "type": "loot_table",
-        "percentage": 100,
-        "quantity": 1,
-        "maxSelectableTimes": 1,
-        "id": "cobblemon:pokemon/ampharos"
-      }
-    ]
-  },
   "moves": [
     "1:firepunch",
     "1:tackle",
@@ -321,5 +309,17 @@
   "lightingData": {
     "lightLevel": 12,
     "liquidGlowMode": "BOTH"
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/ampharos"
+      }
+    ]
   }
 }

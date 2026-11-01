@@ -104,18 +104,6 @@
       ]
     }
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "type": "loot_table",
-        "percentage": 100,
-        "quantity": 1,
-        "maxSelectableTimes": 1,
-        "id": "cobblemon:pokemon/arcanine"
-      }
-    ]
-  },
   "moves": [
     "1:bite",
     "1:roar",
@@ -468,5 +456,17 @@
   ],
   "features": [
     "hisuian"
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/arcanine"
+      }
+    ]
+  }
 }

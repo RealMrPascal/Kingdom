@@ -52,18 +52,6 @@
     "height": 1.65,
     "fixed": false
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "type": "loot_table",
-        "percentage": 100,
-        "quantity": 1,
-        "maxSelectableTimes": 1,
-        "id": "cobblemon:pokemon/sliggoo"
-      }
-    ]
-  },
   "moves": [
     "1:tackle",
     "1:bubble",
@@ -202,18 +190,6 @@
         "width": 1.45,
         "height": 1.75,
         "fixed": false
-      },
-      "drops": {
-        "amount": 1,
-        "entries": [
-          {
-            "type": "loot_table",
-            "percentage": 100,
-            "quantity": 1,
-            "maxSelectableTimes": 1,
-            "id": "cobblemon:pokemon/sliggoo_hisui"
-          }
-        ]
       },
       "moves": [
         "1:bubble",
@@ -356,6 +332,18 @@
             }
           ]
         }
+      },
+      "drops": {
+        "amount": 1,
+        "entries": [
+          {
+            "type": "loot_table",
+            "percentage": 100,
+            "quantity": 1,
+            "maxSelectableTimes": 1,
+            "id": "cobblemon:pokemon/sliggoo_hisui"
+          }
+        ]
       }
     }
   ],
@@ -388,5 +376,17 @@
         }
       ]
     }
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/sliggoo"
+      }
+    ]
   }
 }

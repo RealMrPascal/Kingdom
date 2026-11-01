@@ -80,18 +80,6 @@
       "willFlee": false
     }
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "type": "loot_table",
-        "percentage": 100,
-        "quantity": 1,
-        "maxSelectableTimes": 1,
-        "id": "cobblemon:pokemon/nidoqueen"
-      }
-    ]
-  },
   "moves": [
     "1:scratch",
     "1:tailwhip",
@@ -324,5 +312,17 @@
     "behaviour": {
       "key": "cobblemon:land/horse"
     }
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/nidoqueen"
+      }
+    ]
   }
 }

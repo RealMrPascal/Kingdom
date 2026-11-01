@@ -48,18 +48,6 @@
     "fixed": false
   },
   "standingEyeHeight": 0.7,
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "type": "loot_table",
-        "percentage": 100,
-        "quantity": 1,
-        "maxSelectableTimes": 1,
-        "id": "cobblemon:pokemon/wurmple"
-      }
-    ]
-  },
   "moves": [
     "1:tackle",
     "1:stringshot",
@@ -149,5 +137,17 @@
         }
       ]
     }
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/wurmple"
+      }
+    ]
   }
 }

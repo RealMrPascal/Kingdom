@@ -82,18 +82,6 @@
       "willDefendOwner": true
     }
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "type": "loot_table",
-        "percentage": 100,
-        "quantity": 1,
-        "maxSelectableTimes": 1,
-        "id": "cobblemon:pokemon/ribombee"
-      }
-    ]
-  },
   "moves": [
     "1:pollenpuff",
     "1:absorb",
@@ -219,5 +207,17 @@
     "legacy:toxic"
   ],
   "preEvolution": "cutiefly",
-  "evolutions": []
+  "evolutions": [],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/ribombee"
+      }
+    ]
+  }
 }

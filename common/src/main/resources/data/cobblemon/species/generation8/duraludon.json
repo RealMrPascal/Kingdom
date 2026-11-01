@@ -105,18 +105,6 @@
       ]
     }
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "type": "loot_table",
-        "percentage": 100,
-        "quantity": 1,
-        "maxSelectableTimes": 1,
-        "id": "cobblemon:pokemon/duraludon"
-      }
-    ]
-  },
   "moves": [
     "1:metalclaw",
     "1:leer",
@@ -247,5 +235,17 @@
       "battleOnly": true,
       "dynamaxBlocked": true
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/duraludon"
+      }
+    ]
+  }
 }

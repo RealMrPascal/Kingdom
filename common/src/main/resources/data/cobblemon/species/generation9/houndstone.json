@@ -41,18 +41,6 @@
   "catchRate": 60,
   "eggCycles": 20,
   "baseFriendship": 50,
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "type": "loot_table",
-        "percentage": 100,
-        "quantity": 1,
-        "maxSelectableTimes": 1,
-        "id": "cobblemon:pokemon/houndstone"
-      }
-    ]
-  },
   "moves": [
     "1:lastrespects",
     "1:tackle",
@@ -179,5 +167,17 @@
     "height": 2.2,
     "fixed": false
   },
-  "standingEyeHeight": 0.65
+  "standingEyeHeight": 0.65,
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/houndstone"
+      }
+    ]
+  }
 }

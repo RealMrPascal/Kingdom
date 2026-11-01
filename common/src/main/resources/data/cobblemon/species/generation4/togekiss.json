@@ -131,18 +131,6 @@
       "rouseChance": 0.0042
     }
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "type": "loot_table",
-        "percentage": 100,
-        "quantity": 1,
-        "maxSelectableTimes": 1,
-        "id": "cobblemon:pokemon/togekiss"
-      }
-    ]
-  },
   "moves": [
     "1:skyattack",
     "1:extremespeed",
@@ -341,5 +329,17 @@
   "evolutions": [],
   "flyingEyeHeight": 0.7,
   "standingEyeHeight": 0.7,
-  "swimmingEyeHeight": 0.7
+  "swimmingEyeHeight": 0.7,
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/togekiss"
+      }
+    ]
+  }
 }

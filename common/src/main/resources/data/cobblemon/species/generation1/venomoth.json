@@ -91,18 +91,6 @@
       ]
     }
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "type": "loot_table",
-        "percentage": 100,
-        "quantity": 1,
-        "maxSelectableTimes": 1,
-        "id": "cobblemon:pokemon/venomoth"
-      }
-    ]
-  },
   "moves": [
     "1:silverwind",
     "1:tackle",
@@ -261,5 +249,17 @@
     "behaviour": {
       "key": "cobblemon:air/glider"
     }
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/venomoth"
+      }
+    ]
   }
 }

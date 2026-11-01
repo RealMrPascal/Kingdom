@@ -48,18 +48,6 @@
     "height": 1,
     "fixed": false
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "type": "loot_table",
-        "percentage": 100,
-        "quantity": 1,
-        "maxSelectableTimes": 1,
-        "id": "cobblemon:pokemon/stakataka"
-      }
-    ]
-  },
   "moves": [
     "1:tackle",
     "1:bide",
@@ -194,5 +182,17 @@
     "herd": {
       "maxSize": 3
     }
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/stakataka"
+      }
+    ]
   }
 }

@@ -355,6 +355,10 @@
       "evolutions": []
     }
   ],
+  "lightingData": {
+    "lightLevel": 8,
+    "liquidGlowMode": "BOTH"
+  },
   "drops": {
     "amount": 1,
     "entries": [
@@ -366,9 +370,5 @@
         "id": "cobblemon:pokemon/minior"
       }
     ]
-  },
-  "lightingData": {
-    "lightLevel": 8,
-    "liquidGlowMode": "BOTH"
   }
 }

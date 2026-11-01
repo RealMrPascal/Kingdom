@@ -79,18 +79,6 @@
       ]
     }
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "type": "loot_table",
-        "percentage": 100,
-        "quantity": 1,
-        "maxSelectableTimes": 1,
-        "id": "cobblemon:pokemon/castform"
-      }
-    ]
-  },
   "moves": [
     "1:tackle",
     "10:watergun",
@@ -203,18 +191,6 @@
       "aspects": [
         "sunny-form"
       ],
-      "drops": {
-        "amount": 1,
-        "entries": [
-          {
-            "type": "loot_table",
-            "percentage": 100,
-            "quantity": 1,
-            "maxSelectableTimes": 1,
-            "id": "cobblemon:pokemon/castform_sunny"
-          }
-        ]
-      },
       "evolutions": [],
       "battleOnly": true,
       "behaviour": {
@@ -248,6 +224,18 @@
             }
           ]
         }
+      },
+      "drops": {
+        "amount": 1,
+        "entries": [
+          {
+            "type": "loot_table",
+            "percentage": 100,
+            "quantity": 1,
+            "maxSelectableTimes": 1,
+            "id": "cobblemon:pokemon/castform_sunny"
+          }
+        ]
       }
     },
     {
@@ -265,6 +253,8 @@
       "aspects": [
         "rainy-form"
       ],
+      "evolutions": [],
+      "battleOnly": true,
       "drops": {
         "amount": 1,
         "entries": [
@@ -276,9 +266,7 @@
             "id": "cobblemon:pokemon/castform_rainy"
           }
         ]
-      },
-      "evolutions": [],
-      "battleOnly": true
+      }
     },
     {
       "name": "Snowy",
@@ -295,6 +283,8 @@
       "aspects": [
         "snowy-form"
       ],
+      "evolutions": [],
+      "battleOnly": true,
       "drops": {
         "amount": 1,
         "entries": [
@@ -306,9 +296,19 @@
             "id": "cobblemon:pokemon/castform_snowy"
           }
         ]
-      },
-      "evolutions": [],
-      "battleOnly": true
+      }
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/castform"
+      }
+    ]
+  }
 }

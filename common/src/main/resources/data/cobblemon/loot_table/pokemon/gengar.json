@@ -75,8 +75,11 @@
               "condition": "minecraft:all_of",
               "terms": [
                 {
-                  "condition": "cobblemon:biome",
-                  "biome": "#minecraft:is_nether"
+                  "condition": "cobblemon:requirement",
+                  "requirement": {
+                    "variant": "biome",
+                    "biomeCondition": "#minecraft:is_nether"
+                  }
                 }
               ]
             },

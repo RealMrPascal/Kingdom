@@ -11,8 +11,10 @@ package com.cobblemon.mod.common.client.gui.pokedex.widgets
 import com.cobblemon.mod.common.api.drop.DropTable
 import com.cobblemon.mod.common.api.drop.ItemDropEntry
 import com.cobblemon.mod.common.api.drop.LootTableDropEntry
+import com.cobblemon.mod.common.api.pokemon.PokemonSpecies
 import com.cobblemon.mod.common.api.pokemon.feature.AbstractChoiceSpeciesFeatureProvider
 import com.cobblemon.mod.common.api.pokemon.feature.SpeciesFeatures
+import com.cobblemon.mod.common.api.pokemon.requirement.Requirement
 import com.cobblemon.mod.common.api.text.bold
 import com.cobblemon.mod.common.client.CobblemonResources
 import com.cobblemon.mod.common.client.gui.ScrollingWidget
@@ -21,6 +23,8 @@ import com.cobblemon.mod.common.client.render.drawScaledText
 import com.cobblemon.mod.common.client.render.drawScaledTextJustifiedRight
 import com.cobblemon.mod.common.client.render.renderScaledGuiItemIcon
 import com.cobblemon.mod.common.pokemon.FormData
+import com.cobblemon.mod.common.pokemon.Pokemon
+import com.cobblemon.mod.common.pokemon.requirements.AspectRequirement
 import com.cobblemon.mod.common.util.itemRegistry
 import com.cobblemon.mod.common.util.lang
 import com.cobblemon.mod.common.util.server
@@ -51,6 +55,7 @@ class DropsScrollingWidget(val pX: Int, val pY: Int): ScrollingWidget<DropsScrol
 
     var dropTable: DropTable = DropTable()
     var aspects: Set<String> = emptySet()
+    var form: FormData = FormData()
 
     companion object {
         val df = DecimalFormat("#.##")
@@ -63,8 +68,19 @@ class DropsScrollingWidget(val pX: Int, val pY: Int): ScrollingWidget<DropsScrol
     override fun getX() = pX
     override fun getY() = pY
 
+    private fun hasSelectedFormAspect(aspect: String): Boolean {
+        val formAspects = form.species.forms
+            .flatMapTo(mutableSetOf()) { it.aspects }
+            .apply { addAll(form.species.standardForm.aspects) }
+
+        return if (aspect in formAspects) {
+            aspect in form.aspects
+        } else {
+            aspect in aspects
+        }
+    }
+
     private fun checkPokemonProperty(propertiesString: String): Boolean {
-        println("CHECK PROPERTY CALLED: $propertiesString")
         val split = propertiesString.split("=", limit = 2)
         if (split.size != 2) return true
         val key = split[0]
@@ -83,10 +99,42 @@ class DropsScrollingWidget(val pX: Int, val pY: Int): ScrollingWidget<DropsScrol
 
     private fun checkPokemonConditions(condition: JsonObject): Boolean {
         val conditionType = condition["condition"].asString
-        if (conditionType == "cobblemon:pokemon_properties") {
-            return checkPokemonProperty(
-                condition["properties"].asString
-            )
+        if (conditionType == "cobblemon:requirement") {
+            val requirementJson = condition["requirement"].asJsonObject
+            val formAspects = form.species.forms
+                .flatMapTo(mutableSetOf()) { it.aspects }
+                .apply { addAll(form.species.standardForm.aspects) }
+            val selectedAspects = (aspects - formAspects) + form.aspects
+            if (requirementJson["variant"]?.asString == AspectRequirement.ADAPTER_VARIANT) {
+                return hasSelectedFormAspect(requirementJson["target"].asString)
+            }
+
+            val requirement = PokemonSpecies.gson.fromJson(requirementJson, Requirement::class.java)
+            val tempPokemon = Pokemon().apply { species = form.species }
+            tempPokemon.form = form
+
+            SpeciesFeatures.getFeaturesFor(form.species)
+                .filterIsInstance<AbstractChoiceSpeciesFeatureProvider<*>>()
+                .filter { it.isAspect }
+                .forEach { provider ->
+                    val choices = when (val options = provider.choices) {
+                        is Iterable<*> -> options.filterIsInstance<String>()
+                        is Map<*, *> -> options.keys.filterIsInstance<String>()
+                        else -> emptyList()
+                    }
+
+                    choices.mapNotNull(provider::fromString)
+                        .firstOrNull { provider.getAspect(it) in selectedAspects }
+                        ?.let { selectedFeature ->
+                            tempPokemon.features.removeAll { it.name in provider.keys }
+                            tempPokemon.features.add(selectedFeature)
+                        }
+                }
+
+            tempPokemon.forcedAspects = selectedAspects
+            tempPokemon.shiny = "shiny" in selectedAspects
+            tempPokemon.updateAspects()
+            return requirement.check(tempPokemon)
         }
         if (conditionType == "minecraft:all_of") {
             val terms = condition["terms"]?.asJsonArray ?: return true
@@ -135,16 +183,13 @@ class DropsScrollingWidget(val pX: Int, val pY: Int): ScrollingWidget<DropsScrol
                     val entries = pool.getAsJsonArray("entries") ?: return@forEach
 
                     val validEntries = entries
-                        .map { entryElement ->
-                            entryElement.asJsonObject
-                        }.filter { entry ->
+                        .map { entryElement -> entryElement.asJsonObject }
+                        .filter { entry ->
                             val conditions = entry["conditions"]?.asJsonArray ?: JsonArray()
 
                             conditions.all { condition ->
                                 val conditionJson = condition.asJsonObject
-                                val conditionType = conditionJson["condition"].asString
-
-                                conditionType != "cobblemon:biome" && checkPokemonConditions(conditionJson)
+                                checkPokemonConditions(conditionJson)
                             }
                         }
 
@@ -322,6 +367,10 @@ class DropsScrollingWidget(val pX: Int, val pY: Int): ScrollingWidget<DropsScrol
 
             val min = entry.quantityRange?.min() ?: entry.quantity
             val max = entry.quantityRange?.max() ?: entry.quantity
+            if (min == max) {
+                entry.quantity = min
+                entry.quantityRange = null
+            }
 
             val displayName = if (tag == null) {
                 itemStack.hoverName.copy().withStyle(ChatFormatting.BOLD)

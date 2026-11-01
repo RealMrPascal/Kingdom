@@ -76,18 +76,6 @@
       "rouseChance": 0.0042
     }
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "type": "loot_table",
-        "percentage": 100,
-        "quantity": 1,
-        "maxSelectableTimes": 1,
-        "id": "cobblemon:pokemon/mabosstiff"
-      }
-    ]
-  },
   "moves": [
     "1:comeuppance",
     "1:leer",
@@ -175,5 +163,17 @@
     "tutor:wildcharge"
   ],
   "preEvolution": "maschiff",
-  "evolutions": []
+  "evolutions": [],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/mabosstiff"
+      }
+    ]
+  }
 }

@@ -86,18 +86,6 @@
       "willFlee": false
     }
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "type": "loot_table",
-        "percentage": 100,
-        "quantity": 1,
-        "maxSelectableTimes": 1,
-        "id": "cobblemon:pokemon/overqwil"
-      }
-    ]
-  },
   "moves": [
     "1:tackle",
     "1:poisonsting",
@@ -206,5 +194,17 @@
     "tutor:waterpulse"
   ],
   "preEvolution": "qwilfish hisuian",
-  "evolutions": []
+  "evolutions": [],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/overqwil"
+      }
+    ]
+  }
 }

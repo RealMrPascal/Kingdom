@@ -49,18 +49,6 @@
     "height": 1.5,
     "fixed": false
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "type": "loot_table",
-        "percentage": 100,
-        "quantity": 1,
-        "maxSelectableTimes": 1,
-        "id": "cobblemon:pokemon/gliscor"
-      }
-    ]
-  },
   "moves": [
     "1:thunderfang",
     "1:icefang",
@@ -267,5 +255,17 @@
         }
       ]
     }
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/gliscor"
+      }
+    ]
   }
 }

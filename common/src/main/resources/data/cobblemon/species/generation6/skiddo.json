@@ -99,18 +99,6 @@
       "rouseChance": 0.0042
     }
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "type": "loot_table",
-        "percentage": 100,
-        "quantity": 1,
-        "maxSelectableTimes": 1,
-        "id": "cobblemon:pokemon/skiddo"
-      }
-    ]
-  },
   "moves": [
     "1:tackle",
     "1:growth",
@@ -230,5 +218,17 @@
       "result": "gogoat",
       "variant": "level_up"
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/skiddo"
+      }
+    ]
+  }
 }

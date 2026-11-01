@@ -50,18 +50,6 @@
     "height": 1,
     "fixed": false
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "type": "loot_table",
-        "percentage": 100,
-        "quantity": 1,
-        "maxSelectableTimes": 1,
-        "id": "cobblemon:pokemon/spinarak"
-      }
-    ]
-  },
   "moves": [
     "1:poisonsting",
     "1:stringshot",
@@ -246,5 +234,17 @@
     "blockInteract": {
       "immuneToCobwebBlock": true
     }
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/spinarak"
+      }
+    ]
   }
 }

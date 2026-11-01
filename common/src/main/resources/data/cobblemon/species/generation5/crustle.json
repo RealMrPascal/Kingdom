@@ -110,18 +110,6 @@
       ]
     }
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "type": "loot_table",
-        "percentage": 100,
-        "quantity": 1,
-        "maxSelectableTimes": 1,
-        "id": "cobblemon:pokemon/crustle"
-      }
-    ]
-  },
   "moves": [
     "1:withdraw",
     "1:sandattack",
@@ -226,5 +214,17 @@
     "legacy:toxic"
   ],
   "preEvolution": "dwebble",
-  "evolutions": []
+  "evolutions": [],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/crustle"
+      }
+    ]
+  }
 }

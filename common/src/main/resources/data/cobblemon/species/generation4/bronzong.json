@@ -142,18 +142,6 @@
       ]
     }
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "type": "loot_table",
-        "percentage": 100,
-        "quantity": 1,
-        "maxSelectableTimes": 1,
-        "id": "cobblemon:pokemon/bronzong"
-      }
-    ]
-  },
   "moves": [
     "1:sunnyday",
     "1:tackle",
@@ -308,5 +296,17 @@
   "preEvolution": "bronzor",
   "evolutions": [],
   "flyingEyeHeight": 0.25,
-  "standingEyeHeight": 0.25
+  "standingEyeHeight": 0.25,
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/bronzong"
+      }
+    ]
+  }
 }

@@ -41,18 +41,6 @@
   "catchRate": 190,
   "eggCycles": 15,
   "baseFriendship": 50,
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "type": "loot_table",
-        "percentage": 100,
-        "quantity": 1,
-        "maxSelectableTimes": 1,
-        "id": "cobblemon:pokemon/pawmi"
-      }
-    ]
-  },
   "moves": [
     "1:scratch",
     "1:growl",
@@ -169,5 +157,17 @@
     "combat": {
       "willDefendOwner": true
     }
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/pawmi"
+      }
+    ]
   }
 }

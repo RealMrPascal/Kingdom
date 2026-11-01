@@ -149,18 +149,6 @@
       "rouseChance": 0.0042
     }
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "type": "loot_table",
-        "percentage": 100,
-        "quantity": 1,
-        "maxSelectableTimes": 1,
-        "id": "cobblemon:pokemon/charizard"
-      }
-    ]
-  },
   "moves": [
     "1:dragonclaw",
     "1:airslash",
@@ -613,5 +601,17 @@
   "lightingData": {
     "lightLevel": 14,
     "liquidGlowMode": "LAND"
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/charizard"
+      }
+    ]
   }
 }

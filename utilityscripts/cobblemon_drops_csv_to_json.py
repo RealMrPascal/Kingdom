@@ -110,14 +110,10 @@ def main(dex_range=None):
             continue
 
         output_file = LOOT_TABLE_DIRECTORY / f"{loot_table_name}.json"
-        with output_file.open("w", encoding="utf-8", newline="\n") as file:
-            json.dump(loot_table, file, ensure_ascii=False, indent=2)
-            file.write("\n")
-        with species_file.open("w", encoding="utf-8", newline="\n") as file:
-            json.dump(species_data, file, ensure_ascii=False, indent=2)
-            file.write("\n")
+        write_json_if_changed(output_file, loot_table)
+        if write_json_if_changed(species_file, species_data):
+            species_files_updated.add(str(species_file.relative_to(REPOSITORY_ROOT)))
         generated.append(output_file.name)
-        species_files_updated.add(str(species_file.relative_to(REPOSITORY_ROOT)))
 
     print_generation_report(
         generated,
@@ -183,6 +179,16 @@ def read_species_file(species_file):
     with species_file.open(encoding="utf-8-sig") as file:
         return json.load(file)
     return None
+
+
+def write_json_if_changed(json_file, data):
+    contents = json.dumps(data, ensure_ascii=False, indent=2) + "\n"
+    if json_file.exists() and json_file.read_text(encoding="utf-8-sig") == contents:
+        return False
+
+    with json_file.open("w", encoding="utf-8", newline="\n") as file:
+        file.write(contents)
+    return True
 
 
 def set_species_loot_table(species_data, form_name, loot_table_name):
@@ -294,8 +300,11 @@ def parse_drop_conditions(condition_text, drop_entry):
         if condition_type == "properties":
             terms.append(
                 {
-                    "condition": "cobblemon:pokemon_properties",
-                    "properties": value,
+                    "condition": "cobblemon:requirement",
+                    "requirement": {
+                        "variant": "properties",
+                        "target": value
+                    },
                 }
             )
         elif condition_type == "biome":
@@ -304,8 +313,21 @@ def parse_drop_conditions(condition_text, drop_entry):
                 raise ValueError(f"Invalid biome ID or tag in {drop_entry!r}: {value!r}")
             terms.append(
                 {
-                    "condition": "cobblemon:biome",
-                    "biome": value,
+                    "condition": "cobblemon:requirement",
+                    "requirement": {
+                        "variant": "biome",
+                        "biomeCondition": value
+                    }
+                }
+            )
+        elif condition_type == "aspect":
+            terms.append(
+                {
+                    "condition": "cobblemon:requirement",
+                    "requirement": {
+                        "variant": "aspect",
+                        "target": value
+                    }
                 }
             )
         else:

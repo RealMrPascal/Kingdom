@@ -90,18 +90,6 @@
     },
     "fireImmune": true
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "type": "loot_table",
-        "percentage": 100,
-        "quantity": 1,
-        "maxSelectableTimes": 1,
-        "id": "cobblemon:pokemon/chandelure"
-      }
-    ]
-  },
   "moves": [
     "1:smog",
     "1:confuseray",
@@ -220,5 +208,17 @@
   "lightingData": {
     "lightLevel": 13,
     "liquidGlowMode": "LAND"
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/chandelure"
+      }
+    ]
   }
 }

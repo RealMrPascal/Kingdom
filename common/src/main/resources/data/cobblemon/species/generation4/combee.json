@@ -106,18 +106,6 @@
       }
     }
   ],
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "type": "loot_table",
-        "percentage": 100,
-        "quantity": 1,
-        "maxSelectableTimes": 1,
-        "id": "cobblemon:pokemon/combee"
-      }
-    ]
-  },
   "moves": [
     "1:sweetscent",
     "1:gust",
@@ -177,5 +165,17 @@
         ]
       }
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/combee"
+      }
+    ]
+  }
 }

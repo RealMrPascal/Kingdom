@@ -85,18 +85,6 @@
       ]
     }
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "type": "loot_table",
-        "percentage": 100,
-        "quantity": 1,
-        "maxSelectableTimes": 1,
-        "id": "cobblemon:pokemon/hypno"
-      }
-    ]
-  },
   "moves": [
     "1:nightmare",
     "1:switcheroo",
@@ -275,5 +263,17 @@
     "special:wish"
   ],
   "preEvolution": "drowzee",
-  "evolutions": []
+  "evolutions": [],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/hypno"
+      }
+    ]
+  }
 }

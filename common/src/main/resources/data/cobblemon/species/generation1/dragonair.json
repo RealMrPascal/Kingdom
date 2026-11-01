@@ -99,18 +99,6 @@
       "willDefendOwner": true
     }
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "type": "loot_table",
-        "percentage": 100,
-        "quantity": 1,
-        "maxSelectableTimes": 1,
-        "id": "cobblemon:pokemon/dragonair"
-      }
-    ]
-  },
   "moves": [
     "1:wrap",
     "1:leer",
@@ -297,5 +285,17 @@
     },
     "seats": [],
     "behaviour": null
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/dragonair"
+      }
+    ]
   }
 }

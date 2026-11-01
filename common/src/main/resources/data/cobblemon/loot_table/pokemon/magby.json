@@ -77,12 +77,18 @@
                 "condition": "minecraft:any_of",
                 "terms": [
                   {
-                    "condition": "cobblemon:biome",
-                    "biome": "#cobblemon:nether/is_basalt"
+                    "condition": "cobblemon:requirement",
+                    "requirement": {
+                      "variant": "biome",
+                      "biomeCondition": "#cobblemon:nether/is_basalt"
+                    }
                   },
                   {
-                    "condition": "cobblemon:biome",
-                    "biome": "#cobblemon:nether/is_wasteland"
+                    "condition": "cobblemon:requirement",
+                    "requirement": {
+                      "variant": "biome",
+                      "biomeCondition": "#cobblemon:nether/is_wasteland"
+                    }
                   }
                 ]
               }
@@ -117,12 +123,18 @@
               "condition": "minecraft:any_of",
               "terms": [
                 {
-                  "condition": "cobblemon:biome",
-                  "biome": "#cobblemon:nether/is_basalt"
+                  "condition": "cobblemon:requirement",
+                  "requirement": {
+                    "variant": "biome",
+                    "biomeCondition": "#cobblemon:nether/is_basalt"
+                  }
                 },
                 {
-                  "condition": "cobblemon:biome",
-                  "biome": "#cobblemon:nether/is_wasteland"
+                  "condition": "cobblemon:requirement",
+                  "requirement": {
+                    "variant": "biome",
+                    "biomeCondition": "#cobblemon:nether/is_wasteland"
+                  }
                 }
               ]
             },

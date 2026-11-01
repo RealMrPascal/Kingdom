@@ -77,18 +77,6 @@
       "willDefendOwner": true
     }
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "type": "loot_table",
-        "percentage": 100,
-        "quantity": 1,
-        "maxSelectableTimes": 1,
-        "id": "cobblemon:pokemon/diggersby"
-      }
-    ]
-  },
   "moves": [
     "1:rototiller",
     "1:tackle",
@@ -233,5 +221,17 @@
     "legacy:toxic"
   ],
   "preEvolution": "bunnelby",
-  "evolutions": []
+  "evolutions": [],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/diggersby"
+      }
+    ]
+  }
 }

@@ -120,18 +120,6 @@
       ]
     }
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "type": "loot_table",
-        "percentage": 100,
-        "quantity": 1,
-        "maxSelectableTimes": 1,
-        "id": "cobblemon:pokemon/dusknoir"
-      }
-    ]
-  },
   "moves": [
     "1:firepunch",
     "1:icepunch",
@@ -297,5 +285,17 @@
     "legacy:toxic"
   ],
   "preEvolution": "dusclops",
-  "evolutions": []
+  "evolutions": [],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/dusknoir"
+      }
+    ]
+  }
 }

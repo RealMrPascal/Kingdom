@@ -83,18 +83,6 @@
       "willFlee": false
     }
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "type": "loot_table",
-        "percentage": 100,
-        "quantity": 1,
-        "maxSelectableTimes": 1,
-        "id": "cobblemon:pokemon/trevenant"
-      }
-    ]
-  },
   "moves": [
     "1:tackle",
     "1:astonish",
@@ -245,5 +233,17 @@
     "legacy:swagger"
   ],
   "preEvolution": "phantump",
-  "evolutions": []
+  "evolutions": [],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/trevenant"
+      }
+    ]
+  }
 }

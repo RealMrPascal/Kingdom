@@ -48,18 +48,6 @@
     "height": 0.93,
     "fixed": false
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "type": "loot_table",
-        "percentage": 100,
-        "quantity": 1,
-        "maxSelectableTimes": 1,
-        "id": "cobblemon:pokemon/wynaut"
-      }
-    ]
-  },
   "moves": [
     "1:splash",
     "1:charm",
@@ -122,5 +110,17 @@
         "avoidsWater": true
       }
     }
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/wynaut"
+      }
+    ]
   }
 }

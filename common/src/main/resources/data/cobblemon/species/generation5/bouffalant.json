@@ -99,18 +99,6 @@
       "rouseChance": 0.0042
     }
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "type": "loot_table",
-        "percentage": 100,
-        "quantity": 1,
-        "maxSelectableTimes": 1,
-        "id": "cobblemon:pokemon/bouffalant"
-      }
-    ]
-  },
   "moves": [
     "1:pursuit",
     "1:leer",
@@ -221,5 +209,17 @@
     "legacy:toxic"
   ],
   "evolutions": [],
-  "standingEyeHeight": 0.45
+  "standingEyeHeight": 0.45,
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/bouffalant"
+      }
+    ]
+  }
 }

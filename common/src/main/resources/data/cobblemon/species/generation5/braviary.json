@@ -124,18 +124,6 @@
       "rouseChance": 0.0042
     }
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "type": "loot_table",
-        "percentage": 100,
-        "quantity": 1,
-        "maxSelectableTimes": 1,
-        "id": "cobblemon:pokemon/braviary"
-      }
-    ]
-  },
   "moves": [
     "1:peck",
     "1:leer",
@@ -378,18 +366,6 @@
           "rouseChance": 0.0042
         }
       },
-      "drops": {
-        "amount": 1,
-        "entries": [
-          {
-            "type": "loot_table",
-            "percentage": 100,
-            "quantity": 1,
-            "maxSelectableTimes": 1,
-            "id": "cobblemon:pokemon/braviary_hisui"
-          }
-        ]
-      },
       "moves": [
         "1:esperwing",
         "1:honeclaws",
@@ -529,10 +505,34 @@
       ],
       "preEvolution": "rufflet",
       "evolutions": [],
-      "battleOnly": false
+      "battleOnly": false,
+      "drops": {
+        "amount": 1,
+        "entries": [
+          {
+            "type": "loot_table",
+            "percentage": 100,
+            "quantity": 1,
+            "maxSelectableTimes": 1,
+            "id": "cobblemon:pokemon/braviary_hisui"
+          }
+        ]
+      }
     }
   ],
   "features": [
     "hisuian"
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/braviary"
+      }
+    ]
+  }
 }

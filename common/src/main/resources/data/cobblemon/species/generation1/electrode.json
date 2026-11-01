@@ -80,18 +80,6 @@
       "willFlee": false
     }
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "type": "loot_table",
-        "percentage": 100,
-        "quantity": 1,
-        "maxSelectableTimes": 1,
-        "id": "cobblemon:pokemon/electrode"
-      }
-    ]
-  },
   "moves": [
     "1:charge",
     "1:tackle",
@@ -227,18 +215,6 @@
       "aspects": [
         "hisuian"
       ],
-      "drops": {
-        "amount": 1,
-        "entries": [
-          {
-            "type": "loot_table",
-            "percentage": 100,
-            "quantity": 1,
-            "maxSelectableTimes": 1,
-            "id": "cobblemon:pokemon/electrode_hisui"
-          }
-        ]
-      },
       "moves": [
         "1:chloroblast",
         "1:charge",
@@ -330,7 +306,19 @@
       ],
       "preEvolution": "voltorb hisuian",
       "evolutions": [],
-      "battleOnly": false
+      "battleOnly": false,
+      "drops": {
+        "amount": 1,
+        "entries": [
+          {
+            "type": "loot_table",
+            "percentage": 100,
+            "quantity": 1,
+            "maxSelectableTimes": 1,
+            "id": "cobblemon:pokemon/electrode_hisui"
+          }
+        ]
+      }
     }
   ],
   "riding": {
@@ -355,5 +343,17 @@
     "behaviour": {
       "key": "cobblemon:land/vehicle"
     }
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/electrode"
+      }
+    ]
   }
 }

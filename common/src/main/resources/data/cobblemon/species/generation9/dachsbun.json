@@ -79,18 +79,6 @@
       "willDefendOwner": true
     }
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "type": "loot_table",
-        "percentage": 100,
-        "quantity": 1,
-        "maxSelectableTimes": 1,
-        "id": "cobblemon:pokemon/dachsbun"
-      }
-    ]
-  },
   "moves": [
     "1:tackle",
     "1:growl",
@@ -174,5 +162,17 @@
     "tutor:thunderfang"
   ],
   "preEvolution": "fidough",
-  "evolutions": []
+  "evolutions": [],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/dachsbun"
+      }
+    ]
+  }
 }

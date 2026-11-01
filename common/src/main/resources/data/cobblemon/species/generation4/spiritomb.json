@@ -48,18 +48,6 @@
     "height": 0.8,
     "fixed": false
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "type": "loot_table",
-        "percentage": 100,
-        "quantity": 1,
-        "maxSelectableTimes": 1,
-        "id": "cobblemon:pokemon/spiritomb"
-      }
-    ]
-  },
   "moves": [
     "1:pursuit",
     "1:confuseray",
@@ -219,5 +207,17 @@
   "lightingData": {
     "lightLevel": 9,
     "liquidGlowMode": "BOTH"
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/spiritomb"
+      }
+    ]
   }
 }

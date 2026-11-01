@@ -102,18 +102,6 @@
       "rouseChance": 0.0042
     }
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "type": "loot_table",
-        "percentage": 100,
-        "quantity": 1,
-        "maxSelectableTimes": 1,
-        "id": "cobblemon:pokemon/darmanitan"
-      }
-    ]
-  },
   "moves": [
     "1:tackle",
     "1:rage",
@@ -512,18 +500,6 @@
           "rouseChance": 0.0042
         }
       },
-      "drops": {
-        "amount": 1,
-        "entries": [
-          {
-            "type": "loot_table",
-            "percentage": 100,
-            "quantity": 1,
-            "maxSelectableTimes": 1,
-            "id": "cobblemon:pokemon/darmanitan_galar"
-          }
-        ]
-      },
       "moves": [
         "1:iciclecrash",
         "1:powdersnow",
@@ -641,7 +617,19 @@
       ],
       "preEvolution": "darumaka galarian",
       "evolutions": [],
-      "battleOnly": false
+      "battleOnly": false,
+      "drops": {
+        "amount": 1,
+        "entries": [
+          {
+            "type": "loot_table",
+            "percentage": 100,
+            "quantity": 1,
+            "maxSelectableTimes": 1,
+            "id": "cobblemon:pokemon/darmanitan_galar"
+          }
+        ]
+      }
     },
     {
       "name": "Galar-Zen",
@@ -714,18 +702,6 @@
           "drowsyChance": 0.0333,
           "rouseChance": 0.0042
         }
-      },
-      "drops": {
-        "amount": 1,
-        "entries": [
-          {
-            "type": "loot_table",
-            "percentage": 100,
-            "quantity": 1,
-            "maxSelectableTimes": 1,
-            "id": "cobblemon:pokemon/darmanitan_galar_zen"
-          }
-        ]
       },
       "moves": [
         "1:iciclecrash",
@@ -840,6 +816,18 @@
       "lightingData": {
         "lightLevel": 15,
         "liquidGlowMode": "LAND"
+      },
+      "drops": {
+        "amount": 1,
+        "entries": [
+          {
+            "type": "loot_table",
+            "percentage": 100,
+            "quantity": 1,
+            "maxSelectableTimes": 1,
+            "id": "cobblemon:pokemon/darmanitan_galar_zen"
+          }
+        ]
       }
     }
   ],
@@ -850,5 +838,17 @@
   "lightingData": {
     "lightLevel": 14,
     "liquidGlowMode": "LAND"
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/darmanitan"
+      }
+    ]
   }
 }

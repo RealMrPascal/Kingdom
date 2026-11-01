@@ -49,18 +49,6 @@
     "fixed": false
   },
   "standingEyeHeight": 0.54,
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "type": "loot_table",
-        "percentage": 100,
-        "quantity": 1,
-        "maxSelectableTimes": 1,
-        "id": "cobblemon:pokemon/toedscool"
-      }
-    ]
-  },
   "moves": [
     "1:wrap",
     "1:mudslap",
@@ -218,5 +206,17 @@
     "combat": {
       "willDefendOwner": true
     }
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/toedscool"
+      }
+    ]
   }
 }

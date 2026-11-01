@@ -49,18 +49,6 @@
     "height": 1.3,
     "fixed": false
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "type": "loot_table",
-        "percentage": 100,
-        "quantity": 1,
-        "maxSelectableTimes": 1,
-        "id": "cobblemon:pokemon/scorbunny"
-      }
-    ]
-  },
   "moves": [
     "1:tackle",
     "1:growl",
@@ -210,5 +198,17 @@
       "willDefendOwner": true
     },
     "fireImmune": true
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/scorbunny"
+      }
+    ]
   }
 }

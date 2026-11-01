@@ -83,18 +83,6 @@
       "willFlee": false
     }
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "type": "loot_table",
-        "percentage": 100,
-        "quantity": 1,
-        "maxSelectableTimes": 1,
-        "id": "cobblemon:pokemon/weavile"
-      }
-    ]
-  },
   "moves": [
     "1:embargo",
     "1:revenge",
@@ -273,5 +261,17 @@
     "legacy:whirlpool"
   ],
   "preEvolution": "sneasel",
-  "evolutions": []
+  "evolutions": [],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/weavile"
+      }
+    ]
+  }
 }

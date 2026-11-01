@@ -81,18 +81,6 @@
       "willFlee": false
     }
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "type": "loot_table",
-        "percentage": 100,
-        "quantity": 1,
-        "maxSelectableTimes": 1,
-        "id": "cobblemon:pokemon/donphan"
-      }
-    ]
-  },
   "moves": [
     "1:firefang",
     "1:thunderfang",
@@ -252,5 +240,17 @@
     "legacy:watergun"
   ],
   "preEvolution": "phanpy",
-  "evolutions": []
+  "evolutions": [],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/donphan"
+      }
+    ]
+  }
 }

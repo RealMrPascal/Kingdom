@@ -1,6 +1,6 @@
 package com.cobblemon.mod.common.loot.conditions
 
-import com.cobblemon.mod.common.api.pokemon.PokemonProperties
+import com.cobblemon.mod.common.api.pokemon.requirement.Requirement
 import com.cobblemon.mod.common.entity.pokemon.PokemonEntity
 import com.cobblemon.mod.common.loot.CobblemonLootItemConditions
 import com.mojang.serialization.MapCodec
@@ -10,24 +10,28 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParams
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition
 import net.minecraft.world.level.storage.loot.predicates.LootItemConditionType
 
-class PokemonPropertiesLootItemCondition(
-    val properties: PokemonProperties
+/**
+ * Allows for use of a [Requirement] as a [LootItemConditionType]
+ */
+class RequirementLootItemCondition(
+    val requirement: Requirement
 ) : LootItemCondition {
+
     override fun getType(): LootItemConditionType {
-        return CobblemonLootItemConditions.POKEMON_PROPERTIES_CONDITION
+        return CobblemonLootItemConditions.REQUIREMENT_CONDITION
     }
 
     override fun test(t: LootContext): Boolean {
-        val pokemon = t.getParamOrNull(LootContextParams.THIS_ENTITY) as? PokemonEntity ?: return false
-        return properties.matches(pokemon)
+        val entity = t.getParamOrNull(LootContextParams.THIS_ENTITY) as? PokemonEntity ?: return false
+        return requirement.check(entity.pokemon)
     }
 
     companion object {
-        val CODEC: MapCodec<PokemonPropertiesLootItemCondition> = RecordCodecBuilder.mapCodec { instance ->
+        val CODEC: MapCodec<RequirementLootItemCondition> = RecordCodecBuilder.mapCodec { instance ->
             instance.group(
-                PokemonProperties.CODEC.fieldOf("properties")
-                    .forGetter(PokemonPropertiesLootItemCondition::properties)
-            ).apply(instance, ::PokemonPropertiesLootItemCondition)
+                Requirement.CODEC.fieldOf("requirement")
+                    .forGetter(RequirementLootItemCondition::requirement)
+            ).apply(instance, ::RequirementLootItemCondition)
         }
     }
 }

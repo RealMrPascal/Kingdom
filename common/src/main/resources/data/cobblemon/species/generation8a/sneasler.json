@@ -103,18 +103,6 @@
       ]
     }
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "type": "loot_table",
-        "percentage": 100,
-        "quantity": 1,
-        "maxSelectableTimes": 1,
-        "id": "cobblemon:pokemon/sneasler"
-      }
-    ]
-  },
   "moves": [
     "1:rocksmash",
     "1:direclaw",
@@ -230,5 +218,17 @@
     "legacy:powershift"
   ],
   "preEvolution": "sneasel hisuian",
-  "evolutions": []
+  "evolutions": [],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/sneasler"
+      }
+    ]
+  }
 }

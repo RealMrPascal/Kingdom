@@ -142,18 +142,6 @@
       }
     ]
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "type": "loot_table",
-        "percentage": 100,
-        "quantity": 1,
-        "maxSelectableTimes": 1,
-        "id": "cobblemon:pokemon/lugia"
-      }
-    ]
-  },
   "moves": [
     "1:whirlwind",
     "1:weatherball",
@@ -326,5 +314,17 @@
     "special:featherdance",
     "special:psychoboost"
   ],
-  "evolutions": []
+  "evolutions": [],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/lugia"
+      }
+    ]
+  }
 }

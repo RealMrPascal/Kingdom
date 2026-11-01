@@ -80,18 +80,6 @@
       ]
     }
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "type": "loot_table",
-        "percentage": 100,
-        "quantity": 1,
-        "maxSelectableTimes": 1,
-        "id": "cobblemon:pokemon/purugly"
-      }
-    ]
-  },
   "moves": [
     "1:fakeout",
     "1:scratch",
@@ -209,5 +197,17 @@
     "legacy:toxic"
   ],
   "preEvolution": "glameow",
-  "evolutions": []
+  "evolutions": [],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/purugly"
+      }
+    ]
+  }
 }

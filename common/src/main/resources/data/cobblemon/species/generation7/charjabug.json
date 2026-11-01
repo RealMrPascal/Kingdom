@@ -49,18 +49,6 @@
     "fixed": false
   },
   "standingEyeHeight": 0.5,
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "type": "loot_table",
-        "percentage": 100,
-        "quantity": 1,
-        "maxSelectableTimes": 1,
-        "id": "cobblemon:pokemon/charjabug"
-      }
-    ]
-  },
   "moves": [
     "1:charge",
     "1:visegrip",
@@ -198,5 +186,17 @@
         }
       ]
     }
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/charjabug"
+      }
+    ]
   }
 }

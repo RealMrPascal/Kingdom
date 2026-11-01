@@ -75,18 +75,6 @@
       "rouseChance": 0.0042
     }
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "type": "loot_table",
-        "percentage": 100,
-        "quantity": 1,
-        "maxSelectableTimes": 1,
-        "id": "cobblemon:pokemon/sudowoodo"
-      }
-    ]
-  },
   "moves": [
     "1:woodhammer",
     "1:copycat",
@@ -236,5 +224,17 @@
     "legacy:uproar"
   ],
   "preEvolution": "bonsly",
-  "evolutions": []
+  "evolutions": [],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/sudowoodo"
+      }
+    ]
+  }
 }

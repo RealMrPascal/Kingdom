@@ -77,18 +77,6 @@
       "rouseChance": 0.0042
     }
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "type": "loot_table",
-        "percentage": 100,
-        "quantity": 1,
-        "maxSelectableTimes": 1,
-        "id": "cobblemon:pokemon/toucannon"
-      }
-    ]
-  },
   "moves": [
     "1:beakblast",
     "1:rockblast",
@@ -198,5 +186,17 @@
     "legacy:toxic"
   ],
   "preEvolution": "trumbeak",
-  "evolutions": []
+  "evolutions": [],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/toucannon"
+      }
+    ]
+  }
 }

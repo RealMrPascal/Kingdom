@@ -86,18 +86,6 @@
       "willFlee": false
     }
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "type": "loot_table",
-        "percentage": 100,
-        "quantity": 1,
-        "maxSelectableTimes": 1,
-        "id": "cobblemon:pokemon/beedrill"
-      }
-    ]
-  },
   "moves": [
     "1:furyattack",
     "1:twineedle",
@@ -320,5 +308,17 @@
     "behaviour": {
       "key": "cobblemon:air/glider"
     }
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/beedrill"
+      }
+    ]
   }
 }

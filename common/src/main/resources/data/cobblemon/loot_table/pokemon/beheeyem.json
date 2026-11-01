@@ -109,8 +109,11 @@
               "condition": "minecraft:all_of",
               "terms": [
                 {
-                  "condition": "cobblemon:biome",
-                  "biome": "#cobblemon:is_end"
+                  "condition": "cobblemon:requirement",
+                  "requirement": {
+                    "variant": "biome",
+                    "biomeCondition": "#cobblemon:is_end"
+                  }
                 }
               ]
             }

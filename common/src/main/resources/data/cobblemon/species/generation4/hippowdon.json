@@ -76,18 +76,6 @@
       "rouseChance": 0.0042
     }
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "type": "loot_table",
-        "percentage": 100,
-        "quantity": 1,
-        "maxSelectableTimes": 1,
-        "id": "cobblemon:pokemon/hippowdon"
-      }
-    ]
-  },
   "moves": [
     "1:icefang",
     "1:firefang",
@@ -201,5 +189,17 @@
     "legacy:weatherball"
   ],
   "preEvolution": "hippopotas",
-  "evolutions": []
+  "evolutions": [],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/hippowdon"
+      }
+    ]
+  }
 }

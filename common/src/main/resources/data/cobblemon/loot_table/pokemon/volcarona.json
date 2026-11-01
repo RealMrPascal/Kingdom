@@ -103,12 +103,18 @@
                 "condition": "minecraft:any_of",
                 "terms": [
                   {
-                    "condition": "cobblemon:biome",
-                    "biome": "#cobblemon:nether/is_crimson"
+                    "condition": "cobblemon:requirement",
+                    "requirement": {
+                      "variant": "biome",
+                      "biomeCondition": "#cobblemon:nether/is_crimson"
+                    }
                   },
                   {
-                    "condition": "cobblemon:biome",
-                    "biome": "#cobblemon:nether/is_forest"
+                    "condition": "cobblemon:requirement",
+                    "requirement": {
+                      "variant": "biome",
+                      "biomeCondition": "#cobblemon:nether/is_forest"
+                    }
                   }
                 ]
               }
@@ -143,12 +149,18 @@
               "condition": "minecraft:any_of",
               "terms": [
                 {
-                  "condition": "cobblemon:biome",
-                  "biome": "#cobblemon:nether/is_crimson"
+                  "condition": "cobblemon:requirement",
+                  "requirement": {
+                    "variant": "biome",
+                    "biomeCondition": "#cobblemon:nether/is_crimson"
+                  }
                 },
                 {
-                  "condition": "cobblemon:biome",
-                  "biome": "#cobblemon:nether/is_forest"
+                  "condition": "cobblemon:requirement",
+                  "requirement": {
+                    "variant": "biome",
+                    "biomeCondition": "#cobblemon:nether/is_forest"
+                  }
                 }
               ]
             },
