@@ -72,10 +72,7 @@ class GoToSleep(
                 }
                 entity.pokemon.status = PersistentStatusContainer(Statuses.SLEEP)
             }
-            entity.brain.eraseMemory(MemoryModuleType.WALK_TARGET)
-            entity.navigation.stop()
-            entity.brain.setActiveActivityToFirstValid(listOf(CobblemonActivities.POKEMON_SLEEPING_ACTIVITY))
-            entity.brain.setMemory(CobblemonMemories.POKEMON_SLEEPING, true)
+            brain.setMemory(CobblemonMemories.POKEMON_SLEEPING, true)
 
             // Become fixated
             fixation = brain.fixate(
@@ -89,20 +86,13 @@ class GoToSleep(
         return ObjectiveStatus.BLOCKED
     }
 
-
-
     class SleepFixation(
         val objective: GoToSleep,
         override val movementTracker: MovementTracker?,
     ) : EntityFixation, MovementTrackerFixation {
 
-        override fun getDescription(entity: LivingEntity): String {
-            return "Sleeping"
-        }
-        override fun tickMovementFixation(): MovementStatus? {
-            return MovementStatus.PENDING
-        }
-
+        override fun getDescription(entity: LivingEntity) = "Sleeping"
+        override fun tickMovementFixation() = MovementStatus.PENDING
         override fun canDistract(distraction: Distraction, entity: LivingEntity): Boolean {
             if (distraction.isIdleBoredom) {
                 return false
@@ -112,12 +102,13 @@ class GoToSleep(
         }
 
         override fun tick(entity: LivingEntity, brain: BiggerBrain): Boolean {
-            if (!entity.brain.getMemorySafely(CobblemonMemories.POKEMON_DROWSY).orElse(false)) {
+            if (brain.getMemory(CobblemonMemories.POKEMON_DROWSY) != true) {
                 wakeUp(entity)
                 return false
             }
             return true
         }
+
         fun wakeUp(entity: LivingEntity) {
             if (entity !is PokemonEntity) return
             val hasSleepStatus = entity.pokemon.status?.status == Statuses.SLEEP
@@ -128,7 +119,6 @@ class GoToSleep(
                 entity.pokemon.status = null
             }
             entity.brain.eraseMemory(CobblemonMemories.POKEMON_SLEEPING)
-            entity.brain.useDefaultActivity()
 
         }
     }

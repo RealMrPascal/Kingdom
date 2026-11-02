@@ -3,6 +3,13 @@
   "description": "cobblemon.behaviour.avoids_water.desc",
   "configurations": [
     {
+      "type": "cobblemon:add_objectives",
+      "objectivesByPriority": {
+        "4": ["cobblemon:move_out_of_water"],
+        "5": ["cobblemon:find_air"]
+      }
+    },
+    {
       "type": "add_tasks_to_activity",
       "activity": "idle",
       "tasksByPriority": {

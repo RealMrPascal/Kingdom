@@ -55,27 +55,21 @@ class MoveOutOfWater(
         brain: BiggerBrain,
         activeObjectiveTags: MutableSet<String>
     ): ObjectiveStatus {
-        if (entity !is TamableAnimal) {
-            return ObjectiveStatus.INVALID
-        }
+        brain.checkObjectivePrerequisites<TamableAnimal>(
+            cooldownTicks = remainingCooldownTicks--,
+            fixation = movementTask,
+            ifIneligible = { remainingCooldownTicks = ticksBetweenAttempts }
+        )?.let { return it }
 
-        if (brain.isFixation(movementTask)) {
-            remainingCooldownTicks = ticksBetweenAttempts
-            return ObjectiveStatus.FIXATED
-        }
+        entity as TamableAnimal
+
         if (!entity.isInWater || entity.isUnderWater) {
             // Focus on not drowning first
             // TODO: 100% boned if in an underwater cave
             return ObjectiveStatus.INACTIVE
         }
 
-
-        if (remainingCooldownTicks > 0) {
-            remainingCooldownTicks--
-            return ObjectiveStatus.INACTIVE
-        } else {
-            remainingCooldownTicks = ticksBetweenAttempts
-        }
+        remainingCooldownTicks = ticksBetweenAttempts
 
         val maxDistance = mainThreadRuntime.resolveInt(maxDistance)
         val speedMultiplier = mainThreadRuntime.resolveFloat(speedMultiplier)
@@ -83,15 +77,14 @@ class MoveOutOfWater(
         val runtime = mainThreadRuntime
         val wanderControl = entity.brain.getMemorySafely(CobblemonMemories.WANDER_CONTROL).orElse(null)
         val allowLand = wanderControl?.allowLand
-            ?: runtime.resolveBoolean("(q.entity.behaviour.moving.walk.can_walk && !q.entity.behaviour.moving.walk.avoids_land) || q.entity.behaviour.moving.fly.can_fly".asExpression())
+            ?: runtime.resolveBoolean("(q.entity.movement.can_walk && !q.entity.movement.avoids_land) || q.entity.movement.can_fly".asExpression())
         val allowAir = wanderControl?.allowAir
-            ?: runtime.resolveBoolean("q.entity.behaviour.moving.fly.can_fly && !q.entity.behaviour.moving.walk.can_walk".asExpression())
+            ?: runtime.resolveBoolean("q.entity.movement.can_fly && !q.entity.movement.can_walk".asExpression())
 
         val types = mutableSetOf<WanderType>()
         if ((allowLand || allowAir)) {
             types.add(WanderType.LAND)
         }
-
 
         if (types.isEmpty()) {
             return ObjectiveStatus.INACTIVE
@@ -104,10 +97,7 @@ class MoveOutOfWater(
                 walkTarget = CobblemonWalkTarget(
                     BlockPos.containing(targetVec3.x, targetVec3.y, targetVec3.z),
                     speedMultiplier,
-                    0,
-                    nodeTypeFilter = { nodeType ->
-                        true
-                    }
+                    0
                 )
             }
 

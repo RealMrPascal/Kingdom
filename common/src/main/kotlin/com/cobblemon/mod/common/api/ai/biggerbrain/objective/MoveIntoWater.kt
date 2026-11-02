@@ -49,7 +49,7 @@ class MoveIntoWater(
     var isWanderTurnDirectionClockwise = true
     var wanderTurnChance = BASE_TURN_CHANCE
     var failCount = 0
-    override fun getDescription(entity: LivingEntity) = "Move into water if currently out of water"
+    override fun getDescription(entity: LivingEntity) = "Return to water"
     override fun perform(
         entity: LivingEntity,
         brain: BiggerBrain,
@@ -84,12 +84,12 @@ class MoveIntoWater(
             val runtime = mainThreadRuntime
             val wanderControl = entity.brain.getMemorySafely(CobblemonMemories.WANDER_CONTROL).orElse(null)
             val allowLand = wanderControl?.allowLand
-                ?: runtime.resolveBoolean("(q.entity.behaviour.moving.walk.can_walk && q.entity.behaviour.moving.walk.avoids_land) || q.entity.behaviour.moving.fly.can_fly".asExpression())
+                ?: runtime.resolveBoolean("(q.entity.movement.can_walk && q.entity.movement.avoids_land) || q.entity.movement.can_fly".asExpression())
             val allowAir = wanderControl?.allowAir
-                ?: runtime.resolveBoolean("q.entity.behaviour.moving.fly.can_fly && !q.entity.behaviour.moving.walk.can_walk".asExpression())
+                ?: runtime.resolveBoolean("q.entity.movement.can_fly && !q.entity.movement.can_walk".asExpression())
 
             val types = mutableSetOf<WanderType>()
-            if ((allowLand || allowAir)) {
+            if (!(allowLand || allowAir)) {
                 types.add(WanderType.WATER)
             }
 
@@ -215,7 +215,8 @@ class MoveIntoWater(
         override fun tick(entity: LivingEntity, brain: BiggerBrain): Boolean {
             val movementStatus = tickMovementFixation()
             if (movementStatus == MovementStatus.COMPLETED) return false
-            if (!entity.isInWater) {
+            // We're done, yay!
+            if (entity.isInWater) {
                 return false
             }
             return movementStatus != MovementStatus.FAILED

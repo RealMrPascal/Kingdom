@@ -110,6 +110,7 @@ class PickupItem(
                     val lookingTracker = LookingTracker(entity = entity, lookTarget = movementTracker.walkTarget.target)
                     collectItemTask = brain.fixate(
                         fixation = PickupItemFixation(
+                            brain = brain,
                             objective = this,
                             itemEntity = itemEntity,
                             movementTracker = movementTracker,
@@ -140,6 +141,7 @@ class PickupItem(
     }
 
     class PickupItemFixation(
+        val brain: BiggerBrain,
         val objective: PickupItem,
         val itemEntity: ItemEntity,
         override val movementTracker: MovementTracker,
@@ -148,8 +150,8 @@ class PickupItem(
 
         override fun getDescription(entity: LivingEntity) = "Moving to desired item"
         override fun canDistract(distraction: Distraction, entity: LivingEntity): Boolean {
-            return distraction.isDamage || distraction.isForce || (movementTracker.lastStatus == MovementStatus.COMPLETED && entity.brain.getMemorySafely(
-                CobblemonMemories.NEARBY_SWEET_BERRY_BUSH).orElse(null) != null)
+            return distraction.isDamage || distraction.isForce
+                    || (movementTracker.lastStatus == MovementStatus.COMPLETED && brain.getMemory(MemoryModuleType.NEAREST_VISIBLE_WANTED_ITEM) != null)
         }
 
         override fun onDistract(distraction: Distraction, entity: LivingEntity) {

@@ -20,6 +20,7 @@ import com.cobblemon.mod.common.api.ai.biggerbrain.objective.EggRecovery
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.Defensive
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.EatGrass
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.EatHeldItem
+import com.cobblemon.mod.common.api.ai.biggerbrain.objective.FindAir
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.FocusDuringBattle
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.FriendlyBehaviour
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.GatherNectar
@@ -43,6 +44,7 @@ import com.cobblemon.mod.common.api.ai.biggerbrain.objective.AvoidScarekrow
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.SkittishBehaviour
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.TerritorialBehaviour
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.WalkTowardsParent
+import com.cobblemon.mod.common.api.ai.biggerbrain.objective.WalkOutOfWater
 import com.cobblemon.mod.common.api.npc.configuration.MoLangConfigVariable
 import com.cobblemon.mod.common.util.cobblemonResource
 import net.minecraft.resources.ResourceLocation
@@ -61,6 +63,7 @@ interface ObjectiveConfig {
             cobblemonResource("maintain_fluid_y") to MaintainFluidY.Config::class.java,
             cobblemonResource("move_out_of_water") to MoveOutOfWater.Config::class.java,
             cobblemonResource("move_into_water") to MoveIntoWater.Config::class.java,
+            cobblemonResource("walk_out_of_water") to WalkOutOfWater.Config::class.java,
             cobblemonResource("jump_out_of_water") to JumpOutOfWater.Config::class.java,
             cobblemonResource("move_to_resting_place") to MoveToRestingPlace.Config::class.java,
             cobblemonResource("go_to_sleep") to GoToSleep.Config::class.java,
@@ -71,6 +74,7 @@ interface ObjectiveConfig {
             cobblemonResource("pickup_item") to PickupItem.Config::class.java,
             cobblemonResource("eat_held_item") to EatHeldItem.Config::class.java,
             cobblemonResource("gather_nectar") to GatherNectar.Config::class.java,
+            cobblemonResource("find_air") to FindAir.Config::class.java,
             cobblemonResource("dance") to Dance.Config::class.java,
             cobblemonResource("defend_owner") to DefendOwner.Config::class.java,
             cobblemonResource("point_to_spawn") to PointToSpawn.Config::class.java,

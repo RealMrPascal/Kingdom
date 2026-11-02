@@ -17,6 +17,7 @@ import com.cobblemon.mod.common.api.ai.asSimplifiedExpression
 import com.cobblemon.mod.common.api.ai.asVariables
 import com.cobblemon.mod.common.api.ai.biggerbrain.BiggerBrain
 import com.cobblemon.mod.common.api.ai.biggerbrain.LookingTracker
+import com.cobblemon.mod.common.api.ai.biggerbrain.MovementStatus
 import com.cobblemon.mod.common.api.ai.biggerbrain.RegularMovementTracker
 import com.cobblemon.mod.common.api.ai.biggerbrain.distraction.Distraction
 import com.cobblemon.mod.common.api.ai.biggerbrain.distraction.DistractionType
@@ -270,7 +271,7 @@ class GatherNectar(
         }
     }
 
-    class DepositNectarInSaccharineLeavesFixation() : EntityFixation {
+    class DepositNectarInSaccharineLeavesFixation : EntityFixation {
         var successfulPollinationTicks = 0
         var lastSoundPlayedTick = 0
         var hoverPos: Vec3? = null
@@ -367,7 +368,7 @@ class GatherNectar(
         }
     }
 
-    fun onHiveMovementComplete(entity: LivingEntity, brain: BiggerBrain) {
+    fun onHiveMovementComplete(entity: LivingEntity, brain: BiggerBrain, status: MovementStatus?) {
         if (entity !is PokemonEntity) return
         if(!tryEnterHive(entity)) {
             dropAndBlackListHive(entity)
@@ -378,7 +379,7 @@ class GatherNectar(
         entity: PokemonEntity,
         blockPos: BlockPos,
         description : String,
-        onMovementComplete : ((entity: LivingEntity, brain: BiggerBrain) -> Unit)? = null,
+        onMovementComplete : ((entity: LivingEntity, brain: BiggerBrain, status: MovementStatus?) -> Unit)? = null,
     ) : EntityFixation? {
         val speedMultiplier = mainThreadRuntime.resolveFloat(speedMultiplier)
 
