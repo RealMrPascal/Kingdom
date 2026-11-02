@@ -32,25 +32,20 @@ import com.cobblemon.mod.common.entity.pokemon.PokemonEntity
 import com.cobblemon.mod.common.util.asExpression
 import com.cobblemon.mod.common.util.mainThreadRuntime
 import com.cobblemon.mod.common.util.resolveFloat
-import com.cobblemon.mod.common.util.sendParticlesServer
 import com.cobblemon.mod.common.util.toVec3d
 import com.cobblemon.mod.common.util.withQueryValue
 import com.mojang.datafixers.util.Either
 import net.minecraft.core.BlockPos
-import net.minecraft.core.particles.ParticleTypes
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.ai.memory.MemoryModuleType
 import net.minecraft.world.entity.ai.memory.WalkTarget
 import net.minecraft.world.entity.ai.util.LandRandomPos
-import net.minecraft.world.phys.Vec3
 
 class AvoidScarekrow(
     private val speedMultiplier: Expression = "0.5".asExpression(),
 ) : Objective {
     private var movementTask: EntityFixation? = null
     private var remainingCooldownTicks = 0
-
-    override val observedMemories = listOf(CobblemonMemories.NEARBY_SCAREKROW)
 
     override fun getDescription(entity: LivingEntity) = "Avoiding target block"
 
@@ -97,7 +92,7 @@ class AvoidScarekrow(
         // find position
         val direction = entity.position().subtract(target.toVec3d())
         for (j in 0..9) {
-            val targetVec3 = LandRandomPos.getPosAway(entity, (Cobblemon.config.scarekrowRadius * 1.5).toInt(), 7, direction)
+            val targetVec3 = LandRandomPos.getPosAway(entity, (Cobblemon.config.scarekrowRadius * 1.2).toInt(), 7, direction)
             if (targetVec3 != null) {
                 targetPos = BlockPos.containing(targetVec3)
                 break
@@ -114,7 +109,6 @@ class AvoidScarekrow(
                     0
                 )
             )
-            entity.level().sendParticlesServer(ParticleTypes.HAPPY_VILLAGER, targetPos.above().toVec3d(), 5, Vec3(0.0, 0.0, 0.0), 5.0)
             if (movementTracker != null) {
                 movementTask = brain.fixate(
                     LookAndMoveFixation(

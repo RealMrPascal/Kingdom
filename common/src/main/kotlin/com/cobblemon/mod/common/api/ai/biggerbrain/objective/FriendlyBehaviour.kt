@@ -33,7 +33,6 @@ import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.PathfinderMob
 import net.minecraft.world.entity.ai.behavior.EntityTracker
 import net.minecraft.world.entity.ai.memory.MemoryModuleType
-import net.minecraft.world.entity.ai.memory.NearestVisibleLivingEntities
 import net.minecraft.world.entity.ai.memory.WalkTarget
 
 
@@ -156,7 +155,7 @@ class FriendlyBehaviour(
                             ),
                             lookingTracker = LookingTracker.forTargetEntity(entity, trackedEntity!!),
                             movementTracker = movementTracker,
-                            onMovementComplete = { _, _ -> attemptFixation(entity, brain) } // maintains fixation between moving and looking
+                            onMovementComplete = { entity1, brain1, status -> attemptFixation(entity, brain) } // maintains fixation between moving and looking
                         )
                     )
                     return ObjectiveStatus.FIXATED
