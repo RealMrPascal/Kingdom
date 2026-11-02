@@ -7,7 +7,7 @@
   "accelerationExpr": "q.get_ride_stats('ACCELERATION', 'LAND', 0.05, 6.0)",
   "staminaExpr": "q.get_ride_stats('STAMINA', 'LAND', 10.0, 4.0)",
   "jumpExpr": "q.get_ride_stats('JUMP', 'LAND', 5.0, 2.0)",
-  "handlingExpr": "q.get_ride_stats('SKILL', 'LAND', 180.0, 100.0)",
+  "handlingExpr": "q.get_ride_stats('SKILL', 'LAND', 260.0, 100.0)",
   "handRollShare": "0.5",
   "cameraTiltEngage": "50.0",
   "cameraTiltRelease": "40.0",

@@ -793,7 +793,7 @@ class BirdSettings : RidingBehaviourSettings {
     // This is coerced between 1 and 0 or things would get weird.
     var stamDrainPerRateDive: Expression? = null
         private set
-    // Degrees of roll before the camera starts rolling with the bird
+    // Degrees of roll before the camera starts rolling with the bird. 0 always rolls
     var cameraRollEngage: Expression? = null
         private set
 
