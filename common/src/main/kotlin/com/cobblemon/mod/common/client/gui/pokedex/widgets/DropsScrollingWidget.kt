@@ -68,12 +68,24 @@ class DropsScrollingWidget(val pX: Int, val pY: Int): ScrollingWidget<DropsScrol
     override fun getX() = pX
     override fun getY() = pY
 
-    private fun hasSelectedFormAspect(aspect: String): Boolean {
+    private fun getFormAspects(): Set<String> {
         val formAspects = form.species.forms
             .flatMapTo(mutableSetOf()) { it.aspects }
             .apply { addAll(form.species.standardForm.aspects) }
 
-        return if (aspect in formAspects) {
+        // Dex variation buttons can expose the standard form's aspect even when it is not declared on FormData.
+        val selectedFormAspectPrefixes = form.aspects
+            .mapNotNull { it.substringBeforeLast('-', "").takeIf(String::isNotEmpty) }
+            .toSet()
+
+        return formAspects + aspects.filter { aspect ->
+            val prefix = aspect.substringBeforeLast('-', "")
+            prefix.isNotEmpty() && prefix in selectedFormAspectPrefixes
+        }
+    }
+
+    private fun hasSelectedFormAspect(aspect: String): Boolean {
+        return if (aspect in getFormAspects()) {
             aspect in form.aspects
         } else {
             aspect in aspects
@@ -101,10 +113,7 @@ class DropsScrollingWidget(val pX: Int, val pY: Int): ScrollingWidget<DropsScrol
         val conditionType = condition["condition"].asString
         if (conditionType == "cobblemon:requirement") {
             val requirementJson = condition["requirement"].asJsonObject
-            val formAspects = form.species.forms
-                .flatMapTo(mutableSetOf()) { it.aspects }
-                .apply { addAll(form.species.standardForm.aspects) }
-            val selectedAspects = (aspects - formAspects) + form.aspects
+            val selectedAspects = (aspects - getFormAspects()) + form.aspects
             if (requirementJson["variant"]?.asString == AspectRequirement.ADAPTER_VARIANT) {
                 return hasSelectedFormAspect(requirementJson["target"].asString)
             }
@@ -123,12 +132,10 @@ class DropsScrollingWidget(val pX: Int, val pY: Int): ScrollingWidget<DropsScrol
                         else -> emptyList()
                     }
 
-                    choices.mapNotNull(provider::fromString)
+                    val selectedFeature = choices.mapNotNull(provider::fromString)
                         .firstOrNull { provider.getAspect(it) in selectedAspects }
-                        ?.let { selectedFeature ->
-                            tempPokemon.features.removeAll { it.name in provider.keys }
-                            tempPokemon.features.add(selectedFeature)
-                        }
+                    tempPokemon.features.removeAll { it.name in provider.keys }
+                    selectedFeature?.let(tempPokemon.features::add)
                 }
 
             tempPokemon.forcedAspects = selectedAspects
