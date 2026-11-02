@@ -4,6 +4,7 @@
 ### Additions
 
 ### Changes
+- Updated the recipe category for the Create compatibility EXP Candy recipe
 
 ### Fixes
 
