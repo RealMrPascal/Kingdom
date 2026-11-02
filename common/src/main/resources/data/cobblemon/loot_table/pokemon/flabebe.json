@@ -84,8 +84,8 @@
                 {
                   "condition": "cobblemon:requirement",
                   "requirement": {
-                    "variant": "aspect",
-                    "target": "flower-red"
+                    "variant": "properties",
+                    "target": "flower=red"
                   }
                 }
               ]
@@ -125,8 +125,8 @@
                 {
                   "condition": "cobblemon:requirement",
                   "requirement": {
-                    "variant": "aspect",
-                    "target": "flower-yellow"
+                    "variant": "properties",
+                    "target": "flower=yellow"
                   }
                 }
               ]
@@ -166,8 +166,8 @@
                 {
                   "condition": "cobblemon:requirement",
                   "requirement": {
-                    "variant": "aspect",
-                    "target": "flower-orange"
+                    "variant": "properties",
+                    "target": "flower=orange"
                   }
                 }
               ]
@@ -207,8 +207,8 @@
                 {
                   "condition": "cobblemon:requirement",
                   "requirement": {
-                    "variant": "aspect",
-                    "target": "flower-blue"
+                    "variant": "properties",
+                    "target": "flower=blue"
                   }
                 }
               ]
@@ -248,8 +248,8 @@
                 {
                   "condition": "cobblemon:requirement",
                   "requirement": {
-                    "variant": "aspect",
-                    "target": "flower-white"
+                    "variant": "properties",
+                    "target": "flower=white"
                   }
                 }
               ]
@@ -289,8 +289,8 @@
                 {
                   "condition": "cobblemon:requirement",
                   "requirement": {
-                    "variant": "aspect",
-                    "target": "flower-pink"
+                    "variant": "properties",
+                    "target": "flower=pink"
                   }
                 }
               ]
