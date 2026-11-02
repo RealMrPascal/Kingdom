@@ -59,8 +59,16 @@
       }
     },
     "herd": {
-      "maxSize": "9",
+      "maxSize": 9,
       "toleratedLeaders": [
+        {
+          "pokemon": "vibrava alpha",
+          "tier": 1
+        },
+        {
+          "pokemon": "flygon alpha",
+          "tier": 1
+        },
         {
           "pokemon": "trapinch",
           "tier": 1
@@ -206,7 +214,7 @@
             "type": "evolution",
             "item": "cobblemon:shed_shell",
             "percentage": 100.0,
-            "requirements": [ ]
+            "requirements": []
           }
         ]
       }

@@ -8,19 +8,18 @@
 
 package com.cobblemon.mod.common.client.gui.habitat
 
-import com.cobblemon.mod.common.api.habitats.ActivatedHabitatPool
 import com.cobblemon.mod.common.api.habitats.HabitatPhaseOrder
-import com.cobblemon.mod.common.api.habitats.NaturalHabitatPool
+import com.cobblemon.mod.common.api.habitats.HabitatPool
 import com.cobblemon.mod.common.api.habitats.dto.ActivatedHabitatSettingsDTO
 import com.cobblemon.mod.common.api.habitats.dto.HabitatPoolSettingsDTO
 import com.cobblemon.mod.common.api.habitats.dto.HabitatSettingsDTO
 import com.cobblemon.mod.common.api.habitats.dto.NaturalHabitatSettingsDTO
 import com.cobblemon.mod.common.api.habitats.spawningstyle.ActivatedHabitatSpawning
-import com.cobblemon.mod.common.api.spawning.SpawnBucket
 import com.cobblemon.mod.common.api.tags.CobblemonBlockTags
 import com.cobblemon.mod.common.api.text.text
 import com.cobblemon.mod.common.client.gui.CobblemonRenderable
 import com.cobblemon.mod.common.net.messages.server.habitat.SaveHabitatBlockSettingsPacket
+import com.cobblemon.mod.common.util.asTranslated
 import com.cobblemon.mod.common.util.cobblemonResource
 import com.cobblemon.mod.common.util.lang
 import java.awt.Color
@@ -32,6 +31,7 @@ import net.minecraft.client.gui.components.EditBox
 import net.minecraft.client.gui.screens.Screen
 import net.minecraft.core.BlockPos
 import net.minecraft.core.registries.BuiltInRegistries
+import net.minecraft.network.chat.MutableComponent
 import net.minecraft.resources.ResourceLocation
 
 class HabitatEditGUI(
@@ -45,12 +45,12 @@ class HabitatEditGUI(
     val maxPokemonLevel: Int,
     /** Use this as reference data for what spawnable position types exist. */
     val spawnablePositionTypes: List<String>,
-    /** Use this as reference data for what buckets can be chosen and how rare they are */
-    val buckets: List<SpawnBucket>,
-    /** Use this as reference data for pre-made activated habitat pools */
-    val activatedHabitatPools: Map<ResourceLocation, ActivatedHabitatPool>,
-    /** Use this as reference data for pre-made natural habitat pools */
-    val naturalHabitatPools: Map<ResourceLocation, NaturalHabitatPool>,
+    /** Use this as reference data for what buckets can be chosen for natural spawns */
+    val worldBuckets: List<String>,
+    /** Use this as reference data for what buckets can be chosen for activated spawns */
+    val activatedHabitatBuckets: List<String>,
+    /** Use this as reference data for pre-made habitat pools */
+    val pools: Map<ResourceLocation, HabitatPool>,
     /** The current settings - edit the properties in here then send it back to the server. */
     val habitatSettingsDTO: HabitatSettingsDTO
 ) : Screen(lang("ui.edit.habitat")), CobblemonRenderable {
@@ -76,7 +76,7 @@ class HabitatEditGUI(
     private val footerWidgets = mutableListOf<AbstractWidget>()
     private val validationErrors = linkedMapOf<String, String>()
     private var validationMessageY = 0
-    private val labels = mutableListOf<Pair<String, Pair<Int, Int>>>()
+    private val labels = mutableListOf<Pair<MutableComponent, Pair<Int, Int>>>()
 
     override fun init() {
         super.init()
@@ -90,9 +90,10 @@ class HabitatEditGUI(
         val buttonWidth = getScaledWidth() - 20
 
         // Common Settings
-        labels.add("Mimic Block ID" to (10 to y))
+        labels.add(lang("ui.edit.habitat.mimic_id") to (10 to y))
         y += 12
         mimicInput = EditBox(font, 10, y, buttonWidth, 20, "Mimic Block".text())
+        mimicInput.setMaxLength(80)
         mimicInput.value = habitatSettingsDTO.mimicId.toString()
         mimicInput.setResponder { value ->
             val id = ResourceLocation.tryParse(value)
@@ -100,7 +101,7 @@ class HabitatEditGUI(
                 BuiltInRegistries.BLOCK.containsKey(id) &&
                 BuiltInRegistries.BLOCK.get(id).builtInRegistryHolder().`is`(CobblemonBlockTags.HABITAT_MIMICS)
             if (valid) {
-                habitatSettingsDTO.mimicId = id!!
+                habitatSettingsDTO.mimicId = id
             }
             mimicInput.setTextColor(if (valid) validTextColor else invalidTextColor)
             setFieldValidity("mimic", valid, "ui.edit.habitat.validation.mimic")
@@ -114,37 +115,21 @@ class HabitatEditGUI(
         addOptionWidget(mimicInput)
         y += spacing
 
-        labels.add("Number of Phases" to (10 to y))
-        y += 12
-        val phasesInput = EditBox(font, 10, y, buttonWidth, 20, "Phases".text())
-        phasesInput.value = habitatSettingsDTO.numberOfPhases.toString()
-        phasesInput.setResponder { value ->
-            val phases = value.toIntOrNull()
-            val valid = phases != null && phases > 0
-            if (valid) {
-                habitatSettingsDTO.numberOfPhases = phases!!
-            }
-            phasesInput.setTextColor(if (valid) validTextColor else invalidTextColor)
-            setFieldValidity("phases", valid, "ui.edit.habitat.validation.phases")
+        // Phase setting only visible if there's more than one phase
+        val phaseCount = habitatSettingsDTO.pool.toHabitatPool()?.getPhaseCount() ?: 1
+        if (phaseCount > 1) {
+            phaseOrderButton = addOptionWidget(
+                Button.builder(getPhaseOrderText()) {
+                    val orders = HabitatPhaseOrder.entries
+                    val currentIndex = orders.indexOf(habitatSettingsDTO.phaseOrder)
+                    habitatSettingsDTO.phaseOrder = orders[(currentIndex + 1) % orders.size]
+                    refresh()
+                }.bounds(10, y, buttonWidth, 20).build()
+            )
+            y += spacing
         }
-        val initialPhases = phasesInput.value.toIntOrNull()
-        val initialPhasesValid = initialPhases != null && initialPhases > 0
-        phasesInput.setTextColor(if (initialPhasesValid) validTextColor else invalidTextColor)
-        setFieldValidity("phases", initialPhasesValid, "ui.edit.habitat.validation.phases")
-        addOptionWidget(phasesInput)
-        y += spacing
 
-        phaseOrderButton = addOptionWidget(
-            Button.builder(getPhaseOrderText()) {
-                val orders = HabitatPhaseOrder.entries
-                val currentIndex = orders.indexOf(habitatSettingsDTO.phaseOrder)
-                habitatSettingsDTO.phaseOrder = orders[(currentIndex + 1) % orders.size]
-                refresh()
-            }.bounds(10, y, buttonWidth, 20).build()
-        )
-        y += spacing
-
-        labels.add("Level Range (Min - Max)" to (10 to y))
+        labels.add(lang("ui.edit.habitat.level_range") to (10 to y))
         y += 12
         levelMinInput = EditBox(font, 10, y, buttonWidth / 2 - 5, 20, "Min Level".text())
         levelMinInput.value = habitatSettingsDTO.levelRange.first.toString()
@@ -192,7 +177,7 @@ class HabitatEditGUI(
             )
             y += spacing
 
-            labels.add("Spawn Range (blocks)" to (10 to y))
+            labels.add(lang("ui.edit.habitat.spawn_range") to (10 to y))
             y += 12
             val spawnRangeInput = EditBox(font, 10, y, buttonWidth, 20, "Spawn Range".text())
             spawnRangeInput.value = activated.spawnRange.toString()
@@ -212,7 +197,7 @@ class HabitatEditGUI(
             addOptionWidget(spawnRangeInput)
             y += spacing
 
-            labels.add("Cancelled Natural Spawning Range (blocks)" to (10 to y))
+            labels.add(lang("ui.edit.habitat.cancelled_range") to (10 to y))
             y += 12
             val cancelledRangeInput = EditBox(font, 10, y, buttonWidth, 20, "Cancelled Range".text())
             cancelledRangeInput.value = activated.cancelledNaturalSpawningRange.toString()
@@ -232,7 +217,7 @@ class HabitatEditGUI(
             addOptionWidget(cancelledRangeInput)
             y += spacing
 
-            labels.add("Max Spawns (-1 for infinite)" to (10 to y))
+            labels.add(lang("ui.edit.habitat.max_spawns") to (10 to y))
             y += 12
             val maxSpawnsInput = EditBox(font, 10, y, buttonWidth, 20, "Max Spawns".text())
             maxSpawnsInput.value = activated.maxSpawns.toString()
@@ -263,7 +248,7 @@ class HabitatEditGUI(
             )
             y += spacing
 
-            labels.add("Range of Influence (blocks)" to (10 to y))
+            labels.add(lang("ui.edit.habitat.influence_range") to (10 to y))
             y += 12
             val rangeInput = EditBox(font, 10, y, buttonWidth, 20, "Range of Influence".text())
             rangeInput.value = natural.rangeOfInfluence.toString()
@@ -287,17 +272,12 @@ class HabitatEditGUI(
         // Pool Selection
         poolSelectorButton = addOptionWidget(
             Button.builder(getPoolText()) {
-                val currentPool = if (habitatSettingsDTO.isActivatedSpawning) {
-                    habitatSettingsDTO.activatedSettings?.habitatPool
-                } else {
-                    habitatSettingsDTO.naturalSettings?.habitatPool
-                }
+                val currentPool = habitatSettingsDTO.pool
                 val selectedPoolId = if (currentPool?.isReference == true) currentPool.id else null
                 Minecraft.getInstance().setScreen(
                     HabitatPoolSelectionGUI(
                         isActivated = habitatSettingsDTO.isActivatedSpawning,
-                        activatedPools = activatedHabitatPools,
-                        naturalPools = naturalHabitatPools,
+                        pools = pools,
                         selectedPoolId = selectedPoolId,
                         parentScreen = this
                     ) { poolId ->
@@ -310,11 +290,8 @@ class HabitatEditGUI(
 
         viewPoolButton = addOptionWidget(
             Button.builder(getViewPoolText()) {
-                val pool = if (habitatSettingsDTO.isActivatedSpawning) {
-                    habitatSettingsDTO.activatedSettings?.habitatPool
-                } else {
-                    habitatSettingsDTO.naturalSettings?.habitatPool
-                } ?: return@builder
+                val pool = habitatSettingsDTO.pool
+                val buckets = if (habitatSettingsDTO.isActivatedSpawning) activatedHabitatBuckets else worldBuckets
 
                 if (!pool.isReference) {
                     Minecraft.getInstance().setScreen(
@@ -323,16 +300,11 @@ class HabitatEditGUI(
                     return@builder
                 }
 
-                val sourcePool = if (habitatSettingsDTO.isActivatedSpawning) {
-                    activatedHabitatPools[pool.id]
-                } else {
-                    naturalHabitatPools[pool.id]
-                } ?: return@builder
+                val sourcePool = pools[pool.id] ?: return@builder
 
                 val viewPool = HabitatPoolSettingsDTO(sourcePool).apply {
                     isReference = true
                     id = sourcePool.id
-                    isActivated = habitatSettingsDTO.isActivatedSpawning
                     name = sourcePool.name
                     spawns = sourcePool.spawns.toMutableList()
                 }
@@ -354,7 +326,7 @@ class HabitatEditGUI(
 
         // Save Button (fixed at bottom)
         saveButton = addFooterWidget(
-            Button.builder("Save".text()) { _ -> save() }
+            Button.builder(lang("ui.generic.save")) { _ -> save() }
                 .bounds(10, getScaledHeight() - (saveButtonHeight + saveButtonBottomMargin), buttonWidth, saveButtonHeight)
                 .build()
         )
@@ -402,89 +374,72 @@ class HabitatEditGUI(
     }
 
     fun refresh() {
-        phaseOrderButton.message = getPhaseOrderText()
+        val phaseCount = habitatSettingsDTO.pool.toHabitatPool()?.getPhaseCount() ?: 1
+        if (phaseCount > 1 && ::phaseOrderButton.isInitialized) {
+            phaseOrderButton.message = getPhaseOrderText()
+        }
         spawnModeButton.message = getSpawnModeText()
         poolSelectorButton.message = getPoolText()
         viewPoolButton.message = getViewPoolText()
     }
 
-    private fun getPhaseOrderText() = "Phase Order: ${habitatSettingsDTO.phaseOrder}".text()
-    private fun getSpawnModeText() = "Mode: ${if (habitatSettingsDTO.isActivatedSpawning) "Activated" else "Natural"}".text()
-    private fun getTriggerText() = "Trigger: ${habitatSettingsDTO.activatedSettings?.trigger}".text()
-    private fun getReplaceSpawnsText() = "Replace Spawns: ${habitatSettingsDTO.naturalSettings?.replaceSpawns ?: false}".text()
+    private fun getPhaseOrderText() = lang("ui.edit.habitat.phase_order", habitatSettingsDTO.phaseOrder)
+    private fun getSpawnModeText() = lang(
+        "ui.edit.habitat.mode",
+        lang(
+            if (habitatSettingsDTO.isActivatedSpawning)
+                "ui.edit.habitat.mode.activated"
+            else
+                "ui.edit.habitat.mode.natural"
+        )
+    )
+    private fun getTriggerText() = lang("ui.edit.habitat.trigger", habitatSettingsDTO.activatedSettings?.trigger ?: "")
+    private fun getReplaceSpawnsText() = lang("ui.edit.habitat.replace_spawns", habitatSettingsDTO.naturalSettings?.replaceSpawns ?: false)
     
     private fun getPoolText(): net.minecraft.network.chat.Component {
-        val pool = if (habitatSettingsDTO.isActivatedSpawning) {
-            habitatSettingsDTO.activatedSettings?.habitatPool
-        } else {
-            habitatSettingsDTO.naturalSettings?.habitatPool
-        }
+        val pool = habitatSettingsDTO.pool
         if (pool == null || !pool.isReference) {
-            return "Pool: Custom".text()
+            return lang("ui.edit.habitat.pool", lang("ui.edit.habitat.pool.custom"))
         }
-        val poolName = if (habitatSettingsDTO.isActivatedSpawning) {
-            activatedHabitatPools[pool.id]?.name
-        } else {
-            naturalHabitatPools[pool.id]?.name
-        }
-        return "Pool: ${poolName ?: pool.id}".text()
+        val poolName = pools[pool.id]?.name?.asTranslated()
+        return lang("ui.edit.habitat.pool", poolName ?: pool.id)
     }
 
     private fun getViewPoolText(): net.minecraft.network.chat.Component {
-        val pool = if (habitatSettingsDTO.isActivatedSpawning) {
-            habitatSettingsDTO.activatedSettings?.habitatPool
+        val pool = habitatSettingsDTO.pool
+        return if (pool.isReference) {
+            lang("ui.edit.habitat.view_pool")
         } else {
-            habitatSettingsDTO.naturalSettings?.habitatPool
-        }
-        return if (pool?.isReference == true) {
-            "View Pool".text()
-        } else {
-            "Edit Spawn Pool".text()
+            lang("ui.edit.habitat.edit_pool")
         }
     }
 
     private fun applyPoolSelection(poolId: ResourceLocation?) {
-        val currentPool = if (habitatSettingsDTO.isActivatedSpawning) {
-            habitatSettingsDTO.activatedSettings?.habitatPool
-        } else {
-            habitatSettingsDTO.naturalSettings?.habitatPool
-        }
+        val currentPool = habitatSettingsDTO.pool
         if (poolId == null) {
-            if (currentPool == null || currentPool.isReference) {
+            if (currentPool.isReference) {
                 val newCustomPool = HabitatPoolSettingsDTO().apply {
                     id = cobblemonResource("custom__${System.currentTimeMillis()}")
                     isReference = false
-                    isActivated = habitatSettingsDTO.isActivatedSpawning
                     name = "Custom"
                     spawns = mutableListOf()
                 }
-                if (habitatSettingsDTO.isActivatedSpawning) {
-                    habitatSettingsDTO.activatedSettings?.habitatPool = newCustomPool
-                } else {
-                    habitatSettingsDTO.naturalSettings?.habitatPool = newCustomPool
-                }
+                habitatSettingsDTO.pool = newCustomPool
             }
+            rebuildWidgets()
             return
         }
 
-        val sourcePool = if (habitatSettingsDTO.isActivatedSpawning) {
-            activatedHabitatPools[poolId]
-        } else {
-            naturalHabitatPools[poolId]
-        } ?: return
+        val sourcePool = pools[poolId] ?: return
 
         val selectedPool = HabitatPoolSettingsDTO(sourcePool).apply {
             isReference = true
             id = poolId
-            isActivated = habitatSettingsDTO.isActivatedSpawning
             name = sourcePool.name
         }
 
-        if (habitatSettingsDTO.isActivatedSpawning) {
-            habitatSettingsDTO.activatedSettings?.habitatPool = selectedPool
-        } else {
-            habitatSettingsDTO.naturalSettings?.habitatPool = selectedPool
-        }
+        habitatSettingsDTO.pool = selectedPool
+        rebuildWidgets()
     }
 
     private fun validateLevelRangeInputs() {

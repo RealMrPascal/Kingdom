@@ -135,7 +135,7 @@
             "pitchExpr": "math.max(1.0 ,0.2 + math.pow(math.min(q.ride_velocity() / 1.5, 1.0),2))",
             "playForNonPassengers": false,
             "playForPassengers": true,
-            "soundLocation": "cobblemon:ride.loop.water_sufrace.stereo",
+            "soundLocation": "cobblemon:ride.loop.water_surface.stereo",
             "volumeExpr": "math.pow(math.min(q.ride_velocity() / 1.5, 1.0),2)"
           }
         ],
@@ -180,6 +180,15 @@
       "rouseChance": 0.0042,
       "times": [
         "any"
+      ]
+    },
+    "herd": {
+      "maxSize": 9,
+      "toleratedLeaders": [
+        {
+          "pokemon": "dragonite alpha",
+          "tier": 1
+        }
       ]
     }
   },

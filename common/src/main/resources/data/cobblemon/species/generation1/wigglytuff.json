@@ -60,14 +60,20 @@
       "rouseChance": 0.0042
     },
     "herd": {
-      "maxSize": "4"
+      "maxSize": 4,
+      "toleratedLeaders": [
+        {
+          "pokemon": "wigglytuff alpha",
+          "tier": 1
+        }
+      ]
     },
     "moving": {
       "swim": {
         "avoidsWater": true
       },
       "fly": {
-        "canFly": true
+        "canFly": false
       }
     },
     "combat": {
@@ -137,7 +143,6 @@
     "tm:bounce",
     "tm:brickbreak",
     "tm:calmmind",
-    "tm:captivate",
     "tm:charm",
     "tm:chillingwater",
     "tm:covet",

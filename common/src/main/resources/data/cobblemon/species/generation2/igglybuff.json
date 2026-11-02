@@ -91,7 +91,6 @@
     "tm:alluringvoice",
     "tm:bodyslam",
     "tm:bounce",
-    "tm:captivate",
     "tm:charm",
     "tm:covet",
     "tm:dazzlinggleam",
@@ -215,7 +214,7 @@
   ],
   "behaviour": {
     "herd": {
-      "maxSize": "2",
+      "maxSize": 2,
       "toleratedLeaders": [
         {
           "pokemon": "igglybuff",
@@ -248,7 +247,7 @@
         "avoidsWater": true
       },
       "fly": {
-        "canFly": true
+        "canFly": false
       }
     }
   }

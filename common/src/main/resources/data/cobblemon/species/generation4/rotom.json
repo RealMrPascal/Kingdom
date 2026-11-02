@@ -295,13 +295,32 @@
           "willDefendOwner": true
         },
         "herd": {
-          "maxSize": "4"
+          "maxSize": 4,
+          "toleratedLeaders": [
+            {
+              "pokemon": "rotom alpha",
+              "tier": 1
+            }
+          ]
         },
         "fireImmune": true
       },
       "lightingData": {
         "lightLevel": 8,
         "liquidGlowMode": "BOTH"
+      },
+      "drops": {
+        "amount": 4,
+        "entries": [
+          {
+            "item": "minecraft:charcoal",
+            "quantityRange": "1-3"
+          },
+          {
+            "item": "cobblemon:cell_battery",
+            "percentage": 10.0
+          }
+        ]
       }
     },
     {
@@ -445,12 +464,30 @@
           "willDefendOwner": true
         },
         "herd": {
-          "maxSize": "4"
+          "maxSize": 4,
+          "toleratedLeaders": [
+            {
+              "pokemon": "rotom alpha",
+              "tier": 1
+            }
+          ]
         }
       },
       "lightingData": {
         "lightLevel": 8,
         "liquidGlowMode": "BOTH"
+      },
+      "drops": {
+        "amount": 2,
+        "entries": [
+          {
+            "item": "minecraft:water_bucket"
+          },
+          {
+            "item": "cobblemon:cell_battery",
+            "percentage": 10.0
+          }
+        ]
       }
     },
     {
@@ -594,12 +631,31 @@
           "willDefendOwner": true
         },
         "herd": {
-          "maxSize": "4"
+          "maxSize": 4,
+          "toleratedLeaders": [
+            {
+              "pokemon": "rotom alpha",
+              "tier": 1
+            }
+          ]
         }
       },
       "lightingData": {
         "lightLevel": 8,
         "liquidGlowMode": "BOTH"
+      },
+      "drops": {
+        "amount": 4,
+        "entries": [
+          {
+            "item": "minecraft:ice",
+            "quantityRange": "1-3"
+          },
+          {
+            "item": "cobblemon:cell_battery",
+            "percentage": 10.0
+          }
+        ]
       }
     },
     {
@@ -743,12 +799,30 @@
           "willDefendOwner": true
         },
         "herd": {
-          "maxSize": "4"
+          "maxSize": 4,
+          "toleratedLeaders": [
+            {
+              "pokemon": "rotom alpha",
+              "tier": 1
+            }
+          ]
         }
       },
       "lightingData": {
         "lightLevel": 8,
         "liquidGlowMode": "BOTH"
+      },
+      "drops": {
+        "amount": 2,
+        "entries": [
+          {
+            "item": "minecraft:wind_charge"
+          },
+          {
+            "item": "cobblemon:cell_battery",
+            "percentage": 10.0
+          }
+        ]
       }
     },
     {
@@ -892,18 +966,43 @@
           "willDefendOwner": true
         },
         "herd": {
-          "maxSize": "4"
+          "maxSize": 4,
+          "toleratedLeaders": [
+            {
+              "pokemon": "rotom alpha",
+              "tier": 1
+            }
+          ]
         }
       },
       "lightingData": {
         "lightLevel": 8,
         "liquidGlowMode": "BOTH"
+      },
+      "drops": {
+        "amount": 4,
+        "entries": [
+          {
+            "item": "minecraft:short_grass",
+            "quantityRange": "1-3"
+          },
+          {
+            "item": "cobblemon:cell_battery",
+            "percentage": 10.0
+          }
+        ]
       }
     }
   ],
   "behaviour": {
     "herd": {
-      "maxSize": "4"
+      "maxSize": 4,
+      "toleratedLeaders": [
+        {
+          "pokemon": "rotom alpha",
+          "tier": 1
+        }
+      ]
     },
     "resting": {
       "willSleepOnBed": true,

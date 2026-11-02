@@ -156,7 +156,7 @@
             "type": "evolution",
             "item": "cobblemon:shed_shell",
             "percentage": 100.0,
-            "requirements": [ ]
+            "requirements": []
           }
         ]
       }
@@ -176,7 +176,7 @@
             "type": "evolution",
             "item": "cobblemon:shed_shell",
             "percentage": 100.0,
-            "requirements": [ ]
+            "requirements": []
           }
         ]
       }
@@ -184,8 +184,12 @@
   ],
   "behaviour": {
     "herd": {
-      "maxSize": "4",
+      "maxSize": 4,
       "toleratedLeaders": [
+        {
+          "pokemon": "escavalier alpha",
+          "tier": 1
+        },
         {
           "pokemon": "karrablast",
           "tier": 1

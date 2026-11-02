@@ -14,7 +14,7 @@
             "spawnablePositionType": "grounded",
             "bucket": "uncommon",
             "level": "42-51",
-            "weight": 0.16,
+            "weight": 0.8,
             "condition": {
                 "minSkyLight": 8,
                 "maxSkyLight": 15,
@@ -28,20 +28,24 @@
         {
             "id": "hatterene-2",
             "pokemon": "hatterene",
+            "presets": [
+                "natural"
+            ],
             "type": "pokemon",
             "spawnablePositionType": "grounded",
             "bucket": "common",
             "level": "42-51",
-            "weight": 0.02,
+            "weight": 0.1,
             "condition": {
                 "minSkyLight": 8,
                 "maxSkyLight": 15,
                 "biomes": [
-                    "#cobblemon:is_overworld"
+                    "#cobblemon:is_swamp"
                 ],
                 "structures": [
-                    "minecraft:swamp_hut"
-                ]
+                    "#cobblemon:spawns/is_witch_structure"
+                ],
+                "minY": 62
             }
         },
         {
@@ -54,7 +58,7 @@
             "spawnablePositionType": "grounded",
             "bucket": "common",
             "level": "42-51",
-            "weight": 0.02,
+            "weight": 0.1,
             "condition": {
                 "canSeeSky": false,
                 "biomes": [

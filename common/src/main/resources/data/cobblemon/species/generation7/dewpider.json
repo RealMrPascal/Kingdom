@@ -68,6 +68,19 @@
     },
     "blockInteract": {
       "immuneToCobwebBlock": true
+    },
+    "herd": {
+      "maxSize": 4,
+      "toleratedLeaders": [
+        {
+          "pokemon": "dewpider",
+          "tier": 1
+        },
+        {
+          "pokemon": "araquanid",
+          "tier": 2
+        }
+      ]
     }
   },
   "drops": {
@@ -193,7 +206,7 @@
             "type": "evolution",
             "item": "cobblemon:shed_shell",
             "percentage": 100.0,
-            "requirements": [ ]
+            "requirements": []
           }
         ]
       }

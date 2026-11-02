@@ -1,6 +1,12 @@
 {
     "processors": [
         {
+            "processor_type": "cobblemon:height_range",
+            "reference": "sea_level",
+            "min_offset": 2,
+            "max_offset": 250
+        },
+        {
             "processor_type": "minecraft:rule",
             "rules": [
                 {
@@ -134,6 +140,28 @@
                     }
                 }
             ]
+        },
+        {
+            "delegate": {
+                "processor_type": "minecraft:rule",
+                "rules": [
+                    {
+                        "input_predicate": {
+                            "block": "cobblemon:habitat_block",
+                            "predicate_type": "minecraft:random_block_match",
+                            "probability": 1.0
+                        },
+                        "location_predicate": {
+                            "predicate_type": "minecraft:always_true"
+                        },
+                        "output_state": {
+                            "Name": "minecraft:terracotta"
+                        }
+                    }
+                ]
+            },
+            "limit": 9,
+            "processor_type": "minecraft:capped"
         }
     ]
 }

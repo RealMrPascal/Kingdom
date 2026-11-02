@@ -6,6 +6,7 @@
   "maleRatio": 0.875,
   "height": 16,
   "weight": 855,
+  "silenceStepSounds": true,
   "pokedex": [
     "cobblemon.species.blastoise.desc"
   ],
@@ -97,7 +98,7 @@
             "pitchExpr": "math.max(1.0 ,0.2 + math.pow(math.min(q.ride_velocity() / 1.5, 1.0),2))",
             "playForNonPassengers": false,
             "playForPassengers": true,
-            "soundLocation": "cobblemon:ride.loop.water_sufrace.stereo",
+            "soundLocation": "cobblemon:ride.loop.water_surface.stereo",
             "volumeExpr": "math.pow(math.min(q.ride_velocity() / 1.5, 1.0),2)"
           },
           {
@@ -132,9 +133,6 @@
     "seats": [
       {
         "locator": "seat_1"
-      },
-      {
-        "locator": "seat_2"
       }
     ]
   },
@@ -145,7 +143,13 @@
       "willFlee": false
     },
     "herd": {
-      "maxSize": "5"
+      "maxSize": 5,
+      "toleratedLeaders": [
+        {
+          "pokemon": "blastoise alpha",
+          "tier": 1
+        }
+      ]
     },
     "moving": {
       "swim": {
@@ -417,7 +421,7 @@
           "willFlee": false
         },
         "herd": {
-          "maxSize": "6"
+          "maxSize": 6
         },
         "moving": {
           "swim": {

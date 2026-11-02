@@ -126,7 +126,7 @@
             "type": "evolution",
             "item": "cobblemon:shed_shell",
             "percentage": 100.0,
-            "requirements": [ ]
+            "requirements": []
           }
         ]
       }
@@ -145,6 +145,19 @@
     },
     "combat": {
       "willDefendOwner": true
+    },
+    "herd": {
+      "maxSize": 4,
+      "toleratedLeaders": [
+        {
+          "pokemon": "nymble alpha",
+          "tier": 1
+        },
+        {
+          "pokemon": "lokix alpha",
+          "tier": 1
+        }
+      ]
     }
   }
 }

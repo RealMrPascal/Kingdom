@@ -58,8 +58,12 @@
       }
     },
     "herd": {
-      "maxSize": "2",
+      "maxSize": 2,
       "toleratedLeaders": [
+        {
+          "pokemon": "skorupi alpha",
+          "tier": 1
+        },
         {
           "pokemon": "drapion",
           "tier": 1
@@ -221,7 +225,7 @@
             "type": "evolution",
             "item": "cobblemon:shed_shell",
             "percentage": 100.0,
-            "requirements": [ ]
+            "requirements": []
           }
         ]
       }

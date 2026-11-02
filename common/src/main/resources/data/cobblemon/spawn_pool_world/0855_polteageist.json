@@ -4,13 +4,19 @@
     "neededUninstalledMods": [],
     "spawns": [
         {
-            "id": "polteageist-phony-1",
-            "pokemon": "polteageist tea_authenticity=phony",
+            "id": "polteageist-1",
+            "pokemon": "polteageist",
             "type": "pokemon",
             "spawnablePositionType": "grounded",
             "bucket": "uncommon",
             "level": "26-51",
-            "weight": 0.792,
+            "weight": 6.4,
+            "weightMultiplier": {
+                "multiplier": 1.25,
+                "condition": {
+                    "isPokeSnack": true
+                }
+            },
             "condition": {
                 "canSeeSky": false,
                 "biomes": [
@@ -25,7 +31,7 @@
                 ],
                 "timeRange": "day",
                 "structures": [
-                    "#minecraft:village"
+                    "#cobblemon:spawns/is_civilization"
                 ],
                 "minY": 62
             },
@@ -44,53 +50,19 @@
             }
         },
         {
-            "id": "polteageist-antique-2",
-            "pokemon": "polteageist tea_authenticity=antique",
+            "id": "polteageist-2",
+            "pokemon": "polteageist",
             "type": "pokemon",
             "spawnablePositionType": "grounded",
             "bucket": "uncommon",
             "level": "26-51",
-            "weight": 0.008,
-            "condition": {
-                "canSeeSky": false,
-                "biomes": [
-                    "#cobblemon:is_floral",
-                    "#cobblemon:is_magical",
-                    "#cobblemon:is_mountain",
-                    "#cobblemon:is_plains",
-                    "#cobblemon:is_snowy",
-                    "#cobblemon:is_spooky",
-                    "#cobblemon:is_taiga",
-                    "#cobblemon:is_tundra"
-                ],
-                "timeRange": "day",
-                "structures": [
-                    "#minecraft:village"
-                ],
-                "minY": 62
+            "weight": 6.4,
+            "weightMultiplier": {
+                "multiplier": 1.25,
+                "condition": {
+                    "isPokeSnack": true
+                }
             },
-            "anticondition": {
-                "biomes": [
-                    "#cobblemon:is_arid",
-                    "#cobblemon:is_bamboo",
-                    "#cobblemon:is_cherry_blossom",
-                    "#cobblemon:is_island",
-                    "#cobblemon:is_jungle",
-                    "#cobblemon:is_ocean",
-                    "#cobblemon:is_swamp",
-                    "#cobblemon:is_thermal",
-                    "#cobblemon:is_volcanic"
-                ]
-            }
-        },
-        {
-            "id": "polteageist-phony-3",
-            "pokemon": "polteageist tea_authenticity=phony",
-            "type": "pokemon",
-            "spawnablePositionType": "grounded",
-            "bucket": "uncommon",
-            "level": "26-51",
-            "weight": 0.792,
             "condition": {
                 "biomes": [
                     "#cobblemon:is_floral",
@@ -104,7 +76,7 @@
                 ],
                 "timeRange": "night",
                 "structures": [
-                    "#minecraft:village"
+                    "#cobblemon:spawns/is_civilization"
                 ],
                 "minY": 62
             },
@@ -123,65 +95,59 @@
             }
         },
         {
-            "id": "polteageist-antique-4",
-            "pokemon": "polteageist tea_authenticity=antique",
+            "id": "polteageist-3",
+            "pokemon": "polteageist",
             "type": "pokemon",
             "spawnablePositionType": "grounded",
             "bucket": "uncommon",
             "level": "26-51",
-            "weight": 0.008,
-            "condition": {
-                "biomes": [
-                    "#cobblemon:is_floral",
-                    "#cobblemon:is_magical",
-                    "#cobblemon:is_mountain",
-                    "#cobblemon:is_plains",
-                    "#cobblemon:is_snowy",
-                    "#cobblemon:is_spooky",
-                    "#cobblemon:is_taiga",
-                    "#cobblemon:is_tundra"
-                ],
-                "timeRange": "night",
-                "structures": [
-                    "#minecraft:village"
-                ],
-                "minY": 62
+            "weight": 6.4,
+            "weightMultiplier": {
+                "multiplier": 1.25,
+                "condition": {
+                    "isPokeSnack": true
+                }
             },
-            "anticondition": {
-                "biomes": [
-                    "#cobblemon:is_arid",
-                    "#cobblemon:is_bamboo",
-                    "#cobblemon:is_cherry_blossom",
-                    "#cobblemon:is_island",
-                    "#cobblemon:is_jungle",
-                    "#cobblemon:is_ocean",
-                    "#cobblemon:is_swamp",
-                    "#cobblemon:is_thermal",
-                    "#cobblemon:is_volcanic"
-                ]
-            }
-        },
-        {
-            "id": "polteageist-phony-5",
-            "pokemon": "polteageist tea_authenticity=phony",
-            "presets": [
-                "mansion_dining"
-            ],
-            "type": "pokemon",
-            "spawnablePositionType": "grounded",
-            "bucket": "common",
-            "level": "26-51",
-            "weight": 0.495,
             "condition": {
                 "canSeeSky": false,
                 "biomes": [
                     "#cobblemon:is_overworld"
-                ]
+                ],
+                "timeRange": "day",
+                "structures": [
+                    "#cobblemon:spawns/is_witch_structure"
+                ],
+                "minY": 62
             }
         },
         {
-            "id": "polteageist-antique-6",
-            "pokemon": "polteageist tea_authenticity=antique",
+            "id": "polteageist-4",
+            "pokemon": "polteageist",
+            "type": "pokemon",
+            "spawnablePositionType": "grounded",
+            "bucket": "uncommon",
+            "level": "26-51",
+            "weight": 6.4,
+            "weightMultiplier": {
+                "multiplier": 1.25,
+                "condition": {
+                    "isPokeSnack": true
+                }
+            },
+            "condition": {
+                "biomes": [
+                    "#cobblemon:is_overworld"
+                ],
+                "timeRange": "night",
+                "structures": [
+                    "#cobblemon:spawns/is_witch_structure"
+                ],
+                "minY": 62
+            }
+        },
+        {
+            "id": "polteageist-5",
+            "pokemon": "polteageist",
             "presets": [
                 "mansion_dining"
             ],
@@ -189,7 +155,13 @@
             "spawnablePositionType": "grounded",
             "bucket": "common",
             "level": "26-51",
-            "weight": 0.005,
+            "weight": 4.0,
+            "weightMultiplier": {
+                "multiplier": 1.25,
+                "condition": {
+                    "isPokeSnack": true
+                }
+            },
             "condition": {
                 "canSeeSky": false,
                 "biomes": [

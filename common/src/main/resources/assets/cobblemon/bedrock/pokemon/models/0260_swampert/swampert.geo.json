@@ -252,7 +252,7 @@
 					"name": "head_correction",
 					"parent": "head",
 					"pivot": [0, 14.25, -14],
-					"rotation": [50, 0, 0]
+					"rotation": [42.5, 0, 0]
 				},
 				{
 					"name": "head_ai",
@@ -263,7 +263,7 @@
 					"name": "head_angle",
 					"parent": "head_ai",
 					"pivot": [0, 14.25, -15],
-					"rotation": [-92.5, 0, 0],
+					"rotation": [-90, 0, 0],
 					"cubes": [
 						{"origin": [-7, 3.5, -21.5], "size": [14, 15, 6], "inflate": 0.01, "uv": [0, 0]},
 						{"origin": [-7, 10.5, -15.5], "size": [14, 8, 3], "inflate": 0.01, "uv": [40, 0]},
@@ -310,6 +310,15 @@
 					"cubes": [
 						{"origin": [3, 3.47, -19], "size": [1, 0, 2], "uv": [39, 1]}
 					]
+				},
+				{
+					"name": "locator_eye_left",
+					"parent": "pupil_left",
+					"pivot": [3.5, 3.5, -18],
+					"rotation": [90, 0, 0],
+					"locators": {
+						"eye2": [3.5, 3.5, -18]
+					}
 				},
 				{
 					"name": "eyelid_left",
@@ -369,6 +378,15 @@
 					"cubes": [
 						{"origin": [-4, 3.47, -19], "size": [1, 0, 2], "uv": [39, 12]}
 					]
+				},
+				{
+					"name": "locator_eye_right",
+					"parent": "pupil_right",
+					"pivot": [-3.5, 3.5, -18],
+					"rotation": [90, 0, 0],
+					"locators": {
+						"eye1": [-3.5, 3.5, -18]
+					}
 				},
 				{
 					"name": "eyelid_right",

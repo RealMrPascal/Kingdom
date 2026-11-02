@@ -7,6 +7,7 @@
   "maleRatio": 0.5,
   "height": 10,
   "weight": 295,
+  "silenceStepSounds": true,
   "pokedex": [
     "cobblemon.species.parasect.desc"
   ],
@@ -77,7 +78,7 @@
       "willFlee": false
     },
     "herd": {
-      "maxSize": "3",
+      "maxSize": 3,
       "toleratedLeaders": [
         {
           "pokemon": "parasect",
@@ -167,7 +168,6 @@
     "tm:leechlife",
     "tm:lightscreen",
     "tm:metalclaw",
-    "tm:naturalgift",
     "tm:naturepower",
     "tm:protect",
     "tm:psybeam",

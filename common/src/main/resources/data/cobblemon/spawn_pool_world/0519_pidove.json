@@ -4,7 +4,7 @@
     "neededUninstalledMods": [],
     "spawns": [
         {
-            "id": "pidove-2",
+            "id": "pidove-1",
             "pokemon": "pidove",
             "presets": [
                 "natural",
@@ -14,7 +14,7 @@
             "spawnablePositionType": "grounded",
             "bucket": "common",
             "level": "1-26",
-            "weight": 9.0,
+            "weight": 54.0,
             "condition": {
                 "minSkyLight": 8,
                 "maxSkyLight": 15,
@@ -22,7 +22,8 @@
                     "#cobblemon:is_mountain",
                     "#cobblemon:is_sky"
                 ],
-                "timeRange": "day"
+                "timeRange": "day",
+                "isPokeSnack": true
             },
             "anticondition": {
                 "biomes": [
@@ -31,7 +32,7 @@
             }
         },
         {
-            "id": "pidove-3",
+            "id": "pidove-2",
             "pokemon": "pidove",
             "presets": [
                 "natural",
@@ -41,14 +42,15 @@
             "spawnablePositionType": "grounded",
             "bucket": "common",
             "level": "1-26",
-            "weight": 9.0,
+            "weight": 54.0,
             "condition": {
                 "minSkyLight": 8,
                 "maxSkyLight": 15,
                 "biomes": [
                     "#cobblemon:is_overworld"
                 ],
-                "timeRange": "day"
+                "timeRange": "day",
+                "isPokeSnack": true
             },
             "anticondition": {
                 "biomes": [
@@ -58,7 +60,7 @@
             }
         },
         {
-            "id": "pidove-4",
+            "id": "pidove-3",
             "pokemon": "pidove",
             "presets": [
                 "natural"
@@ -67,7 +69,7 @@
             "spawnablePositionType": "grounded",
             "bucket": "common",
             "level": "1-26",
-            "weight": 9.0,
+            "weight": 54.0,
             "condition": {
                 "minSkyLight": 8,
                 "maxSkyLight": 15,
@@ -76,8 +78,9 @@
                 ],
                 "timeRange": "day",
                 "structures": [
-                    "#minecraft:village"
-                ]
+                    "#cobblemon:spawns/is_civilization"
+                ],
+                "isPokeSnack": true
             },
             "anticondition": {
                 "biomes": [

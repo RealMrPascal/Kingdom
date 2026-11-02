@@ -72,8 +72,12 @@
       }
     },
     "herd": {
-      "maxSize": "9",
+      "maxSize": 9,
       "toleratedLeaders": [
+        {
+          "pokemon": "combee alpha",
+          "tier": 1
+        },
         {
           "pokemon": "vespiquen",
           "tier": 1
@@ -177,7 +181,7 @@
             "type": "evolution",
             "item": "cobblemon:shed_shell",
             "percentage": 100.0,
-            "requirements": [ ]
+            "requirements": []
           }
         ]
       }

@@ -1,10 +1,10 @@
 {
-    "biomes": "#cobblemon:is_temperate_ocean",
+    "biomes": "#cobblemon:is_cold_and_temperate_ocean",
     "spawn_overrides": {},
     "type": "minecraft:jigsaw",
     "start_pool": "cobblemon:habitats/drifting_icebergs_start",
     "size": 2,
-    "step": "local_modifications",
+    "step": "top_layer_modification",
     "start_height": {
         "absolute": -12
     },

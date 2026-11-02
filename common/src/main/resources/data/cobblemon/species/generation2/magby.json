@@ -192,7 +192,7 @@
   ],
   "behaviour": {
     "herd": {
-      "maxSize": "2",
+      "maxSize": 2,
       "toleratedLeaders": [
         {
           "pokemon": "magby",
@@ -214,6 +214,9 @@
       "rouseChance": 0.0042
     },
     "moving": {
+      "walk": {
+        "walkSpeed": 0.17
+      },
       "swim": {
         "avoidsWater": true,
         "canSwimInLava": true

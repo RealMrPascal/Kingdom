@@ -13,7 +13,13 @@
             "spawnablePositionType": "submerged",
             "bucket": "uncommon",
             "level": "39-51",
-            "weight": 1.6,
+            "weight": 12.8,
+            "weightMultiplier": {
+                "multiplier": 1.25,
+                "condition": {
+                    "isPokeSnack": true
+                }
+            },
             "condition": {
                 "canSeeSky": true,
                 "biomes": [
@@ -22,7 +28,7 @@
             },
             "anticondition": {
                 "structures": [
-                    "minecraft:monument"
+                    "#cobblemon:spawns/is_ocean_monument"
                 ]
             }
         },
@@ -30,20 +36,29 @@
             "id": "overqwil-2",
             "pokemon": "overqwil",
             "presets": [
-                "water",
-                "ocean_monument"
+                "water"
             ],
             "type": "pokemon",
             "spawnablePositionType": "submerged",
             "bucket": "common",
             "level": "39-51",
-            "weight": 6.0,
+            "weight": 48.0,
+            "weightMultiplier": {
+                "multiplier": 1.25,
+                "condition": {
+                    "isPokeSnack": true
+                }
+            },
             "condition": {
                 "canSeeSky": true,
                 "biomes": [
                     "#cobblemon:is_cold_ocean",
                     "#cobblemon:is_frozen_ocean"
-                ]
+                ],
+                "structures": [
+                    "#cobblemon:spawns/is_ocean_monument"
+                ],
+                "maxY": 62
             }
         },
         {
@@ -53,7 +68,7 @@
             "spawnablePositionType": "fishing",
             "bucket": "uncommon",
             "level": "39-51",
-            "weight": 1.6,
+            "weight": 16.0,
             "condition": {
                 "canSeeSky": true,
                 "biomes": [
@@ -63,7 +78,7 @@
             "anticondition": {
                 "minLureLevel": 1,
                 "structures": [
-                    "minecraft:monument"
+                    "#cobblemon:spawns/is_ocean_monument"
                 ]
             }
         },
@@ -74,7 +89,7 @@
             "spawnablePositionType": "fishing",
             "bucket": "common",
             "level": "39-51",
-            "weight": 1.0,
+            "weight": 10.0,
             "weightMultiplier": {
                 "multiplier": 0.6,
                 "condition": {
@@ -91,7 +106,7 @@
             },
             "anticondition": {
                 "structures": [
-                    "minecraft:monument"
+                    "#cobblemon:spawns/is_ocean_monument"
                 ]
             }
         },
@@ -102,7 +117,7 @@
             "spawnablePositionType": "fishing",
             "bucket": "common",
             "level": "39-51",
-            "weight": 6.0,
+            "weight": 60.0,
             "weightMultiplier": {
                 "multiplier": 0.6,
                 "condition": {
@@ -117,7 +132,7 @@
                     "#cobblemon:is_frozen_ocean"
                 ],
                 "structures": [
-                    "minecraft:monument"
+                    "#cobblemon:spawns/is_ocean_monument"
                 ]
             }
         },
@@ -131,7 +146,13 @@
             "spawnablePositionType": "submerged",
             "bucket": "uncommon",
             "level": "39-51",
-            "weight": 1.6,
+            "weight": 12.8,
+            "weightMultiplier": {
+                "multiplier": 1.25,
+                "condition": {
+                    "isPokeSnack": true
+                }
+            },
             "condition": {
                 "canSeeSky": false,
                 "minSkyLight": 8,
@@ -142,7 +163,7 @@
             },
             "anticondition": {
                 "structures": [
-                    "minecraft:monument"
+                    "#cobblemon:spawns/is_ocean_monument"
                 ]
             }
         },
@@ -150,14 +171,19 @@
             "id": "overqwil-7",
             "pokemon": "overqwil",
             "presets": [
-                "water",
-                "ocean_monument"
+                "water"
             ],
             "type": "pokemon",
             "spawnablePositionType": "submerged",
             "bucket": "common",
             "level": "39-51",
-            "weight": 6.0,
+            "weight": 48.0,
+            "weightMultiplier": {
+                "multiplier": 1.25,
+                "condition": {
+                    "isPokeSnack": true
+                }
+            },
             "condition": {
                 "canSeeSky": false,
                 "minSkyLight": 8,
@@ -165,7 +191,11 @@
                 "biomes": [
                     "#cobblemon:is_cold_ocean",
                     "#cobblemon:is_frozen_ocean"
-                ]
+                ],
+                "structures": [
+                    "#cobblemon:spawns/is_ocean_monument"
+                ],
+                "maxY": 62
             }
         },
         {
@@ -175,7 +205,7 @@
             "spawnablePositionType": "fishing",
             "bucket": "uncommon",
             "level": "39-51",
-            "weight": 1.6,
+            "weight": 16.0,
             "condition": {
                 "canSeeSky": false,
                 "minSkyLight": 8,
@@ -187,7 +217,7 @@
             "anticondition": {
                 "minLureLevel": 1,
                 "structures": [
-                    "minecraft:monument"
+                    "#cobblemon:spawns/is_ocean_monument"
                 ]
             }
         },
@@ -198,7 +228,7 @@
             "spawnablePositionType": "fishing",
             "bucket": "common",
             "level": "39-51",
-            "weight": 1.0,
+            "weight": 10.0,
             "weightMultiplier": {
                 "multiplier": 0.6,
                 "condition": {
@@ -217,7 +247,7 @@
             },
             "anticondition": {
                 "structures": [
-                    "minecraft:monument"
+                    "#cobblemon:spawns/is_ocean_monument"
                 ]
             }
         },
@@ -228,7 +258,7 @@
             "spawnablePositionType": "fishing",
             "bucket": "common",
             "level": "39-51",
-            "weight": 6.0,
+            "weight": 60.0,
             "weightMultiplier": {
                 "multiplier": 0.6,
                 "condition": {
@@ -245,7 +275,7 @@
                     "#cobblemon:is_frozen_ocean"
                 ],
                 "structures": [
-                    "minecraft:monument"
+                    "#cobblemon:spawns/is_ocean_monument"
                 ]
             }
         },
@@ -259,7 +289,13 @@
             "spawnablePositionType": "submerged",
             "bucket": "uncommon",
             "level": "39-51",
-            "weight": 1.6,
+            "weight": 12.8,
+            "weightMultiplier": {
+                "multiplier": 1.25,
+                "condition": {
+                    "isPokeSnack": true
+                }
+            },
             "condition": {
                 "canSeeSky": false,
                 "biomes": [
@@ -279,7 +315,7 @@
             "spawnablePositionType": "fishing",
             "bucket": "uncommon",
             "level": "39-51",
-            "weight": 1.6,
+            "weight": 16.0,
             "condition": {
                 "canSeeSky": false,
                 "biomes": [
@@ -302,7 +338,7 @@
             "spawnablePositionType": "fishing",
             "bucket": "common",
             "level": "39-51",
-            "weight": 1.0,
+            "weight": 10.0,
             "weightMultiplier": {
                 "multiplier": 0.6,
                 "condition": {

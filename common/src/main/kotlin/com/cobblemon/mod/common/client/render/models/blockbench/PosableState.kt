@@ -34,6 +34,7 @@ import com.cobblemon.mod.common.client.render.models.blockbench.bedrock.animatio
 import com.cobblemon.mod.common.client.render.models.blockbench.pose.Pose
 import com.cobblemon.mod.common.client.render.models.blockbench.quirk.ModelQuirk
 import com.cobblemon.mod.common.client.render.models.blockbench.quirk.QuirkData
+import com.cobblemon.mod.common.client.sound.instances.UIEntitySoundInstance
 import com.cobblemon.mod.common.entity.PosableEntity
 import com.cobblemon.mod.common.entity.PoseType
 import com.cobblemon.mod.common.entity.pokemon.PokemonEntity
@@ -44,7 +45,6 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException
 import java.util.concurrent.ConcurrentLinkedQueue
 import net.minecraft.client.Minecraft
 import net.minecraft.client.multiplayer.ClientLevel
-import net.minecraft.client.resources.sounds.SimpleSoundInstance
 import net.minecraft.commands.arguments.item.ItemParser
 import net.minecraft.sounds.SoundEvent
 import net.minecraft.world.entity.Entity
@@ -277,7 +277,7 @@ abstract class PosableState : Schedulable {
         .addFunction("pose") { StringValue(currentPose ?: "") }
         .addFunction("sound") { params ->
             if (params.get<MoValue>(0) !is StringValue) {
-                return@addFunction Unit
+                return@addFunction DoubleValue.ZERO
             }
             val entity = getEntity()
             val soundEvent = SoundEvent.createVariableRangeEvent(params.getString(0).asIdentifierDefaultingNamespace())
@@ -289,22 +289,22 @@ abstract class PosableState : Schedulable {
                         entity.level().playLocalSound(entity, soundEvent, entity.soundSource, volume, pitch)
                     }
                 } else {
-                    Minecraft.getInstance().soundManager.play(SimpleSoundInstance.forUI(soundEvent, volume, pitch))
+                    Minecraft.getInstance().soundManager.play(UIEntitySoundInstance(soundEvent, volume, pitch))
                 }
             }
         }
         .addFunction("render_item") { params ->
-            if (params.get<MoValue>(0) !is StringValue) return@addFunction Unit
+            if (params.get<MoValue>(0) !is StringValue) return@addFunction DoubleValue.ZERO
 
             val item: ItemStack
             try {
-                val client = Minecraft.getInstance().connection ?: return@addFunction Unit
+                val client = Minecraft.getInstance().connection ?: return@addFunction DoubleValue.ZERO
                 val result = ItemParser(client.registryAccess()).parse(StringReader(params.getString(0)))
                 item = ItemStack(result.item)
                 item.applyComponents(result.components)
             }
             catch (_: CommandSyntaxException) {
-                return@addFunction Unit
+                return@addFunction DoubleValue.ZERO
             }
 
             val renderLocation = if (params.contains(1)) params.getString(1) else "item"
@@ -313,7 +313,7 @@ abstract class PosableState : Schedulable {
                 animationItems.put(renderLocation, item)
             } else {
                 if (animationItems.containsKey(renderLocation)) animationItems.remove(renderLocation)
-                return@addFunction Unit
+                return@addFunction DoubleValue.ZERO
             }
         }
         .addFunction("clear_items") { animationItems.clear() }
@@ -331,7 +331,7 @@ abstract class PosableState : Schedulable {
                     addActiveAnimation(animation)
                 }
             }
-            return@addFunction Unit
+            return@addFunction DoubleValue.ZERO
         }
         .addFunction("particle") { params ->
             val particlesParam = params.get<MoValue>(0)
@@ -339,7 +339,7 @@ abstract class PosableState : Schedulable {
             when (particlesParam) {
                 is StringValue -> particles.add(particlesParam.value)
                 is VariableStruct -> particles.addAll(particlesParam.map.values.map { it.asString() })
-                else -> return@addFunction Unit
+                else -> return@addFunction DoubleValue.ZERO
             }
 
             val effectIds = particles.map { it.asIdentifierDefaultingNamespace() }

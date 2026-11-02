@@ -44,47 +44,12 @@
   "catchRate": 70,
   "eggCycles": 20,
   "baseFriendship": 50,
-  "standingEyeHeight": 0.7,
   "baseScale": 1.1,
   "hitbox": {
-    "width": 3,
     "height": 2.85,
-    "fixed": false
-  },"behaviour": {
-  "moving": {
-    "walk": {
-      "walkSpeed": 0.2
-    },
-    "swim": {
-      "avoidsWater": true
-    },
-    "fly": {
-      "canFly": true,
-      "flySpeedHorizontal": 0.25
-    }
+    "fixed": false,
+    "width": 3
   },
-  "herd": {
-    "maxSize": "4",
-    "toleratedLeaders": [
-      {
-        "pokemon": "drampa",
-        "tier": 1
-      }
-    ]
-  },
-  "combat": {
-    "willDefendSelf": true,
-    "willDefendOwner": true,
-    "willFlee": false
-  },
-  "resting": {
-    "canSleep": true,
-    "depth": "normal",
-    "light": "0-15",
-    "drowsyChance": 0.0333,
-    "rouseChance": 0.0042
-  }
-},
   "riding": {
     "behaviours": {
       "AIR": {
@@ -93,38 +58,39 @@
           {
             "muffleEnabled": true,
             "pitchExpr": "math.max(1.0 ,0.2 + math.pow(math.min(q.ride_velocity() / 1.5, 1.0),2))",
-            "playForPassengers": true,
             "playForNonPassengers": false,
+            "playForPassengers": true,
             "soundLocation": "cobblemon:ride.loop.wind.stereo",
             "volumeExpr": "math.pow(math.min(q.ride_velocity() / 1.5, 1.0),2)"
           },
           {
             "muffleEnabled": true,
             "pitchExpr": "math.max(1.0 ,0.2 + math.pow(math.min(q.ride_velocity() / 1.5, 1.0),2))",
-            "playForPassengers": false,
             "playForNonPassengers": true,
+            "playForPassengers": false,
             "soundLocation": "cobblemon:ride.loop.wind.mono",
             "volumeExpr": "math.pow(math.min(q.ride_velocity() / 1.5, 1.0),2)"
           }
         ],
         "stats": {
-          "SPEED": "10-30",
           "ACCELERATION": "10-25",
-          "SKILL": "50-70",
-          "JUMP": "0-20",
-          "STAMINA": "50-65"
+          "JUMP": "0-10",
+          "SKILL": "45-60",
+          "SPEED": "10-30",
+          "STAMINA": "80-100"
         }
       },
       "LAND": {
         "key": "cobblemon:land/horse",
+        "rideSounds": [],
         "canJump": "false",
         "canSprint": "false",
         "stats": {
-          "SPEED": "10-30",
-          "ACCELERATION": "10-25",
-          "SKILL": "50-70",
-          "JUMP": "0-20",
-          "STAMINA": "50-65"
+          "ACCELERATION": "10-40",
+          "JUMP": "30-65",
+          "SKILL": "30-65",
+          "SPEED": "0-10",
+          "STAMINA": "55-85"
         }
       },
       "LIQUID": {
@@ -138,17 +104,49 @@
           "STAMINA": "50-65"
         }
       }
-
     },
     "seats": [
       {
-        "offset": {
-          "x": 0,
-          "y": 0,
-          "z": 0
-        }
+        "locator": "seat_1"
       }
     ]
+  },
+  "behaviour": {
+    "combat": {
+      "willDefendOwner": true,
+      "willDefendSelf": true,
+      "willFlee": false
+    },
+    "herd": {
+      "maxSize": 4,
+      "toleratedLeaders": [
+        {
+          "pokemon": "drampa mega=false",
+          "tier": 1
+        },
+        {
+          "pokemon": "drampa mega",
+          "tier": 2
+        }
+      ]
+    },
+    "moving": {
+      "fly": {
+        "canFly": true
+      },
+      "swim": {
+        "avoidsWater": true
+      },
+      "walk": {
+        "walkSpeed": 0.2
+      }
+    },
+    "resting": {
+      "canSleep": true,
+      "drowsyChance": 0.0333,
+      "light": "0-15",
+      "rouseChance": 0.0042
+    }
   },
   "drops": {
     "amount": 2,
@@ -218,7 +216,6 @@
     "tm:icywind",
     "tm:lashout",
     "tm:lightscreen",
-    "tm:naturalgift",
     "tm:naturepower",
     "tm:outrage",
     "tm:playrough",
@@ -301,5 +298,6 @@
     "legacy:snore",
     "legacy:toxic"
   ],
-  "evolutions": []
+  "evolutions": [],
+  "standingEyeHeight": 0.7
 }

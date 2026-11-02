@@ -92,9 +92,13 @@ object CobblemonPlacedFeatures {
     @JvmField
     val SKELETAL_FALL = of("habitats/skeletal_fall")
     @JvmField
-    val STRANGE_FUNGAL_DWELLINGS = of("habitats/strange_fungal_dwellings")
+    val STRANGE_CRIMSON_FUNGAL_DWELLINGS = of("habitats/strange_crimson_fungal_dwellings")
+    @JvmField
+    val STRANGE_WARPED_FUNGAL_DWELLINGS = of("habitats/strange_warped_fungal_dwellings")
     @JvmField
     val VOLCANIC_PLUMES = of("habitats/volcanic_plumes")
+    @JvmField
+    val ROCKY_OUTCROPS = of("habitats/rocky_outcrops")
 
     @JvmField
     val PREHISTORIC_BIRCH_TREE = of("fossils/prehistoric_birch_tree")
@@ -152,6 +156,7 @@ object CobblemonPlacedFeatures {
 
     fun register() {
         // We don't need to pass in any tags, the feature implementation handles it, while not a perfect system it works
+        // EVERY FEATURE SHOULD ONLY BE ADDED ONCE; WILL CRASH OTHERWISE
         Cobblemon.implementation.addFeatureToWorldGen(APRICORN_TREES, GenerationStep.Decoration.VEGETAL_DECORATION, null)
         Cobblemon.implementation.addFeatureToWorldGen(SACCHARINE_TREE, GenerationStep.Decoration.VEGETAL_DECORATION, null)
         Cobblemon.implementation.addFeatureToWorldGen(MINTS, GenerationStep.Decoration.VEGETAL_DECORATION, null)
@@ -171,21 +176,20 @@ object CobblemonPlacedFeatures {
         Cobblemon.implementation.addFeatureToWorldGen(EARTHEN_HIVES, GenerationStep.Decoration.LOCAL_MODIFICATIONS, CobblemonBiomeTags.IS_DRIPSTONE)
         Cobblemon.implementation.addFeatureToWorldGen(EXPOSED_GEODES, GenerationStep.Decoration.LOCAL_MODIFICATIONS, BiomeTags.IS_OVERWORLD)
         Cobblemon.implementation.addFeatureToWorldGen(LOST_RUINS, GenerationStep.Decoration.UNDERGROUND_DECORATION, BiomeTags.IS_OVERWORLD)
-        Cobblemon.implementation.addFeatureToWorldGen(QUARTZ_SPIKES, GenerationStep.Decoration.LOCAL_MODIFICATIONS, BiomeTags.IS_NETHER)
+        Cobblemon.implementation.addFeatureToWorldGen(QUARTZ_SPIKES, GenerationStep.Decoration.LOCAL_MODIFICATIONS, CobblemonBiomeTags.IS_WASTELAND)
         Cobblemon.implementation.addFeatureToWorldGen(ROCKY_TIDEPOOLS, GenerationStep.Decoration.LOCAL_MODIFICATIONS, CobblemonBiomeTags.IS_STONY_BEACH)
         Cobblemon.implementation.addFeatureToWorldGen(ROOT_NURSERIES, GenerationStep.Decoration.LOCAL_MODIFICATIONS, CobblemonBiomeTags.IS_SWAMP)
         Cobblemon.implementation.addFeatureToWorldGen(SANDY_TIDEPOOLS, GenerationStep.Decoration.LOCAL_MODIFICATIONS, CobblemonBiomeTags.IS_BEACH)
         Cobblemon.implementation.addFeatureToWorldGen(SKELETAL_FALL, GenerationStep.Decoration.LOCAL_MODIFICATIONS, CobblemonBiomeTags.IS_SOUL_SAND)
-        Cobblemon.implementation.addFeatureToWorldGen(STRANGE_FUNGAL_DWELLINGS, GenerationStep.Decoration.LOCAL_MODIFICATIONS, CobblemonBiomeTags.IS_FUNGUS)
+        Cobblemon.implementation.addFeatureToWorldGen(STRANGE_CRIMSON_FUNGAL_DWELLINGS, GenerationStep.Decoration.LOCAL_MODIFICATIONS, CobblemonBiomeTags.IS_WASTELAND)
+        Cobblemon.implementation.addFeatureToWorldGen(STRANGE_WARPED_FUNGAL_DWELLINGS, GenerationStep.Decoration.LOCAL_MODIFICATIONS, CobblemonBiomeTags.IS_WASTELAND)
         Cobblemon.implementation.addFeatureToWorldGen(VOLCANIC_PLUMES, GenerationStep.Decoration.LOCAL_MODIFICATIONS, BiomeTags.IS_NETHER)
         Cobblemon.implementation.addFeatureToWorldGen(PREHISTORIC_BIRCH_TREE, GenerationStep.Decoration.LAKES, CobblemonBiomeTags.HAS_BIRCH_LOG)
         Cobblemon.implementation.addFeatureToWorldGen(PREHISTORIC_DRIPSTONE_OASIS, GenerationStep.Decoration.LAKES, CobblemonBiomeTags.IS_DRIPSTONE)
         Cobblemon.implementation.addFeatureToWorldGen(PREHISTORIC_ENHYDRO_AGATE, GenerationStep.Decoration.LAKES, CobblemonBiomeTags.IS_LUSH)
         Cobblemon.implementation.addFeatureToWorldGen(PREHISTORIC_ERODED_PILLAR, GenerationStep.Decoration.LAKES, CobblemonBiomeTags.HAS_RED_SAND)
-        Cobblemon.implementation.addFeatureToWorldGen(PREHISTORIC_DRIPSTONE_OASIS, GenerationStep.Decoration.LAKES, CobblemonBiomeTags.IS_DRIPSTONE)
         Cobblemon.implementation.addFeatureToWorldGen(PREHISTORIC_FROZEN_POND, GenerationStep.Decoration.LAKES, CobblemonBiomeTags.IS_GLACIAL)
         Cobblemon.implementation.addFeatureToWorldGen(PREHISTORIC_FROZEN_SPIKE, GenerationStep.Decoration.LAKES, CobblemonBiomeTags.IS_GLACIAL)
-        Cobblemon.implementation.addFeatureToWorldGen(PREHISTORIC_DRIPSTONE_OASIS, GenerationStep.Decoration.LAKES, CobblemonBiomeTags.IS_DRIPSTONE)
         Cobblemon.implementation.addFeatureToWorldGen(PREHISTORIC_HYDROTHERMAL_VENTS, GenerationStep.Decoration.LAKES, CobblemonBiomeTags.IS_TEMPERATE_OCEAN)
         Cobblemon.implementation.addFeatureToWorldGen(PREHISTORIC_LUSH_DEN, GenerationStep.Decoration.LAKES, CobblemonBiomeTags.IS_JUNGLE)
         Cobblemon.implementation.addFeatureToWorldGen(PREHISTORIC_MOSSY_POND, GenerationStep.Decoration.LAKES, CobblemonBiomeTags.IS_LUSH)
@@ -196,8 +200,8 @@ object CobblemonPlacedFeatures {
         Cobblemon.implementation.addFeatureToWorldGen(PREHISTORIC_SANDY_DEN, GenerationStep.Decoration.LAKES, CobblemonBiomeTags.HAS_SAND)
         Cobblemon.implementation.addFeatureToWorldGen(PREHISTORIC_SPRUCE_TREE, GenerationStep.Decoration.LAKES, CobblemonBiomeTags.HAS_SPRUCE_LOG)
         Cobblemon.implementation.addFeatureToWorldGen(PREHISTORIC_SUBMERGED_IMPACT, GenerationStep.Decoration.LAKES, CobblemonBiomeTags.IS_TEMPERATE_OCEAN)
-        Cobblemon.implementation.addFeatureToWorldGen(PREHISTORIC_SUBMERGED_SPIKE, GenerationStep.Decoration.LAKES, CobblemonBiomeTags.IS_FROZEN_OCEAN)
-        Cobblemon.implementation.addFeatureToWorldGen(PREHISTORIC_PRESERVED_SKELETON, GenerationStep.Decoration.LAKES, CobblemonBiomeTags.IS_FROZEN_OCEAN)
+        Cobblemon.implementation.addFeatureToWorldGen(PREHISTORIC_SUBMERGED_SPIKE, GenerationStep.Decoration.UNDERGROUND_STRUCTURES, CobblemonBiomeTags.IS_FROZEN_OCEAN)
+        Cobblemon.implementation.addFeatureToWorldGen(PREHISTORIC_PRESERVED_SKELETON, GenerationStep.Decoration.UNDERGROUND_STRUCTURES, CobblemonBiomeTags.IS_FROZEN_OCEAN)
         Cobblemon.implementation.addFeatureToWorldGen(PREHISTORIC_SUNSCORCHED_DEN, GenerationStep.Decoration.LAKES, CobblemonBiomeTags.HAS_RED_SAND)
         Cobblemon.implementation.addFeatureToWorldGen(PREHISTORIC_SUNSCORCHED_REMAINS, GenerationStep.Decoration.LAKES, CobblemonBiomeTags.HAS_RED_SAND)
         Cobblemon.implementation.addFeatureToWorldGen(PREHISTORIC_SUSPICIOUS_MOUNDS, GenerationStep.Decoration.LAKES, CobblemonBiomeTags.IS_PLAINS)
@@ -206,6 +210,7 @@ object CobblemonPlacedFeatures {
         Cobblemon.implementation.addFeatureToWorldGen(CRUMBLING_ARCH, GenerationStep.Decoration.UNDERGROUND_DECORATION, BiomeTags.IS_OVERWORLD)
         Cobblemon.implementation.addFeatureToWorldGen(DEEP_CRYPT, GenerationStep.Decoration.UNDERGROUND_DECORATION, CobblemonBiomeTags.IS_DEEP_DARK)
         Cobblemon.implementation.addFeatureToWorldGen(ROOTED_ARCH, GenerationStep.Decoration.UNDERGROUND_DECORATION, CobblemonBiomeTags.IS_LUSH)
+        Cobblemon.implementation.addFeatureToWorldGen(ROCKY_OUTCROPS, GenerationStep.Decoration.UNDERGROUND_DECORATION, CobblemonBiomeTags.IS_MOUNTAIN)
     }
 
     private fun of(id: String): ResourceKey<PlacedFeature> = ResourceKey.create(Registries.PLACED_FEATURE, cobblemonResource(id))

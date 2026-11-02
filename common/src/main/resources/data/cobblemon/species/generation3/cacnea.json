@@ -42,10 +42,10 @@
   "catchRate": 190,
   "eggCycles": 20,
   "baseFriendship": 35,
-  "baseScale": 0.7,
+  "baseScale": 0.75,
   "hitbox": {
-    "width": 0.65,
-    "height": 0.75,
+    "width": 0.7,
+    "height": 0.8,
     "fixed": false
   },
   "behaviour": {
@@ -58,7 +58,7 @@
     },
     "moving": {
       "walk": {
-        "walkSpeed": 0.25
+        "walkSpeed": 0.16
       },
       "swim": {
         "avoidsWater": true
@@ -68,6 +68,19 @@
       "willDefendSelf": true,
       "willDefendOwner": true,
       "willFlee": false
+    },
+    "herd": {
+      "maxSize": 2,
+      "toleratedLeaders": [
+        {
+          "pokemon": "cacnea alpha",
+          "tier": 1
+        },
+        {
+          "pokemon": "cacturne alpha",
+          "tier": 1
+        }
+      ]
     }
   },
   "drops": {

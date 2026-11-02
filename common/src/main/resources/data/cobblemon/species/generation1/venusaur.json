@@ -7,6 +7,7 @@
   "maleRatio": 0.875,
   "height": 20,
   "weight": 1000,
+  "silenceStepSounds": true,
   "pokedex": [
     "cobblemon.species.venusaur.desc"
   ],
@@ -76,11 +77,15 @@
       "willFlee": false
     },
     "herd": {
-      "maxSize": "7",
+      "maxSize": 7,
       "toleratedLeaders": [
         {
-          "pokemon": "venusaur mega",
+          "pokemon": "venusaur mega=false",
           "tier": 1
+        },
+        {
+          "pokemon": "venusaur mega",
+          "tier": 2
         }
       ]
     },
@@ -320,7 +325,7 @@
           "willFlee": false
         },
         "herd": {
-          "maxSize": "8"
+          "maxSize": 8
         },
         "moving": {
           "swim": {

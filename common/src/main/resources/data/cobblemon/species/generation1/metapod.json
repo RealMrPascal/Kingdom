@@ -68,7 +68,7 @@
       "canLook": false
     },
     "herd": {
-      "maxSize": "9"
+      "maxSize": 5
     },
     "combat": {
       "willFlee": false
@@ -124,7 +124,7 @@
             "type": "evolution",
             "item": "cobblemon:shed_shell",
             "percentage": 100.0,
-            "requirements": [ ]
+            "requirements": []
           }
         ]
       }

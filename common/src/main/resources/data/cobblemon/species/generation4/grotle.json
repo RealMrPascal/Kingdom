@@ -64,7 +64,7 @@
       }
     },
     "herd": {
-      "maxSize": "5",
+      "maxSize": 5,
       "toleratedLeaders": [
         {
           "pokemon": "grotle",
@@ -139,7 +139,6 @@
     "tm:heavyslam",
     "tm:ironhead",
     "tm:irontail",
-    "tm:leafage",
     "tm:leafstorm",
     "tm:lightscreen",
     "tm:magicalleaf",
@@ -227,7 +226,7 @@
             "type": "evolution",
             "item": "minecraft:turtle_scute",
             "percentage": 100.0,
-            "requirements": [ ]
+            "requirements": []
           }
         ]
       }
@@ -258,7 +257,7 @@
             "type": "evolution",
             "item": "minecraft:turtle_scute",
             "percentage": 100.0,
-            "requirements": [ ]
+            "requirements": []
           }
         ]
       }
@@ -279,7 +278,7 @@
         },
         {
           "variant": "biome",
-          "biomeConditions": "#cobblemon:is_swamp"
+          "biomeCondition": "#cobblemon:is_swamp"
         },
         {
           "variant": "held_item",
@@ -293,7 +292,7 @@
             "type": "evolution",
             "item": "minecraft:turtle_scute",
             "percentage": 100.0,
-            "requirements": [ ]
+            "requirements": []
           }
         ]
       }
@@ -324,7 +323,7 @@
             "type": "evolution",
             "item": "minecraft:turtle_scute",
             "percentage": 100.0,
-            "requirements": [ ]
+            "requirements": []
           }
         ]
       }
@@ -355,7 +354,7 @@
             "type": "evolution",
             "item": "minecraft:turtle_scute",
             "percentage": 100.0,
-            "requirements": [ ]
+            "requirements": []
           }
         ]
       }
@@ -386,7 +385,7 @@
             "type": "evolution",
             "item": "minecraft:turtle_scute",
             "percentage": 100.0,
-            "requirements": [ ]
+            "requirements": []
           }
         ]
       }
@@ -417,7 +416,7 @@
             "type": "evolution",
             "item": "minecraft:turtle_scute",
             "percentage": 100.0,
-            "requirements": [ ]
+            "requirements": []
           }
         ]
       }
@@ -448,7 +447,7 @@
             "type": "evolution",
             "item": "minecraft:turtle_scute",
             "percentage": 100.0,
-            "requirements": [ ]
+            "requirements": []
           }
         ]
       }
@@ -479,7 +478,7 @@
             "type": "evolution",
             "item": "minecraft:turtle_scute",
             "percentage": 100.0,
-            "requirements": [ ]
+            "requirements": []
           }
         ]
       }
@@ -510,7 +509,7 @@
             "type": "evolution",
             "item": "minecraft:turtle_scute",
             "percentage": 100.0,
-            "requirements": [ ]
+            "requirements": []
           }
         ]
       }
@@ -541,7 +540,7 @@
             "type": "evolution",
             "item": "minecraft:turtle_scute",
             "percentage": 100.0,
-            "requirements": [ ]
+            "requirements": []
           }
         ]
       }

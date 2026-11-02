@@ -16,7 +16,6 @@ import com.cobblemon.mod.common.api.abilities.AbilityPool
 import com.cobblemon.mod.common.api.abilities.CommonAbility
 import com.cobblemon.mod.common.api.abilities.PotentialAbility
 import com.cobblemon.mod.common.api.ai.config.BehaviourConfig
-import com.cobblemon.mod.common.api.data.ClientDataSynchronizer
 import com.cobblemon.mod.common.api.data.ShowdownIdentifiable
 import com.cobblemon.mod.common.api.drop.DropTable
 import com.cobblemon.mod.common.api.molang.MoLangFunctions.addSpeciesFunctions
@@ -52,7 +51,7 @@ import net.minecraft.network.chat.MutableComponent
 import net.minecraft.resources.ResourceLocation
 import net.minecraft.world.entity.EntityDimensions
 
-class Species : ClientDataSynchronizer<Species>, ShowdownIdentifiable {
+class Species : ShowdownIdentifiable {
     var name: String = "Bulbasaur"
     val translationKey: String
         get() = "${this.resourceIdentifier.namespace}.species.${this.unformattedShowdownId()}.name"
@@ -174,6 +173,7 @@ class Species : ClientDataSynchronizer<Species>, ShowdownIdentifiable {
         .addStandardFunctions()
         .addSpeciesFunctions(this)
 
+    var silenceStepSounds = false
 
     fun initialize() {
         Cobblemon.statProvider.provide(this)
@@ -218,7 +218,7 @@ class Species : ClientDataSynchronizer<Species>, ShowdownIdentifiable {
 
     fun canGmax() = this.forms.find { it.formOnlyShowdownId() == "gmax" } != null
 
-    override fun encode(buffer: RegistryFriendlyByteBuf) {
+    fun encode(buffer: RegistryFriendlyByteBuf) {
         buffer.writeBoolean(this.implemented)
         buffer.writeString(this.name)
         buffer.writeInt(this.nationalPokedexNumber)
@@ -257,9 +257,10 @@ class Species : ClientDataSynchronizer<Species>, ShowdownIdentifiable {
         }
 
         this.riding.encode(buffer)
+        buffer.writeBoolean(this.silenceStepSounds)
     }
 
-    override fun decode(buffer: RegistryFriendlyByteBuf) {
+    fun decode(buffer: RegistryFriendlyByteBuf) {
         this.implemented = buffer.readBoolean()
         this.name = buffer.readString()
         this.nationalPokedexNumber = buffer.readInt()
@@ -300,28 +301,8 @@ class Species : ClientDataSynchronizer<Species>, ShowdownIdentifiable {
             }
         }
         this.riding = RidingProperties.decode(buffer)
+        this.silenceStepSounds = buffer.readBoolean()
         this.initialize()
-    }
-
-    override fun shouldSynchronize(other: Species): Boolean {
-        if (other.resourceIdentifier.toString() != other.resourceIdentifier.toString())
-            return false
-        return other.showdownId() != this.showdownId()
-                || other.nationalPokedexNumber != this.nationalPokedexNumber
-                || other.baseStats != this.baseStats
-                || other.hitbox != this.hitbox
-                || other.primaryType != this.primaryType
-                || other.secondaryType != this.secondaryType
-                || other.standingEyeHeight != this.standingEyeHeight
-                || other.swimmingEyeHeight != this.swimmingEyeHeight
-                || other.flyingEyeHeight != this.flyingEyeHeight
-                || other.dynamaxBlocked != this.dynamaxBlocked
-                || other.pokedex != this.pokedex
-                || other.forms != this.forms
-                // We only sync level up moves atm
-                || this.moves.shouldSynchronize(other.moves)
-                || other.battleTheme != this.battleTheme
-                || other.features != this.features
     }
 
     /**

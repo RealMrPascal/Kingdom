@@ -188,7 +188,7 @@
             "type": "evolution",
             "item": "cobblemon:shed_shell",
             "percentage": 100.0,
-            "requirements": [ ]
+            "requirements": []
           }
         ]
       }
@@ -196,18 +196,24 @@
   ],
   "behaviour": {
     "herd": {
-      "maxSize": "5"
-    },
-    "walk": {
-      "walkSpeed": 0.13,
-      "canWalk": true
+      "maxSize": 5,
+      "toleratedLeaders": [
+        {
+          "pokemon": "leavanny",
+          "tier": 1
+        }
+      ]
     },
     "moving": {
+      "walk": {
+        "walkSpeed": 0.13
+      },
       "swim": {
         "avoidsWater": true
       }
     },
     "resting": {
+      "canSleep": true,
       "drowsyChance": 0.0333,
       "rouseChance": 0.0042
     }

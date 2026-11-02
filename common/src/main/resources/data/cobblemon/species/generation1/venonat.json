@@ -66,6 +66,19 @@
     },
     "combat": {
       "willDefendOwner": true
+    },
+    "herd": {
+      "maxSize": 2,
+      "toleratedLeaders": [
+        {
+          "pokemon": "venonat alpha",
+          "tier": 1
+        },
+        {
+          "pokemon": "venomoth alpha",
+          "tier": 1
+        }
+      ]
     }
   },
   "drops": {
@@ -120,7 +133,6 @@
     "tm:infestation",
     "tm:leechlife",
     "tm:lunge",
-    "tm:megadrain",
     "tm:nightshade",
     "tm:pounce",
     "tm:protect",
@@ -174,6 +186,7 @@
     "legacy:frustration",
     "legacy:headbutt",
     "legacy:hiddenpower",
+    "legacy:megadrain",
     "legacy:mimic",
     "legacy:naturalgift",
     "legacy:psywave",
@@ -208,7 +221,7 @@
             "type": "evolution",
             "item": "cobblemon:shed_shell",
             "percentage": 100.0,
-            "requirements": [ ]
+            "requirements": []
           }
         ]
       }

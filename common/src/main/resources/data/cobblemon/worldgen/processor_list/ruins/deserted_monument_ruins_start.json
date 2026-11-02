@@ -1,6 +1,12 @@
 {
     "processors": [
         {
+            "processor_type": "cobblemon:height_range",
+            "reference": "sea_level",
+            "min_offset": 2,
+            "max_offset": 250
+        },
+        {
             "processor_type": "minecraft:rule",
             "rules": [
                 {
@@ -91,7 +97,7 @@
                             }
                         },
                         "predicate_type": "minecraft:random_blockstate_match",
-                        "probability": 0.4
+                        "probability": 0.1
                     },
                     "location_predicate": {
                         "predicate_type": "minecraft:always_true"
@@ -118,7 +124,7 @@
                             }
                         },
                         "predicate_type": "minecraft:random_blockstate_match",
-                        "probability": 0.4
+                        "probability": 0.1
                     },
                     "location_predicate": {
                         "predicate_type": "minecraft:always_true"
@@ -145,7 +151,7 @@
                             }
                         },
                         "predicate_type": "minecraft:random_blockstate_match",
-                        "probability": 0.4
+                        "probability": 0.1
                     },
                     "location_predicate": {
                         "predicate_type": "minecraft:always_true"
@@ -172,7 +178,7 @@
                             }
                         },
                         "predicate_type": "minecraft:random_blockstate_match",
-                        "probability": 0.4
+                        "probability": 0.1
                     },
                     "location_predicate": {
                         "predicate_type": "minecraft:always_true"

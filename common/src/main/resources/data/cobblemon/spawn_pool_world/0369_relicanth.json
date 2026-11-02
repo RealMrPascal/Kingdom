@@ -13,7 +13,13 @@
             "spawnablePositionType": "submerged",
             "bucket": "uncommon",
             "level": "24-49",
-            "weight": 2.0,
+            "weight": 10.0,
+            "weightMultiplier": {
+                "multiplier": 2.0,
+                "condition": {
+                    "isPokeSnack": true
+                }
+            },
             "condition": {
                 "biomes": [
                     "#cobblemon:is_deep_ocean"
@@ -25,19 +31,28 @@
             "id": "relicanth-2",
             "pokemon": "relicanth",
             "presets": [
-                "water",
-                "ocean_ruins"
+                "water"
             ],
             "type": "pokemon",
             "spawnablePositionType": "submerged",
             "bucket": "common",
             "level": "24-49",
-            "weight": 20.0,
+            "weight": 100.0,
+            "weightMultiplier": {
+                "multiplier": 2.0,
+                "condition": {
+                    "isPokeSnack": true
+                }
+            },
             "condition": {
                 "canSeeSky": true,
                 "biomes": [
                     "#cobblemon:is_ocean"
-                ]
+                ],
+                "structures": [
+                    "#cobblemon:spawns/is_ocean_ruins"
+                ],
+                "maxY": 62
             }
         },
         {
@@ -50,7 +65,13 @@
             "spawnablePositionType": "submerged",
             "bucket": "rare",
             "level": "24-49",
-            "weight": 10.0,
+            "weight": 50.0,
+            "weightMultiplier": {
+                "multiplier": 2.0,
+                "condition": {
+                    "isPokeSnack": true
+                }
+            },
             "condition": {
                 "minSkyLight": 0,
                 "maxSkyLight": 7,
@@ -62,7 +83,8 @@
             "anticondition": {
                 "biomes": [
                     "#cobblemon:is_deep_ocean",
-                    "#cobblemon:is_lush"
+                    "#cobblemon:is_lush",
+                    "minecraft:sulfur_caves"
                 ]
             }
         },
@@ -73,7 +95,7 @@
             "spawnablePositionType": "fishing",
             "bucket": "uncommon",
             "level": "24-49",
-            "weight": 2.0,
+            "weight": 20.0,
             "condition": {
                 "biomes": [
                     "#cobblemon:is_deep_ocean"
@@ -90,7 +112,7 @@
             "spawnablePositionType": "fishing",
             "bucket": "common",
             "level": "24-49",
-            "weight": 2.0,
+            "weight": 20.0,
             "weightMultiplier": {
                 "multiplier": 3.0,
                 "condition": {
@@ -111,7 +133,7 @@
             "spawnablePositionType": "fishing",
             "bucket": "rare",
             "level": "24-49",
-            "weight": 6.0,
+            "weight": 60.0,
             "condition": {
                 "canSeeSky": true,
                 "biomes": [
@@ -129,9 +151,9 @@
             "pokemon": "relicanth",
             "type": "pokemon",
             "spawnablePositionType": "fishing",
-            "bucket": "uncommon",
+            "bucket": "rare",
             "level": "24-49",
-            "weight": 2.0,
+            "weight": 100.0,
             "condition": {
                 "minSkyLight": 0,
                 "maxSkyLight": 7,
@@ -144,7 +166,8 @@
                 "minLureLevel": 1,
                 "biomes": [
                     "#cobblemon:is_deep_ocean",
-                    "#cobblemon:is_lush"
+                    "#cobblemon:is_lush",
+                    "minecraft:sulfur_caves"
                 ]
             }
         },
@@ -153,9 +176,9 @@
             "pokemon": "relicanth",
             "type": "pokemon",
             "spawnablePositionType": "fishing",
-            "bucket": "common",
+            "bucket": "uncommon",
             "level": "24-49",
-            "weight": 2.0,
+            "weight": 20.0,
             "weightMultiplier": {
                 "multiplier": 3.0,
                 "condition": {
@@ -174,7 +197,8 @@
             "anticondition": {
                 "biomes": [
                     "#cobblemon:is_deep_ocean",
-                    "#cobblemon:is_lush"
+                    "#cobblemon:is_lush",
+                    "minecraft:sulfur_caves"
                 ]
             }
         },
@@ -182,21 +206,30 @@
             "id": "relicanth-9",
             "pokemon": "relicanth",
             "presets": [
-                "water",
-                "ocean_ruins"
+                "water"
             ],
             "type": "pokemon",
             "spawnablePositionType": "submerged",
             "bucket": "common",
             "level": "24-49",
-            "weight": 20.0,
+            "weight": 100.0,
+            "weightMultiplier": {
+                "multiplier": 2.0,
+                "condition": {
+                    "isPokeSnack": true
+                }
+            },
             "condition": {
                 "canSeeSky": false,
                 "minSkyLight": 8,
                 "maxSkyLight": 15,
                 "biomes": [
                     "#cobblemon:is_ocean"
-                ]
+                ],
+                "structures": [
+                    "#cobblemon:spawns/is_ocean_ruins"
+                ],
+                "maxY": 62
             }
         },
         {
@@ -206,7 +239,7 @@
             "spawnablePositionType": "fishing",
             "bucket": "rare",
             "level": "24-49",
-            "weight": 6.0,
+            "weight": 60.0,
             "condition": {
                 "canSeeSky": false,
                 "minSkyLight": 8,
@@ -231,7 +264,13 @@
             "spawnablePositionType": "submerged",
             "bucket": "uncommon",
             "level": "24-49",
-            "weight": 2.0,
+            "weight": 10.0,
+            "weightMultiplier": {
+                "multiplier": 2.0,
+                "condition": {
+                    "isPokeSnack": true
+                }
+            },
             "condition": {
                 "canSeeSky": false,
                 "biomes": [
@@ -251,7 +290,7 @@
             "spawnablePositionType": "fishing",
             "bucket": "uncommon",
             "level": "24-49",
-            "weight": 2.0,
+            "weight": 20.0,
             "condition": {
                 "canSeeSky": false,
                 "biomes": [
@@ -274,7 +313,7 @@
             "spawnablePositionType": "fishing",
             "bucket": "common",
             "level": "24-49",
-            "weight": 2.0,
+            "weight": 20.0,
             "weightMultiplier": {
                 "multiplier": 3.0,
                 "condition": {

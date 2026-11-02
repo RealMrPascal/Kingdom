@@ -70,7 +70,7 @@
       "rouseChance": 0.0042
     },
     "herd": {
-      "maxSize": "4",
+      "maxSize": 4,
       "toleratedLeaders": [
         {
           "pokemon": "flabebe",
@@ -78,6 +78,10 @@
         },
         {
           "pokemon": "floette eternal=false",
+          "tier": 2
+        },
+        {
+          "pokemon": "floette mega=false",
           "tier": 2
         },
         {
@@ -90,6 +94,10 @@
         },
         {
           "pokemon": "florges",
+          "tier": 4
+        },
+        {
+          "pokemon": "floette mega",
           "tier": 4
         }
       ]
@@ -136,7 +144,6 @@
     "tm:allyswitch",
     "tm:batonpass",
     "tm:calmmind",
-    "tm:captivate",
     "tm:charm",
     "tm:chillingwater",
     "tm:covet",
@@ -254,7 +261,23 @@
           ]
         }
       ],
-      "battleOnly": false
+      "battleOnly": false,
+      "drops": {
+        "amount": 3,
+        "entries": [
+          {
+            "item": "minecraft:dandelion"
+          },
+          {
+            "item": "cobblemon:misty_seed",
+            "percentage": 2.5
+          },
+          {
+            "item": "cobblemon:kebia_berry",
+            "percentage": 2.5
+          }
+        ]
+      }
     },
     {
       "name": "Orange",
@@ -286,7 +309,23 @@
           ]
         }
       ],
-      "battleOnly": false
+      "battleOnly": false,
+      "drops": {
+        "amount": 3,
+        "entries": [
+          {
+            "item": "minecraft:orange_tulip"
+          },
+          {
+            "item": "cobblemon:misty_seed",
+            "percentage": 2.5
+          },
+          {
+            "item": "cobblemon:kebia_berry",
+            "percentage": 2.5
+          }
+        ]
+      }
     },
     {
       "name": "Blue",
@@ -318,7 +357,23 @@
           ]
         }
       ],
-      "battleOnly": false
+      "battleOnly": false,
+      "drops": {
+        "amount": 3,
+        "entries": [
+          {
+            "item": "minecraft:cornflower"
+          },
+          {
+            "item": "cobblemon:misty_seed",
+            "percentage": 2.5
+          },
+          {
+            "item": "cobblemon:kebia_berry",
+            "percentage": 2.5
+          }
+        ]
+      }
     },
     {
       "name": "White",
@@ -350,7 +405,23 @@
           ]
         }
       ],
-      "battleOnly": false
+      "battleOnly": false,
+      "drops": {
+        "amount": 3,
+        "entries": [
+          {
+            "item": "minecraft:oxeye_daisy"
+          },
+          {
+            "item": "cobblemon:misty_seed",
+            "percentage": 2.5
+          },
+          {
+            "item": "cobblemon:kebia_berry",
+            "percentage": 2.5
+          }
+        ]
+      }
     }
   ]
 }

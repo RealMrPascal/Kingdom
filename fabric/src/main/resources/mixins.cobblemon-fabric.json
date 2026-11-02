@@ -15,8 +15,9 @@
     "EntityMixin",
     "FabricBrewingStandMenuMixin",
     "FabricSoundEngineMixin",
-    "PlayerMixin",
+    "ServerPlayerMixin",
     "RecipeBookSettingsMixin",
-    "RecipeBookTypeMixin"
+    "RecipeBookTypeMixin",
+    "ServerEntityMixin"
   ]
 }

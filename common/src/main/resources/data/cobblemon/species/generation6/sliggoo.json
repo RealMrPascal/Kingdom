@@ -164,6 +164,10 @@
         {
           "variant": "weather",
           "isRaining": true
+        },
+        {
+          "variant": "biome",
+          "biomeCondition": "#cobblemon:is_overworld"
         }
       ]
     }
@@ -205,23 +209,23 @@
         "fixed": false
       },
       "drops": {
-        "amount": 6,
+        "amount": 8,
         "entries": [
           {
             "item": "minecraft:slime_ball",
-            "quantityRange": "0-2"
-          },
-          {
-            "item": "cobblemon:shed_shell",
-            "percentage": 5.0
+            "quantityRange": "0-3"
           },
           {
             "item": "minecraft:iron_ingot",
-            "quantityRange": "0-2"
+            "quantityRange": "0-3"
+          },
+          {
+            "item": "cobblemon:shed_shell",
+            "percentage": 10.0
           },
           {
             "item": "cobblemon:bluk_berry",
-            "percentage": 5.0
+            "percentage": 10.0
           }
         ]
       },
@@ -259,6 +263,7 @@
         "tm:heavyslam",
         "tm:icebeam",
         "tm:icespinner",
+        "tm:infestation",
         "tm:ironhead",
         "tm:irontail",
         "tm:muddywater",
@@ -270,6 +275,7 @@
         "tm:rockslide",
         "tm:rocktomb",
         "tm:sandstorm",
+        "tm:shockwave",
         "tm:skittersmack",
         "tm:sleeptalk",
         "tm:sludgebomb",
@@ -291,6 +297,7 @@
         "tutor:outrage",
         "tutor:rest",
         "tutor:rockslide",
+        "tutor:shockwave",
         "tutor:skittersmack",
         "tutor:sleeptalk",
         "tutor:sludgebomb",
@@ -328,23 +335,40 @@
             {
               "variant": "weather",
               "isRaining": true
+            },
+            {
+              "variant": "biome",
+              "biomeCondition": "#cobblemon:is_overworld"
             }
           ]
         }
       ],
       "battleOnly": false,
       "behaviour": {
+        "resting": {
+          "drowsyChance": 0.0333,
+          "rouseChance": 0.0042
+        },
         "moving": {
-          "walk": {
-            "walkSpeed": 0.15
+          "swim": {
+            "canWalkOnWater": true
           }
         },
         "combat": {
           "willDefendOwner": true
         },
-        "resting": {
-          "drowsyChance": 0.0333,
-          "rouseChance": 0.0042
+        "herd": {
+          "maxSize": 3,
+          "toleratedLeaders": [
+            {
+              "pokemon": "sliggoo alpha",
+              "tier": 1
+            },
+            {
+              "pokemon": "goodra alpha",
+              "tier": 1
+            }
+          ]
         }
       }
     }
@@ -353,6 +377,9 @@
     "moving": {
       "walk": {
         "walkSpeed": 0.15
+      },
+      "swim": {
+        "canWalkOnWater": true
       }
     },
     "combat": {
@@ -361,6 +388,19 @@
     "resting": {
       "drowsyChance": 0.0333,
       "rouseChance": 0.0042
+    },
+    "herd": {
+      "maxSize": 3,
+      "toleratedLeaders": [
+        {
+          "pokemon": "sliggoo alpha",
+          "tier": 1
+        },
+        {
+          "pokemon": "goodra alpha",
+          "tier": 1
+        }
+      ]
     }
   }
 }

@@ -13,7 +13,7 @@
             "spawnablePositionType": "grounded",
             "bucket": "uncommon",
             "level": "5-30",
-            "weight": 5.04,
+            "weight": 50.4,
             "condition": {
                 "minSkyLight": 0,
                 "maxSkyLight": 7,
@@ -40,23 +40,49 @@
             "spawnablePositionType": "grounded",
             "bucket": "common",
             "level": "5-30",
-            "weight": 54.0,
+            "weight": 540.0,
             "condition": {
                 "canSeeSky": false,
                 "biomes": [
                     "#cobblemon:is_overworld"
-                ],
-                "minY": 48
+                ]
+            },
+            "anticondition": {
+                "structures": [
+                    "#cobblemon:spawns/is_desert_monument"
+                ]
             }
         },
         {
             "id": "baltoy-3",
             "pokemon": "baltoy",
+            "presets": [
+                "natural"
+            ],
             "type": "pokemon",
             "spawnablePositionType": "grounded",
             "bucket": "common",
             "level": "5-30",
-            "weight": 5.4,
+            "weight": 540.0,
+            "condition": {
+                "canSeeSky": false,
+                "biomes": [
+                    "#cobblemon:is_overworld"
+                ],
+                "structures": [
+                    "#cobblemon:spawns/is_desert_monument"
+                ],
+                "minY": 48
+            }
+        },
+        {
+            "id": "baltoy-4",
+            "pokemon": "baltoy",
+            "type": "pokemon",
+            "spawnablePositionType": "grounded",
+            "bucket": "common",
+            "level": "5-30",
+            "weight": 54.0,
             "condition": {
                 "biomes": [
                     "the_bumblezone:howling_constructs"
