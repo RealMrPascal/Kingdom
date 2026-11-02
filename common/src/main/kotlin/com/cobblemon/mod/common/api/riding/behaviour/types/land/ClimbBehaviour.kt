@@ -9,7 +9,7 @@
 package com.cobblemon.mod.common.api.riding.behaviour.types.land
 
 import com.bedrockk.molang.Expression
-import com.cobblemon.mod.common.CobblemonRideSettings
+import com.cobblemon.mod.common.Cobblemon.LOGGER
 import com.cobblemon.mod.common.OrientationControllable
 import com.cobblemon.mod.common.api.orientation.OrientationController
 import com.cobblemon.mod.common.api.orientation.OrientationController.Companion.UP
@@ -21,36 +21,26 @@ import com.cobblemon.mod.common.api.riding.camera.RideLookSettings
 import com.cobblemon.mod.common.api.riding.camera.RideLookTake
 import com.cobblemon.mod.common.api.riding.posing.PoseOption
 import com.cobblemon.mod.common.api.riding.posing.PoseProvider
-import com.cobblemon.mod.common.api.riding.util.FieldPrimitive
-import com.cobblemon.mod.common.api.riding.util.PrimitiveShape
 import com.cobblemon.mod.common.api.riding.util.collectCollisionPrimitives
-import com.cobblemon.mod.common.api.riding.util.collectPrimitivesFromBlocks
 import com.cobblemon.mod.common.api.riding.util.estimateGradient
-import com.cobblemon.mod.common.api.riding.util.sampleField
 import com.cobblemon.mod.common.api.riding.sound.RideSoundSettingsList
 import com.cobblemon.mod.common.api.riding.stats.RidingStat
 import com.cobblemon.mod.common.api.riding.util.DistanceFieldTuning
-import com.cobblemon.mod.common.api.riding.util.RideFrame
 import com.cobblemon.mod.common.entity.PoseType
 import com.cobblemon.mod.common.entity.pokemon.PokemonEntity
 import com.cobblemon.mod.common.util.*
 import com.cobblemon.mod.common.util.math.QuatSpring
-import com.cobblemon.mod.common.util.math.geometry.toRadians
 import com.cobblemon.mod.common.util.math.simpleSpringDamperQuat
 import net.minecraft.core.Direction
-import net.minecraft.core.particles.ParticleTypes
 import net.minecraft.network.FriendlyByteBuf
 import net.minecraft.network.RegistryFriendlyByteBuf
 import net.minecraft.resources.ResourceLocation
-import net.minecraft.util.Mth
-import net.minecraft.util.SmoothDouble
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.ai.attributes.Attributes
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.phys.AABB
 import net.minecraft.world.phys.Vec2
 import net.minecraft.world.phys.Vec3
-import net.minecraft.world.phys.shapes.Shapes
 import org.joml.Matrix3f
 import org.joml.Quaternionf
 import org.joml.Vector3f
@@ -61,69 +51,71 @@ import net.minecraft.world.entity.MoverType
 class ClimbBehaviour : RidingBehaviour<ClimbSettings, ClimbState> {
     companion object {
         val KEY = cobblemonResource("land/climb")
-        // Vanilla gravity per tick
+        // Vanilla gravity, vertical drag and in air drag per tick. LivingEntity.travel
         private const val VANILLA_GRAVITY = 0.08
+        private const val VANILLA_VERTICAL_DRAG = 0.98
+        private const val VANILLA_AIR_DRAG = 0.91
+        // Vanilla push per tick while in the air. LivingEntity.getFrictionInfluencedSpeed
+        private const val VANILLA_AIR_CONTROL = 0.02
+        private const val VANILLA_TICKS_PER_SECOND = 20.0
+        // Scales the species walkSpeed into blocks per tick. Carried over from the original climb tuning
+        private const val WALK_SPEED_SCALE = 1.2 * 0.35
         // Pull into a wall or ceiling per tick. Floors pull with gravity instead
         private const val WALL_STICK_FORCE = 0.08
-        // Blocks past the hitbox a surface still pulls from, while moving and while still. Scales up with bigger hitboxes
-        private const val STICK_REACH_MOVING = 1.5
-        private const val STICK_REACH_IDLE = 0.1
-        // Gap in blocks from the hitbox to a surface that still counts as stuck to it
-        private const val ATTACH_DISTANCE = 0.5
-        // Ticks to blend the body's up into a new surface and back out once it lets go
-        private const val ATTACH_BLEND_TICKS = 5
-        // Share of along surface speed kept each tick. Lower stops quicker
+        // Share of speed along the heading kept each tick. Lower stops quicker
         private const val SURFACE_GRIP = 0.6
-        // Share of into and out of surface speed kept each tick
-        private const val NORMAL_DRAG = 0.98
-        // Going over an outside edge the body steps this far back over it before reaching for the next face
+        // How far off head on walking into a wall can be and still climb onto it. Bigger grabs walls from shallower bumps
+        private const val ENTER_MAX_DEGREES = 45.0
+        private val ENTER_DOT = cos(Math.toRadians(ENTER_MAX_DEGREES))
+        // Blocks the floor steps up like vanilla, per block of hitbox width. Walls and ceilings climb every bump instead
+        private const val STEP_HEIGHT = 1.0
+        // Gap in blocks under the body that still counts as standing on the surface
+        private const val SUPPORT_GAP = 0.05
+        // Going over an outside edge the body drops this far past it before reaching back for the next face
         private const val EDGE_STEP_BACK = 0.25
         // Extra reach past this tick's movement when looking for the next face round an edge
         private const val EDGE_REACH_EXTRA = 0.1
-        private const val EDGE_ATTACH_TRIES = 2
-        // Least share of the way back along an axis before the edge wrap bothers reaching along it
-        private const val EDGE_AXIS_MIN_SHARE = 0.25
-        // Lean of the surface pull toward the surface it's on, so opposite walls don't cancel out
-        private const val PULL_TIE_BREAK = 0.001
-        // Looking within this many degrees of straight into or out of the surface has no clear way along it so the body's forward is used
-        private const val VIEW_DEAD_ZONE_DEGREES = 5.0
-        private val MIN_VIEW_ALONG_SURFACE = sin(Math.toRadians(VIEW_DEAD_ZONE_DEGREES))
-        // Looking within this many degrees of the surface normal travel blends into the heading it already had. Bigger holds the line round corners better but follows the look less
-        private const val VIEW_TAKEOVER_DEGREES = 20.0
-        private val VIEW_TAKEOVER = sin(Math.toRadians(VIEW_TAKEOVER_DEGREES))
-        // Gap in blocks to a face that still counts as touching it. Collision leaves bodies flush so this only covers rounding
-        private const val CONTACT_GAP = 1.0E-3
+        // Movement this far short of what was asked counts as blocked
+        private const val BLOCKED_EPSILON = 1.0E-3
         // Ticks after a jump before surfaces can grab the body again
         private const val JUMP_DETACH_TICKS = 8
         // Blocks of leap per point of jumpExpr
         private const val JUMP_BLOCKS_PER_STAT = 2.0
-        // Steepest slope in degrees that still walks like normal ground instead of climbing
-        private const val FLOOR_MAX_SLOPE = 30.0
-        private val FLOOR_UP_DOT = cos(Math.toRadians(FLOOR_MAX_SLOPE))
-        // Blocks a normal walk steps up per block of hitbox width. Anything taller gets climbed
-        private const val FLOOR_STEP_HEIGHT = 1.0f
-        // How square on a wall has to be to the way it's walking before bumping it starts a climb. 1 is dead ahead, 0 is anything in front
-        private const val CLIMB_START_DOT = 0.5
-        // Walking normally only feels for the ground
-        private val FLOOR_FACES = listOf(Direction.DOWN)
         // Share of the body's roll the first person hands lean with
         private const val HAND_ROLL_SHARE = 0.5f
         // Seconds the camera spring takes to settle onto a new face
         private const val CAMERA_HALFLIFE = 0.25f
-        // Degrees past halfway a new face has to be before the camera switches to it
-        private const val FACE_SNAP_HYSTERESIS = 8f
-        // Share of the gap to the surface's up the body closes each tick
-        private const val UP_ALIGN_RATE_PER_TICK = 0.5
+        // The drawn body has to be within this many degrees of the face it's on before the camera moves onto that face. Lower holds the camera through more slopes and steps, higher follows face changes sooner
+        private const val CAMERA_FACE_SWITCH_DEGREES = 20.0
         // Seconds the drawn body takes to close half the gap to the real one. Lower snaps round corners quicker but shows more jitter
         private const val RENDER_HALFLIFE = 0.05f
+        // Share of the gap to the drawn up the body closes each tick
+        private const val UP_ALIGN_RATE_PER_TICK = 0.5
+        // Fastest the drawn body turns. Lower spreads going round an outside edge over more time, higher follows it closer
+        private const val VISUAL_MAX_TURN_DEGREES_PER_SECOND = 360.0
+        // How far off the surface the drawn tilt reads the field, as a share of the hitbox size. Edges and steps round off by this much so bigger takes one block steps as gentler slopes
+        private const val VISUAL_LIFT_SHARE = 1.0
+        // Field blend width as a share of the hitbox size. Bigger smooths steps and inside corners over a wider stretch
+        private const val VISUAL_BLEND_SHARE = 1.0
+        // smoothMinimum blends over this many times its smoothingRange
+        private const val SMOOTH_MIN_WIDTH_PER_RANGE = 4f
+        // How far out the read grid spreads as a share of the hitbox's half width. Past 1 it reads beyond the body so it starts tipping before it gets there
+        private const val VISUAL_SPREAD_SHARE = 1.5
+        // Samples along each side of the read grid. Smoother with more but it costs this squared
+        private const val VISUAL_GRID = 5
+        // Pull of the face it's on, worth this many samples. Bigger keeps the drawn body nearer the face, smaller lets the field tilt it more
+        private const val VISUAL_FACE_PULL = 0.5
+        // Furthest the drawn body tilts off the surface it's on so it never looks like it's already on the next face
+        private const val VISUAL_MAX_TILT_DEGREES = 60.0
+        private val VISUAL_MIN_UP_DOT = cos(Math.toRadians(VISUAL_MAX_TILT_DEGREES))
+        private val VISUAL_MAX_TILT_SIN = sin(Math.toRadians(VISUAL_MAX_TILT_DEGREES))
         private const val MIN_LENGTH_SQ = 1.0E-6
-        // Blend width of the surface field. Bigger rounds inside corners wider, 0 leaves them as a hard crease
-        private const val CLIMB_FIELD_SMOOTHING = 0.05f
-        // Blocks back from the hitbox edge the surface normal is read at. Outside edges round over with this radius so bigger tips over corners earlier and softer
-        private const val FIELD_SAMPLE_LIFT = 0.25
-
-        // The 6 sides of a cube
-        private val CAMERA_FACES: List<Vector3f> = Direction.entries.map { Vector3f(it.stepX.toFloat(), it.stepY.toFloat(), it.stepZ.toFloat()) }
+        private val WORLD_UP = Vec3(0.0, 1.0, 0.0)
+        private val AXES = listOf(Vec3(1.0, 0.0, 0.0), Vec3(0.0, 1.0, 0.0), Vec3(0.0, 0.0, 1.0))
+        // Temporary. Logs every face change, edge result and anything that moved the body between ticks
+        private const val DEBUG_LOG = true
+        // Moved further than this between ticks counts as something else moving it
+        private const val DEBUG_MOVED_BETWEEN_TICKS = 1.0E-4
     }
 
     override val key = KEY
@@ -142,18 +134,8 @@ class ClimbBehaviour : RidingBehaviour<ClimbSettings, ClimbState> {
         state: ClimbState,
         vehicle: PokemonEntity
     ): Boolean {
-        return Shapes.create(vehicle.boundingBox).blockPositionsAsListRounded().any {
-            // Need to check other fluids
-            if (vehicle.isInWater || vehicle.isUnderWater) {
-                return@any false
-            }
-            // This might not actually work, depending on what the yPos actually is. yPos of the middle of the entity? the feet?
-            if (it.y.toDouble() == (vehicle.position().y)) {
-                val blockState = vehicle.level().getBlockState(it.below())
-                return@any !blockState.isAir && blockState.fluidState.isEmpty
-            }
-            true
-        }
+        // Water hands over to whatever swims
+        return !vehicle.isInWater && !vehicle.isUnderWater
     }
 
     override fun pose(
@@ -185,48 +167,6 @@ class ClimbBehaviour : RidingBehaviour<ClimbSettings, ClimbState> {
         tickStamina(settings, state, vehicle)
 
         // Attachment and the surface normal are worked out in travel now
-    }
-
-    /**
-     * Computes the smoothed field-gradient normal used for rendering only (up-vector
-     * alignment in rotateOverTime). Cached here at tick rate since collecting primitives
-     * and sampling the field is real work - actually applying the rotation happens
-     * separately at frame rate, same pattern as HorseBehaviour's surfDist/BoardBehaviour's
-     * surfaceNormal.
-     */
-    fun updateRenderSurfaceNormal(state: ClimbState, vehicle: PokemonEntity) {
-        val level = vehicle.level()
-        val center = vehicle.position().add(0.0, (vehicle.bbHeight * 0.5f).toDouble(), 0.0)
-        val horizontalRadius = 1.5
-        val verticalRange = 1.5
-
-        val searchBox = AABB(
-            center.x - horizontalRadius, center.y - verticalRange, center.z - horizontalRadius,
-            center.x + horizontalRadius, center.y + verticalRange, center.z + horizontalRadius
-        )
-
-        val primitives: List<FieldPrimitive> = collectPrimitivesFromBlocks(level, searchBox, PrimitiveShape.ELLIPSOID)
-        if (primitives.isEmpty()) return
-
-        val tuning = DistanceFieldTuning(smoothingRange = 0.5f)
-        val gradient = estimateGradient(primitives, center, tuning)
-        state.renderSurfaceNormal.set(gradient)
-    }
-
-    /** Debug viz: draws a short line of particles from the vehicle out along the current attachment normal. */
-    fun spawnAttachmentNormalParticles(vehicle: PokemonEntity, normal: Vec3) {
-        val level = vehicle.level()
-        if (!level.isClientSide) return
-        if (normal.lengthSqr() < 1e-6) return
-
-        val origin = vehicle.position().add(0.0, (vehicle.bbHeight * 0.5f).toDouble(), 0.0)
-        val length = 1.5
-        val steps = 15
-        for (i in 0..steps) {
-            val t = i.toDouble() / steps
-            val point = origin.add(normal.scale(length * t))
-            level.addParticle(ParticleTypes.END_ROD, point.x, point.y, point.z, 0.0, 0.0, 0.0)
-        }
     }
 
     fun inAirCheck(
@@ -303,53 +243,6 @@ class ClimbBehaviour : RidingBehaviour<ClimbSettings, ClimbState> {
 
     }
 
-    /*
-   *  Calculates the rotation amount given the difference between
-   *  the current player y rot and entity y rot. This gives the
-   *  affect of influencing a rides rotation through the mouse
-   *  without it being instant.
-   *
-   * THIS IS ADAPTED FOR 3D ORIENTATION
-   */
-    fun calcRotAmount(
-        settings: ClimbSettings,
-        state: ClimbState,
-        vehicle: PokemonEntity,
-        driver: LivingEntity
-    ): Float {
-        val topSpeed = vehicle.runtime.resolveDouble(settings.speedExpr)
-        val handling = vehicle.runtime.resolveDouble(settings.handlingExpr)
-        val walkHandlingBoost = 5
-        val maxYawDiff = vehicle.runtime.resolveFloat(settings.lookYawLimit)
-
-        // Normalize the current rotation diff
-        val controller = (vehicle as? OrientationControllable)?.orientationController
-        if (controller == null || controller.orientation == null) return 0.0f
-
-        val rotDiff = Mth.wrapDegrees(Mth.wrapDegrees(driver.yRot) - controller.yaw).coerceIn(-maxYawDiff,maxYawDiff)
-        val rotDiffNorm = rotDiff / maxYawDiff
-
-        // Take the square root so that the ride levels out quicker when at lower differences between entity
-        // y and driver y
-        // This influences the speed of the turn based on how far in one direction you're looking
-        val minRotMod = 0.4f // Min speed that the rotation modulation converges towards
-        val rotDiffMod = ((sqrt(abs(rotDiffNorm)) * (1.0f - minRotMod)) + minRotMod) * rotDiffNorm.sign
-
-        // Turn rate should be quick when walking and slower when sprinting.
-        // Smoothly move between these based on speed
-        val walkSpeed = getWalkSpeed(vehicle)
-        val w = max(walkSpeed, vehicle.deltaMovement.horizontalDistance())
-        val invRelSpeed = (RidingBehaviour.scaleToRange(w, walkSpeed, topSpeed ) - 1.0f) * -1.0f
-        val turnRate = ((handling.toFloat() / 20.0f) * max(walkHandlingBoost * invRelSpeed, 1.0)).toFloat()
-
-        // Ensure you only ever rotate as much difference as there is between the angles.
-        val turnSpeed = turnRate * rotDiffMod
-        val rotAmount = turnSpeed.coerceIn(-abs(rotDiff), abs(rotDiff))
-
-        return rotAmount
-    }
-
-
     override fun velocity(
         settings: ClimbSettings,
         state: ClimbState,
@@ -361,181 +254,11 @@ class ClimbBehaviour : RidingBehaviour<ClimbSettings, ClimbState> {
         return vehicle.deltaMovement
     }
 
-    private fun localVelocity(
-        settings: ClimbSettings,
-        state: ClimbState,
-        vehicle: PokemonEntity,
-        driver: Player,
-        input: Vec3
-    ): Vec3 {
-        state.rideVelocity.set(calculateRideSpaceVel(settings, state, vehicle, driver))
-        return state.rideVelocity.get()
-    }
-
-    private fun calculateRideSpaceVel(
-        settings: ClimbSettings,
-        state: ClimbState,
-        vehicle: PokemonEntity,
-        driver: Player
-    ): Vec3 {
-        val globalHorse: HorseSettings = CobblemonRideSettings.horse
-        val canSprint = vehicle.runtime.resolveBoolean(settings.canSprint ?: globalHorse.canSprint!!)
-        val canJump = vehicle.runtime.resolveBoolean(settings.canJump ?: globalHorse.canJump!!)
-        val jumpForce = vehicle.runtime.resolveDouble(settings.jumpExpr ?: globalHorse.jumpExpr!!) * 0.75
-        val rideTopSpeed = vehicle.runtime.resolveDouble(settings.speedExpr ?: globalHorse.speedExpr!!)
-        val walkSpeed = getWalkSpeed(vehicle)
-        val topSpeed = if(canSprint && state.sprinting.get()) rideTopSpeed else walkSpeed
-        val accelTime = if(state.sprinting.get()) (vehicle.runtime.resolveDouble(settings.accelerationExpr ?: globalHorse.accelerationExpr!!) * 20.0) else 0.5 * 20.0
-        val accel = topSpeed / accelTime
-        var activeInput = false
-
-        /******************************************************
-         * Gather the previous velocity and check for horizontal
-         * collisions
-         *****************************************************/
-        var newVelocity = state.rideVelocity.get() //.normalize().scale(vehicle.deltaMovement.horizontalDistance())
-
-        /******************************************************
-         * Gather the previous velocity and check for horizontal
-         * collisions
-         *****************************************************/
-        if (vehicle.horizontalCollision) {
-            var horizontalVec = Vec3(newVelocity.x, 0.0, newVelocity.z)
-            horizontalVec = horizontalVec.normalize().scale(min(horizontalVec.length(), 0.3))
-            newVelocity = Vec3(horizontalVec.x, newVelocity.y, horizontalVec.z)
-        }
-
-        /******************************************************
-         * Speed up and slow down based on input
-         *****************************************************/
-        if (driver.zza != 0.0f) {
-
-            // If on a tight turn then do not speed up past half of top speed in order to turn quicker
-            // Also determine how fast to be slowing down based on how far turned you are
-            val lookYawLimit = vehicle.runtime.resolveFloat(settings.lookYawLimit ?: globalHorse.lookYawLimit!!)
-            val percOfMaxTurnSpeed = abs(Mth.wrapDegrees(driver.yRot - vehicle.yRot) / lookYawLimit) * 100.0f
-            val turnPercThresh = 0.0f
-            val s = min(((percOfMaxTurnSpeed - turnPercThresh) / (100.0f - turnPercThresh)).pow(1),1.0f)
-            val effectiveTopSpeed = if (percOfMaxTurnSpeed > turnPercThresh) topSpeed / max(2.0f*s,1.0f) else topSpeed
-            val turningSlowDown = s * 0.1
-
-            //make sure it can't exceed top speed
-            val forwardInput = when {
-                driver.zza > 0 && newVelocity.z > effectiveTopSpeed -> 0.0
-                driver.zza < 0 && newVelocity.z < (-effectiveTopSpeed / 3.0) -> 0.0
-                else -> driver.zza.sign
-            }
-
-            // Add extra friction if trying to slow down to turn faster
-            if (newVelocity.z > effectiveTopSpeed) {
-                newVelocity = newVelocity.subtract(0.0, 0.0, min(turningSlowDown * newVelocity.z.sign, newVelocity.z))
-            }
-
-            newVelocity = Vec3(
-                newVelocity.x,
-                newVelocity.y,
-                (newVelocity.z + (accel * forwardInput.toDouble())))
-
-            activeInput = true
-        }
-
-        /******************************************************
-         * Gravity logic
-         *****************************************************/
-        val isOnTopSurface = state.attachmentNormal.get() == Vec3(0.0, 1.0, 0.0)
-        if (isOnTopSurface) {
-            if (!vehicle.onGround() && state.jumpTicks.get() <= 0) {
-                val gravity = (9.8 / ( 20.0)) * 0.2 * 0.6
-                val terminalVel = 2.0
-                newVelocity = Vec3(newVelocity.x, max(newVelocity.y - gravity, -terminalVel), newVelocity.z)
-            } else if(vehicle.onGround()) {
-                newVelocity = Vec3(newVelocity.x, 0.0, newVelocity.z)
-            }
-        } else {
-            // Wall/ceiling - small constant pull to stay stuck, not real gravity.
-            val stickForce = 0.08
-            newVelocity = Vec3(newVelocity.x, newVelocity.y - stickForce, newVelocity.z)
-        }
-
-
-        /******************************************************
-         * Ground Friction
-         *****************************************************/
-        if( (newVelocity.horizontalDistance() > 0 && vehicle.onGround() && !activeInput) || newVelocity.horizontalDistance() > topSpeed) {
-            newVelocity = newVelocity.subtract(0.0, 0.0, min(0.03 * newVelocity.z.sign, newVelocity.z))
-        }
-
-        /******************************************************
-         * Jump Logic
-         *****************************************************/
-        if (state.jumpTicks.get() > 0 || (state.jumpTicks.get() >= 0 && driver.jumping && vehicle.onGround() && canJump && driver.deltaMovement.y <= 0.1)) {
-            // Spread out jumpforce so that variable height jumps are possible
-            val jumpInputTicks = 6
-            if (driver.jumping && (state.jumpTicks.get() >= 0 && state.jumpTicks.get() < jumpInputTicks)) {
-                val appliedJumpForce = ((jumpForce*1.5) / jumpInputTicks) //* (1 - state.jumpTicks.get() / jumpInputTicks)
-                newVelocity = Vec3(newVelocity.x, newVelocity.y + appliedJumpForce, newVelocity.z)
-                state.jumpTicks.set(state.jumpTicks.get() + 1)
-            } else {
-                // Set delay before next jump is possible after hitting ground
-                val tickJumpDelay = 3
-                state.jumpTicks.set(-tickJumpDelay)
-            }
-        } else if (vehicle.onGround() && state.jumpTicks.get() < 0) {
-            // Tick off the delay once reaching the ground
-            state.jumpTicks.set(state.jumpTicks.get() + 1)
-        }
-
-        // Zero out lateral velocity possibly picked up from a controller transition
-        newVelocity = Vec3(0.0, newVelocity.y, newVelocity.z)
-
-
-        return newVelocity
-    }
-
     private fun getWalkSpeed( vehicle: PokemonEntity ): Double {
         val walkspeed = vehicle.runtime.resolveDouble(vehicle.behaviour.moving.walk.walkSpeed)
         val movementSpeed = vehicle.attributes.getValue(Attributes.MOVEMENT_SPEED)
-        val speedModifier = 1.2 * 0.35
-        return walkspeed * movementSpeed * speedModifier
+        return walkspeed * movementSpeed * WALK_SPEED_SCALE
 
-    }
-
-    private fun rotateOverTime(
-        settings: ClimbSettings,
-        state: ClimbState,
-        vehicle: PokemonEntity,
-        driver: Player,
-        deltaTime: Double
-    ) {
-        if (vehicle !is OrientationControllable) return
-        val controller = vehicle.orientationController
-
-        // Body up follows the same surface normal the movement uses
-        val frameBlend = 1.0 - (1.0 - UP_ALIGN_RATE_PER_TICK).pow(deltaTime * 20.0)
-        alignUpToSurfaceNormal(controller, state.attachmentNormal.get(), frameBlend.toFloat())
-
-    }
-
-    /**
-     * Rotates [controller]'s orientation so its up vector moves a fraction of the way
-     * toward [targetUp] - partial per call, not instant, so alignment settles smoothly
-     * rather than snapping every time the target changes.
-     */
-    private fun alignUpToSurfaceNormal(controller: OrientationController, targetUp: Vec3, alignmentBlend: Float) {
-        if (targetUp.lengthSqr() < 1e-6) return
-        val targetUpVec = Vector3f(targetUp.x.toFloat(), targetUp.y.toFloat(), targetUp.z.toFloat()).normalize()
-
-        controller.updateOrientation { current ->
-            val currentUp = current.transform(Vector3f(UP), Vector3f())
-            if (currentUp.lengthSquared() < 1e-6f) return@updateOrientation current
-
-            // Full rotation that would exactly align currentUp to targetUp...
-            val fullCorrection = Quaternionf().rotationTo(currentUp, targetUpVec)
-            // ...but only take a partial step toward it, so alignment is smooth, not instant.
-            val steppedCorrection = Quaternionf().slerp(fullCorrection, alignmentBlend)
-
-            Matrix3f().set(steppedCorrection).mul(current, Matrix3f())
-        }
     }
 
     override fun steer(
@@ -545,24 +268,53 @@ class ClimbBehaviour : RidingBehaviour<ClimbSettings, ClimbState> {
         driver: Player,
         input: RideSteerInput
     ) {
-        // Body faces where the rider looks while walking. Standing still the look gets lookYawLimit either side before the body comes with it
-        val controller = input.controller
-        val up = controller.upVector.toVec3d()
-        val forward = flatten(controller.forwardVector.toVec3d(), up)
-        val view = viewAlong(driver, up)
-        if (forward != null && view != null) {
-            // Positive is a left turn round the body's up
-            val angle = atan2(up.dot(forward.cross(view)), forward.dot(view)).toFloat() * Mth.RAD_TO_DEG
-            val limit = if (driver.zza != 0f) 0f else vehicle.runtime.resolveFloat(settings.lookYawLimit)
-            val turn = angle - angle.coerceIn(-limit, limit)
-            if (turn != 0f) controller.rotateYaw(-turn)
+        // A and D turn the body round the surface it's on. The mouse only looks
+        val heading = state.heading.get()
+        val turnDegrees = driver.xxa * vehicle.runtime.resolveDouble(settings.handlingExpr) * input.deltaTime
+        if (turnDegrees != 0.0 && heading.lengthSqr() > MIN_LENGTH_SQ) {
+            // Positive round the normal turns left, the same way A pushes
+            state.heading.set(rotateAround(heading, state.attachmentNormal.get(), Math.toRadians(turnDegrees)))
         }
-        rotateOverTime(settings, state, vehicle, driver, input.deltaTime)
+        orientBody(state, input.controller, input.deltaTime)
     }
 
-    // Normal step up while walking. Climbing gets over things on its own
+    /** Points the body along the heading with its up eased toward the drawn surface normal */
+    private fun orientBody(state: ClimbState, controller: OrientationController, deltaTime: Double) {
+        val target = state.visualUp.get()
+        val current = state.renderUp.get().takeIf { it.lengthSqr() > MIN_LENGTH_SQ } ?: target
+        val blend = 1.0 - (1.0 - UP_ALIGN_RATE_PER_TICK).pow(deltaTime * VANILLA_TICKS_PER_SECOND)
+        val up = turnToward(current, target, blend, Math.toRadians(VISUAL_MAX_TURN_DEGREES_PER_SECOND) * deltaTime)
+        state.renderUp.set(up)
+        val forward = headingOn(state, up) ?: return
+        val upF = up.toVector3f()
+        val forwardF = forward.toVector3f()
+        val right = Vector3f(forwardF).cross(upF)
+        controller.updateOrientation { Matrix3f(right, upF, Vector3f(forwardF).negate()) }
+    }
+
+    /** [from] turned [share] of the way to [to] but never more than [maxRadians]. Copes with them pointing opposite ways */
+    private fun turnToward(from: Vec3, to: Vec3, share: Double, maxRadians: Double): Vec3 {
+        val fromF = from.toVector3f().normalize()
+        val toF = to.toVector3f().normalize()
+        val angle = acos(fromF.dot(toF).coerceIn(-1f, 1f).toDouble())
+        val step = if (angle > MIN_LENGTH_SQ) min(share, maxRadians / angle) else share
+        val turn = Quaternionf().rotationTo(fromF, toF)
+        return Vec3(Quaternionf().slerp(turn, step.toFloat()).transform(fromF))
+    }
+
+    /** [vector] turned [radians] round [axis] by the right hand rule */
+    private fun rotateAround(vector: Vec3, axis: Vec3, radians: Double): Vec3 {
+        val c = cos(radians)
+        val s = sin(radians)
+        return vector.scale(c).add(axis.cross(vector).scale(s)).add(axis.scale(axis.dot(vector) * (1.0 - c)))
+    }
+
+    // Going round an edge is several moves in one tick so the server's straight line replay lands somewhere else
+    override fun serverTrustsLanding(settings: ClimbSettings, state: ClimbState, vehicle: PokemonEntity) = true
+
+    // Vanilla step up on the floor. Every other face steps over bumps in travel
     override fun maxUpStep(settings: ClimbSettings, state: ClimbState, vehicle: PokemonEntity): Float? {
-        return if (state.climbing.get()) 0f else FLOOR_STEP_HEIGHT * max(1f, vehicle.bbWidth)
+        return if (isFloor(state.attachmentNormal.get())) (STEP_HEIGHT * max(1.0, vehicle.bbWidth.toDouble())).toFloat() else 0f
     }
 
     override fun canJump(
@@ -670,285 +422,279 @@ class ClimbBehaviour : RidingBehaviour<ClimbSettings, ClimbState> {
     override fun createDefaultState(settings: ClimbSettings) = ClimbState()
 
     /**
-     * Walks normally on the ground and climbs anything too tall to step up. Climbing finds which way
-     * surfaces are pulling, works out the surface normal, pushes along it from W and S, sticks to it,
-     * moves, and wraps round outside edges.
+     * Sticks to one face at a time. W and S push along the body's heading and the face only changes when
+     * walking head on into another one or walking off an outside edge. The floor steps up like vanilla, walls
+     * and ceilings climb over bumps face by face. Nothing near the body pulls on it except the face it's on
      */
     override fun travel(settings: ClimbSettings, state: ClimbState, vehicle: PokemonEntity, driver: Player): Boolean {
         if (vehicle !is OrientationControllable) return false
         val controller = vehicle.orientationController
-        val scale = max(1.0, vehicle.bbWidth.toDouble())
-        val moving = driver.zza != 0f
+        val stepHeight = STEP_HEIGHT * max(1.0, vehicle.bbWidth.toDouble())
         val crouching = driver.isShiftKeyDown
 
         if (state.detachTicks.get() > 0) state.detachTicks.set(state.detachTicks.get() - 1)
         val canAttach = state.detachTicks.get() == 0
-        // Holding crouch climbs right away so walking off an edge wraps round it instead of falling off
-        if (crouching && canAttach) state.climbing.set(true)
-        val climbing = state.climbing.get()
 
-        val scan = scanSurfaces(vehicle, (if (moving) STICK_REACH_MOVING else STICK_REACH_IDLE) * scale, if (climbing) Direction.entries else FLOOR_FACES, state.attachmentNormal.get())
-        val attached = canAttach && scan.closestGap < ATTACH_DISTANCE * scale
-        updateSurfaceNormal(state, vehicle, attached, climbing, scan.direction)
-        val up = state.attachmentNormal.get()
-
-        // Floors pull with gravity and walls and ceilings with a steady stick, along the blend of nearby surfaces
-        val uprightness = max(up.y, 0.0)
-        var stick = if (canAttach && climbing) {
-            scan.direction.scale(VANILLA_GRAVITY * uprightness + WALL_STICK_FORCE * (1.0 - uprightness))
-        } else {
-            Vec3(0.0, -VANILLA_GRAVITY, 0.0)
-        }
-
-        val forward = travelHeading(state, driver, controller, up)
-        state.lastHeading.set(forward)
-        state.lastHeadingUp.set(up)
-        val push = forward.scale(driver.zza.toDouble())
-        // Push that settles at top speed against the grip, v = push * grip / (1 - grip)
-        val pushStrength = getWalkSpeed(vehicle) * (1.0 - SURFACE_GRIP) / SURFACE_GRIP
-        var motion = vehicle.deltaMovement
-        val heading = if (push.lengthSqr() > MIN_LENGTH_SQ) push.normalize() else null
-        var moveDir: Vec3? = null
-        if (heading != null) {
-            var direction = heading
-            if (climbing) {
-                // Pushing into a face it's touching goes nowhere so the whole push slides along it. That's what turns walking into a wall into walking up it
-                var slide = heading!!
-                var blocker: Vec3? = null
-                for (contact in scan.contacts) {
-                    val into = slide.dot(contact)
-                    if (into < 0.0) {
-                        slide = slide.subtract(contact.scale(into))
-                        blocker = contact
-                    }
-                }
-                direction = if (slide.length() > MIN_VIEW_ALONG_SURFACE) slide.normalize()
-                // Walked square into an inside corner so carry on out along the face it ran into
-                else blocker?.let { flatten(up, it) } ?: heading
+        val n = state.attachmentNormal.get()
+        val onFloor = isFloor(n)
+        val heading = flatten(state.heading.get(), n) ?: flatten(controller.forwardVector.toVec3d(), n) ?: perpendicularTo(n)
+        if (DEBUG_LOG) {
+            val last = state.debugLastPos.get()
+            val jump = vehicle.position().subtract(last)
+            if (last != Vec3.ZERO && jump.length() > DEBUG_MOVED_BETWEEN_TICKS) {
+                LOGGER.info("[climb] moved between ticks by {} on {} supported={}", fmt(jump), fmt(n), state.supported.get())
             }
-            // Don't let the stick fight the way it's walking
-            stick = stick.subtract(direction.scale(direction.dot(stick)))
-            motion = motion.add(direction.scale(push.length() * pushStrength))
-            moveDir = direction
         }
+        state.heading.set(heading)
+        // Walking normally falls off edges. Crouching or being on a wall or ceiling holds on round them
+        val holdsOnEdges = !onFloor || crouching
+        val supported = state.supported.get()
+        // What it's standing on before it moves, so an edge it walks off can be found from it
+        val support = if (supported) supportBoxes(vehicle, n) else emptyList()
+
+        val velocity = vehicle.deltaMovement
+        // Push that settles at walk speed against the grip, v = push / (1 - grip)
+        val along = heading.dot(velocity) * SURFACE_GRIP + driver.zza * getWalkSpeed(vehicle) * (1.0 - SURFACE_GRIP)
+        var normal = n.dot(velocity) * VANILLA_VERTICAL_DRAG - if (onFloor) VANILLA_GRAVITY else WALL_STICK_FORCE
 
         // Leap away from the surface
         val jumpPressed = driver.jumping && !state.jumpHeld.get()
         state.jumpHeld.set(driver.jumping)
-        if (jumpPressed && attached && settings.canJump.let { vehicle.runtime.resolveBoolean(it) }) {
-            val height = vehicle.runtime.resolveDouble(settings.jumpExpr) * JUMP_BLOCKS_PER_STAT
-            val normalSpeed = up.dot(motion)
-            motion = motion.subtract(up.scale(normalSpeed)).add(up.scale(sqrt(2.0 * VANILLA_GRAVITY * height)))
+        var jumped = false
+        if (jumpPressed && supported && settings.canJump.let { vehicle.runtime.resolveBoolean(it) }) {
+            normal = sqrt(2.0 * VANILLA_GRAVITY * vehicle.runtime.resolveDouble(settings.jumpExpr) * JUMP_BLOCKS_PER_STAT)
             state.detachTicks.set(JUMP_DETACH_TICKS)
-            stick = Vec3(0.0, -VANILLA_GRAVITY, 0.0)
+            jumped = true
         }
 
-        motion = motion.add(stick)
+        // On a surface the velocity is only ever along the heading and the normal, so there's nothing sideways to drift with. In the air it's vanilla
+        val motion = if (supported) {
+            heading.scale(along).add(n.scale(normal))
+        } else {
+            Vec3(velocity.x * VANILLA_AIR_DRAG, velocity.y * VANILLA_VERTICAL_DRAG - VANILLA_GRAVITY, velocity.z * VANILLA_AIR_DRAG)
+                .add(heading.scale(driver.zza * VANILLA_AIR_CONTROL))
+        }
+
         val before = vehicle.position()
         vehicle.deltaMovement = motion
         vehicle.move(MoverType.SELF, motion)
         val moved = vehicle.position().subtract(before)
 
-        // Sides that got blocked point away from the surface they hit
-        val blocked = Vec3(
-            if (abs(moved.x - motion.x) > 1.0E-3) -sign(motion.x) else 0.0,
-            if (abs(moved.y - motion.y) > 1.0E-3) -sign(motion.y) else 0.0,
-            if (abs(moved.z - motion.z) > 1.0E-3) -sign(motion.z) else 0.0
-        )
-
-        // Grip along the way it's going, a little drag into and out of the surface
-        val after = vehicle.deltaMovement
-        val gripAxis = moveDir ?: flatten(after, up)
-        val normalAxis = gripAxis?.let { flatten(up, it) } ?: up
-        var along = if (gripAxis != null) gripAxis.dot(after) else 0.0
-        // Walking keeps only speed along the heading so it never drifts off the look. Heading back the other way stops it first
-        if (moveDir != null) along = max(along, 0.0)
-        val gripPart = gripAxis?.scale(along) ?: Vec3.ZERO
-        val normalPart = normalAxis.scale(normalAxis.dot(after))
-        vehicle.deltaMovement = gripPart.scale(SURFACE_GRIP).add(normalPart.scale(NORMAL_DRAG))
-
-        if (canAttach && climbing) wrapOutsideEdge(vehicle, state.prevBlockedSides.get(), blocked, up, motion, moveDir)
-        state.prevBlockedSides.set(blocked)
-
-        // Walked into something step up couldn't get over so climb it
-        val wall = Vec3(blocked.x, 0.0, blocked.z)
-        if (!climbing && heading != null && canAttach && wall.lengthSqr() > 0.0 && wall.normalize().dot(heading) < -CLIMB_START_DOT) {
-            state.climbing.set(true)
+        if (supported) {
+            // Keep the speed unless something stopped it, and don't keep pushing into the surface once it's on it
+            val movedAlong = moved.dot(heading)
+            val alongAfter = if (abs(movedAlong) + BLOCKED_EPSILON < abs(along)) movedAlong else along
+            val normalAfter = if (normal < 0.0 && touching(vehicle, n, SUPPORT_GAP)) 0.0 else normal
+            vehicle.deltaMovement = heading.scale(alongAfter).add(n.scale(normalAfter))
         }
-        // Back on something flat enough to walk on and nothing beside it to climb
-        if (climbing && !crouching && up.y > FLOOR_UP_DOT && scan.contacts.none { it.y == 0.0 }) state.climbing.set(false)
 
-        val touching = vehicle.horizontalCollision || vehicle.verticalCollision
-        vehicle.setOnGround(touching)
-        if (attached) vehicle.resetFallDistance()
+        val moveDir = if (abs(along) > MIN_LENGTH_SQ) heading.scale(sign(along)) else heading
+        var supportedNow = touching(vehicle, n, SUPPORT_GAP)
+
+        // Walked head on into something too tall to step over so climb onto it. Shallower bumps just slide along it
+        val enter = if (canAttach) blockingFace(motion, moved, n, moveDir) else null
+        if (enter != null) {
+            if (DEBUG_LOG) LOGGER.info("[climb] inside corner {} -> {} at {}", fmt(n), fmt(enter), fmt(vehicle.position()))
+            changeFace(state, vehicle, n, enter, along)
+            supportedNow = true
+        } else if (!supportedNow && supported && !jumped && holdsOnEdges && canAttach) {
+            // Walked off an outside edge. Crouching on the floor always goes over too, that's what it's for
+            val edgePos = vehicle.position()
+            val next = wrapOutsideEdge(vehicle, n, support, moveDir, motion.length() + EDGE_REACH_EXTRA)
+            if (next != null) {
+                if (DEBUG_LOG) LOGGER.info("[climb] outside edge {} -> {} from {} to {}", fmt(n), fmt(next), fmt(edgePos), fmt(vehicle.position()))
+                changeFace(state, vehicle, n, next, along)
+                supportedNow = true
+            } else if (DEBUG_LOG) {
+                LOGGER.info("[climb] outside edge FAILED on {} at {} moveDir={} motion={} box={}", fmt(n), fmt(edgePos), fmt(moveDir), fmt(motion), vehicle.boundingBox)
+                logTouching(vehicle, stepHeight)
+            }
+        } else if (DEBUG_LOG && !supportedNow && supported) {
+            LOGGER.info("[climb] let go on {} jumped={} holdsOnEdges={} canAttach={} crouching={}", fmt(n), jumped, holdsOnEdges, canAttach, crouching)
+        }
+        // Nothing to hold onto any more so fall like normal
+        if (!supportedNow && !isFloor(state.attachmentNormal.get())) {
+            if (DEBUG_LOG) {
+                LOGGER.info("[climb] DETACH from {} at {} box={}", fmt(n), fmt(vehicle.position()), vehicle.boundingBox)
+                logTouching(vehicle, stepHeight)
+            }
+            state.heading.set(flatten(heading, WORLD_UP) ?: flatten(n, WORLD_UP) ?: perpendicularTo(WORLD_UP))
+            state.attachmentNormal.set(WORLD_UP)
+        }
+
+        state.supported.set(supportedNow)
+        val face = state.attachmentNormal.get()
+        state.visualUp.set(if (supportedNow) visualNormal(vehicle, face, state.heading.get(), state.visualUp.get()) else WORLD_UP)
+        vehicle.setOnGround(supportedNow)
+        if (supportedNow) vehicle.resetFallDistance()
         state.rideVelocity.set(vehicle.deltaMovement)
+        if (DEBUG_LOG) state.debugLastPos.set(vehicle.position())
         return true
     }
 
-    /** Sum of the [faces] with a surface in reach, weighted by how close each is. Ties lean toward the surface under [up] */
-    private fun scanSurfaces(vehicle: PokemonEntity, reach: Double, faces: List<Direction>, up: Vec3): SurfaceScan {
-        val box = vehicle.boundingBox
-        var direction = Vec3.ZERO
-        var closestGap = Double.MAX_VALUE
-        val contacts = mutableListOf<Vec3>()
-        for (face in faces) {
-            val step = Vec3(face.stepX.toDouble(), face.stepY.toDouble(), face.stepZ.toDouble())
-            val searchBox = box.expandTowards(step.scale(reach))
-            var gap = Double.MAX_VALUE
-            for (shape in vehicle.level().getBlockCollisions(vehicle, searchBox)) {
-                for (other in shape.toAabbs()) {
-                    gapTowards(box, other, face)?.let { gap = min(gap, it) }
-                }
-            }
-            if (gap == Double.MAX_VALUE) continue
-            closestGap = min(closestGap, gap)
-            if (gap < CONTACT_GAP) contacts.add(step.scale(-1.0))
-            direction = direction.add(step.scale(1.0 - min(gap, reach) / reach))
+    private fun logTouching(vehicle: PokemonEntity, stepHeight: Double) {
+        for (axis in AXES) for (face in listOf(axis, axis.scale(-1.0))) {
+            LOGGER.info("[climb]   face {} touching={} withinStep={}", fmt(face), touching(vehicle, face, SUPPORT_GAP), touching(vehicle, face, stepHeight))
         }
-        // Opposite walls that cancel keep it on the one it's already on. With nothing in reach it keeps reaching for the last surface while the normal blends back to world up, so that turns into falling
-        val down = up.scale(-1.0)
-        val pull = if (direction.lengthSqr() > MIN_LENGTH_SQ) direction.normalize().add(down.scale(PULL_TIE_BREAK)).normalize() else down
-        return SurfaceScan(pull, closestGap, contacts)
     }
 
-    /** Blocks from [box] to [other] going toward [face], 0 if already touching, null if [other] isn't in front of that face */
-    private fun gapTowards(box: AABB, other: AABB, face: Direction): Double? {
-        // Has to cover part of the face, not just meet it along an edge
-        for (side in Direction.Axis.entries) {
-            if (side == face.axis) continue
-            if (other.min(side) >= box.max(side) - CONTACT_GAP || other.max(side) <= box.min(side) + CONTACT_GAP) return null
-        }
-        val gap = when (face) {
-            Direction.EAST -> other.minX - box.maxX
-            Direction.WEST -> box.minX - other.maxX
-            Direction.UP -> other.minY - box.maxY
-            Direction.DOWN -> box.minY - other.maxY
-            Direction.SOUTH -> other.minZ - box.maxZ
-            Direction.NORTH -> box.minZ - other.maxZ
-        }
-        // Behind the face means it's some other surface the body is up against
-        return if (gap < -CONTACT_GAP) null else max(gap, 0.0)
-    }
+    private fun fmt(v: Vec3) = "(%.3f, %.3f, %.3f)".format(v.x, v.y, v.z)
 
-    /**
-     * Smooth surface normal from the distance field where the body meets the surfaces pulling on it.
-     * Plain world up while walking normally. Blends in over a few ticks when it grabs a surface and
-     * back to world up once it lets go
-     */
-    private fun updateSurfaceNormal(state: ClimbState, vehicle: PokemonEntity, attached: Boolean, climbing: Boolean, pull: Vec3) {
-        if (attached && !climbing) {
-            state.lastSurfaceNormal.set(Vec3(0.0, 1.0, 0.0))
-        }
-        if (attached && climbing) {
-            // Sampling the middle of a wide or tall box reads the closest face, not the one it's standing on, so sample at the box's edge toward the pull
-            val center = vehicle.position().add(0.0, vehicle.bbHeight * 0.5, 0.0)
-            val toEdge = (abs(pull.x) + abs(pull.z)) * vehicle.bbWidth * 0.5 + abs(pull.y) * vehicle.bbHeight * 0.5
-            // Read a little off the surface so the normal rolls round outside edges instead of flipping
-            val sample = center.add(pull.scale(max(toEdge - FIELD_SAMPLE_LIFT, 0.0)))
-            val primitives = collectCollisionPrimitives(vehicle, AABB(sample, sample).inflate(STICK_REACH_MOVING))
-            if (primitives.isNotEmpty()) {
-                state.lastSurfaceNormal.set(estimateGradient(primitives, sample, DistanceFieldTuning(smoothingRange = CLIMB_FIELD_SMOOTHING)))
+    /** The face that stopped the move along the surface if it was walked into close enough to head on, pointing back out of it */
+    private fun blockingFace(motion: Vec3, moved: Vec3, n: Vec3, moveDir: Vec3): Vec3? {
+        var best: Vec3? = null
+        var bestDot = -ENTER_DOT
+        for (axis in AXES) {
+            if (abs(axis.dot(n)) > 0.5) continue
+            val asked = axis.dot(motion)
+            if (abs(asked) < BLOCKED_EPSILON || abs(axis.dot(moved) - asked) < BLOCKED_EPSILON) continue
+            val face = axis.scale(-sign(asked))
+            val dot = moveDir.dot(face)
+            if (dot < bestDot) {
+                bestDot = dot
+                best = face
             }
         }
-        if (attached) {
-            state.attachedTicks.set(min(ATTACH_BLEND_TICKS, state.attachedTicks.get() + 1))
-        } else {
-            state.attachedTicks.set(max(0, state.attachedTicks.get() - 1))
-        }
-        val blend = state.attachedTicks.get().toDouble() / ATTACH_BLEND_TICKS
-        val worldUp = Vec3(0.0, 1.0, 0.0)
-        val normal = worldUp.add(state.lastSurfaceNormal.get().subtract(worldUp).scale(blend))
-        state.attachmentNormal.set(if (normal.lengthSqr() > MIN_LENGTH_SQ) normal.normalize() else worldUp)
+        return best
     }
 
     /**
-     * Where the rider looks flattened onto the surface. Looking near straight into or out of it gives no clear way along it,
-     * so that blends into last tick's heading carried round onto this surface the same way the surface turned
+     * Walked off an outside edge. Which edges it went over comes from where the hitbox ended up next to the blocks it
+     * was standing on at the start of the tick, so it's the real edge whichever way it was heading. Drops just past it
+     * and reaches straight back across each edge in turn, most along the way it was walking first, then across all of
+     * them at once for a corner where it's clear of the block on both sides. This tick took it at most its own movement
+     * past an edge so reaching back that far finds the face round it. Gives that face's normal, or puts everything back
+     * and gives null if there isn't one
      */
-    private fun travelHeading(state: ClimbState, driver: Player, controller: OrientationController, up: Vec3): Vec3 {
-        val carried = carriedHeading(state, up)
-            ?: flatten(controller.forwardVector.toVec3d(), up) ?: flatten(Vec3(0.0, 0.0, -1.0), up) ?: Vec3(0.0, 0.0, -1.0)
-        val view = driver.getViewVector(1f)
-        val along = view.subtract(up.scale(up.dot(view)))
-        // 0 looking straight along the normal up to 1 once the look is far enough off it to follow
-        val trust = (along.length() / VIEW_TAKEOVER).coerceIn(0.0, 1.0)
-        if (trust >= 1.0) return along.normalize()
-        val looked = if (along.lengthSqr() > MIN_LENGTH_SQ) along.normalize().scale(trust) else Vec3.ZERO
-        val mixed = looked.add(carried.scale(1.0 - trust))
-        return if (mixed.lengthSqr() > MIN_LENGTH_SQ) mixed.normalize() else carried
-    }
-
-    /** Last tick's heading turned by however much the surface turned since, or null if there isn't one */
-    private fun carriedHeading(state: ClimbState, up: Vec3): Vec3? {
-        val last = state.lastHeading.get()
-        val lastUp = state.lastHeadingUp.get()
-        if (last.lengthSqr() < MIN_LENGTH_SQ || lastUp.lengthSqr() < MIN_LENGTH_SQ) return null
-        val turn = Quaternionf().rotationTo(lastUp.toVector3f().normalize(), up.toVector3f().normalize())
-        return flatten(Vec3(turn.transform(last.toVector3f())), up)
-    }
-
-    /** Where [driver] is looking flattened onto the plane with normal [up], or null if they're looking too close to straight along [up] */
-    private fun viewAlong(driver: Player, up: Vec3): Vec3? {
-        val view = driver.getViewVector(1f)
-        val along = view.subtract(up.scale(up.dot(view)))
-        return if (along.length() > MIN_VIEW_ALONG_SURFACE) along.normalize() else null
-    }
-
-    /**
-     * A side blocked last tick and free now means the body walked off an edge. Step back over it and
-     * reach round for the next face. Put everything back if there isn't one so it falls instead
-     */
-    private fun wrapOutsideEdge(vehicle: PokemonEntity, previous: Vec3, blocked: Vec3, up: Vec3, motion: Vec3, moveDir: Vec3?) {
-        // Moving away from a face on purpose, like lifting off the floor up a wall, isn't walking off its edge
-        val freedX = previous.x != 0.0 && blocked.x == 0.0 && motion.x * previous.x <= 0.0
-        val freedY = previous.y != 0.0 && blocked.y == 0.0 && motion.y * previous.y <= 0.0
-        val freedZ = previous.z != 0.0 && blocked.z == 0.0 && motion.z * previous.z <= 0.0
-        if (!freedX && !freedY && !freedZ) return
-
+    private fun wrapOutsideEdge(vehicle: PokemonEntity, n: Vec3, support: List<AABB>, moveDir: Vec3, reach: Double): Vec3? {
         val savedPos = vehicle.position()
         val savedMotion = vehicle.deltaMovement
         val savedOnGround = vehicle.onGround()
         val savedHorizontal = vehicle.horizontalCollision
         val savedVertical = vehicle.verticalCollision
 
-        vehicle.move(MoverType.SELF, Vec3(
-            if (freedX) -previous.x * EDGE_STEP_BACK else 0.0,
-            if (freedY) -previous.y * EDGE_STEP_BACK else 0.0,
-            if (freedZ) -previous.z * EDGE_STEP_BACK else 0.0
-        ))
-
-        val stepped = vehicle.position()
-
-        // Round the edge the next face is back the way it was walking. Down for the body if it wasn't walking. Strongest axis first
-        val back = (moveDir ?: up).scale(-1.0)
-        val candidates = listOf(
-            Vec3(sign(back.x), 0.0, 0.0) to if (freedX) 0.0 else abs(back.x),
-            Vec3(0.0, sign(back.y), 0.0) to if (freedY) 0.0 else abs(back.y),
-            Vec3(0.0, 0.0, sign(back.z)) to if (freedZ) 0.0 else abs(back.z)
-        ).filter { it.second > EDGE_AXIS_MIN_SHARE }.sortedByDescending { it.second }.map { it.first }
-        val distance = motion.length() + EDGE_REACH_EXTRA
-        var touched = false
-        for (toward in candidates) {
-            if (touched) break
-            vehicle.setPos(stepped)
-            repeat(EDGE_ATTACH_TRIES) {
-                if (!touched) {
-                    vehicle.move(MoverType.SELF, toward.scale(distance))
-                    touched = vehicle.horizontalCollision || vehicle.verticalCollision
-                }
-            }
+        val box = vehicle.boundingBox
+        val crossed = mutableListOf<Vec3>()
+        for (block in support) for (axis in AXES) {
+            if (abs(axis.dot(n)) > 0.5) continue
+            val side = directionAxis(axis)
+            if (box.min(side) >= block.max(side) - BLOCKED_EPSILON) crossed.add(axis)
+            if (box.max(side) <= block.min(side) + BLOCKED_EPSILON) crossed.add(axis.scale(-1.0))
         }
-
-        if (touched) {
-            vehicle.deltaMovement = Vec3.ZERO
-        } else {
+        val faces = crossed.distinct().sortedByDescending { it.dot(moveDir) }
+        val tries = faces.map { listOf(it) } + if (faces.size > 1) listOf(faces) else emptyList()
+        for (group in tries) {
             vehicle.setPos(savedPos)
-            vehicle.deltaMovement = savedMotion
-            vehicle.setOnGround(savedOnGround)
-            vehicle.horizontalCollision = savedHorizontal
-            vehicle.verticalCollision = savedVertical
+            slide(vehicle, n.scale(-EDGE_STEP_BACK))
+            // Each axis gets the full reach so a corner reaches back as far on both sides
+            slide(vehicle, group.fold(Vec3.ZERO) { back, face -> back.subtract(face.scale(reach)) })
+            val landed = group.filter { touching(vehicle, it, SUPPORT_GAP) }.maxByOrNull { it.dot(moveDir) }
+            if (DEBUG_LOG) LOGGER.info("[climb]   wrap across {} moved {} landed on {}", group.joinToString { fmt(it) }, fmt(vehicle.position().subtract(savedPos)), landed?.let { fmt(it) })
+            if (landed != null) return landed
         }
+
+        vehicle.setPos(savedPos)
+        vehicle.deltaMovement = savedMotion
+        vehicle.setOnGround(savedOnGround)
+        vehicle.horizontalCollision = savedHorizontal
+        vehicle.verticalCollision = savedVertical
+        return null
     }
+
+    /** Collision boxes of whatever the body is standing on, against the side facing away from [n] */
+    private fun supportBoxes(vehicle: PokemonEntity, n: Vec3): List<AABB> {
+        val slab = slabBeyond(vehicle.boundingBox, n, SUPPORT_GAP)
+        return vehicle.level().getBlockCollisions(vehicle, slab).flatMap { it.toAabbs() }.filter { it.intersects(slab) }
+    }
+
+    private fun directionAxis(axis: Vec3): Direction.Axis = when {
+        abs(axis.x) > 0.5 -> Direction.Axis.X
+        abs(axis.y) > 0.5 -> Direction.Axis.Y
+        else -> Direction.Axis.Z
+    }
+    /**
+     * Moves the body by [delta] stopping at blocks and nothing else. No step up, which would climb straight back over
+     * the edge it's reaching round, and none of move's fall or ground updates since this is only feeling for a face
+     */
+    private fun slide(vehicle: PokemonEntity, delta: Vec3) {
+        val box = vehicle.boundingBox
+        val level = vehicle.level()
+        val allowed = Entity.collideBoundingBox(vehicle, delta, box, level, level.getEntityCollisions(vehicle, box.expandTowards(delta)))
+        vehicle.setPos(vehicle.position().add(allowed))
+    }
+
+    /** Moves onto the face [to] from [from]. The heading tips over the edge between them and keeps its speed */
+    private fun changeFace(state: ClimbState, vehicle: PokemonEntity, from: Vec3, to: Vec3, along: Double) {
+        val turn = Quaternionf().rotationTo(from.toVector3f(), to.toVector3f())
+        val heading = flatten(Vec3(turn.transform(state.heading.get().toVector3f())), to) ?: perpendicularTo(to)
+        state.heading.set(heading)
+        state.attachmentNormal.set(to)
+        vehicle.deltaMovement = heading.scale(along)
+    }
+
+    /** True if there's something solid within [depth] of the hitbox on the side facing away from [normal] */
+    private fun touching(vehicle: PokemonEntity, normal: Vec3, depth: Double): Boolean {
+        return !vehicle.level().noCollision(vehicle, slabBeyond(vehicle.boundingBox, normal, depth))
+    }
+
+    /** The [depth] thick slab against [box] on the side facing away from [normal] */
+    private fun slabBeyond(box: AABB, normal: Vec3, depth: Double): AABB = when {
+        normal.x > 0.5 -> AABB(box.minX - depth, box.minY, box.minZ, box.minX, box.maxY, box.maxZ)
+        normal.x < -0.5 -> AABB(box.maxX, box.minY, box.minZ, box.maxX + depth, box.maxY, box.maxZ)
+        normal.y > 0.5 -> AABB(box.minX, box.minY - depth, box.minZ, box.maxX, box.minY, box.maxZ)
+        normal.y < -0.5 -> AABB(box.minX, box.maxY, box.minZ, box.maxX, box.maxY + depth, box.maxZ)
+        normal.z > 0.5 -> AABB(box.minX, box.minY, box.minZ - depth, box.maxX, box.maxY, box.minZ)
+        else -> AABB(box.minX, box.minY, box.maxZ, box.maxX, box.maxY, box.maxZ + depth)
+    }
+
+    /**
+     * Surface normal the body is drawn with. Reads the field on a grid under the body lifted off the surface, the way
+     * the hoverboard reads it from its hover height. Up there every edge and step is rounded off by the lift, so a
+     * one block step reads as a slope instead of a wall. The grid hangs off last tick's drawn up so it turns smoothly
+     * through face changes, and only the part of each gradient along the heading counts so walls beside the body never
+     * roll it. The face it's on pulls weakly underneath. Lift, spread and blend grow with the hitbox. Never tilts more
+     * than [VISUAL_MAX_TILT_DEGREES] off the face it's on
+     */
+    private fun visualNormal(vehicle: PokemonEntity, n: Vec3, heading: Vec3, previous: Vec3): Vec3 {
+        val box = vehicle.boundingBox
+        // Mean of the hitbox's three sides
+        val size = (box.xsize + box.ysize + box.zsize) / 3.0
+        val lift = size * VISUAL_LIFT_SHARE
+        val blend = size * VISUAL_BLEND_SHARE
+        val up = previous.normalize()
+        val across = heading.cross(n).normalize()
+        val along = up.cross(across).normalize()
+        // Middle of the underside, lifted off the surface
+        val middle = box.center.add(up.scale(lift - halfWidthAlong(box, up)))
+        val halfAlong = halfWidthAlong(box, along) * VISUAL_SPREAD_SHARE
+        val halfAcross = halfWidthAlong(box, across) * VISUAL_SPREAD_SHARE
+        val primitives = collectCollisionPrimitives(vehicle, box.inflate(lift + blend + max(halfAlong, halfAcross)))
+        if (primitives.isEmpty()) return n
+
+        val tuning = DistanceFieldTuning(smoothingRange = blend.toFloat() / SMOOTH_MIN_WIDTH_PER_RANGE)
+        var sum = n.scale(VISUAL_FACE_PULL)
+        for (i in 0 until VISUAL_GRID) for (j in 0 until VISUAL_GRID) {
+            val point = middle.add(along.scale(gridStep(i) * halfAlong)).add(across.scale(gridStep(j) * halfAcross))
+            val gradient = estimateGradient(primitives, point, tuning)
+            sum = sum.add(gradient.subtract(across.scale(gradient.dot(across))))
+        }
+        if (sum.lengthSqr() < MIN_LENGTH_SQ) return n
+        val normal = sum.normalize()
+        if (normal.dot(n) >= VISUAL_MIN_UP_DOT) return normal
+        val side = flatten(normal, n) ?: return n
+        return n.scale(VISUAL_MIN_UP_DOT).add(side.scale(VISUAL_MAX_TILT_SIN))
+    }
+
+    /** Half the hitbox's width measured along [axis], for any direction */
+    private fun halfWidthAlong(box: AABB, axis: Vec3): Double = (abs(axis.x) * box.xsize + abs(axis.y) * box.ysize + abs(axis.z) * box.zsize) * 0.5
+
+    /** Where grid sample [index] sits across the hitbox, -1 to 1 */
+    private fun gridStep(index: Int): Double = index * 2.0 / (VISUAL_GRID - 1) - 1.0
+
+    private fun isFloor(n: Vec3) = n.y > 0.5
+
+    /** Any direction along the face with normal [n] */
+    private fun perpendicularTo(n: Vec3): Vec3 = n.cross(if (abs(n.y) < 0.5) WORLD_UP else Vec3(1.0, 0.0, 0.0)).normalize()
 
     /** [vector] with the part along [axis] taken out, or null if nothing's left */
     private fun flatten(vector: Vec3, axis: Vec3): Vec3? {
@@ -956,38 +702,29 @@ class ClimbBehaviour : RidingBehaviour<ClimbSettings, ClimbState> {
         return if (flat.lengthSqr() > MIN_LENGTH_SQ) flat.normalize() else null
     }
 
-    // The mouse only ever moves the look. steer turns the body to follow it
+    // The mouse only ever moves the look. A and D steer
     override fun consumeLook(settings: ClimbSettings, state: ClimbState, vehicle: PokemonEntity, input: RideLookInput) = RideLookTake.NONE
 
-    // The camera base doesn't turn with the body so the look can go all the way round. No carry so a face switch leaves the look where it was in the world
-    override fun lookSettings(settings: ClimbSettings, state: ClimbState, vehicle: PokemonEntity) = RideLookSettings(maxYaw = Float.POSITIVE_INFINITY, carry = 0f)
+    // The look turns with the body, both when A and D steer and when it goes round onto another face
+    override fun lookSettings(settings: ClimbSettings, state: ClimbState, vehicle: PokemonEntity) =
+        RideLookSettings(maxYaw = vehicle.runtime.resolveFloat(settings.lookYawLimit))
 
-    /** Camera stands on the cube side closest to the surface. Its heading only turns when the side does */
+    /**
+     * Camera stands on one of the 6 cube sides and heads the way the body does. It only moves to the face the body
+     * is really on, and only once the drawn body has turned to within [CAMERA_FACE_SWITCH_DEGREES] of it. Steps and
+     * slopes change the face back and forth but the drawn body only leans partway, so the camera stays put
+     */
     override fun cameraBase(settings: ClimbSettings, state: ClimbState, vehicle: PokemonEntity, context: RideCameraContext): Quaternionf {
         val camera = context.data as? ClimbCamera ?: ClimbCamera().also { context.data = it }
-        val surface = state.attachmentNormal.get()
-        val normal = Vector3f(surface.x.toFloat(), surface.y.toFloat(), surface.z.toFloat()).normalize()
-
-        val best = CAMERA_FACES.maxBy { it.dot(normal) }
-        val current = camera.face
-        if (current == null || angleBetween(normal, best) < angleBetween(normal, current) - FACE_SNAP_HYSTERESIS) {
-            camera.face = best
+        val face = state.attachmentNormal.get()
+        val surface = (state.renderUp.get().takeIf { it.lengthSqr() > MIN_LENGTH_SQ } ?: face).normalize()
+        val previous = camera.face
+        if (previous == null || (previous != face && angleBetween(surface, face) <= CAMERA_FACE_SWITCH_DEGREES)) {
+            camera.face = face
         }
         val up = camera.face!!
-
-        // Heading tips over onto the new face the same way the face turned
-        val forward = camera.lastForward?.let { Vector3f(it) } ?: OrientationController.FORWARDS.rotate(context.defaultBase(), Vector3f())
-        if (current != null && current != up) forward.rotate(Quaternionf().rotationTo(current, up))
-        forward.sub(Vector3f(up).mul(forward.dot(up)))
-        if (forward.lengthSquared() < MIN_LENGTH_SQ) {
-            forward.set(OrientationController.FORWARDS).rotate(context.defaultBase())
-            forward.sub(Vector3f(up).mul(forward.dot(up)))
-            if (forward.lengthSquared() < MIN_LENGTH_SQ) return Quaternionf(camera.spring.quat)
-        }
-        forward.normalize()
-        camera.lastForward = Vector3f(forward)
-
-        val target = RideCameraContext.frameOf(forward, up)
+        val forward = headingOn(state, up) ?: return if (camera.started) Quaternionf(camera.spring.quat) else context.defaultBase()
+        val target = RideCameraContext.frameOf(forward.toVector3f(), up.toVector3f())
         if (!camera.started) {
             camera.spring.quat.set(target)
             camera.started = true
@@ -997,7 +734,19 @@ class ClimbBehaviour : RidingBehaviour<ClimbSettings, ClimbState> {
         return Quaternionf(camera.spring.quat)
     }
 
-    private fun angleBetween(a: Vector3f, b: Vector3f): Float = acos(a.dot(b).coerceIn(-1f, 1f)) * Mth.RAD_TO_DEG
+    private fun angleBetween(a: Vec3, b: Vec3): Double = Math.toDegrees(acos(a.dot(b).coerceIn(-1.0, 1.0)))
+
+    /**
+     * The body's heading seen from a surface with normal [up] instead of the face it's really on. It's tipped over the
+     * edge between the two the shortest way, so going diagonally up a riser still reads as going diagonally along the
+     * ceiling it came from. Flattening it straight onto [up] would leave only the sideways part. Null if nothing's left
+     */
+    private fun headingOn(state: ClimbState, up: Vec3): Vec3? {
+        val face = state.attachmentNormal.get()
+        val heading = state.heading.get()
+        val tipped = Vec3(Quaternionf().rotationTo(face.toVector3f().normalize(), up.toVector3f().normalize()).transform(heading.toVector3f()))
+        return flatten(tipped, up)
+    }
 
     override fun firstPersonHandRoll(settings: ClimbSettings, state: ClimbState, vehicle: PokemonEntity, context: RideCameraContext): Float {
         return context.rideRollAroundView() * HAND_ROLL_SHARE
@@ -1080,60 +829,44 @@ class ClimbSettings : RidingBehaviourSettings {
 class ClimbState : RidingBehaviourState() {
     var sprinting = ridingState(false, Side.CLIENT)
     var inAir = ridingState(false, Side.CLIENT)
-    var jumpTicks = ridingState(0, Side.CLIENT)
 
-    // Discrete, physics-facing: which of the 6 faces we're attached to right now.
-    // Drives newDownForce in velocity(). Set by updateAttachment().
+    // Climbing, all client only. The face the body is on, always one of the 6 axes
     var attachmentNormal = ridingState(Vec3(0.0, 1.0, 0.0), Side.CLIENT)
-    var attachmentPoint = ridingState(Vec3(0.0, 1.0, 0.0), Side.CLIENT)
-
-    // Smoothed, rendering-facing: the field-gradient normal used only to slowly rotate
-    // the model's visual up vector in rotateOverTime(). Deliberately separate from
-    // attachmentNormal - see comments in tick(). Set by updateRenderSurfaceNormal().
-    var renderSurfaceNormal = ridingState(Vec3(0.0, 1.0, 0.0), Side.CLIENT)
-
-    // Climbing, all client only. attachmentNormal above is the blended surface normal now
-    var lastSurfaceNormal = ridingState(Vec3(0.0, 1.0, 0.0), Side.CLIENT)
-    var attachedTicks = ridingState(0, Side.CLIENT)
-    var prevBlockedSides = ridingState(Vec3.ZERO, Side.CLIENT)
     var detachTicks = ridingState(0, Side.CLIENT)
     var jumpHeld = ridingState(false, Side.CLIENT)
-    // Heading travel took last tick and the surface normal it was on, so it can carry round corners
-    var lastHeading = ridingState(Vec3.ZERO, Side.CLIENT)
-    var lastHeadingUp = ridingState(Vec3.ZERO, Side.CLIENT)
-    // False while walking normally on the ground
-    var climbing = ridingState(false, Side.CLIENT)
+    // Way W pushes, always along the face
+    var heading = ridingState(Vec3.ZERO, Side.CLIENT)
+    // Whether the body was on its face at the end of last tick
+    var supported = ridingState(false, Side.CLIENT)
+    // Surface normal the body is drawn with, and how far the drawn up has eased toward it
+    var visualUp = ridingState(Vec3(0.0, 1.0, 0.0), Side.CLIENT)
+    var renderUp = ridingState(Vec3.ZERO, Side.CLIENT)
+    // Temporary, for DEBUG_LOG
+    var debugLastPos = ridingState(Vec3.ZERO, Side.CLIENT)
 
     override fun encode(buffer: FriendlyByteBuf) {
         super.encode(buffer)
         buffer.writeBoolean(sprinting.get())
         buffer.writeBoolean(inAir.get())
-        buffer.writeInt(jumpTicks.get())
     }
 
     override fun decode(buffer: FriendlyByteBuf) {
         super.decode(buffer)
         sprinting.set(buffer.readBoolean(), forced = true)
         inAir.set(buffer.readBoolean(), forced = true)
-        jumpTicks.set(buffer.readInt(), forced = true)
     }
 
     override fun reset() {
         super.reset()
         sprinting.set(false, forced = true)
         inAir.set(false, forced = true)
-        jumpTicks.set(0, forced = true)
         attachmentNormal.set(Vec3(0.0, 1.0, 0.0), forced = true)
-        attachmentPoint.set(Vec3(0.0, 1.0, 0.0), forced = true)
-        renderSurfaceNormal.set(Vec3(0.0, 1.0, 0.0), forced = true)
-        lastSurfaceNormal.set(Vec3(0.0, 1.0, 0.0), forced = true)
-        attachedTicks.set(0, forced = true)
-        prevBlockedSides.set(Vec3.ZERO, forced = true)
         detachTicks.set(0, forced = true)
         jumpHeld.set(false, forced = true)
-        lastHeading.set(Vec3.ZERO, forced = true)
-        lastHeadingUp.set(Vec3.ZERO, forced = true)
-        climbing.set(false, forced = true)
+        heading.set(Vec3.ZERO, forced = true)
+        supported.set(false, forced = true)
+        visualUp.set(Vec3(0.0, 1.0, 0.0), forced = true)
+        renderUp.set(Vec3.ZERO, forced = true)
     }
 
     override fun copy() = ClimbState().also {
@@ -1141,10 +874,13 @@ class ClimbState : RidingBehaviourState() {
         it.stamina.set(this.stamina.get(), forced = true)
         it.sprinting.set(this.sprinting.get(), forced = true)
         it.inAir.set(this.inAir.get(), forced = true)
-        it.jumpTicks.set(this.jumpTicks.get(), forced = true)
         it.attachmentNormal.set(this.attachmentNormal.get(), forced = true)
-        it.attachmentPoint.set(this.attachmentNormal.get(), forced = true)
-        it.renderSurfaceNormal.set(this.renderSurfaceNormal.get(), forced = true)
+        it.detachTicks.set(this.detachTicks.get(), forced = true)
+        it.jumpHeld.set(this.jumpHeld.get(), forced = true)
+        it.heading.set(this.heading.get(), forced = true)
+        it.supported.set(this.supported.get(), forced = true)
+        it.visualUp.set(this.visualUp.get(), forced = true)
+        it.renderUp.set(this.renderUp.get(), forced = true)
     }
 
     override fun shouldSync(previous: RidingBehaviourState): Boolean {
@@ -1155,55 +891,10 @@ class ClimbState : RidingBehaviourState() {
     }
 }
 
-fun updateAttachment(state: ClimbState, vehicle: PokemonEntity) {
-    val probeMargin = 0.15
-    val currentFace = AttachmentFace.entries.firstOrNull { it.normal == state.attachmentNormal.get() }
-    val face = determineAttachmentFace(vehicle, currentFace, probeMargin)
-    if (face != null) {
-        state.attachmentNormal.set(face.normal)
-    }
-    // face == null means nothing's currently in reach - leave attachmentNormal as
-    // whatever it last was until the jump/detach state takes over.
-}
-
-enum class AttachmentFace(val normal: Vec3) {
-    UP(Vec3(0.0, 1.0, 0.0)),
-    DOWN(Vec3(0.0, -1.0, 0.0)),
-    NORTH(Vec3(0.0, 0.0, -1.0)),
-    SOUTH(Vec3(0.0, 0.0, 1.0)),
-    EAST(Vec3(1.0, 0.0, 0.0)),
-    WEST(Vec3(-1.0, 0.0, 0.0))
-}
-
-/** Thin slab test on one face of the vehicle's actual bounding box - true if anything solid is touching that side. */
-fun probeFaceContact(vehicle: PokemonEntity, face: AttachmentFace, probeMargin: Double): Boolean {
-    val box = vehicle.boundingBox
-    val testBox = when (face) {
-        AttachmentFace.UP    -> AABB(box.minX, box.maxY, box.minZ, box.maxX, box.maxY + probeMargin, box.maxZ)
-        AttachmentFace.DOWN  -> AABB(box.minX, box.minY - probeMargin, box.minZ, box.maxX, box.minY, box.maxZ)
-        AttachmentFace.NORTH -> AABB(box.minX, box.minY, box.minZ - probeMargin, box.maxX, box.maxY, box.minZ)
-        AttachmentFace.SOUTH -> AABB(box.minX, box.minY, box.maxZ, box.maxX, box.maxY, box.maxZ + probeMargin)
-        AttachmentFace.EAST  -> AABB(box.maxX, box.minY, box.minZ, box.maxX + probeMargin, box.maxY, box.maxZ)
-        AttachmentFace.WEST  -> AABB(box.minX - probeMargin, box.minY, box.minZ, box.minX, box.maxY, box.maxZ)
-    }
-    return !vehicle.level().noCollision(vehicle, testBox)
-}
-
-/** Stays on the current face if it's still touching, otherwise scans for a new one. */
-fun determineAttachmentFace(vehicle: PokemonEntity, currentFace: AttachmentFace?, probeMargin: Double): AttachmentFace? {
-    if (currentFace != null && probeFaceContact(vehicle, currentFace, probeMargin)) {
-        return currentFace
-    }
-    return AttachmentFace.entries.firstOrNull { probeFaceContact(vehicle, it, probeMargin) }
-}
-
-/** Pull direction toward nearby surfaces, the gap to the closest one, and the normals of the faces it's touching */
-data class SurfaceScan(val direction: Vec3, val closestGap: Double, val contacts: List<Vec3>)
-
 /** Climb camera smoothing kept in the camera context between frames */
 class ClimbCamera {
     var started = false
-    var face: Vector3f? = null
-    var lastForward: Vector3f? = null
+    // Cube side the camera stands on
+    var face: Vec3? = null
     val spring = QuatSpring()
 }

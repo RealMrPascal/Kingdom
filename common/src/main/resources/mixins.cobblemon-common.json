@@ -40,6 +40,7 @@
     "client.RecipeBookComponentMixin",
     "client.RecipeBookTabButtonMixin",
     "client.RecipeCollectionMixin",
+    "client.ScreenEffectRendererMixin",
     "client.SearchTreeMixin",
     "client.StringRenderOutputMixin",
     "client.snapshots.SnapshotWarningMixin",

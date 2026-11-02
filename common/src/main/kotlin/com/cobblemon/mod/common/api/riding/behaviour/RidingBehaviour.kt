@@ -110,6 +110,12 @@ interface RidingBehaviour<Settings : RidingBehaviourSettings, State : RidingBeha
 
     fun maxUpStep(settings: Settings, state: State, vehicle: PokemonEntity): Float? = null
 
+    /**
+     * True if this ride moves along paths the server can't replay as one straight move, like climbing round edges.
+     * The server then takes where the rider says it landed as long as the hitbox is clear there, instead of snapping it back
+     */
+    fun serverTrustsLanding(settings: Settings, state: State, vehicle: PokemonEntity): Boolean = false
+
     fun canStopRiding(settings: Settings, state: State, vehicle: PokemonEntity, passenger: Player): Boolean = true
 
     fun createDefaultState(settings: Settings): State

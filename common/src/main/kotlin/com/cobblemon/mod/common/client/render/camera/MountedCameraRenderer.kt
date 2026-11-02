@@ -21,6 +21,7 @@ import com.cobblemon.mod.common.client.render.models.blockbench.FloatingState
 import com.cobblemon.mod.common.client.render.models.blockbench.PosableModel
 import com.cobblemon.mod.common.client.render.models.blockbench.repository.VaryingModelRepository.getPoser
 import com.cobblemon.mod.common.duck.CameraDuck
+import com.cobblemon.mod.common.duck.GameRendererDuck
 import com.cobblemon.mod.common.duck.RidePassenger
 import com.cobblemon.mod.common.entity.pokemon.PokemonEntity
 import com.cobblemon.mod.common.util.math.geometry.toRadians
@@ -46,6 +47,7 @@ import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.sign
 import kotlin.math.sqrt
+import kotlin.math.tan
 
 object MountedCameraRenderer {
     private const val MIN_OFFSET_LENGTH = 1.0E-6
@@ -55,8 +57,8 @@ object MountedCameraRenderer {
     private const val VANILLA_MAX_PITCH = 90f
     // Camera.getMaxZoom checks this far either side on each axis, so it reads a wall as hit if it starts closer than this
     private const val VANILLA_CAMERA_PROBE = 0.1
-    // Extra gap past vanilla's probe the camera keeps from walls. Raise if the view still starts inside blocks
-    private const val CAMERA_WALL_CLEARANCE = 0.02
+    // Distance in front of the camera vanilla starts drawing. GameRenderer.PROJECTION_Z_NEAR
+    private const val VANILLA_NEAR_PLANE = 0.05
     // Longest step of the camera sweep. Lower follows the straight line more closely round corners but costs more
     private const val CAMERA_SWEEP_STEP = 0.25
 
@@ -157,17 +159,31 @@ object MountedCameraRenderer {
         val playerRotater = driver as RidePassenger
         playerRotater.`cobblemon$setRideEyePos`(eyeOffsetDirection.scale(eyeMaxZoom).add(eyePos))
         // The seat can swing into a wall round corners so clipping from it isn't safe. Come out from the hitbox instead
-        return sweepFromBody(vehicle, entityPos, offset.add(pos))
+        return sweepFromBody(vehicle, entityPos, offset.add(pos), nearPlaneReach(instance))
+    }
+
+    /**
+     * How far the corners of the near plane are from the camera. Walls closer than this get drawn through
+     * at the edges of the screen, and it grows with the FOV and how wide the window is
+     */
+    private fun nearPlaneReach(instance: Camera): Double {
+        val minecraft = Minecraft.getInstance()
+        val fov = (minecraft.gameRenderer as GameRendererDuck).`cobblemon$getFov`(instance, instance.partialTickTime)
+        val window = minecraft.window
+        val aspect = window.width.toDouble() / max(1, window.height)
+        val halfHeight = VANILLA_NEAR_PLANE * tan(Math.toRadians(fov) * 0.5)
+        val halfWidth = halfHeight * aspect
+        return sqrt(VANILLA_NEAR_PLANE * VANILLA_NEAR_PLANE + halfHeight * halfHeight + halfWidth * halfWidth)
     }
 
     /**
      * Slides a small box from the middle of the ride's hitbox out to [target] and returns where it ends up.
-     * The hitbox never sits in blocks so this never starts inside a wall, and the box keeps vanilla's
-     * zoom clipping from starting inside one either
+     * The hitbox never sits in blocks so this never starts inside a wall. The box is big enough that the near
+     * plane can't reach a wall from its middle and vanilla's zoom clipping can't start inside one
      */
-    private fun sweepFromBody(vehicle: Entity, lerpedPos: Vec3, target: Vec3): Vec3 {
+    private fun sweepFromBody(vehicle: Entity, lerpedPos: Vec3, target: Vec3, nearPlaneReach: Double): Vec3 {
         val level = vehicle.level()
-        val halfSize = VANILLA_CAMERA_PROBE + CAMERA_WALL_CLEARANCE
+        val halfSize = max(VANILLA_CAMERA_PROBE, nearPlaneReach)
         var start = lerpedPos.add(0.0, vehicle.bbHeight * 0.5, 0.0)
         // Lerping between ticks can cut across a corner the ride went round, so fall back to where it really is
         if (level.getBlockCollisions(null, AABB(start, start).inflate(halfSize)).any()) start = vehicle.boundingBox.center

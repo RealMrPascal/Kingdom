@@ -188,6 +188,8 @@ open class PokemonEntity(
     type: EntityType<out PokemonEntity> = CobblemonEntities.POKEMON,
 ) : ShoulderRidingEntity(type, world), PosableEntity, Shearable, Schedulable, Rideable, ScannableEntity, MoLangScriptingEntity, OmniPathingEntity {
     companion object {
+        // Squared blocks the server's replay of a rider's move can end up from where the rider landed before it counts as a different spot
+        private const val LANDING_MISMATCH_SQ = 1.0E-7
         @JvmStatic val SPECIES = SynchedEntityData.defineId(PokemonEntity::class.java, EntityDataSerializers.STRING)
         @JvmStatic val NICKNAME = SynchedEntityData.defineId(PokemonEntity::class.java, EntityDataSerializers.COMPONENT)
         @JvmStatic val NICKNAME_VISIBLE = SynchedEntityData.defineId(PokemonEntity::class.java, EntityDataSerializers.BOOLEAN)
@@ -1889,7 +1891,15 @@ open class PokemonEntity(
                 this.fallDistance = 1.0F
             }
         }
+        // The server replays the rider's move for the tick as one straight line, which can't follow a path round an edge
+        val landing = if (type == MoverType.PLAYER && !level().isClientSide) position().add(pos) else null
         super.move(type, pos)
+        if (landing != null && position().distanceToSqr(landing) > LANDING_MISMATCH_SQ &&
+            ifRidingAvailableSupply(fallback = false) { behaviour, settings, state -> behaviour.serverTrustsLanding(settings, state, this) } &&
+            level().noCollision(this, boundingBox.move(landing.subtract(position())))
+        ) {
+            setPos(landing)
+        }
     }
 
     override fun travel(movementInput: Vec3) {
