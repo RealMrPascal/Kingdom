@@ -1722,7 +1722,7 @@ open class Pokemon : ShowdownIdentifiable {
     // if holding a mirror herb look for egg moves to learn from a sent list of other mons (so far we will do this with party mons and pasture mons)
     fun learnEggMovesAttempt(tutors: () -> List<Pokemon>, randomChance: Int) {
         // CRAB NOTE: I am doing random chance because I am worried about performance a bit but also it being random might have the side effect of it feeling more organic than if it was instant
-        if (!heldItem.`is`(CobblemonItems.MIRROR_HERB) || Random.nextInt(randomChance.coerceAtLeast(1)) != 0)
+        if (!heldItem.`is`(CobblemonItems.MIRROR_HERB) || entity?.isBattling == true || Random.nextInt(randomChance.coerceAtLeast(1)) != 0)
             return
 
         // gather the current mons moves the other mons know
