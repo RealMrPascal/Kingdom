@@ -9,7 +9,6 @@
 package com.cobblemon.mod.common.pokedex.scanner
 
 import com.cobblemon.mod.common.Cobblemon
-import com.cobblemon.mod.common.block.entity.BerryBlockEntity
 import com.cobblemon.mod.common.pokedex.scanner.PokedexUsageContext.Companion.BLOCK_LENGTH_PER_ZOOM_STAGE
 import net.minecraft.core.BlockPos
 import net.minecraft.world.entity.Entity
@@ -17,7 +16,6 @@ import net.minecraft.world.level.ClipContext
 import net.minecraft.world.phys.AABB
 import net.minecraft.world.phys.BlockHitResult
 import net.minecraft.world.phys.HitResult
-import com.cobblemon.mod.common.api.pokedex.scan.BlockScanProviderRegistry
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.world.level.block.entity.BlockEntity
 
@@ -132,7 +130,7 @@ object PokemonScanner {
         val be = castingEntity.level().getBlockEntity(pos) ?: return null
 
         val typeId = BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(be.type) ?: return null
-        if (BlockScanProviderRegistry.get(typeId) == null) return null
+//        if (BlockScanProviderRegistry.get(typeId) == null) return null
 
         return pos to be
     }

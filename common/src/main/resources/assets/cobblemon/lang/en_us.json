@@ -1474,7 +1474,7 @@
   "cobblemon.ui.pokedex.height": "Height: %1$sm",
 
   "cobblemon.ui.pokedex.scan.berry.stage": "Stage: %s",
-  "cobblemon.ui.pokedex.scan.berry.mulch": "Mulch: %s",
+  "cobblemon.ui.pokedex.scan.berry.mulch_none": "No Mulch",
 
   "cobblemon.ui.pokedex.evolution.item_interact.tooltip": "Needs %1$s item to evolve",
   "cobblemon.ui.pokedex.evolution.trade.tooltip.with_species": "Evolves when traded with %1$s",

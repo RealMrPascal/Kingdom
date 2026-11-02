@@ -8,11 +8,9 @@
 
 package com.cobblemon.mod.common.client.pokedex
 
-import com.cobblemon.mod.common.Cobblemon
 import com.cobblemon.mod.common.api.gui.blitk
 import com.cobblemon.mod.common.api.pokedex.PokedexLearnedInformation
 import com.cobblemon.mod.common.api.text.*
-import com.cobblemon.mod.common.block.BerryBlock
 import com.cobblemon.mod.common.client.CobblemonClient
 import com.cobblemon.mod.common.client.CobblemonResources
 import com.cobblemon.mod.common.client.gui.battle.BattleOverlay.Companion.SCALE
@@ -21,13 +19,13 @@ import com.cobblemon.mod.common.client.gui.pokedex.PokedexGUIConstants.BASE_HEIG
 import com.cobblemon.mod.common.client.gui.pokedex.PokedexGUIConstants.BASE_WIDTH
 import com.cobblemon.mod.common.client.render.drawScaledText
 import com.cobblemon.mod.common.entity.pokemon.PokemonEntity
+import com.cobblemon.mod.common.pokedex.scanner.BlockScanData
 import com.cobblemon.mod.common.pokedex.scanner.PokedexUsageContext
+import com.cobblemon.mod.common.pokedex.scanner.ScannableBlockEntity
 import com.cobblemon.mod.common.pokemon.Gender
 import com.cobblemon.mod.common.pokemon.PokemonSizeCategory
 import com.cobblemon.mod.common.util.cobblemonResource
 import com.cobblemon.mod.common.util.lang
-import com.cobblemon.mod.common.api.pokedex.scan.BlockScanDefinition
-import com.cobblemon.mod.common.api.pokedex.scan.BlockScanProviderRegistry
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.network.chat.Component
 import net.minecraft.world.level.block.entity.BlockEntity
@@ -39,7 +37,6 @@ import net.minecraft.client.gui.GuiGraphics
 import net.minecraft.network.chat.MutableComponent
 import net.minecraft.resources.ResourceLocation
 import net.minecraft.util.Mth.clamp
-import net.minecraft.world.item.ItemStack
 import org.joml.Quaternionf
 import kotlin.math.*
 
@@ -92,6 +89,11 @@ class PokedexScannerRenderer {
 
     private var lastFocusedBlockTypeId: ResourceLocation? = null
 
+    private fun getBlockEntityInfo(entity: BlockEntity): BlockScanData? {
+        val scannable = entity as? ScannableBlockEntity ?: return null
+        return scannable.resolveBlockScan()
+    }
+
     fun renderInfoFrames(graphics: GuiGraphics, poseStack: PoseStack, usageContext: PokedexUsageContext, centerX: Int, centerY: Int, opacity: Float) {
         if (usageContext.focusIntervals > 0) {
             var infoDisplayedCounter = 0
@@ -113,18 +115,13 @@ class PokedexScannerRenderer {
                         lastFocusedBlockTypeId = null
                     }
 
-                    val effectiveTypeId = blockEntityInFocus
-                        ?.let { BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(it.type) }
-                        ?: lastFocusedBlockTypeId
+                    val scanInfo = blockEntityInFocus?.let { getBlockEntityInfo(it) }
 
                     // if a block entity is being focused on make sure we only show the frames needed
-                    if (pokedexEntityData == null && effectiveTypeId != null) {
-                        val provider = BlockScanProviderRegistry.get(effectiveTypeId)
-                        if (provider != null) {
-                            val hasFrameForSlot = provider.frames.any { it.slot == infoDisplayedCounter }
-                            if (!hasFrameForSlot) {
-                                return@forEachIndexed
-                            }
+                    if (pokedexEntityData == null && scanInfo != null) {
+                        val hasFrameForSlot = scanInfo.frames.any { it.slot == infoDisplayedCounter }
+                        if (!hasFrameForSlot) {
+                            return@forEachIndexed
                         }
                     }
 
@@ -285,19 +282,15 @@ class PokedexScannerRenderer {
                                     )
                                 }
                             }
-                        } else if (blockEntityInFocus != null) {
-                            val typeId = BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(blockEntityInFocus.type) ?: return@forEachIndexed
-                            val provider = BlockScanProviderRegistry.get(typeId) ?: return@forEachIndexed
-                            val values = provider.getValues(blockEntityInFocus)
-                            val frame = provider.frames.firstOrNull { it.slot == infoDisplayedCounter } ?: return@forEachIndexed
-                            val textComponent = resolveScanText(frame.text, values).bold()
+                        } else if (blockEntityInFocus != null && scanInfo != null) {
+                            val frame = scanInfo.frames.firstOrNull { it.slot == infoDisplayedCounter } ?: return@forEachIndexed
 
                             val scale = frame.scale
                             if (scale != null) {
                                 drawScaledText(
                                     context = graphics,
                                     font = CobblemonResources.DEFAULT_LARGE,
-                                    text = textComponent,
+                                    text = frame.text.bold(),
                                     x = centerX + xOffset + xOffsetText,
                                     y = centerY + yOffset + yOffsetText,
                                     shadow = true,
@@ -308,7 +301,7 @@ class PokedexScannerRenderer {
                                 drawScaledText(
                                     context = graphics,
                                     font = CobblemonResources.DEFAULT_LARGE,
-                                    text = textComponent,
+                                    text = frame.text.bold(),
                                     x = centerX + xOffset + xOffsetText,
                                     y = centerY + yOffset + yOffsetText,
                                     shadow = true,
@@ -546,20 +539,6 @@ class PokedexScannerRenderer {
             is MutableComponent -> value
             is Component -> value.copy()
             else -> text(value.toString())
-        }
-    }
-
-    private fun resolveScanText(
-        spec: BlockScanDefinition.ScanText,
-        values: Map<String, Any?>
-    ): MutableComponent {
-        return when (spec) {
-            is BlockScanDefinition.ScanText.Literal -> text(spec.text)
-            is BlockScanDefinition.ScanText.Key -> anyToComponent(values[spec.key])
-            is BlockScanDefinition.ScanText.Translate -> {
-                val args = spec.with.map { resolveScanText(it, values) }.toTypedArray()
-                lang(spec.key, *args)
-            }
         }
     }
 }

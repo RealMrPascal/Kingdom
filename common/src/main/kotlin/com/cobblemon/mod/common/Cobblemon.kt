@@ -93,8 +93,6 @@ import com.cobblemon.mod.common.events.StatHandler
 import com.cobblemon.mod.common.net.messages.client.settings.ServerSettingsPacket
 import com.cobblemon.mod.common.permission.LaxPermissionValidator
 import com.cobblemon.mod.common.platform.events.PlatformEvents
-import com.cobblemon.mod.common.api.pokedex.scan.BlockScanProviderRegistry
-import com.cobblemon.mod.common.pokedex.scanner.block.BerryBlockScanProvider
 import com.cobblemon.mod.common.pokemon.Pokemon
 import com.cobblemon.mod.common.pokemon.aspects.ALPHA_ASPECT
 import com.cobblemon.mod.common.pokemon.aspects.CHARACTERISTIC_RAINBOW_ASPECT
@@ -359,8 +357,6 @@ object Cobblemon {
         CustomPokemonProperty.register(HeldItemVisibleProperty)
 
         CobblemonEvents.POKEMON_PROPERTY_INITIALISED.emit(Unit)
-
-        BlockScanProviderRegistry.register(cobblemonResource("berry"), BerryBlockScanProvider)
 
         CallbackHandler.setup()
         EntityCallbackHandler.setup()
