@@ -2504,8 +2504,6 @@
   "cobblemon.config.ui.can_breed_ultra_beasts.tooltip": "Whether Ultra Beasts can breed with themselves of Ditto.",
   "cobblemon.config.ui.can_breed_paradox": "Can Breed Paradox Pokémon",
   "cobblemon.config.ui.can_breed_paradox.tooltip": "Whether paradox Pokémon can breed with themselves of Ditto.",
-  "cobblemon.config.ui.can_breed_restricted": "Can Breed Restricted Pokémon",
-  "cobblemon.config.ui.can_breed_restricted.tooltip": "Whether restricted Pokémon can breed with themselves of Ditto.",
   "cobblemon.config.ui.mirror_herb_learn_from_other_trainers": "Mirror Herb Learning From Other Trainers",
   "cobblemon.config.ui.mirror_herb_learn_from_other_trainers.tooltip": "Whether Pokemon that have a Mirror Herb can learn egg moves from other trainer's Pokemon.",
   "cobblemon.config.ui.data_monitor_alpha_rate": "Data Monitor Alpha Rate",

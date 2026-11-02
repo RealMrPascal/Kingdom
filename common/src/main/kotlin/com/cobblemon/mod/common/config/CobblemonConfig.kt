@@ -354,9 +354,6 @@ class CobblemonConfig {
     @CobblemonConfigField(Category.Breeding, lang = "can_breed_paradox", side = SERVER)
     var canBreedParadox = true
 
-    @CobblemonConfigField(Category.Breeding, lang = "can_breed_restricted", side = SERVER)
-    var canBreedRestricted = true
-
     @CobblemonConfigField(Category.Breeding, lang = "mirror_herb_learn_from_other_trainers", side = SERVER)
     var mirrorHerbLearnFromOtherTrainers = false
 
@@ -543,7 +540,6 @@ class CobblemonConfig {
         it.addFunction("can_breed_legendaries") { DoubleValue(canBreedLegendaries) }
         it.addFunction("can_breed_ultra_beasts") { DoubleValue(canBreedUltraBeasts) }
         it.addFunction("can_breed_paradox") { DoubleValue(canBreedParadox) }
-        it.addFunction("can_breed_restricted") { DoubleValue(canBreedRestricted) }
         it.addFunction("mirror_herb_learn_from_other_trainers") { DoubleValue(mirrorHerbLearnFromOtherTrainers) }
         it.addFunction("minutes_per_egg_cycle") { DoubleValue(minutesPerEggCycle) }
         it.addFunction("nest_hatch_rate") { DoubleValue(nestHatchRate) }
