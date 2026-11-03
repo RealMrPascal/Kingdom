@@ -170,3 +170,7 @@ transitive-accessible method net/minecraft/client/model/HumanoidModel poseLeftAr
 transitive-accessible method net/minecraft/world/entity/ai/Brain forgetOutdatedMemories ()V
 
 transitive-accessible field net/minecraft/client/resources/model/ModelManager bakedRegistry Ljava/util/Map;
+
+transitive-accessible method net/minecraft/world/level/block/BaseEntityBlock createTickerHelper (Lnet/minecraft/world/level/block/entity/BlockEntityType;Lnet/minecraft/world/level/block/entity/BlockEntityType;Lnet/minecraft/world/level/block/entity/BlockEntityTicker;)Lnet/minecraft/world/level/block/entity/BlockEntityTicker;
+
+transitive-accessible class net/minecraft/server/level/ServerPlayer$RespawnPosAngle
