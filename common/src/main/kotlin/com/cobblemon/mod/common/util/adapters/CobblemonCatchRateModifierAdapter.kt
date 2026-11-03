@@ -11,23 +11,12 @@ package com.cobblemon.mod.common.util.adapters
 import com.bedrockk.molang.Expression
 import com.cobblemon.mod.common.api.molang.ExpressionLike
 import com.cobblemon.mod.common.api.pokeball.catching.CatchRateModifier
-import com.cobblemon.mod.common.api.pokeball.catching.modifiers.BaseStatModifier
-import com.cobblemon.mod.common.api.pokeball.catching.modifiers.CatchRateModifierAdapter
-import com.cobblemon.mod.common.api.pokeball.catching.modifiers.GuaranteedModifier
-import com.cobblemon.mod.common.api.pokeball.catching.modifiers.LabelModifier
-import com.cobblemon.mod.common.api.pokeball.catching.modifiers.ExpressionModifier
-import com.cobblemon.mod.common.api.pokeball.catching.modifiers.PropertyBasedModifier
-import com.cobblemon.mod.common.api.pokeball.catching.modifiers.ScriptModifier
-import com.cobblemon.mod.common.api.pokeball.catching.modifiers.SimpleModifier
+import com.cobblemon.mod.common.api.pokeball.catching.modifiers.*
 import com.cobblemon.mod.common.api.pokemon.PokemonProperties
 import com.cobblemon.mod.common.util.readString
 import com.cobblemon.mod.common.util.writeString
 import com.google.common.collect.HashBiMap
-import com.google.gson.Gson
-import com.google.gson.GsonBuilder
-import com.google.gson.JsonDeserializationContext
-import com.google.gson.JsonElement
-import com.google.gson.JsonSerializationContext
+import com.google.gson.*
 import net.minecraft.network.FriendlyByteBuf
 import net.minecraft.resources.ResourceLocation
 import java.lang.reflect.Type
@@ -45,7 +34,6 @@ object CobblemonCatchRateModifierAdapter : CatchRateModifierAdapter {
         this.registerType(PropertyBasedModifier.VARIANT, PropertyBasedModifier::class)
         this.registerType(LabelModifier.VARIANT, LabelModifier::class)
         this.registerType(ExpressionModifier.VARIANT, ExpressionModifier::class)
-        this.registerType(ScriptModifier.VARIANT, ScriptModifier::class)
     }
 
     val gson: Gson by lazy {
