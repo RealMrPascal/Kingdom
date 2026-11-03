@@ -32,6 +32,7 @@ import com.cobblemon.mod.common.net.messages.client.sound.UnvalidatedPlaySoundS2
 import com.cobblemon.mod.common.pokemon.Pokemon
 import com.cobblemon.mod.common.util.activeDialogue
 import com.cobblemon.mod.common.util.asBlockPos
+import com.cobblemon.mod.common.util.asIdentifierDefaultingNamespace
 import com.cobblemon.mod.common.util.asResource
 import com.cobblemon.mod.common.util.asUUID
 import com.cobblemon.mod.common.util.getBattleState
@@ -47,15 +48,18 @@ import com.cobblemon.mod.common.util.pc
 import com.cobblemon.mod.common.util.pokedex
 import com.cobblemon.mod.common.util.server
 import com.cobblemon.mod.common.util.tmList
+import net.minecraft.advancements.critereon.ItemPredicate
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.core.registries.Registries
 import net.minecraft.resources.ResourceLocation
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.sounds.SoundSource
 import net.minecraft.stats.Stats
+import net.minecraft.tags.TagKey
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.GameType
+import kotlin.jvm.optionals.getOrNull
 
 object PlayerMoLangFunctions : AbstractMoLangFunctionHolder<Player>() {
     override fun Player.moLangFunctions(): MutableMap<String, (MoParams) -> Any> {
@@ -431,6 +435,32 @@ object PlayerMoLangFunctions : AbstractMoLangFunctionHolder<Player>() {
                 }
                 functions["has_chosen_starter"] = {
                     DoubleValue(Cobblemon.playerDataManager.getGenericData(player).starterSelected)
+                }
+                functions["has_item"] = hasItem@{ params ->
+                    val check = params.getString(0)
+
+                    if (check.isNullOrBlank()) return@hasItem DoubleValue.ZERO
+
+                    when (check.startsWith("#")) {
+                        true -> {
+                            val tag = TagKey.create(
+                                Registries.ITEM,
+                                check.replace("#", "").asIdentifierDefaultingNamespace(),
+                            )
+
+                            DoubleValue(player.inventory.contains(tag))
+                        }
+
+                        false -> {
+                            val identifier = check.asIdentifierDefaultingNamespace();
+                            val holder = registryAccess()
+                                .registryOrThrow(Registries.ITEM)
+                                .getHolder(identifier)
+                                .getOrNull() ?: return@hasItem DoubleValue.ZERO
+
+                            DoubleValue(player.inventory.contains { itemStack -> itemStack.`is`(holder) })
+                        }
+                    }
                 }
             }
         }

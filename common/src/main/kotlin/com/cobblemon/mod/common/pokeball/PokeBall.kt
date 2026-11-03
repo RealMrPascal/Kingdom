@@ -82,10 +82,6 @@ class PokeBall @JvmOverloads constructor(
         .rarity(this.itemProperties.rarity)
         .let { if (itemProperties.fireResistant) it.fireResistant() else it }
 
-    @Deprecated("This is a temporary solution for the safari ball dilemma", ReplaceWith("target.currentHealth"))
-    internal fun hpForCalculation(target: Pokemon): Int =
-        if (this.name == PokeBalls.SAFARI_BALL.name) target.maxHealth else target.currentHealth
-
     companion object {
         @JvmStatic
         val BY_IDENTIFIER_CODEC: Codec<PokeBall> = CodecUtils.createByIdentifierCodec(

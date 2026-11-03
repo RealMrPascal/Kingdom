@@ -327,10 +327,6 @@ object PokeBalls : ServerJsonDataRegistry<PokeBall> {
         // we need at least one default ball in case of shenanigans
         create("strange_ball")
 
-        create("safari_ball", CatchRateModifiers.SAFARI)
-        create("fast_ball", BaseStatModifier(Stats.SPEED, 100, BaseStatModifier.Comparator.GTE, 4F))
-        create("level_ball", CatchRateModifiers.LEVEL)
-        create("lure_ball", CatchRateModifiers.LURE)
         create("heavy_ball", CatchRateModifiers.WEIGHT_BASED)
         create("love_ball", CatchRateModifiers.LOVE)
         create("friend_ball", effects = listOf("q.pokemon.set_friendship(150.0)".asExpressionLike()))

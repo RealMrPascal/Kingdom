@@ -26,20 +26,6 @@ import com.cobblemon.mod.common.pokemon.Gender
  * @since May 7th, 2022
  */
 object CatchRateModifiers {
-
-    /**
-     * Used by [PokeBalls.LEVEL_BALL].
-     */
-    val LEVEL = BattleModifier { _, playerPokemon, pokemon ->
-        val highestLevel = playerPokemon.maxOf { bp -> bp.battlePokemon?.originalPokemon?.level ?: 1 }
-        when {
-            highestLevel > (pokemon.level * 4) -> 4F
-            highestLevel > (pokemon.level * 2) -> 3F
-            highestLevel > pokemon.level -> 2F
-            else -> 1F
-        }
-    }
-
     /**
      * Used by [PokeBalls.DIVE_BALL].
      * This is the Minecraft interpretation of the generation 3 mechanic.
@@ -103,12 +89,6 @@ object CatchRateModifiers {
             else -> 1F
         }
     }
-
-    /**
-     * Used by [PokeBalls.SAFARI_BALL].
-     * Checks if the target is not battling, if true boost by *1.5
-     */
-    val SAFARI = MultiplierModifier(1.5f) { _, poke -> !poke.entity?.isBattling!! }
 
     /**
      * Used by [PokeBalls.PARK_BALL].
