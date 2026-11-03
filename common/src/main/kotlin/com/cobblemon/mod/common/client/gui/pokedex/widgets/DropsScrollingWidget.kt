@@ -12,8 +12,6 @@ import com.cobblemon.mod.common.api.drop.DropTable
 import com.cobblemon.mod.common.api.drop.ItemDropEntry
 import com.cobblemon.mod.common.api.drop.LootTableDropEntry
 import com.cobblemon.mod.common.api.pokemon.PokemonSpecies
-import com.cobblemon.mod.common.api.pokemon.feature.AbstractChoiceSpeciesFeatureProvider
-import com.cobblemon.mod.common.api.pokemon.feature.SpeciesFeatures
 import com.cobblemon.mod.common.api.pokemon.requirement.Requirement
 import com.cobblemon.mod.common.api.text.bold
 import com.cobblemon.mod.common.client.CobblemonResources
@@ -24,7 +22,6 @@ import com.cobblemon.mod.common.client.render.drawScaledTextJustifiedRight
 import com.cobblemon.mod.common.client.render.renderScaledGuiItemIcon
 import com.cobblemon.mod.common.pokemon.FormData
 import com.cobblemon.mod.common.pokemon.Pokemon
-import com.cobblemon.mod.common.pokemon.requirements.AspectRequirement
 import com.cobblemon.mod.common.util.itemRegistry
 import com.cobblemon.mod.common.util.lang
 import com.cobblemon.mod.common.util.server
@@ -73,7 +70,6 @@ class DropsScrollingWidget(val pX: Int, val pY: Int): ScrollingWidget<DropsScrol
             .flatMapTo(mutableSetOf()) { it.aspects }
             .apply { addAll(form.species.standardForm.aspects) }
 
-        // Dex variation buttons can expose the standard form's aspect even when it is not declared on FormData.
         val selectedFormAspectPrefixes = form.aspects
             .mapNotNull { it.substringBeforeLast('-', "").takeIf(String::isNotEmpty) }
             .toSet()
@@ -84,60 +80,14 @@ class DropsScrollingWidget(val pX: Int, val pY: Int): ScrollingWidget<DropsScrol
         }
     }
 
-    private fun hasSelectedFormAspect(aspect: String): Boolean {
-        return if (aspect in getFormAspects()) {
-            aspect in form.aspects
-        } else {
-            aspect in aspects
-        }
-    }
-
-    private fun checkPokemonProperty(propertiesString: String): Boolean {
-        val split = propertiesString.split("=", limit = 2)
-        if (split.size != 2) return true
-        val key = split[0]
-        val value = split[1]
-        val provider = SpeciesFeatures.getFeatures()
-            .filterIsInstance<AbstractChoiceSpeciesFeatureProvider<*>>()
-            .firstOrNull { key in it.keys }
-            ?: return true
-
-        val feature = provider.fromString(value) ?: return false
-        if (!provider.isAspect) return true
-        val requiredAspect = provider.getAspect(feature)
-
-        return requiredAspect in aspects
-    }
-
     private fun checkPokemonConditions(condition: JsonObject): Boolean {
         val conditionType = condition["condition"].asString
         if (conditionType == "cobblemon:requirement") {
             val requirementJson = condition["requirement"].asJsonObject
             val selectedAspects = (aspects - getFormAspects()) + form.aspects
-            if (requirementJson["variant"]?.asString == AspectRequirement.ADAPTER_VARIANT) {
-                return hasSelectedFormAspect(requirementJson["target"].asString)
-            }
-
             val requirement = PokemonSpecies.gson.fromJson(requirementJson, Requirement::class.java)
             val tempPokemon = Pokemon().apply { species = form.species }
             tempPokemon.form = form
-
-            SpeciesFeatures.getFeaturesFor(form.species)
-                .filterIsInstance<AbstractChoiceSpeciesFeatureProvider<*>>()
-                .filter { it.isAspect }
-                .forEach { provider ->
-                    val choices = when (val options = provider.choices) {
-                        is Iterable<*> -> options.filterIsInstance<String>()
-                        is Map<*, *> -> options.keys.filterIsInstance<String>()
-                        else -> emptyList()
-                    }
-
-                    val selectedFeature = choices.mapNotNull(provider::fromString)
-                        .firstOrNull { provider.getAspect(it) in selectedAspects }
-                    tempPokemon.features.removeAll { it.name in provider.keys }
-                    selectedFeature?.let(tempPokemon.features::add)
-                }
-
             tempPokemon.forcedAspects = selectedAspects
             tempPokemon.shiny = "shiny" in selectedAspects
             tempPokemon.updateAspects()
