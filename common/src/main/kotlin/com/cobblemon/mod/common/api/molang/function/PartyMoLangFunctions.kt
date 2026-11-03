@@ -10,6 +10,7 @@ package com.cobblemon.mod.common.api.molang.function
 
 import com.bedrockk.molang.runtime.MoParams
 import com.bedrockk.molang.runtime.value.DoubleValue
+import com.bedrockk.molang.runtime.value.MoValue
 import com.cobblemon.mod.common.api.molang.ObjectValue
 import com.cobblemon.mod.common.api.storage.party.PartyStore
 import com.cobblemon.mod.common.pokemon.Pokemon
@@ -29,6 +30,12 @@ object PartyMoLangFunctions : AbstractMoLangFunctionHolder<PartyStore>() {
             val pokemon = params.get<ObjectValue<Pokemon>>(1).obj
             party.set(index, pokemon)
             DoubleValue.ONE
+        }
+        functions["max_level"] = {
+            MoValue.of(party.maxOf { it.level })
+        }
+        functions["avg_level"] = {
+            MoValue.of(party.sumOf { it.level }.div(party.occupied()))
         }
 
         return functions
