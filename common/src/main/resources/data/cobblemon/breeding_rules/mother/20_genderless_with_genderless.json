@@ -2,7 +2,7 @@
   "type": "cobblemon:expression",
   "order": 20,
   "expression": [
-    "q.cobblemon_config.can_breed_genderless == 0 ? return 0;",
+    "q.cobblemon_config.can_breed_genderless == 0 ? return q.mother;",
     "t.is_genderless_pair = q.parent_1.is_genderless && q.parent_2.is_genderless;",
     "t.is_genderless_pair ? q.random(q.parent_1, q.parent_2) : q.mother;"
   ]
