@@ -11,6 +11,7 @@ package com.cobblemon.mod.common.block.chest
 import com.cobblemon.mod.common.CobblemonSounds
 import com.cobblemon.mod.common.api.pokemon.PokemonProperties
 import com.cobblemon.mod.common.api.scheduling.afterOnServer
+import com.cobblemon.mod.common.block.PokemonDisguiseBlock
 import com.cobblemon.mod.common.block.entity.GildedChestBlockEntity
 import com.cobblemon.mod.common.entity.pokemon.PokemonEntity
 import com.cobblemon.mod.common.util.cobblemonResource
@@ -25,6 +26,7 @@ import net.minecraft.network.chat.MutableComponent
 import net.minecraft.resources.ResourceLocation
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.server.level.ServerPlayer
+import net.minecraft.sounds.SoundEvent
 import net.minecraft.sounds.SoundSource
 import net.minecraft.util.RandomSource
 import net.minecraft.util.StringRepresentable
@@ -54,7 +56,7 @@ import net.minecraft.world.phys.shapes.VoxelShape
 
 @Suppress("OVERRIDE_DEPRECATION")
 class GildedChestBlock(settings: Properties, val type: Type = Type.RED) : BaseEntityBlock(settings),
-    SimpleWaterloggedBlock {
+    SimpleWaterloggedBlock, PokemonDisguiseBlock {
 
     init {
         registerDefaultState(stateDefinition.any()
@@ -69,9 +71,6 @@ class GildedChestBlock(settings: Properties, val type: Type = Type.RED) : BaseEn
                 Type.CODEC.fieldOf("chestType").forGetter(GildedChestBlock::type)
             ).apply(it, ::GildedChestBlock)
         }
-
-        val POKEMON_ARGS = "gimmighoul"
-        val LEVEL_RANGE = 5..30
 
         val SOUTH_OUTLINE = Shapes.or(
             Shapes.box(0.0, 0.0, 0.25, 1.0, 1.0, 0.9375)
@@ -127,13 +126,6 @@ class GildedChestBlock(settings: Properties, val type: Type = Type.RED) : BaseEn
         builder.add(WATERLOGGED)
     }
 
-    private val facingToYaw: HashMap<Direction, Float> = hashMapOf(
-        Direction.NORTH to -179.0F,
-        Direction.WEST to 90.0F,
-        Direction.SOUTH to 0.0F,
-        Direction.EAST to -90.0F
-    )
-
     override fun getName(): MutableComponent {
         return if (isFake()) Component.translatable("block.cobblemon.gilded_chest") else super.getName()
     }
@@ -147,35 +139,6 @@ class GildedChestBlock(settings: Properties, val type: Type = Type.RED) : BaseEn
             }
         }
         return super.playerWillDestroy(world, pos, state, player)
-    }
-
-    private fun spawnPokemon(world: Level, pos: BlockPos, state: BlockState, player: ServerPlayer): InteractionResult {
-        val properties = "$POKEMON_ARGS lvl=${LEVEL_RANGE.random()}"
-        val pokemon = PokemonProperties.parse(properties)
-        val entity = pokemon.createEntity(world)
-
-        // The yaw based on the block's facing direction
-        val yaw = facingToYaw[state.getValue(HorizontalDirectionalBlock.FACING)] ?: 0.0F
-
-        entity.entityData.set(PokemonEntity.SPAWN_DIRECTION, yaw)
-        val offsetDir = state.getValue(HorizontalDirectionalBlock.FACING)
-        val vec = pos.toVec3d().add(offsetDir.stepX * 0.1 + 0.5, 0.0, offsetDir.stepZ * 0.1 + 0.5)
-        entity.moveTo(vec.x, vec.y, vec.z, yaw, entity.xRot)
-        world.addFreshEntity(entity)
-
-        world.removeBlock(pos, false)
-        afterOnServer(seconds = 0.1F) {
-            if (player !in player.level().players()) {
-                return@afterOnServer
-            }
-            val party = player.party()
-            if (!player.isCreative) {
-                entity.forceBattle(player)
-            } else {
-                world.playSound(null, pos, CobblemonSounds.GIMMIGHOUL_REVEAL, SoundSource.NEUTRAL)
-            }
-        }
-        return InteractionResult.SUCCESS
     }
 
     override fun useWithoutItem(
@@ -289,5 +252,9 @@ class GildedChestBlock(settings: Properties, val type: Type = Type.RED) : BaseEn
         val blockEntity = world.getBlockEntity(pos) as? GildedChestBlockEntity ?: return
         blockEntity.tick()
     }
+
+    override fun levelRange() = 5..30
+    override fun pokemonArgs() = "gimmighoul"
+    override fun spawnSound() = CobblemonSounds.GIMMIGHOUL_REVEAL
 
 }

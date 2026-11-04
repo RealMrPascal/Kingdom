@@ -126,12 +126,13 @@ open class CopperFanBlock(settings: Properties) : HorizontalDirectionalBlock(set
                 facing.stepZ.toDouble() * (power - 1)
             )
             val entities = level.getEntities(null, area)
+            val pushForce = 0.05
             entities.forEach { entity ->
                 val motion = entity.deltaMovement
                 entity.setDeltaMovement(
-                    motion.x + facing.stepX * 0.1,
+                    motion.x + facing.stepX * pushForce,
                     motion.y,
-                    motion.z + facing.stepZ * 0.1
+                    motion.z + facing.stepZ * pushForce
                 )
                 entity.hurtMarked = true
             }
