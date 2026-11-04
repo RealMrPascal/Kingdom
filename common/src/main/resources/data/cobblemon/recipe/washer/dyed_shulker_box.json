@@ -1,0 +1,10 @@
+{
+  "type": "cobblemon:washer",
+  "input": {
+    "tag": "cobblemon:dyed_shulker_boxes"
+  },
+  "result": {
+    "id": "minecraft:shulker_box"
+  },
+  "preserve_input_components": true
+}

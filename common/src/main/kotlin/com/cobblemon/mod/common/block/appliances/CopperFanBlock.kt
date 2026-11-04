@@ -13,8 +13,13 @@ import com.mojang.serialization.MapCodec
 import com.mojang.serialization.codecs.RecordCodecBuilder
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
+import net.minecraft.server.level.ServerLevel
+import net.minecraft.util.RandomSource
+import net.minecraft.world.InteractionResult
+import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.context.BlockPlaceContext
 import net.minecraft.world.level.BlockGetter
+import net.minecraft.world.level.Level
 import net.minecraft.world.level.LevelAccessor
 import net.minecraft.world.level.block.*
 import net.minecraft.world.level.block.state.BlockState
@@ -23,8 +28,12 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties
 import net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING
 import net.minecraft.world.level.block.state.properties.BlockStateProperties.WATERLOGGED
 import net.minecraft.world.level.block.state.properties.BooleanProperty
+import net.minecraft.world.level.entity.EntityTypeTest
 import net.minecraft.world.level.material.FluidState
 import net.minecraft.world.level.material.Fluids
+import net.minecraft.world.phys.AABB
+import net.minecraft.world.phys.BlockHitResult
+import net.minecraft.world.phys.Vec3
 import net.minecraft.world.phys.shapes.CollisionContext
 import net.minecraft.world.phys.shapes.Shapes
 import net.minecraft.world.phys.shapes.VoxelShape
@@ -55,6 +64,17 @@ open class CopperFanBlock(settings: Properties) : HorizontalDirectionalBlock(set
         )
     }
 
+    override fun useWithoutItem(
+        state: BlockState,
+        level: Level,
+        pos: BlockPos,
+        player: Player,
+        hitResult: BlockHitResult
+    ): InteractionResult {
+        if (!level.isClientSide) level.setBlockAndUpdate(pos, state.setValue(PUSH, !state.getValue(PUSH)))
+        return InteractionResult.SUCCESS
+    }
+
     override fun codec(): MapCodec<CopperFanBlock> = CODEC
 
     override fun createBlockStateDefinition(builder: StateDefinition.Builder<Block, BlockState>) {
@@ -74,6 +94,50 @@ open class CopperFanBlock(settings: Properties) : HorizontalDirectionalBlock(set
     override fun getCollisionShape(state: BlockState, level: BlockGetter, pos: BlockPos, context: CollisionContext): VoxelShape {
         val direction = state.getValue(HORIZONTAL_FACING)
         return rotateShape(Direction.NORTH, direction, FLOOR_HITBOX)
+    }
+
+    override fun neighborChanged(
+        state: BlockState,
+        level: Level,
+        pos: BlockPos,
+        neighborBlock: Block,
+        neighborPos: BlockPos,
+        movedByPiston: Boolean
+    ) {
+        val power = level.getBestNeighborSignal(pos)
+        if (power != state.getValue(POWER)) {
+            level.setBlock(pos, state.setValue(POWER, power), UPDATE_CLIENTS)
+            if (power > 0) {
+                level.scheduleTick(pos, this, 1)
+            }
+        }
+    }
+
+    override fun tick(state: BlockState, level: ServerLevel, pos: BlockPos, random: RandomSource) {
+        val facing = state.getValue(HORIZONTAL_FACING)
+        val power = state.getValue(POWER)
+
+        if (power == 0) return
+
+        if (state.getValue(PUSH)) {
+            val area = AABB(pos.relative(facing)).expandTowards(
+                facing.stepX.toDouble() * (power - 1),
+                0.0,
+                facing.stepZ.toDouble() * (power - 1)
+            )
+            val entities = level.getEntities(null, area)
+            entities.forEach { entity ->
+                val motion = entity.deltaMovement
+                entity.setDeltaMovement(
+                    motion.x + facing.stepX * 0.1,
+                    motion.y,
+                    motion.z + facing.stepZ * 0.1
+                )
+                entity.hurtMarked = true
+            }
+        }
+
+        level.scheduleTick(pos, this, 1)
     }
 
     override fun getShape(state: BlockState, level: BlockGetter, pos: BlockPos, context: CollisionContext): VoxelShape {

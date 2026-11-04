@@ -1,9 +1,9 @@
 {
   "type": "cobblemon:washer",
   "input": {
-    "item": "minecraft:bottle"
+    "item": "minecraft:glass_bottle"
   },
   "result": {
-    "id": "minecraft:water_bottle"
+    "id": "minecraft:potion"
   }
 }

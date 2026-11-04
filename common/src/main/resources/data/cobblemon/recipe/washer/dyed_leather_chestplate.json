@@ -1,0 +1,11 @@
+{
+  "type": "cobblemon:washer",
+  "input": {
+    "item": "minecraft:leather_chestplate"
+  },
+  "result": {
+    "id": "minecraft:leather_chestplate"
+  },
+  "preserve_input_components": true,
+  "remove_dyed_color": true
+}

@@ -1,0 +1,11 @@
+{
+  "type": "cobblemon:washer",
+  "input": {
+    "item": "minecraft:leather_leggings"
+  },
+  "result": {
+    "id": "minecraft:leather_leggings"
+  },
+  "preserve_input_components": true,
+  "remove_dyed_color": true
+}

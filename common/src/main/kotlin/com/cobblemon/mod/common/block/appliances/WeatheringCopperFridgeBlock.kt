@@ -42,8 +42,8 @@ class WeatheringCopperFridgeBlock(val weatherState: WeatheringCopper.WeatherStat
                     .setValue(BlockStateProperties.WATERLOGGED, upperState.getValue(BlockStateProperties.WATERLOGGED))
                     .setValue(POWERED, upperState.getValue(POWERED))
 
-                level.setBlock(pos, nextLowerState, Block.UPDATE_CLIENTS)
-                level.setBlock(upperPos, nextUpperState, Block.UPDATE_ALL)
+                level.setBlock(pos, nextLowerState, UPDATE_CLIENTS)
+                level.setBlock(upperPos, nextUpperState, UPDATE_ALL)
             }
         }
     }

@@ -16,6 +16,8 @@ import com.mojang.serialization.codecs.RecordCodecBuilder
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.server.level.ServerLevel
+import net.minecraft.sounds.SoundEvents
+import net.minecraft.sounds.SoundSource
 import net.minecraft.util.RandomSource
 import net.minecraft.world.InteractionHand
 import net.minecraft.world.ItemInteractionResult
@@ -168,6 +170,8 @@ open class CopperFridgeBlock(settings: Properties) : BaseEntityBlock(settings), 
         return super.playerWillDestroy(world, pos, state, player)
     }
 
+    override fun hasAnalogOutputSignal(state: BlockState) = true
+
     override fun useItemOn(
         stack: ItemStack,
         state: BlockState,
@@ -187,6 +191,7 @@ open class CopperFridgeBlock(settings: Properties) : BaseEntityBlock(settings), 
                         if (!player.isCreative) player.setItemInHand(hand, Items.BUCKET.defaultInstance)
                         getBlockEntity(level, pos).timer = 100
                         getBlockEntity(level, pos).theItem = Items.WATER_BUCKET.defaultInstance
+                        level.playSound(null, pos, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 1.0f, 1.0f)
                         return ItemInteractionResult.SUCCESS
                     } else {
                         return ItemInteractionResult.FAIL
@@ -198,6 +203,7 @@ open class CopperFridgeBlock(settings: Properties) : BaseEntityBlock(settings), 
                         player.setItemInHand(hand, Items.WATER_BUCKET.defaultInstance)
                         getBlockEntity(level, pos).theItem = Items.AIR.defaultInstance
                         getBlockEntity(level, pos).timer = 0
+                        level.playSound(null, pos, SoundEvents.BUCKET_FILL, SoundSource.BLOCKS, 1.0f, 1.0f)
                         return ItemInteractionResult.SUCCESS
                     } else {
                         return ItemInteractionResult.FAIL
@@ -221,7 +227,6 @@ open class CopperFridgeBlock(settings: Properties) : BaseEntityBlock(settings), 
     }
 
     override fun getAnalogOutputSignal(state: BlockState, level: Level, pos: BlockPos): Int {
-        if (level.isClientSide) return super.getAnalogOutputSignal(state, level, pos)
         return when (getBlockEntity(level as ServerLevel, pos).theItem.item) {
             Items.WATER_BUCKET -> 1
             Items.ICE -> 2

@@ -1,0 +1,9 @@
+{
+  "type": "cobblemon:washer",
+  "input": {
+    "item": "minecraft:gray_concrete_powder"
+  },
+  "result": {
+    "id": "minecraft:gray_concrete"
+  }
+}

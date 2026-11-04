@@ -8,13 +8,24 @@
 
 package com.cobblemon.mod.common.block.appliances
 
+import com.cobblemon.mod.common.util.cobblemonResource
 import com.cobblemon.mod.common.util.rotateShape
 import com.mojang.serialization.MapCodec
 import com.mojang.serialization.codecs.RecordCodecBuilder
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
+import net.minecraft.core.registries.BuiltInRegistries
+import net.minecraft.core.registries.Registries
+import net.minecraft.resources.ResourceKey
+import net.minecraft.server.level.ServerLevel
+import net.minecraft.util.RandomSource
+import net.minecraft.world.entity.item.ItemEntity
+import net.minecraft.world.item.BlockItem
+import net.minecraft.world.item.ItemStack
+import net.minecraft.world.item.Items
 import net.minecraft.world.item.context.BlockPlaceContext
 import net.minecraft.world.level.BlockGetter
+import net.minecraft.world.level.Level
 import net.minecraft.world.level.LevelAccessor
 import net.minecraft.world.level.block.*
 import net.minecraft.world.level.block.entity.BlockEntity
@@ -25,11 +36,17 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties.WAT
 import net.minecraft.world.level.block.state.properties.BooleanProperty
 import net.minecraft.world.level.material.FluidState
 import net.minecraft.world.level.material.Fluids
+import net.minecraft.world.level.storage.loot.LootParams
+import net.minecraft.world.level.storage.loot.LootTable
+import net.minecraft.world.level.storage.loot.parameters.LootContextParam
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams
+import net.minecraft.world.phys.Vec3
 import net.minecraft.world.phys.shapes.CollisionContext
 import net.minecraft.world.phys.shapes.Shapes
 import net.minecraft.world.phys.shapes.VoxelShape
 //TODO: All the Mower appliance stuff
-open class CopperMowerBlock(settings: Properties) : BaseEntityBlock(settings), SimpleWaterloggedBlock {
+open class CopperMowerBlock(settings: Properties) : HorizontalDirectionalBlock(settings), SimpleWaterloggedBlock {
 
     companion object {
         val CODEC: MapCodec<CopperMowerBlock> = RecordCodecBuilder.mapCodec {
@@ -59,6 +76,61 @@ open class CopperMowerBlock(settings: Properties) : BaseEntityBlock(settings), S
             .setValue(TRIGGERED, false)
         )
     }
+
+    override fun neighborChanged(
+        state: BlockState,
+        level: Level,
+        pos: BlockPos,
+        sourceBlock: Block,
+        sourcePos: BlockPos,
+        notify: Boolean
+    ) {
+        val powered = level.hasNeighborSignal(pos) || level.hasNeighborSignal(pos.above())
+        val triggered = state.getValue(TRIGGERED)
+
+        if (powered && !triggered) {
+            level.setBlock(pos, state.setValue(TRIGGERED, true), UPDATE_CLIENTS)
+            level.scheduleTick(pos, this, 1)
+        } else if (!powered && triggered) {
+            level.setBlock(pos, state.setValue(TRIGGERED, false), UPDATE_CLIENTS)
+        }
+    }
+
+    override fun hasAnalogOutputSignal(state: BlockState) = true
+
+    override fun tick(state: BlockState, level: ServerLevel, pos: BlockPos, random: RandomSource) {
+        val blockKey = BuiltInRegistries.BLOCK.getKey(level.getBlockState(pos.below()).block)
+        val tableKey = ResourceKey.create(Registries.LOOT_TABLE, cobblemonResource("mower/${blockKey.path}"))
+        val lootTable = level.server.reloadableRegistries().getLootTable(tableKey)
+        if (lootTable == LootTable.EMPTY) return
+        val params = LootParams.Builder(level)
+            .withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(pos.below()))
+            .withParameter(LootContextParams.BLOCK_STATE, level.getBlockState(pos.below()))
+            .withParameter(LootContextParams.TOOL, ItemStack.EMPTY)
+            .create(LootContextParamSets.BLOCK)
+
+        val result = lootTable.getRandomItems(params, random)
+        val block = result.getOrNull(0)?.item as? BlockItem
+        val item = result.getOrNull(1)
+
+        if (block == null || block == Blocks.AIR) {
+            level.destroyBlock(pos.below(), false)
+        } else {
+            level.setBlockAndUpdate(pos.below(), block.block.defaultBlockState())
+        }
+        item?.let {
+            val facing = state.getValue(HORIZONTAL_FACING).opposite
+            val itemEntity =
+                ItemEntity(level,
+                    pos.x + 0.5, pos.y + 0.5, pos.z + 0.5,
+                    it
+                )
+            itemEntity.deltaMovement = Vec3(facing.stepX.toDouble(), 0.0, facing.stepZ.toDouble()).scale(0.2)
+            level.addFreshEntity(itemEntity)
+        }
+    }
+
+    override fun getRenderShape(state: BlockState) = RenderShape.MODEL
 
     override fun codec(): MapCodec<CopperMowerBlock> = CODEC
 
@@ -90,9 +162,4 @@ open class CopperMowerBlock(settings: Properties) : BaseEntityBlock(settings), S
         val fluidState = context.level.getFluidState(context.clickedPos)
         return super.getStateForPlacement(context)?.setValue(HORIZONTAL_FACING, context.horizontalDirection.opposite)?.setValue(WATERLOGGED, fluidState.type === Fluids.WATER)
     }
-
-    override fun newBlockEntity(
-        pos: BlockPos,
-        state: BlockState
-    ) = CopperMowerBlockEntity(pos, state)
 }

@@ -91,6 +91,12 @@ open class CopperWasherBlock(settings: Properties) : BaseEntityBlock(settings), 
 
     override fun getRenderShape(state: BlockState) = RenderShape.MODEL
 
+    override fun hasAnalogOutputSignal(state: BlockState) = true
+
+    override fun getAnalogOutputSignal(state: BlockState, level: Level, pos: BlockPos): Int {
+        return if ((level.getBlockEntity(pos) as CopperWasherBlockEntity).theItem != ItemStack.EMPTY) 1 else 0
+    }
+
     override fun useItemOn(
         stack: ItemStack,
         state: BlockState,

@@ -1,0 +1,9 @@
+{
+  "type": "cobblemon:washer",
+  "input": {
+    "tag": "minecraft:wool"
+  },
+  "result": {
+    "id": "minecraft:white_wool"
+  }
+}
