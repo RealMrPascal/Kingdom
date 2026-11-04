@@ -8,6 +8,7 @@
 
 package com.cobblemon.mod.common
 
+import com.cobblemon.mod.common.block.appliances.CopperFridgeBlockEntity
 import com.cobblemon.mod.common.block.entity.*
 import com.cobblemon.mod.common.block.habitat.HabitatBlockEntity
 import com.cobblemon.mod.common.block.multiblock.FossilMultiblockBuilder
@@ -124,6 +125,21 @@ object CobblemonBlockEntities : PlatformRegistry<Registry<BlockEntityType<*>>, R
         "mistleaf",
         BlockEntityType.Builder.of(::MistleafFlowerBlockEntity,
             CobblemonBlocks.MISTLEAF
+        ).build(null)
+    )
+
+    @JvmField
+    val COPPER_FRIDGE: BlockEntityType<CopperFridgeBlockEntity> = this.create(
+        "copper_fridge",
+        BlockEntityType.Builder.of(::CopperFridgeBlockEntity,
+            CobblemonBlocks.COPPER_FRIDGE,
+            CobblemonBlocks.EXPOSED_COPPER_FRIDGE,
+            CobblemonBlocks.WEATHERED_COPPER_FRIDGE,
+            CobblemonBlocks.OXIDIZED_COPPER_FRIDGE,
+            CobblemonBlocks.WAXED_COPPER_FRIDGE,
+            CobblemonBlocks.WAXED_EXPOSED_COPPER_FRIDGE,
+            CobblemonBlocks.WAXED_WEATHERED_COPPER_FRIDGE,
+            CobblemonBlocks.WAXED_OXIDIZED_COPPER_FRIDGE
         ).build(null)
     )
 }

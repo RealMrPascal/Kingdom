@@ -8,21 +8,31 @@
 
 package com.cobblemon.mod.common.block.appliances
 
+import com.cobblemon.mod.common.CobblemonBlockEntities
+import com.cobblemon.mod.common.util.isServerSide
 import com.cobblemon.mod.common.util.rotateShape
 import com.mojang.serialization.MapCodec
 import com.mojang.serialization.codecs.RecordCodecBuilder
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
-import net.minecraft.util.StringRepresentable
+import net.minecraft.server.level.ServerLevel
+import net.minecraft.util.RandomSource
+import net.minecraft.world.InteractionHand
+import net.minecraft.world.ItemInteractionResult
 import net.minecraft.world.entity.LivingEntity
+import net.minecraft.world.entity.item.ItemEntity
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.ItemStack
+import net.minecraft.world.item.Items
 import net.minecraft.world.item.context.BlockPlaceContext
 import net.minecraft.world.level.BlockGetter
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.LevelAccessor
 import net.minecraft.world.level.LevelReader
 import net.minecraft.world.level.block.*
+import net.minecraft.world.level.block.entity.BlockEntity
+import net.minecraft.world.level.block.entity.BlockEntityTicker
+import net.minecraft.world.level.block.entity.BlockEntityType
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.block.state.StateDefinition
 import net.minecraft.world.level.block.state.properties.BlockStateProperties
@@ -33,18 +43,23 @@ import net.minecraft.world.level.block.state.properties.DoubleBlockHalf
 import net.minecraft.world.level.block.state.properties.EnumProperty
 import net.minecraft.world.level.material.FluidState
 import net.minecraft.world.level.material.Fluids
+import net.minecraft.world.phys.BlockHitResult
+import net.minecraft.world.phys.Vec3
 import net.minecraft.world.phys.shapes.CollisionContext
 import net.minecraft.world.phys.shapes.Shapes
 import net.minecraft.world.phys.shapes.VoxelShape
 //TODO: Oxidation/Waxing/Scraping not breaking the blocks
 //TODO: All the Fridge appliance stuff
-open class CopperFridgeBlock(settings: Properties) : HorizontalDirectionalBlock(settings), SimpleWaterloggedBlock {
+open class CopperFridgeBlock(settings: Properties) : BaseEntityBlock(settings), SimpleWaterloggedBlock {
+
+    fun getBlockEntity(level: ServerLevel, pos: BlockPos) = level.getBlockEntity(getBottomPos(level, pos)) as CopperFridgeBlockEntity
 
     companion object {
         val CODEC: MapCodec<CopperFridgeBlock> = RecordCodecBuilder.mapCodec {
             it.group(propertiesCodec()).apply(it, ::CopperFridgeBlock) }
         val HALF: EnumProperty<DoubleBlockHalf> = BlockStateProperties.DOUBLE_BLOCK_HALF
         val POWERED = BooleanProperty.create("powered")
+        val FACING = HorizontalDirectionalBlock.FACING
 
         val LOWER_HITBOX = Shapes.or(
             Shapes.box(0.0625, 0.0, 0.125, 0.9375, 0.0625, 0.9375),
@@ -129,6 +144,8 @@ open class CopperFridgeBlock(settings: Properties) : HorizontalDirectionalBlock(
         return null
     }
 
+    override fun getRenderShape(state: BlockState) = RenderShape.MODEL
+
     override fun canSurvive(state: BlockState, world: LevelReader, pos: BlockPos): Boolean {
         val blockPos = pos.below()
         val blockState = world.getBlockState(blockPos)
@@ -150,4 +167,109 @@ open class CopperFridgeBlock(settings: Properties) : HorizontalDirectionalBlock(
         }
         return super.playerWillDestroy(world, pos, state, player)
     }
+
+    override fun useItemOn(
+        stack: ItemStack,
+        state: BlockState,
+        level: Level,
+        pos: BlockPos,
+        player: Player,
+        hand: InteractionHand,
+        hitResult: BlockHitResult
+    ): ItemInteractionResult {
+        if (level.isServerSide()) {
+            val handStack = player.getItemInHand(hand)
+            val stack = getBlockEntity(level as ServerLevel, pos).theItem
+
+            when (stack.item) {
+                Items.AIR -> {
+                    if (handStack.`is`(Items.WATER_BUCKET)) {
+                        if (!player.isCreative) player.setItemInHand(hand, Items.BUCKET.defaultInstance)
+                        getBlockEntity(level, pos).timer = 100
+                        getBlockEntity(level, pos).theItem = Items.WATER_BUCKET.defaultInstance
+                        return ItemInteractionResult.SUCCESS
+                    } else {
+                        return ItemInteractionResult.FAIL
+                    }
+                }
+
+                Items.WATER_BUCKET -> {
+                    if (handStack.`is`(Items.BUCKET)) {
+                        player.setItemInHand(hand, Items.WATER_BUCKET.defaultInstance)
+                        getBlockEntity(level, pos).theItem = Items.AIR.defaultInstance
+                        getBlockEntity(level, pos).timer = 0
+                        return ItemInteractionResult.SUCCESS
+                    } else {
+                        return ItemInteractionResult.FAIL
+                    }
+                }
+
+                Items.ICE -> {
+                    val facing = state.getValue(HORIZONTAL_FACING)
+                    val spawnPos = getBottomPos(level, pos)
+                    val itemEntity =
+                        ItemEntity(level, spawnPos.x + 0.5, spawnPos.y + 0.5, spawnPos.z + 0.5, Items.ICE.defaultInstance)
+                    itemEntity.deltaMovement = Vec3(facing.stepX.toDouble(), 0.0, facing.stepZ.toDouble()).scale(0.2)
+                    level.addFreshEntity(itemEntity)
+                    getBlockEntity(level, pos).theItem = Items.AIR.defaultInstance
+                    return ItemInteractionResult.SUCCESS
+                }
+            }
+        }
+
+        return ItemInteractionResult.SUCCESS
+    }
+
+    override fun getAnalogOutputSignal(state: BlockState, level: Level, pos: BlockPos): Int {
+        if (level.isClientSide) return super.getAnalogOutputSignal(state, level, pos)
+        return when (getBlockEntity(level as ServerLevel, pos).theItem.item) {
+            Items.WATER_BUCKET -> 1
+            Items.ICE -> 2
+            else -> 0
+        }
+    }
+
+    override fun tick(state: BlockState, level: ServerLevel, pos: BlockPos, random: RandomSource) {
+        (level.getBlockEntity(pos) as CopperFridgeBlockEntity).processTick()
+        super.tick(state, level, pos, random)
+    }
+
+    override fun newBlockEntity(pos: BlockPos, state: BlockState) = if (state.getValue(HALF) == DoubleBlockHalf.LOWER) CopperFridgeBlockEntity(pos, state) else null
+
+    override fun neighborChanged(
+        state: BlockState,
+        level: Level,
+        pos: BlockPos,
+        neighborBlock: Block,
+        neighborPos: BlockPos,
+        movedByPiston: Boolean
+    ) {
+        if (!level.isClientSide) {
+            val otherPos = if (state.getValue(HALF) == DoubleBlockHalf.LOWER) pos.above() else pos.below()
+            val powered = level.hasNeighborSignal(pos) || level.hasNeighborSignal(otherPos)
+
+            if (state.getValue(POWERED) != powered) {
+                level.setBlock(pos, state.setValue(POWERED, powered), 3)
+            }
+
+            val otherState = level.getBlockState(otherPos)
+            if (otherState.`is`(this) && otherState.getValue(POWERED) != powered) {
+                level.setBlock(otherPos, otherState.setValue(POWERED, powered), 3)
+            }
+        }
+        super.neighborChanged(state, level, pos, neighborBlock, neighborPos, movedByPiston)
+    }
+
+    override fun <T : BlockEntity> getTicker(
+        level: Level,
+        state: BlockState,
+        blockEntityType: BlockEntityType<T>
+    ): BlockEntityTicker<T>? {
+        return if (level.isClientSide)
+            null
+        else
+            createTickerHelper(blockEntityType, CobblemonBlockEntities.COPPER_FRIDGE, CopperFridgeBlockEntity.TICKER::tick)
+    }
+
+    fun getBottomPos(level: Level, pos: BlockPos) = if (level.getBlockState(pos).getValue(HALF) == DoubleBlockHalf.UPPER) pos.below() else pos
 }
