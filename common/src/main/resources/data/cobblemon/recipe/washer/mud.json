@@ -1,0 +1,9 @@
+{
+  "type": "cobblemon:washer",
+  "input": {
+    "item": "minecraft:dirt"
+  },
+  "result": {
+    "id": "minecraft:mud"
+  }
+}

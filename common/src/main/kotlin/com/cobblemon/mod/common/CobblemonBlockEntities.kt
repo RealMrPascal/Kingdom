@@ -9,6 +9,8 @@
 package com.cobblemon.mod.common
 
 import com.cobblemon.mod.common.block.appliances.CopperFridgeBlockEntity
+import com.cobblemon.mod.common.block.appliances.CopperMowerBlockEntity
+import com.cobblemon.mod.common.block.appliances.CopperWasherBlockEntity
 import com.cobblemon.mod.common.block.entity.*
 import com.cobblemon.mod.common.block.habitat.HabitatBlockEntity
 import com.cobblemon.mod.common.block.multiblock.FossilMultiblockBuilder
@@ -140,6 +142,36 @@ object CobblemonBlockEntities : PlatformRegistry<Registry<BlockEntityType<*>>, R
             CobblemonBlocks.WAXED_EXPOSED_COPPER_FRIDGE,
             CobblemonBlocks.WAXED_WEATHERED_COPPER_FRIDGE,
             CobblemonBlocks.WAXED_OXIDIZED_COPPER_FRIDGE
+        ).build(null)
+    )
+
+    @JvmField
+    val COPPER_WASHER: BlockEntityType<CopperWasherBlockEntity> = this.create(
+        "copper_washer",
+        BlockEntityType.Builder.of(::CopperWasherBlockEntity,
+            CobblemonBlocks.COPPER_WASHER,
+            CobblemonBlocks.EXPOSED_COPPER_WASHER,
+            CobblemonBlocks.WEATHERED_COPPER_WASHER,
+            CobblemonBlocks.OXIDIZED_COPPER_WASHER,
+            CobblemonBlocks.WAXED_COPPER_WASHER,
+            CobblemonBlocks.WAXED_EXPOSED_COPPER_WASHER,
+            CobblemonBlocks.WAXED_WEATHERED_COPPER_WASHER,
+            CobblemonBlocks.WAXED_OXIDIZED_COPPER_WASHER
+        ).build(null)
+    )
+
+    @JvmField
+    val COPPER_MOWER: BlockEntityType<CopperMowerBlockEntity> = this.create(
+        "copper_mower",
+        BlockEntityType.Builder.of(::CopperMowerBlockEntity,
+            CobblemonBlocks.COPPER_MOWER,
+            CobblemonBlocks.EXPOSED_COPPER_MOWER,
+            CobblemonBlocks.WEATHERED_COPPER_MOWER,
+            CobblemonBlocks.OXIDIZED_COPPER_MOWER,
+            CobblemonBlocks.WAXED_COPPER_MOWER,
+            CobblemonBlocks.WAXED_EXPOSED_COPPER_MOWER,
+            CobblemonBlocks.WAXED_WEATHERED_COPPER_MOWER,
+            CobblemonBlocks.WAXED_OXIDIZED_COPPER_MOWER
         ).build(null)
     )
 }
