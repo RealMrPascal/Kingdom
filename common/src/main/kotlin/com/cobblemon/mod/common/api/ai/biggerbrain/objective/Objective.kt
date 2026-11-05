@@ -10,7 +10,6 @@ package com.cobblemon.mod.common.api.ai.biggerbrain.objective
 
 import com.cobblemon.mod.common.api.ai.biggerbrain.BiggerBrain
 import net.minecraft.world.entity.LivingEntity
-import net.minecraft.world.entity.ai.memory.MemoryModuleType
 
 /**
  * An ongoing priority for an entity. Objectives are managed by the [BiggerBrain] system. Objectives can act out

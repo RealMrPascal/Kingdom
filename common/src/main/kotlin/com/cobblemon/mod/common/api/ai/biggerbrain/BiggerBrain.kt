@@ -8,26 +8,35 @@
 
 package com.cobblemon.mod.common.api.ai.biggerbrain
 
+import com.bedrockk.molang.Expression
 import com.bedrockk.molang.runtime.MoLangRuntime
 import com.cobblemon.mod.common.Cobblemon
 import com.cobblemon.mod.common.CobblemonNetwork.sendPacket
 import com.cobblemon.mod.common.api.PrioritizedList
 import com.cobblemon.mod.common.api.Priority
 import com.cobblemon.mod.common.api.ai.biggerbrain.distraction.Distraction
+import com.cobblemon.mod.common.api.ai.biggerbrain.distraction.DistractionType
 import com.cobblemon.mod.common.api.ai.biggerbrain.fixation.EntityFixation
+import com.cobblemon.mod.common.api.ai.biggerbrain.fixation.LookAndMoveFixation
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.Objective
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.ObjectiveStatus
 import com.cobblemon.mod.common.api.ai.biggerbrain.sense.Sense
+import com.cobblemon.mod.common.api.ai.movement.TraversalPolicy
 import com.cobblemon.mod.common.api.molang.MoLangFunctions.asMostSpecificMoLangValue
 import com.cobblemon.mod.common.api.molang.MoLangFunctions.setup
 import com.cobblemon.mod.common.api.text.text
 import com.cobblemon.mod.common.net.messages.client.debug.UpdateTrackedBrainDataPacket
 import com.cobblemon.mod.common.util.getMemorySafely
 import com.cobblemon.mod.common.util.getPlayer
+import com.cobblemon.mod.common.util.mainThreadRuntime
+import com.cobblemon.mod.common.util.resolveFloat
 import com.cobblemon.mod.common.util.withQueryValue
+import net.minecraft.core.BlockPos
 import net.minecraft.world.entity.LivingEntity
+import net.minecraft.world.entity.PathfinderMob
 import net.minecraft.world.entity.ai.memory.MemoryModuleType
 import net.minecraft.world.entity.ai.memory.MemoryStatus
+import net.minecraft.world.entity.ai.memory.WalkTarget
 import java.util.UUID
 
 /**
@@ -190,5 +199,87 @@ class BiggerBrain(val entity: LivingEntity) {
 
     fun <T> getMemory(memory: MemoryModuleType<T>): T? {
         return entity.brain.getMemorySafely(memory).orElse(null)
+    }
+
+    fun tryMovementFixation(
+        blockPos: () -> BlockPos?,
+        speedMultiplier: Expression,
+        closeEnoughDistance: Int = 0,
+        traversalPolicy: () -> TraversalPolicy? = { null },
+        description : String,
+        distraction: Distraction,
+        lookAtWalkTarget: Boolean = true,
+        distractionTypes: Set<DistractionType> = setOf(DistractionType.FORCE),
+        onMovementStopped : ((entity: LivingEntity, brain: BiggerBrain, status: MovementStatus?) -> Unit)? = null,
+    ) : Pair<EntityFixation?, ObjectiveStatus> {
+        if (entity !is PathfinderMob) {
+            return null to ObjectiveStatus.INVALID
+        }
+
+        val speedMultiplier = mainThreadRuntime.resolveFloat(speedMultiplier)
+
+        if (!canDistract(distraction)) {
+            return null to ObjectiveStatus.BLOCKED // We couldn't take over.
+        }
+
+        val pos = blockPos() ?: return null to ObjectiveStatus.INACTIVE // Couldn't resolve the walk target
+
+        val movementTracker = RegularMovementTracker.attempt(
+            entity = entity,
+            walkTarget = WalkTarget(
+                pos,
+                speedMultiplier,
+                closeEnoughDistance
+            ),
+            policy = traversalPolicy(),
+        )
+        if (movementTracker != null && (fixation == null || (distraction != null && distract(distraction)))) {
+            val fixation = fixate(
+                LookAndMoveFixation(
+                    distractionTypes = distractionTypes,
+                    lookingTracker = if (lookAtWalkTarget) {
+                        LookingTracker.fromNavigationPathOrWalkTarget(
+                            entity,
+                            movementTracker.walkTarget
+                        )
+                    } else {
+                        null
+                    },
+                    movementTracker = movementTracker,
+                    description = description,
+                    onMovementComplete = onMovementStopped
+                )
+            )
+            return fixation to ObjectiveStatus.ACTIVE
+        }
+        return null to ObjectiveStatus.INACTIVE
+    }
+
+    inline fun <reified T : LivingEntity> checkObjectivePrerequisites(
+        cooldownTicks: Int = -1,
+        fixations: List<EntityFixation> = emptyList(),
+        ifIneligible: () -> Unit = {},
+    ): ObjectiveStatus? {
+        val status = if (entity !is T) {
+            ObjectiveStatus.INVALID
+        } else if (fixations.isNotEmpty() && fixations.any { isFixation(it) }) {
+            ObjectiveStatus.FIXATED
+        } else if (cooldownTicks > 0) {
+            ObjectiveStatus.INACTIVE
+        } else null
+
+        if (status != null && status != ObjectiveStatus.INACTIVE) {
+            ifIneligible()
+        }
+
+        return status
+    }
+
+    inline fun <reified T : LivingEntity> checkObjectivePrerequisites(
+        cooldownTicks: Int = -1,
+        fixation: EntityFixation? = null,
+        ifIneligible: () -> Unit = {},
+    ): ObjectiveStatus? {
+        return checkObjectivePrerequisites<T>(cooldownTicks, fixation?.let(::listOf) ?: emptyList(), ifIneligible)
     }
 }

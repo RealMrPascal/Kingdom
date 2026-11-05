@@ -55,27 +55,21 @@ class MoveOutOfWater(
         brain: BiggerBrain,
         activeObjectiveTags: MutableSet<String>
     ): ObjectiveStatus {
-        if (entity !is TamableAnimal) {
-            return ObjectiveStatus.INVALID
-        }
+        brain.checkObjectivePrerequisites<TamableAnimal>(
+            cooldownTicks = remainingCooldownTicks--,
+            fixation = movementTask,
+            ifIneligible = { remainingCooldownTicks = ticksBetweenAttempts }
+        )?.let { return it }
 
-        if (brain.isFixation(movementTask)) {
-            remainingCooldownTicks = ticksBetweenAttempts
-            return ObjectiveStatus.FIXATED
-        }
+        entity as TamableAnimal
+
         if (!entity.isInWater || entity.isUnderWater) {
             // Focus on not drowning first
             // TODO: 100% boned if in an underwater cave
             return ObjectiveStatus.INACTIVE
         }
 
-
-        if (remainingCooldownTicks > 0) {
-            remainingCooldownTicks--
-            return ObjectiveStatus.INACTIVE
-        } else {
-            remainingCooldownTicks = ticksBetweenAttempts
-        }
+        remainingCooldownTicks = ticksBetweenAttempts
 
         val maxDistance = mainThreadRuntime.resolveInt(maxDistance)
         val speedMultiplier = mainThreadRuntime.resolveFloat(speedMultiplier)
@@ -92,7 +86,6 @@ class MoveOutOfWater(
             types.add(WanderType.LAND)
         }
 
-
         if (types.isEmpty()) {
             return ObjectiveStatus.INACTIVE
         }
@@ -104,10 +97,7 @@ class MoveOutOfWater(
                 walkTarget = CobblemonWalkTarget(
                     BlockPos.containing(targetVec3.x, targetVec3.y, targetVec3.z),
                     speedMultiplier,
-                    0,
-                    nodeTypeFilter = { nodeType ->
-                        true
-                    }
+                    0
                 )
             }
 
