@@ -38,6 +38,9 @@ abstract class RealTimeMoveInstance(
     var rotation: Vec3 = pokemonEntity.lookAngle
     var positionOffset: Vec3 = Vec3.ZERO
 
+    val position : Vec3?
+        get() = parentEntity.let { it?.position() } ?: pokemonEntity.position() ?: null
+
     abstract fun start()
 
     abstract fun tick() : Boolean
