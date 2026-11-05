@@ -95,6 +95,8 @@ class FloatRange(override val start: Float, override val endInclusive: Float) : 
     override fun hashCode(): Int = 31 * start.hashCode() + endInclusive.hashCode()
 
     override fun toString(): String = "$start..$endInclusive"
+    fun random() = Random.nextFloat() * (endInclusive - start) + start
+
 }
 
 class DoubleRange(override val start: Double, override val endInclusive: Double) : ClosedFloatingPointRange<Double> {

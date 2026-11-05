@@ -1,8 +1,10 @@
 package com.cobblemon.mod.common.block
 
+import com.cobblemon.mod.common.Cobblemon
 import com.cobblemon.mod.common.api.pokemon.PokemonProperties
 import com.cobblemon.mod.common.api.scheduling.afterOnServer
 import com.cobblemon.mod.common.entity.pokemon.PokemonEntity
+import com.cobblemon.mod.common.util.math.FloatRange
 import com.cobblemon.mod.common.util.party
 import com.cobblemon.mod.common.util.toVec3d
 import net.minecraft.core.BlockPos
@@ -15,9 +17,10 @@ import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.block.HorizontalDirectionalBlock
 import net.minecraft.world.level.block.state.BlockState
+import net.minecraft.world.phys.Vec3
 
 /**
- * A block that can transform into a [PokemonEntity]
+ * A block that can transform into a [PokemonEntity].
  * Call [spawnPokemon] to spawn.
  *
  * @author whatsy
@@ -35,38 +38,50 @@ interface PokemonDisguiseBlock {
     /**
      * An [IntRange] representing the possible level of the spawned Pokemon.
      */
-    fun levelRange(): IntRange
+    val levelRange: IntRange
 
     /**
      * A [String] representing the [PokemonProperties] of the spawned Pokemon.
      * Do not include level or scale; Those are defined using [levelRange] and [scaleRange] respectively.
      */
-    fun pokemonArgs(): String
+    val pokemonArgs: String
 
     /**
      * The [BlockState] to replace the block with on interaction.
      * Defaults to [Blocks.AIR]
+     *
+     * @param originalState The [BlockState] of the block being interacted with. Use to transfer properties to a new block.
      */
-    fun replacementBlock(): BlockState = Blocks.AIR.defaultBlockState()
+    fun getReplacementBlock(originalState: BlockState): BlockState = Blocks.AIR.defaultBlockState()
 
     /**
      * Whether or not a battle should be initiated when the Pokemon spawns.
      * Defaults to true.
      * Does not affect players in creative mode.
      */
-    fun shouldInitiateBattle(): Boolean = true
+    val shouldInitiateBattle: Boolean
+        get() = true
 
     /**
      * The [SoundEvent], if any, to play when the Pokemon spawns.
      * Defaults to null.
      */
-    fun spawnSound(): SoundEvent? = null
+    val spawnSound: SoundEvent?
+        get() = null
 
     /**
-     * An [IntRange] representing the possible scale of the spawned Pokemon.
-     * Defaults to 1, with no variation.
+     * A [FloatRange] representing the possible scale of the spawned Pokemon.
+     * Defaults to config values.
      */
-    fun scaleRange(): IntRange = 1..1
+    val scaleRange: FloatRange
+        get() = FloatRange(Cobblemon.config.pokemonIntrinsicSizeMin, Cobblemon.config.pokemonIntrinsicSizeMax)
+
+    /**
+     * Defines a [Vec3] offset for where the Pokemon will spawn.
+     * Defaults to 0, 0, 0
+     */
+    val offset: Vec3
+        get() = Vec3(0.0, 0.0, 0.0)
 
     /**
      * Spawn a Pokemon from this block.
@@ -77,7 +92,7 @@ interface PokemonDisguiseBlock {
      * @param player The [ServerPlayer] to initiate the battle against.
      */
     fun spawnPokemon(level: Level, pos: BlockPos, state: BlockState, player: ServerPlayer): InteractionResult {
-        val properties = "${pokemonArgs()} lvl=${levelRange().random()} scale_modifier=${scaleRange().random()}"
+        val properties = "$pokemonArgs lvl=${levelRange.random()} scale_modifier=${scaleRange.random()}"
         val pokemon = PokemonProperties.parse(properties)
         val entity = pokemon.createEntity(level)
 
@@ -86,24 +101,25 @@ interface PokemonDisguiseBlock {
 
         entity.entityData.set(PokemonEntity.SPAWN_DIRECTION, yaw)
         val offsetDir = state.getValue(HorizontalDirectionalBlock.FACING)
-        val vec = pos.toVec3d().add(offsetDir.stepX * 0.1 + 0.5, 0.0, offsetDir.stepZ * 0.1 + 0.5)
+        val vec = pos.toVec3d()
+            .add(offsetDir.stepX * 0.1 + 0.5, 0.0, offsetDir.stepZ * 0.1 + 0.5)
+            .add(offset)
         entity.moveTo(vec.x, vec.y, vec.z, yaw, entity.xRot)
         level.addFreshEntity(entity)
 
-        if (replacementBlock() == Blocks.AIR) {
+        if (getReplacementBlock(state) == Blocks.AIR) {
             level.removeBlock(pos, false)
         } else {
-            level.setBlockAndUpdate(pos, replacementBlock())
+            level.setBlockAndUpdate(pos, getReplacementBlock(state))
         }
         afterOnServer(seconds = 0.1F) {
             if (player !in player.level().players()) {
                 return@afterOnServer
             }
-            val party = player.party()
-            if (!player.isCreative && shouldInitiateBattle()) {
+            if (!player.isCreative && shouldInitiateBattle) {
                 entity.forceBattle(player)
             } else {
-                spawnSound()?.let { level.playSound(null, pos, it, SoundSource.NEUTRAL) }
+                spawnSound?.let { level.playSound(null, pos, it, SoundSource.NEUTRAL) }
             }
         }
         return InteractionResult.SUCCESS

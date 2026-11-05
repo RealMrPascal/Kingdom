@@ -15,6 +15,7 @@ import com.cobblemon.mod.common.block.PokemonDisguiseBlock
 import com.cobblemon.mod.common.block.entity.GildedChestBlockEntity
 import com.cobblemon.mod.common.entity.pokemon.PokemonEntity
 import com.cobblemon.mod.common.util.cobblemonResource
+import com.cobblemon.mod.common.util.math.FloatRange
 import com.cobblemon.mod.common.util.party
 import com.cobblemon.mod.common.util.toVec3d
 import com.mojang.serialization.MapCodec
@@ -253,8 +254,9 @@ class GildedChestBlock(settings: Properties, val type: Type = Type.RED) : BaseEn
         blockEntity.tick()
     }
 
-    override fun levelRange() = 5..30
-    override fun pokemonArgs() = "gimmighoul"
-    override fun spawnSound() = CobblemonSounds.GIMMIGHOUL_REVEAL
+    override val levelRange = 5..30
+    override val pokemonArgs = "gimmighoul"
+    override val spawnSound = CobblemonSounds.GIMMIGHOUL_REVEAL
+    override val scaleRange = FloatRange(1f, 1f)
 
 }

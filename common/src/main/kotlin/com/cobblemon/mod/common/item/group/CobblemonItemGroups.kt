@@ -394,6 +394,7 @@ object CobblemonItemGroups {
         entries.accept(CobblemonItems.FOSSIL_ANALYZER)
         entries.accept(CobblemonItems.MONITOR)
         entries.accept(CobblemonItems.DAMAGED_MONITOR)
+        entries.accept(CobblemonItems.ROTOM_MONITOR)
         entries.accept(CobblemonItems.PC)
         entries.accept(CobblemonItems.HEALING_MACHINE)
         entries.accept(CobblemonItems.PASTURE)
