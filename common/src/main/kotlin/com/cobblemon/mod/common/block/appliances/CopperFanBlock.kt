@@ -14,6 +14,8 @@ import com.mojang.serialization.codecs.RecordCodecBuilder
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.server.level.ServerLevel
+import net.minecraft.sounds.SoundEvents
+import net.minecraft.sounds.SoundSource
 import net.minecraft.util.RandomSource
 import net.minecraft.world.InteractionResult
 import net.minecraft.world.entity.player.Player
@@ -71,7 +73,10 @@ open class CopperFanBlock(settings: Properties) : HorizontalDirectionalBlock(set
         player: Player,
         hitResult: BlockHitResult
     ): InteractionResult {
-        if (!level.isClientSide) level.setBlockAndUpdate(pos, state.setValue(PUSH, !state.getValue(PUSH)))
+        if (!level.isClientSide) {
+            level.setBlockAndUpdate(pos, state.setValue(PUSH, !state.getValue(PUSH)))
+            level.playSound(null, pos, SoundEvents.STONE_BUTTON_CLICK_ON, SoundSource.BLOCKS)
+        }
         return InteractionResult.SUCCESS
     }
 

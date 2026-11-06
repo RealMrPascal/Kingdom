@@ -11,8 +11,11 @@ package com.cobblemon.mod.common.block.dispenser
 import com.cobblemon.mod.common.block.SaccharineLeafBlock
 import com.cobblemon.mod.common.block.SaccharineLogBlock
 import com.cobblemon.mod.common.block.SaccharineLogSlatheredBlock
+import com.cobblemon.mod.common.block.appliances.CopperFridgeBlock
 import com.cobblemon.mod.common.mixin.accessor.DispenserBlockAccessor
 import net.minecraft.core.dispenser.DispenseItemBehavior
+import net.minecraft.sounds.SoundEvents
+import net.minecraft.sounds.SoundSource
 import net.minecraft.world.item.Item
 import net.minecraft.world.item.Items
 import net.minecraft.world.item.alchemy.PotionContents
@@ -86,5 +89,30 @@ object DispenserBehaviorRegistry {
                 ).item
             )
         )
+        register(
+            { dispenseWaterBucketIntoFridge() },
+            items = listOf(Items.WATER_BUCKET)
+        )
     }
+
+    private fun dispenseWaterBucketIntoFridge(): DispenseItemBehavior =
+        DispenseItemBehavior { source, stack ->
+            val level = source.level
+            val pos = source.pos.relative(source.state.getValue(DispenserBlock.FACING))
+            val fridge = level.getBlockState(pos).block as? CopperFridgeBlock
+
+            if (fridge == null) {
+                stack
+            } else {
+                val fridgeEntity = fridge.getBlockEntity(level, pos)
+                if (!fridgeEntity.theItem.isEmpty) {
+                    stack
+                } else {
+                    fridgeEntity.theItem = Items.WATER_BUCKET.defaultInstance
+                    fridgeEntity.timer = 100
+                    level.playSound(null, pos, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 1.0f, 1.0f)
+                    Items.BUCKET.defaultInstance
+                }
+            }
+        }
 }

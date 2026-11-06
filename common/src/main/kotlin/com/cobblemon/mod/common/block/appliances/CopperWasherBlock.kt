@@ -14,6 +14,8 @@ import com.mojang.serialization.MapCodec
 import com.mojang.serialization.codecs.RecordCodecBuilder
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
+import net.minecraft.sounds.SoundEvents
+import net.minecraft.sounds.SoundSource
 import net.minecraft.world.InteractionHand
 import net.minecraft.world.ItemInteractionResult
 import net.minecraft.world.entity.item.ItemEntity
@@ -123,6 +125,7 @@ open class CopperWasherBlock(settings: Properties) : BaseEntityBlock(settings), 
                 itemEntity.deltaMovement = Vec3(facing.stepX.toDouble(), 0.0, facing.stepZ.toDouble()).scale(0.2)
                 level.addFreshEntity(itemEntity)
                 entity.theItem = ItemStack.EMPTY
+                level.playSound(null, pos, SoundEvents.ITEM_FRAME_REMOVE_ITEM, SoundSource.BLOCKS)
             }
             return ItemInteractionResult.SUCCESS
         }

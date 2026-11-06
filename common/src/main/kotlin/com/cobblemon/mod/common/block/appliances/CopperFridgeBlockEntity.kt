@@ -22,7 +22,7 @@ class CopperFridgeBlockEntity(val pos: BlockPos, val state: BlockState) : BlockE
         if (!level!!.getBlockState(pos).getValue(CopperFridgeBlock.POWERED)) return
         if (timer > 0) timer--
         if (timer == 0 && item.item == Items.WATER_BUCKET) {
-            item = Items.ICE.defaultInstance
+            theItem = Items.ICE.defaultInstance
             timer = -1
         }
     }
@@ -32,6 +32,7 @@ class CopperFridgeBlockEntity(val pos: BlockPos, val state: BlockState) : BlockE
 
     override fun setTheItem(item: ItemStack) {
         this.item = item
+        level?.updateNeighborsAt(pos, state.block)
     }
 
     override fun canTakeItem(target: Container, slot: Int, stack: ItemStack): Boolean {

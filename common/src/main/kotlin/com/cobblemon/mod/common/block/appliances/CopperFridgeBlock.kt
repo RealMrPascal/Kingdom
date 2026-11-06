@@ -227,7 +227,8 @@ open class CopperFridgeBlock(settings: Properties) : BaseEntityBlock(settings), 
     }
 
     override fun getAnalogOutputSignal(state: BlockState, level: Level, pos: BlockPos): Int {
-        return when ((level.getBlockEntity(pos) as CopperFridgeBlockEntity).theItem.item) {
+        if (level.isClientSide) return 0
+        return when (getBlockEntity(level as ServerLevel, pos).theItem.item) {
             Items.WATER_BUCKET -> 1
             Items.ICE -> 2
             else -> 0
