@@ -41,6 +41,7 @@ class WeightTweakRuleComponent : SpawnRuleComponent {
         return if (spawnDetailSelector.selects(detail) && spawnablePositionSelector.selects(spawnablePosition)) {
             runtime.environment.setSimpleVariable("spawn", detail.struct)
             runtime.environment.setSimpleVariable("spawn_detail", detail.struct)
+            runtime.environment.setSimpleVariable("spawnable_position", spawnablePosition.getOrSetupStruct())
             runtime.environment.setSimpleVariable("weight", DoubleValue(weight.toDouble()))
             runtime.resolveFloat(this.weight)
         } else {
