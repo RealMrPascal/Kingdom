@@ -27,7 +27,6 @@ class AreaOfEffectMoveInstance(
     RealTimeMoveInstance(move = areaOfEffectMove, pokemonEntity = pokemonEntity, targetEntity, parentEntity) {
 
     var durationTicks = 0
-    var position = (parentEntity ?: pokemonEntity).position()
 
     override fun start() {
         if (this.parentEntity is PokemonEntity) {
