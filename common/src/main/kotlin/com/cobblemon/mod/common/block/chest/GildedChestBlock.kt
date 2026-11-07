@@ -258,5 +258,6 @@ class GildedChestBlock(settings: Properties, val type: Type = Type.RED) : BaseEn
     override val pokemonArgs = "gimmighoul"
     override val spawnSound = CobblemonSounds.GIMMIGHOUL_REVEAL
     override val scaleRange = FloatRange(1f, 1f)
-
+    override fun getPokemonFacing(state: BlockState): Direction = state.getValue(HORIZONTAL_FACING)
+    override val shinyRate = null
 }

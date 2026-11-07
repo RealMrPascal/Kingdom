@@ -8,6 +8,7 @@
 
 package com.cobblemon.mod.common.block.appliances
 
+import com.cobblemon.mod.common.CobblemonSounds
 import com.cobblemon.mod.common.util.cobblemonResource
 import com.cobblemon.mod.common.util.rotateShape
 import com.mojang.serialization.MapCodec
@@ -18,6 +19,7 @@ import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.core.registries.Registries
 import net.minecraft.resources.ResourceKey
 import net.minecraft.server.level.ServerLevel
+import net.minecraft.sounds.SoundSource
 import net.minecraft.util.RandomSource
 import net.minecraft.world.entity.item.ItemEntity
 import net.minecraft.world.item.BlockItem
@@ -128,6 +130,7 @@ open class CopperMowerBlock(settings: Properties) : HorizontalDirectionalBlock(s
             itemEntity.deltaMovement = Vec3(facing.stepX.toDouble(), 0.0, facing.stepZ.toDouble()).scale(0.2)
             level.addFreshEntity(itemEntity)
         }
+        level.playSound(null, pos, CobblemonSounds.MOWER_CUT, SoundSource.BLOCKS)
     }
 
     override fun getRenderShape(state: BlockState) = RenderShape.MODEL

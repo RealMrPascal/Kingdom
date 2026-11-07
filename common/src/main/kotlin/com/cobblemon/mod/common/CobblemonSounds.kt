@@ -404,6 +404,17 @@ object CobblemonSounds : PlatformRegistry<Registry<SoundEvent>, ResourceKey<Regi
     @JvmField
     val IMPACT_WATER = this.create("impact.water")
 
+    @JvmField
+    val APPLIANCE_STEP = this.create("block.appliance.roto_appliance_step")
+    @JvmField
+    val APPLIANCE_PLACE = this.create("block.appliance.roto_appliance_place")
+    @JvmField
+    val APPLIANCE_HIT = this.create("block.appliance.roto_appliance_hit")
+    @JvmField
+    val APPLIANCE_BREAK = this.create("block.appliance.roto_appliance_break")
+    @JvmField
+    val MOWER_CUT = this.create("block.appliance.roto_mower_cut")
+
     // Note to self or whoever's peeking, block sounds have to be at 1.1f pitch
     // For some reason, the game pitches them down and compensating for it here returns them to normal
     @JvmField
@@ -423,6 +434,15 @@ object CobblemonSounds : PlatformRegistry<Registry<SoundEvent>, ResourceKey<Regi
         TUMBLESTONE_HIT,
         TUMBLESTONE_STEP
     )
+
+    @JvmField
+    val APPLIANCE_BLOCK_SOUNDS = SoundType(1f, 1.1f,
+        APPLIANCE_BREAK,
+        APPLIANCE_STEP,
+        APPLIANCE_PLACE,
+        APPLIANCE_HIT,
+        APPLIANCE_STEP
+        )
 
     @JvmField
     val TYPE_GEM_BLOCK_BREAK = this.create("block.type_gem_block.break")

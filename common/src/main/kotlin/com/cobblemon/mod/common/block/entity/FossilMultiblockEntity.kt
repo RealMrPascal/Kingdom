@@ -41,6 +41,7 @@ import net.minecraft.world.Containers
 import net.minecraft.world.InteractionResult
 import net.minecraft.world.ItemInteractionResult
 import net.minecraft.world.InteractionHand
+import net.minecraft.world.entity.LightningBolt
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.Pose
 import net.minecraft.world.entity.item.ItemEntity
@@ -617,11 +618,14 @@ open class FossilMultiblockEntity(
     }
 
     companion object {
-        val TICKER = BlockEntityTicker<FossilMultiblockEntity> {level, _, _, blockEntity ->
-            if (blockEntity.multiblockStructure != null) return@BlockEntityTicker
-            if(blockEntity.porygonProcess == PorygonProcessType.INACTIVE) return@BlockEntityTicker
+        val TICKER = BlockEntityTicker<FossilMultiblockEntity> { level, _, _, blockEntity ->
+            val serverLevel = level as? ServerLevel ?: return@BlockEntityTicker
 
-            blockEntity.tickPorygon(level)
+            if (blockEntity.checkLightning(serverLevel)) return@BlockEntityTicker
+            if (blockEntity.multiblockStructure != null) return@BlockEntityTicker
+            if (blockEntity.porygonProcess == PorygonProcessType.INACTIVE) return@BlockEntityTicker
+
+            blockEntity.tickPorygon(serverLevel)
         }
     }
 
@@ -697,4 +701,29 @@ open class FossilMultiblockEntity(
         //Fallback: If no safe location is found, just spawn it directly in front of the monitor
         return origin.relative(facing)
     }
+
+    private var lastLightningBolt: UUID? = null
+
+    fun checkLightning(level: ServerLevel): Boolean {
+        val bolt = level.getEntitiesOfClass(
+            LightningBolt::class.java,
+            AABB.ofSize(blockPos.center, 1.0, 4.0, 1.0)
+        ).firstOrNull {
+            (it.blockPosition() == blockPos || it.blockPosition().below() == blockPos) &&
+                    it.uuid != lastLightningBolt
+        } ?: return false
+
+        lastLightningBolt = bolt.uuid
+
+        level.setBlockAndUpdate(
+            blockPos,
+            CobblemonBlocks.ROTOM_MONITOR.defaultBlockState()
+                .setValue(
+                    HorizontalDirectionalBlock.FACING,
+                    level.getBlockState(blockPos).getValue(HorizontalDirectionalBlock.FACING)
+                )
+        )
+        return true
+    }
+
 }

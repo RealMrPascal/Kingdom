@@ -96,7 +96,7 @@ open class CopperFridgeBlock(settings: Properties) : BaseEntityBlock(settings), 
             world.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(world))
         }
 
-        val isFridge = neighborState.`is`(this)
+        val isFridge = neighborState.block is CopperFridgeBlock
         val half = state.getValue(HALF)
         if (!isFridge && half == DoubleBlockHalf.UPPER && neighborPos == pos.below()) {
             return Blocks.AIR.defaultBlockState()
@@ -221,9 +221,11 @@ open class CopperFridgeBlock(settings: Properties) : BaseEntityBlock(settings), 
                     return ItemInteractionResult.SUCCESS
                 }
             }
+        } else {
+            return if (stack.`is`(Items.WATER_BUCKET)) ItemInteractionResult.SUCCESS
+            else ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION
         }
-
-        return ItemInteractionResult.SUCCESS
+        return ItemInteractionResult.SUCCESS // should not be reachable, but intellij doesnt like that its not there
     }
 
     override fun getAnalogOutputSignal(state: BlockState, level: Level, pos: BlockPos): Int {

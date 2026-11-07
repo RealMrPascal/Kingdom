@@ -20,6 +20,7 @@ import net.minecraft.world.level.block.HorizontalDirectionalBlock
 import net.minecraft.world.level.block.state.BlockBehaviour
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.block.state.StateDefinition
+import net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING
 import net.minecraft.world.phys.BlockHitResult
 import net.minecraft.world.phys.Vec3
 import net.minecraft.world.phys.shapes.CollisionContext
@@ -82,6 +83,9 @@ class RotomMonitorBlock(settings: Properties) : Block(settings), PokemonDisguise
     override val pokemonArgs = "rotom"
     override val spawnSound = CobblemonSounds.MONITOR_BREAK
     override val offset = Vec3(0.0, 1.0, 0.0)
-    override fun getReplacementBlock(originalState: BlockState): BlockState = CobblemonBlocks.DAMAGED_MONITOR.defaultBlockState().setValue(
-        HorizontalDirectionalBlock.FACING, originalState.getValue(HorizontalDirectionalBlock.FACING))
+    override fun getReplacementBlock(originalState: BlockState): BlockState =
+        CobblemonBlocks.MONITOR.defaultBlockState()
+            .setValue(HorizontalDirectionalBlock.FACING, originalState.getValue(HorizontalDirectionalBlock.FACING))
+            .setValue(MonitorBlock.NATURAL, true)
+    override fun getPokemonFacing(state: BlockState): Direction = state.getValue(HORIZONTAL_FACING).opposite
 }

@@ -1147,6 +1147,51 @@
       { "name": "cobblemon:block/item_block/jar_glass_liquid_step_4", "volume": 0.2 }
     ]
   },
+  "block.appliance.roto_appliance_step": {
+    "subtitle": "subtitles.block.generic.footsteps",
+    "sounds": [
+      { "name": "cobblemon:block/appliance/roto_appliance_step_1", "volume": 0.7 },
+      { "name": "cobblemon:block/appliance/roto_appliance_step_2", "volume": 0.7 },
+      { "name": "cobblemon:block/appliance/roto_appliance_step_3", "volume": 0.7 },
+      { "name": "cobblemon:block/appliance/roto_appliance_step_4", "volume": 0.7 }
+    ]
+  },
+  "block.appliance.roto_appliance_break": {
+    "subtitle": "subtitles.block.generic.break",
+    "sounds": [
+      { "name": "cobblemon:block/appliance/roto_appliance_break_1", "volume": 0.7 },
+      { "name": "cobblemon:block/appliance/roto_appliance_break_2", "volume": 0.7 },
+      { "name": "cobblemon:block/appliance/roto_appliance_break_3", "volume": 0.7 },
+      { "name": "cobblemon:block/appliance/roto_appliance_break_4", "volume": 0.7 }
+    ]
+  },
+  "block.appliance.roto_appliance_place": {
+    "subtitle": "subtitles.block.generic.place",
+    "sounds": [
+      { "name": "cobblemon:block/appliance/roto_appliance_place_1", "volume": 0.7 },
+      { "name": "cobblemon:block/appliance/roto_appliance_place_2", "volume": 0.7 },
+      { "name": "cobblemon:block/appliance/roto_appliance_place_3", "volume": 0.7 },
+      { "name": "cobblemon:block/appliance/roto_appliance_place_4", "volume": 0.7 }
+    ]
+  },
+  "block.appliance.roto_appliance_hit": {
+    "subtitle": "subtitles.block.generic.hit",
+    "sounds": [
+      { "name": "cobblemon:block/appliance/roto_appliance_hit_1", "volume": 0.7 },
+      { "name": "cobblemon:block/appliance/roto_appliance_hit_2", "volume": 0.7 },
+      { "name": "cobblemon:block/appliance/roto_appliance_hit_3", "volume": 0.7 },
+      { "name": "cobblemon:block/appliance/roto_appliance_hit_4", "volume": 0.7 }
+    ]
+  },
+  "block.appliance.roto_mower_cut": {
+    "subtitle": "subtitles.block.generic.footsteps",
+    "sounds": [
+      { "name": "cobblemon:block/appliance/roto_mower_cut_1", "volume": 0.7 },
+      { "name": "cobblemon:block/appliance/roto_mower_cut_2", "volume": 0.7 },
+      { "name": "cobblemon:block/appliance/roto_mower_cut_3", "volume": 0.7 },
+      { "name": "cobblemon:block/appliance/roto_mower_cut_4", "volume": 0.7 }
+    ]
+  },
   "move.absorb.actor": {
     "sounds": [ { "name": "cobblemon:move/absorb/absorb_actor", "volume": 0.3 } ]
   },
