@@ -128,14 +128,14 @@ class GoToSleep(
         val onlyFromStatus: ExpressionOrEntityVariable = Either.left("false".asExpression())
         override fun getVariables(
             entity: LivingEntity,
-            behaviourConfigurationContext: BehaviourConfigurationContext
+            ctx: BehaviourConfigurationContext
         ) = listOf(
             onlyFromStatus
         ).asVariables()
 
         override fun create(
             entity: LivingEntity,
-            behaviourConfigurationContext: BehaviourConfigurationContext
+            ctx: BehaviourConfigurationContext
         ): Objective {
             return GoToSleep(
                 onlyFromStatus = onlyFromStatus.asSimplifiedExpression(entity)

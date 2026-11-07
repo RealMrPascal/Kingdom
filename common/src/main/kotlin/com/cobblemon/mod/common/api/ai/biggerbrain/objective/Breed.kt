@@ -275,12 +275,12 @@ class Breed(
         val condition: ExpressionOrEntityVariable = Either.left("true".asExpression())
         val layDurationTicks: ExpressionOrEntityVariable = Either.left("40".asExpression())
 
-        override fun getVariables(entity: LivingEntity, behaviourConfigurationContext: BehaviourConfigurationContext): List<MoLangConfigVariable> {
+        override fun getVariables(entity: LivingEntity, ctx: BehaviourConfigurationContext): List<MoLangConfigVariable> {
             return listOf(speedMultiplier, condition, layDurationTicks).asVariables()
         }
 
-        override fun create(entity: LivingEntity, behaviourConfigurationContext: BehaviourConfigurationContext): Objective {
-            behaviourConfigurationContext.addMemories(
+        override fun create(entity: LivingEntity, ctx: BehaviourConfigurationContext): Objective {
+            ctx.addMemories(
                 CobblemonMemories.POTENTIAL_MATE,
                 CobblemonMemories.NEST_LOCATION,
                 CobblemonMemories.PATERNAL_NEST_LOCATION,
@@ -291,7 +291,7 @@ class Breed(
             return Breed(
                 speedMultiplier = speedMultiplier.asSimplifiedExpression(entity),
                 condition = condition.asSimplifiedExpression(entity),
-                layDurationTicks = layDurationTicks.resolveVariableInt(behaviourConfigurationContext.runtime)
+                layDurationTicks = layDurationTicks.resolveVariableInt(ctx.runtime)
             )
         }
     }

@@ -129,14 +129,14 @@ class FindAir(
 
         override fun getVariables(
             entity: LivingEntity,
-            behaviourConfigurationContext: BehaviourConfigurationContext
+            ctx: BehaviourConfigurationContext
         ): List<MoLangConfigVariable> {
             return listOf(speedMultiplier).asVariables()
         }
 
         override fun create(
             entity: LivingEntity,
-            behaviourConfigurationContext: BehaviourConfigurationContext
+            ctx: BehaviourConfigurationContext
         ): Objective {
             return FindAir(
                 speedMultiplier = speedMultiplier.asSimplifiedExpression(entity),

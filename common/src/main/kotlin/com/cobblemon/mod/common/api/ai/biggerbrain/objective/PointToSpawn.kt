@@ -17,18 +17,13 @@ import com.cobblemon.mod.common.api.ai.biggerbrain.LookingTracker
 import com.cobblemon.mod.common.api.ai.biggerbrain.distraction.Distraction
 import com.cobblemon.mod.common.api.ai.biggerbrain.fixation.LookingTrackerFixation
 import com.cobblemon.mod.common.api.ai.config.objective.ObjectiveConfig
-import com.cobblemon.mod.common.api.ai.resolveDouble
 import com.cobblemon.mod.common.api.ai.resolveInt
 import com.cobblemon.mod.common.util.asExpression
 import com.mojang.datafixers.util.Either
-import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
-import kotlin.math.pow
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.PathfinderMob
 import net.minecraft.world.entity.ai.behavior.BlockPosTracker
-import net.minecraft.world.entity.ai.behavior.EntityTracker
-import net.minecraft.world.entity.ai.behavior.PositionTracker
 import net.minecraft.world.entity.ai.memory.MemoryModuleType
 import net.minecraft.world.entity.ai.memory.MemoryStatus
 import net.minecraft.world.phys.Vec3
@@ -113,7 +108,7 @@ class PointToSpawn(
 
         override fun getVariables(
             entity: LivingEntity,
-            behaviourConfigurationContext: BehaviourConfigurationContext
+            ctx: BehaviourConfigurationContext
         ) = listOf(
             minDuration,
             maxDuration
@@ -121,10 +116,10 @@ class PointToSpawn(
 
         override fun create(
             entity: LivingEntity,
-            behaviourConfigurationContext: BehaviourConfigurationContext
+            ctx: BehaviourConfigurationContext
         ): Objective {
-            val minDuration = minDuration.resolveInt(behaviourConfigurationContext.runtime)
-            val maxDuration = maxDuration.resolveInt(behaviourConfigurationContext.runtime)
+            val minDuration = minDuration.resolveInt(ctx.runtime)
+            val maxDuration = maxDuration.resolveInt(ctx.runtime)
             return PointToSpawn(
                 minDuration = minDuration,
                 maxDuration = maxDuration

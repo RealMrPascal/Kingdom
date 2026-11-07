@@ -15,7 +15,6 @@ import com.cobblemon.mod.common.api.ai.asVariables
 import com.cobblemon.mod.common.api.ai.biggerbrain.BiggerBrain
 import com.cobblemon.mod.common.api.ai.biggerbrain.MovementTracker
 import com.cobblemon.mod.common.api.ai.biggerbrain.distraction.Distraction
-import com.cobblemon.mod.common.api.ai.biggerbrain.distraction.idleBoredomDistraction
 import com.cobblemon.mod.common.api.ai.biggerbrain.fixation.EntityFixation
 import com.cobblemon.mod.common.api.ai.biggerbrain.fixation.MovementTrackerFixation
 import com.cobblemon.mod.common.api.ai.config.objective.ObjectiveConfig
@@ -138,7 +137,7 @@ class CircleAround(
 
         override fun getVariables(
             entity: LivingEntity,
-            behaviourConfigurationContext: BehaviourConfigurationContext
+            ctx: BehaviourConfigurationContext
         ) = listOf(
             minAngularVelocityDegrees,
             maxAngularVelocityDegrees,
@@ -150,17 +149,17 @@ class CircleAround(
 
         override fun create(
             entity: LivingEntity,
-            behaviourConfigurationContext: BehaviourConfigurationContext
+            ctx: BehaviourConfigurationContext
         ): Objective? {
             if (entity !is PokemonEntity) return null
             return CircleAround(
                 poseTypes = poseTypes,
-                minTurnAngleDegrees = minAngularVelocityDegrees.resolveFloat(behaviourConfigurationContext.runtime),
-                maxTurnAngleDegrees = maxAngularVelocityDegrees.resolveFloat(behaviourConfigurationContext.runtime),
-                speed = speed.resolveFloat(behaviourConfigurationContext.runtime),
-                verticalSpeed = verticalSpeed.resolveFloat(behaviourConfigurationContext.runtime),
-                minDurationTicks = minDurationTicks.resolveInt(behaviourConfigurationContext.runtime),
-                maxDurationTicks = maxDurationTicks.resolveInt(behaviourConfigurationContext.runtime)
+                minTurnAngleDegrees = minAngularVelocityDegrees.resolveFloat(ctx.runtime),
+                maxTurnAngleDegrees = maxAngularVelocityDegrees.resolveFloat(ctx.runtime),
+                speed = speed.resolveFloat(ctx.runtime),
+                verticalSpeed = verticalSpeed.resolveFloat(ctx.runtime),
+                minDurationTicks = minDurationTicks.resolveInt(ctx.runtime),
+                maxDurationTicks = maxDurationTicks.resolveInt(ctx.runtime)
             )
         }
     }

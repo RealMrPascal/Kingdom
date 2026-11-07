@@ -156,7 +156,7 @@ class FriendlyBehaviour(
                             ),
                             lookingTracker = LookingTracker.forTargetEntity(entity, trackedEntity!!),
                             movementTracker = movementTracker,
-                            onMovementComplete = { _, _ -> attemptFixation(entity, brain) } // maintains fixation between moving and looking
+                            onMovementComplete = { _, _, _ -> attemptFixation(entity, brain) } // maintains fixation between moving and looking
                         )
                     )
                     return ObjectiveStatus.FIXATED
@@ -226,7 +226,7 @@ class FriendlyBehaviour(
 
         override fun getVariables(
             entity: LivingEntity,
-            behaviourConfigurationContext: BehaviourConfigurationContext
+            ctx: BehaviourConfigurationContext
         ): List<MoLangConfigVariable> {
             return listOf(
                 condition,
@@ -241,7 +241,7 @@ class FriendlyBehaviour(
 
         override fun create(
             entity: LivingEntity,
-            behaviourConfigurationContext: BehaviourConfigurationContext
+            ctx: BehaviourConfigurationContext
         ): Objective {
             return FriendlyBehaviour(
                 condition = condition.asSimplifiedExpression(entity),

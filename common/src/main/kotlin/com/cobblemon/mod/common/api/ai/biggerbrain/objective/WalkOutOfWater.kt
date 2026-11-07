@@ -188,11 +188,11 @@ class WalkOutOfWater(
         val speedMultiplier: ExpressionOrEntityVariable = Either.left("0.4".asExpression())
         val maxSearches: ExpressionOrEntityVariable = Either.left("3".asExpression())
 
-        override fun getVariables(entity: LivingEntity, behaviourConfigurationContext: BehaviourConfigurationContext) =
+        override fun getVariables(entity: LivingEntity, ctx: BehaviourConfigurationContext) =
             listOf(horizontalRange, verticalRange, maxExits, speedMultiplier, maxSearches).asVariables()
 
-        override fun create(entity: LivingEntity, behaviourConfigurationContext: BehaviourConfigurationContext): Objective {
-            val runtime = behaviourConfigurationContext.runtime
+        override fun create(entity: LivingEntity, ctx: BehaviourConfigurationContext): Objective {
+            val runtime = ctx.runtime
             return WalkOutOfWater(
                 horizontalRange = horizontalRange.resolveInt(runtime),
                 verticalRange = verticalRange.resolveInt(runtime),

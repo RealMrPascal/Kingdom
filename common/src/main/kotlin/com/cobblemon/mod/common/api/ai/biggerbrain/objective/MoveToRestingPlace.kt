@@ -116,7 +116,7 @@ class MoveToRestingPlace(
 
         override fun getVariables(
             entity: LivingEntity,
-            behaviourConfigurationContext: BehaviourConfigurationContext
+            ctx: BehaviourConfigurationContext
         ) = listOf(
             ticksBetweenAttempts,
             horizontalSearchDistance,
@@ -127,9 +127,9 @@ class MoveToRestingPlace(
 
         override fun create(
             entity: LivingEntity,
-            behaviourConfigurationContext: BehaviourConfigurationContext
+            ctx: BehaviourConfigurationContext
         ): Objective {
-            val ticksBetweenAttempts = ticksBetweenAttempts.resolveInt(behaviourConfigurationContext.runtime)
+            val ticksBetweenAttempts = ticksBetweenAttempts.resolveInt(ctx.runtime)
             return MoveToRestingPlace(
                 ticksBetweenAttempts = ticksBetweenAttempts,
                 horizontalSearchDistance = horizontalSearchDistance.asSimplifiedExpression(entity),

@@ -21,6 +21,14 @@
           "sleep_if_on_trainer_bed"
         ]
       }
+    },
+    {
+      "type": "cobblemon:add_objectives",
+      "objectivesByPriority": {
+        "6": [
+          "sleep_on_trainer_bed"
+        ]
+      }
     }
   ]
 }

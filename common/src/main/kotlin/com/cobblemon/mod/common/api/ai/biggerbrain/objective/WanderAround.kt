@@ -174,7 +174,7 @@ class WanderAround(
 
         override fun getVariables(
             entity: LivingEntity,
-            behaviourConfigurationContext: BehaviourConfigurationContext
+            ctx: BehaviourConfigurationContext
         ): List<MoLangConfigVariable> {
             return listOf(
                 condition,
@@ -194,11 +194,11 @@ class WanderAround(
 
         override fun create(
             entity: LivingEntity,
-            behaviourConfigurationContext: BehaviourConfigurationContext
+            ctx: BehaviourConfigurationContext
         ): Objective {
             return WanderAround(
                 condition = condition.asSimplifiedExpression(entity),
-                cooldownTicks = cooldownTicks.resolveInt(behaviourConfigurationContext.runtime),
+                cooldownTicks = cooldownTicks.resolveInt(ctx.runtime),
                 allowLand = allowLand.asSimplifiedExpression(entity),
                 allowWater = allowWater.asSimplifiedExpression(entity),
                 allowAir = allowAir.asSimplifiedExpression(entity),

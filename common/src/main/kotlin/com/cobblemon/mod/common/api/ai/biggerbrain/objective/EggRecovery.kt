@@ -318,12 +318,12 @@ class EggRecovery(
         val searchRadius: ExpressionOrEntityVariable = Either.left("20".asExpression())
         val searchIntervalTicks: ExpressionOrEntityVariable = Either.left("20".asExpression())
 
-        override fun getVariables(entity: LivingEntity, behaviourConfigurationContext: BehaviourConfigurationContext): List<MoLangConfigVariable> {
+        override fun getVariables(entity: LivingEntity, ctx: BehaviourConfigurationContext): List<MoLangConfigVariable> {
             return listOf(speedMultiplier, searchRadius, searchIntervalTicks).asVariables()
         }
 
-        override fun create(entity: LivingEntity, behaviourConfigurationContext: BehaviourConfigurationContext): Objective {
-            behaviourConfigurationContext.addMemories(
+        override fun create(entity: LivingEntity, ctx: BehaviourConfigurationContext): Objective {
+            ctx.addMemories(
                 CobblemonMemories.PATERNAL_NEST_LOCATION,
                 CobblemonMemories.EGG_IN_NEST,
                 CobblemonMemories.EGG_LOCATION,
@@ -334,8 +334,8 @@ class EggRecovery(
             )
             return EggRecovery(
                 speedMultiplier = speedMultiplier.asSimplifiedExpression(entity),
-                searchRadius = searchRadius.resolveVariableInt(behaviourConfigurationContext.runtime),
-                searchIntervalTicks = searchIntervalTicks.resolveVariableInt(behaviourConfigurationContext.runtime)
+                searchRadius = searchRadius.resolveVariableInt(ctx.runtime),
+                searchIntervalTicks = searchIntervalTicks.resolveVariableInt(ctx.runtime)
             )
         }
     }

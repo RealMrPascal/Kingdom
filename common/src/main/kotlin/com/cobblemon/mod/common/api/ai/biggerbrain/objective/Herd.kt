@@ -388,21 +388,21 @@ class Herd(
 
         override fun getVariables(
             entity: LivingEntity,
-            behaviourConfigurationContext: BehaviourConfigurationContext
+            ctx: BehaviourConfigurationContext
         ) = listOf(checkTicks, tooFar, closeEnough, chance).asVariables()
 
         override fun create(
             entity: LivingEntity,
-            behaviourConfigurationContext: BehaviourConfigurationContext
+            ctx: BehaviourConfigurationContext
         ): Objective {
-            behaviourConfigurationContext.addMemories(MemoryModuleType.NEAREST_VISIBLE_LIVING_ENTITIES)
-            behaviourConfigurationContext.addMemories(CobblemonMemories.HERD_LEADER)
-            behaviourConfigurationContext.addMemories(CobblemonMemories.HERD_SIZE)
+            ctx.addMemories(MemoryModuleType.NEAREST_VISIBLE_LIVING_ENTITIES)
+            ctx.addMemories(CobblemonMemories.HERD_LEADER)
+            ctx.addMemories(CobblemonMemories.HERD_SIZE)
             return Herd(
-                checkTicks = checkTicks.resolveInt(behaviourConfigurationContext.runtime),
-                tooFar = tooFar.resolveFloat(behaviourConfigurationContext.runtime),
-                closeEnough = closeEnough.resolveFloat(behaviourConfigurationContext.runtime),
-                chance = chance.resolveFloat(behaviourConfigurationContext.runtime)
+                checkTicks = checkTicks.resolveInt(ctx.runtime),
+                tooFar = tooFar.resolveFloat(ctx.runtime),
+                closeEnough = closeEnough.resolveFloat(ctx.runtime),
+                chance = chance.resolveFloat(ctx.runtime)
             )
         }
     }

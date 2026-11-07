@@ -156,14 +156,14 @@ class AvoidTarget(
 
         override fun getVariables(
             entity: LivingEntity,
-            behaviourConfigurationContext: BehaviourConfigurationContext
+            ctx: BehaviourConfigurationContext
         ): List<MoLangConfigVariable> {
             return listOf(speedMultiplier).asVariables()
         }
 
         override fun create(
             entity: LivingEntity,
-            behaviourConfigurationContext: BehaviourConfigurationContext
+            ctx: BehaviourConfigurationContext
         ): Objective {
             return AvoidTarget(
                 speedMultiplier = speedMultiplier.asSimplifiedExpression(entity),

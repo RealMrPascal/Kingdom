@@ -145,7 +145,7 @@ class NeutralBehaviour(
         val description: ExpressionOrEntityVariable = Either.left("'Neutral Behaviour'".asExpression())
         override fun getVariables(
             entity: LivingEntity,
-            behaviourConfigurationContext: BehaviourConfigurationContext
+            ctx: BehaviourConfigurationContext
         ): List<MoLangConfigVariable> {
             return listOf(
                 condition,
@@ -159,7 +159,7 @@ class NeutralBehaviour(
 
         override fun create(
             entity: LivingEntity,
-            behaviourConfigurationContext: BehaviourConfigurationContext
+            ctx: BehaviourConfigurationContext
         ): Objective {
             return NeutralBehaviour(
                 condition = condition.asSimplifiedExpression(entity),

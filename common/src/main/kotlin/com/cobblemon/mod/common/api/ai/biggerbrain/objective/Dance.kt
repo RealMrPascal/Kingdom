@@ -134,7 +134,7 @@ class Dance(
 
         override fun getVariables(
             entity: LivingEntity,
-            behaviourConfigurationContext: BehaviourConfigurationContext
+            ctx: BehaviourConfigurationContext
         ) = listOf(
             minDuration,
             danceChance
@@ -142,10 +142,10 @@ class Dance(
 
         override fun create(
             entity: LivingEntity,
-            behaviourConfigurationContext: BehaviourConfigurationContext
+            ctx: BehaviourConfigurationContext
         ): Objective {
-            val minDuration = minDuration.resolveInt(behaviourConfigurationContext.runtime)
-            val danceChance = danceChance.resolveFloat(behaviourConfigurationContext.runtime)
+            val minDuration = minDuration.resolveInt(ctx.runtime)
+            val danceChance = danceChance.resolveFloat(ctx.runtime)
             return Dance(
                 minDuration,
                 danceChance)

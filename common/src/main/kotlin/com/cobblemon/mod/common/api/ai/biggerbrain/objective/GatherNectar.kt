@@ -39,7 +39,6 @@ import com.mojang.datafixers.util.Either
 import net.minecraft.core.BlockPos
 import net.minecraft.sounds.SoundEvents
 import net.minecraft.world.entity.LivingEntity
-import net.minecraft.world.entity.PathfinderMob
 import net.minecraft.world.entity.ai.memory.MemoryStatus
 import net.minecraft.world.entity.ai.memory.WalkTarget
 import net.minecraft.world.level.block.BeehiveBlock
@@ -348,7 +347,7 @@ class GatherNectar(
 
         override fun getVariables(
             entity: LivingEntity,
-            behaviourConfigurationContext: BehaviourConfigurationContext
+            ctx: BehaviourConfigurationContext
         ) = listOf(
             ticksBetweenAttempts,
             maxDistance,
@@ -357,9 +356,9 @@ class GatherNectar(
 
         override fun create(
             entity: LivingEntity,
-            behaviourConfigurationContext: BehaviourConfigurationContext
+            ctx: BehaviourConfigurationContext
         ): Objective {
-            val ticksBetweenAttempts = ticksBetweenAttempts.resolveInt(behaviourConfigurationContext.runtime)
+            val ticksBetweenAttempts = ticksBetweenAttempts.resolveInt(ctx.runtime)
             return GatherNectar(
                 ticksBetweenAttempts = ticksBetweenAttempts,
                 maxDistance = maxDistance.asSimplifiedExpression(entity),

@@ -136,7 +136,7 @@ class AggressiveBehaviour(
         val description: ExpressionOrEntityVariable = Either.left("'Aggressive Behaviour'".asExpression())
         override fun getVariables(
             entity: LivingEntity,
-            behaviourConfigurationContext: BehaviourConfigurationContext
+            ctx: BehaviourConfigurationContext
         ): List<MoLangConfigVariable> {
             return listOf(
                 condition,
@@ -151,7 +151,7 @@ class AggressiveBehaviour(
 
         override fun create(
             entity: LivingEntity,
-            behaviourConfigurationContext: BehaviourConfigurationContext
+            ctx: BehaviourConfigurationContext
         ): Objective {
             return AggressiveBehaviour(
                 condition = condition.asSimplifiedExpression(entity),

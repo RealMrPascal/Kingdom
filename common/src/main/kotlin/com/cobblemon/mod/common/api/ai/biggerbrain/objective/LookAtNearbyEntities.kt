@@ -112,7 +112,7 @@ class LookAtNearbyEntities(
 
         override fun getVariables(
             entity: LivingEntity,
-            behaviourConfigurationContext: BehaviourConfigurationContext
+            ctx: BehaviourConfigurationContext
         ) = listOf(
             maxDistance,
             minDuration,
@@ -121,11 +121,11 @@ class LookAtNearbyEntities(
 
         override fun create(
             entity: LivingEntity,
-            behaviourConfigurationContext: BehaviourConfigurationContext
+            ctx: BehaviourConfigurationContext
         ): Objective {
-            val maxDistance = maxDistance.resolveDouble(behaviourConfigurationContext.runtime)
-            val minDuration = minDuration.resolveInt(behaviourConfigurationContext.runtime)
-            val maxDuration = maxDuration.resolveInt(behaviourConfigurationContext.runtime)
+            val maxDistance = maxDistance.resolveDouble(ctx.runtime)
+            val minDuration = minDuration.resolveInt(ctx.runtime)
+            val maxDuration = maxDuration.resolveInt(ctx.runtime)
             return LookAtNearbyEntities(
                 maxDistance = maxDistance,
                 minDuration = minDuration,

@@ -60,7 +60,7 @@ class StayAfloat(
 
         override fun getVariables(
             entity: LivingEntity,
-            behaviourConfigurationContext: BehaviourConfigurationContext
+            ctx: BehaviourConfigurationContext
         ) = listOf(
             condition,
             chance
@@ -68,10 +68,10 @@ class StayAfloat(
 
         override fun create(
             entity: LivingEntity,
-            behaviourConfigurationContext: BehaviourConfigurationContext
+            ctx: BehaviourConfigurationContext
         ): StayAfloat? {
             return when {
-                condition.resolveBoolean(behaviourConfigurationContext.runtime) -> StayAfloat(chance.resolveFloat(behaviourConfigurationContext.runtime))
+                condition.resolveBoolean(ctx.runtime) -> StayAfloat(chance.resolveFloat(ctx.runtime))
                 else -> null
             }
         }

@@ -224,7 +224,7 @@ class TerritorialBehaviour(
         val description: ExpressionOrEntityVariable = Either.left("'Territorial Behaviour'".asExpression())
         override fun getVariables(
             entity: LivingEntity,
-            behaviourConfigurationContext: BehaviourConfigurationContext
+            ctx: BehaviourConfigurationContext
         ): List<MoLangConfigVariable> {
             return listOf(
                 condition,
@@ -240,7 +240,7 @@ class TerritorialBehaviour(
 
         override fun create(
             entity: LivingEntity,
-            behaviourConfigurationContext: BehaviourConfigurationContext
+            ctx: BehaviourConfigurationContext
         ): Objective {
             return TerritorialBehaviour(
                 condition = condition.asSimplifiedExpression(entity),

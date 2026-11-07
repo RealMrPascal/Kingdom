@@ -17,7 +17,6 @@ import com.cobblemon.mod.common.api.ai.biggerbrain.BiggerBrain
 import com.cobblemon.mod.common.api.ai.biggerbrain.fixation.EntityFixation
 import com.cobblemon.mod.common.api.ai.biggerbrain.LookingTracker
 import com.cobblemon.mod.common.api.ai.biggerbrain.distraction.Distraction
-import com.cobblemon.mod.common.api.ai.biggerbrain.distraction.DistractionType
 import com.cobblemon.mod.common.api.ai.biggerbrain.distraction.HurtDistraction
 import com.cobblemon.mod.common.api.ai.biggerbrain.fixation.LockFixation
 import com.cobblemon.mod.common.api.ai.biggerbrain.fixation.LookingTrackerFixation
@@ -229,17 +228,17 @@ class FocusDuringBattle(
 
         override fun getVariables(
             entity: LivingEntity,
-            behaviourConfigurationContext: BehaviourConfigurationContext
+            ctx: BehaviourConfigurationContext
         ) = listOf(
             stopBattleIfHurt,
             minDurationTicks,
             maxDurationTicks
         ).asVariables()
 
-        override fun create(entity: LivingEntity, behaviourConfigurationContext: BehaviourConfigurationContext): Objective {
-            val stopBattleIfHurt = stopBattleIfHurt.resolveBoolean(behaviourConfigurationContext.runtime)
-            val minDurationTicks = minDurationTicks.resolveInt(behaviourConfigurationContext.runtime)
-            val maxDurationTicks = maxDurationTicks.resolveInt(behaviourConfigurationContext.runtime)
+        override fun create(entity: LivingEntity, ctx: BehaviourConfigurationContext): Objective {
+            val stopBattleIfHurt = stopBattleIfHurt.resolveBoolean(ctx.runtime)
+            val minDurationTicks = minDurationTicks.resolveInt(ctx.runtime)
+            val maxDurationTicks = maxDurationTicks.resolveInt(ctx.runtime)
             return FocusDuringBattle(
                 stopBattleIfHurt = stopBattleIfHurt,
                 minDurationTicks = minDurationTicks,

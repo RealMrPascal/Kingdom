@@ -147,15 +147,15 @@ class HarvestSweetBerryBush(
 
         override fun getVariables(
             entity: LivingEntity,
-            behaviourConfigurationContext: BehaviourConfigurationContext
+            ctx: BehaviourConfigurationContext
         ) = listOf(
             ticksBetweenAttempts,
             maxDistance,
             speedMultiplier
         ).asVariables()
 
-        override fun create(entity: LivingEntity, behaviourConfigurationContext: BehaviourConfigurationContext): Objective {
-            val ticksBetweenAttempts = ticksBetweenAttempts.resolveInt(behaviourConfigurationContext.runtime)
+        override fun create(entity: LivingEntity, ctx: BehaviourConfigurationContext): Objective {
+            val ticksBetweenAttempts = ticksBetweenAttempts.resolveInt(ctx.runtime)
             return HarvestSweetBerryBush(
                 ticksBetweenAttempts = ticksBetweenAttempts,
                 maxDistance = maxDistance.asSimplifiedExpression(entity),

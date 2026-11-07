@@ -65,10 +65,10 @@ class DefendOwner : Objective {
     }
 
     class Config : ObjectiveConfig {
-        override fun getVariables(entity: LivingEntity, behaviourConfigurationContext: BehaviourConfigurationContext) =
+        override fun getVariables(entity: LivingEntity, ctx: BehaviourConfigurationContext) =
             emptyList<MoLangConfigVariable>()
 
-        override fun create(entity: LivingEntity, behaviourConfigurationContext: BehaviourConfigurationContext): Objective? {
+        override fun create(entity: LivingEntity, ctx: BehaviourConfigurationContext): Objective? {
             if (entity !is PokemonEntity) return null
             return DefendOwner()
         }

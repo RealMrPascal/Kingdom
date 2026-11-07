@@ -122,7 +122,7 @@ class EatGrass(
 
         override fun getVariables(
             entity: LivingEntity,
-            behaviourConfigurationContext: BehaviourConfigurationContext
+            ctx: BehaviourConfigurationContext
         ) = listOf(
             cooldownTicks,
             eatGrassChance
@@ -130,10 +130,10 @@ class EatGrass(
 
         override fun create(
             entity: LivingEntity,
-            behaviourConfigurationContext: BehaviourConfigurationContext
+            ctx: BehaviourConfigurationContext
         ): Objective? {
-            val cooldownTicks = cooldownTicks.resolveInt(behaviourConfigurationContext.runtime)
-            val eatGrassChance = eatGrassChance.resolveFloat(behaviourConfigurationContext.runtime)
+            val cooldownTicks = cooldownTicks.resolveInt(ctx.runtime)
+            val eatGrassChance = eatGrassChance.resolveFloat(ctx.runtime)
             return if (eatGrassChance == 0F) {
                 null
             } else {

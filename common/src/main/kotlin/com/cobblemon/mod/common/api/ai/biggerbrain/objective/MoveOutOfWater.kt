@@ -226,7 +226,7 @@ class MoveOutOfWater(
 
         override fun getVariables(
             entity: LivingEntity,
-            behaviourConfigurationContext: BehaviourConfigurationContext
+            ctx: BehaviourConfigurationContext
         ) = listOf(
             ticksBetweenAttempts,
             maxDistance,
@@ -235,9 +235,9 @@ class MoveOutOfWater(
 
         override fun create(
             entity: LivingEntity,
-            behaviourConfigurationContext: BehaviourConfigurationContext
+            ctx: BehaviourConfigurationContext
         ): Objective {
-            val ticksBetweenAttempts = ticksBetweenAttempts.resolveInt(behaviourConfigurationContext.runtime)
+            val ticksBetweenAttempts = ticksBetweenAttempts.resolveInt(ctx.runtime)
             return MoveOutOfWater(
                 ticksBetweenAttempts = ticksBetweenAttempts,
                 maxDistance = maxDistance.asSimplifiedExpression(entity),

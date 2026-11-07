@@ -175,19 +175,19 @@ class AttackTargetMelee(
 
         override fun getVariables(
             entity: LivingEntity,
-            behaviourConfigurationContext: BehaviourConfigurationContext
+            ctx: BehaviourConfigurationContext
         ): List<MoLangConfigVariable> {
             return listOf(speedMultiplier, attackRange, attackCooldownTicks).asVariables()
         }
 
         override fun create(
             entity: LivingEntity,
-            behaviourConfigurationContext: BehaviourConfigurationContext
+            ctx: BehaviourConfigurationContext
         ): Objective {
             return AttackTargetMelee(
                 speedMultiplier = speedMultiplier.asSimplifiedExpression(entity),
                 attackRange = attackRange.asSimplifiedExpression(entity),
-                attackCooldownTicks = behaviourConfigurationContext.runtime.resolveInt(
+                attackCooldownTicks = ctx.runtime.resolveInt(
                     attackCooldownTicks.asSimplifiedExpression(entity)
                 )
             )

@@ -31,7 +31,7 @@
     },
     {
       "type": "apply_behaviours",
-      "condition": "q.entity.behaviour.resting.can_sleep",
+      "condition": "q.entity.behaviour.resting.can_sleep && !q.entity.is_in_party",
       "behaviours": [
         "cobblemon:pokemon_sleeps"
       ]

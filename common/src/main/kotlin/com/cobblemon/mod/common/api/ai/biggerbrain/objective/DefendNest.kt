@@ -300,7 +300,7 @@ class DefendNest(
                 description = "patrol method in DefendNest objective",
                 lookingTracker = LookingTracker.fromNavigationPathOrWalkTarget(entity, tracker.walkTarget),
                 movementTracker = tracker,
-                onMovementComplete = { _, _ -> patrolCooldownTicks = PATROL_PAUSE_TICKS + entity.random.nextInt(PATROL_PAUSE_RANDOM_TICKS) }
+                onMovementComplete = { _, _, _ -> patrolCooldownTicks = PATROL_PAUSE_TICKS + entity.random.nextInt(PATROL_PAUSE_RANDOM_TICKS) }
             )
         )
         return ObjectiveStatus.FIXATED
@@ -332,7 +332,7 @@ class DefendNest(
         val patrolMinRadius: ExpressionOrEntityVariable = Either.left("4".asExpression())
         val patrolMaxRadius: ExpressionOrEntityVariable = Either.left("8".asExpression())
 
-        override fun getVariables(entity: LivingEntity, behaviourConfigurationContext: BehaviourConfigurationContext): List<MoLangConfigVariable> {
+        override fun getVariables(entity: LivingEntity, ctx: BehaviourConfigurationContext): List<MoLangConfigVariable> {
             return listOf(
                 speedMultiplier,
                 warnRange,
@@ -347,9 +347,9 @@ class DefendNest(
             ).asVariables()
         }
 
-        override fun create(entity: LivingEntity, behaviourConfigurationContext: BehaviourConfigurationContext): Objective {
+        override fun create(entity: LivingEntity, ctx: BehaviourConfigurationContext): Objective {
             // I don't think we need any other memory than these
-            behaviourConfigurationContext.addMemories(
+            ctx.addMemories(
                 CobblemonMemories.PATERNAL_NEST_LOCATION,
                 CobblemonMemories.EGG_IN_NEST,
                 CobblemonMemories.EGG_THIEF,
@@ -367,8 +367,8 @@ class DefendNest(
                 targetCondition = targetCondition.asSimplifiedExpression(entity),
                 description = description.asSimplifiedExpression(entity),
                 maxAttackDuration = maxAttackDuration.asSimplifiedExpression(entity),
-                patrolMinRadius = patrolMinRadius.resolveVariableInt(behaviourConfigurationContext.runtime),
-                patrolMaxRadius = patrolMaxRadius.resolveVariableInt(behaviourConfigurationContext.runtime)
+                patrolMinRadius = patrolMinRadius.resolveVariableInt(ctx.runtime),
+                patrolMaxRadius = patrolMaxRadius.resolveVariableInt(ctx.runtime)
             )
         }
     }

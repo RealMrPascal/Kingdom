@@ -221,7 +221,7 @@ class StayNearOwner(
 
         override fun getVariables(
             entity: LivingEntity,
-            behaviourConfigurationContext: BehaviourConfigurationContext
+            ctx: BehaviourConfigurationContext
         ) = listOf(
             ticksBetweenAttempts,
             completionRange,
@@ -230,8 +230,8 @@ class StayNearOwner(
             speedMultiplier
         ).asVariables()
 
-        override fun create(entity: LivingEntity, behaviourConfigurationContext: BehaviourConfigurationContext): Objective {
-            val ticksBetweenAttempts = ticksBetweenAttempts.resolveInt(behaviourConfigurationContext.runtime)
+        override fun create(entity: LivingEntity, ctx: BehaviourConfigurationContext): Objective {
+            val ticksBetweenAttempts = ticksBetweenAttempts.resolveInt(ctx.runtime)
             return StayNearOwner(
                 ticksBetweenAttempts = ticksBetweenAttempts,
                 completionRange = completionRange.asSimplifiedExpression(entity),
