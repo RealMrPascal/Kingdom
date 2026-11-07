@@ -17,11 +17,13 @@
 - Fixed errors emitted by typos in Parched Peat bog structure files
 
 ### Developer
+- Fixed JsonArray to MoValue conversion not working properly. 
 
 ### Molang & Datapacks
 - `q.is_standing_on_blocks` now properly checks for non-full blocks like slabs, Mud or Soul Sand
 - Added Molang functions to play footstep sounds based on the corresponding surface. These are intended to be used by Pokémon animations.
 - Pokémon can now have their Minecraft footstep sounds silenced in their poser. This doesn't affect emitting game events.
+- Fixed the Molang coalescing operator not working the way you'd expect a coalesce operator to. 
 
 ### Particles
 
