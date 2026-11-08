@@ -6,6 +6,24 @@
 - A Pokémon holding a Power item now gains 1 point in the corresponding riding stat every two minutes while being ridden. The interval is configurable, and can be disabled with `-1`.
 - Added sounds to Gigaton Hammer and Pyro Ball
 - Added stepsounds to Venusaur, Blastoise, Dewgong, Rhydon, Rhyhorn, Parasect and Mr. Mime.
+Added `jeb_` parity for Wooloo line (just nickname to `jeb_`!)
+
+### Pokémon Added
+#### Generation 4
+
+#### Generation 5
+
+#### Generation 6
+
+#### Generation 7
+
+#### Generation 8
+
+#### Generation 9
+
+### Model updates for the following Pokémon
+
+### Animation updates for the following Pokémon
 
 ### Changes
 - Amethyst now grows from Typegem core blocks like typegems do
