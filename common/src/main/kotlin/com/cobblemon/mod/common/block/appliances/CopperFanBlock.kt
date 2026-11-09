@@ -8,6 +8,9 @@
 
 package com.cobblemon.mod.common.block.appliances
 
+import com.cobblemon.mod.common.CobblemonSounds
+import com.cobblemon.mod.common.client.sound.BlockEntitySoundTracker
+import com.cobblemon.mod.common.client.sound.instances.CancellableSoundInstance
 import com.cobblemon.mod.common.util.rotateShape
 import com.mojang.serialization.MapCodec
 import com.mojang.serialization.codecs.RecordCodecBuilder
@@ -75,7 +78,11 @@ open class CopperFanBlock(settings: Properties) : HorizontalDirectionalBlock(set
     ): InteractionResult {
         if (!level.isClientSide) {
             level.setBlockAndUpdate(pos, state.setValue(PUSH, !state.getValue(PUSH)))
-            level.playSound(null, pos, SoundEvents.STONE_BUTTON_CLICK_ON, SoundSource.BLOCKS)
+            if (state.getValue(PUSH)) {
+                level.playSound(null, pos, CobblemonSounds.FAN_START, SoundSource.BLOCKS)
+            } else {
+                level.playSound(null, pos, CobblemonSounds.FAN_STOP, SoundSource.BLOCKS)
+            }
         }
         return InteractionResult.SUCCESS
     }
@@ -122,7 +129,22 @@ open class CopperFanBlock(settings: Properties) : HorizontalDirectionalBlock(set
         val facing = state.getValue(HORIZONTAL_FACING)
         val power = state.getValue(POWER)
 
-        if (power == 0) return
+        if (power == 0) {
+            if (BlockEntitySoundTracker.isActive(pos, CobblemonSounds.FAN_BLOW.location)) {
+                BlockEntitySoundTracker.stop(pos, CobblemonSounds.FAN_BLOW.location)
+            }
+            return
+        }
+
+        val sound = CancellableSoundInstance(
+            sound = CobblemonSounds.FAN_BLOW,
+            pos = pos,
+            repeat = true
+        )
+
+        if (!BlockEntitySoundTracker.isActive(pos, CobblemonSounds.FAN_BLOW.location)) {
+                BlockEntitySoundTracker.play(pos, sound)
+        }
 
         if (state.getValue(PUSH)) {
             val area = AABB(pos.relative(facing)).expandTowards(

@@ -2,9 +2,11 @@ package com.cobblemon.mod.common.block.appliances
 
 import com.cobblemon.mod.common.CobblemonBlockEntities
 import com.cobblemon.mod.common.CobblemonRecipeTypes
+import com.cobblemon.mod.common.CobblemonSounds
 import com.cobblemon.mod.common.item.crafting.washer.WasherInput
 import com.cobblemon.mod.common.util.isServerSide
 import net.minecraft.core.BlockPos
+import net.minecraft.sounds.SoundSource
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.block.entity.BlockEntity
 import net.minecraft.world.level.block.state.BlockState
@@ -35,6 +37,7 @@ class CopperWasherBlockEntity(val pos: BlockPos, val state: BlockState): BlockEn
 
         theItem = recipe.value().assemble(input, level.registryAccess())
         setChanged()
+        level.playSound(null, pos, CobblemonSounds.WASHER_WASH, SoundSource.BLOCKS)
         level.sendBlockUpdated(worldPosition, blockState, blockState, 3)
     }
 }

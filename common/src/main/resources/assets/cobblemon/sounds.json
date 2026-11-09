@@ -1184,12 +1184,45 @@
     ]
   },
   "block.appliance.roto_mower_cut": {
-    "subtitle": "subtitles.block.generic.footsteps",
+    "subtitle": "cobblemon.subtitle.block.mower.cut",
     "sounds": [
       { "name": "cobblemon:block/appliance/roto_mower_cut_1", "volume": 0.7 },
       { "name": "cobblemon:block/appliance/roto_mower_cut_2", "volume": 0.7 },
       { "name": "cobblemon:block/appliance/roto_mower_cut_3", "volume": 0.7 },
       { "name": "cobblemon:block/appliance/roto_mower_cut_4", "volume": 0.7 }
+    ]
+  },
+  "block.appliance.roto_fan_blow": {
+    "subtitle": "cobblemon.subtitle.block.fan.blow",
+    "sounds": [
+      { "name": "cobblemon:block/appliance/roto_fan_blow", "volume": 0.7 }
+    ]
+  },
+  "block.appliance.roto_fan_start": {
+    "subtitle": "cobblemon.subtitle.block.fan.start",
+    "sounds": [
+      { "name": "cobblemon:block/appliance/roto_fan_start_1", "volume": 0.7 },
+      { "name": "cobblemon:block/appliance/roto_fan_start_2", "volume": 0.7 },
+      { "name": "cobblemon:block/appliance/roto_fan_start_3", "volume": 0.7 },
+      { "name": "cobblemon:block/appliance/roto_fan_start_4", "volume": 0.7 }
+    ]
+  },
+  "block.appliance.roto_fan_stop": {
+    "subtitle": "cobblemon.subtitle.block.fan.stop",
+    "sounds": [
+      { "name": "cobblemon:block/appliance/roto_fan_stop_1", "volume": 0.7 },
+      { "name": "cobblemon:block/appliance/roto_fan_stop_2", "volume": 0.7 },
+      { "name": "cobblemon:block/appliance/roto_fan_stop_3", "volume": 0.7 },
+      { "name": "cobblemon:block/appliance/roto_fan_stop_4", "volume": 0.7 }
+    ]
+  },
+  "block.appliance.roto_washer_wash": {
+    "subtitle": "cobblemon.subtitle.block.washer.wash",
+    "sounds": [
+      { "name": "cobblemon:block/appliance/roto_washer_wash_1", "volume": 0.7 },
+      { "name": "cobblemon:block/appliance/roto_washer_wash_2", "volume": 0.7 },
+      { "name": "cobblemon:block/appliance/roto_washer_wash_3", "volume": 0.7 },
+      { "name": "cobblemon:block/appliance/roto_washer_wash_4", "volume": 0.7 }
     ]
   },
   "move.absorb.actor": {

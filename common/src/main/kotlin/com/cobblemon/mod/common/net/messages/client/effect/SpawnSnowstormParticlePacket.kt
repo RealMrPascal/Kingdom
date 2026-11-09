@@ -28,6 +28,7 @@ import net.minecraft.world.phys.Vec3
 class SpawnSnowstormParticlePacket(
     val effectId: ResourceLocation,
     val position: Vec3,
+    val rotation: Float = 0F,
 ) : NetworkPacket<SpawnSnowstormParticlePacket> {
     override val id = ID
     companion object {
@@ -39,7 +40,8 @@ class SpawnSnowstormParticlePacket(
                     buffer.readDouble(),
                     buffer.readDouble(),
                     buffer.readDouble()
-                )
+                ),
+                rotation = buffer.readFloat()
             )
         }
     }
@@ -48,5 +50,6 @@ class SpawnSnowstormParticlePacket(
         buffer.writeDouble(position.x)
         buffer.writeDouble(position.y)
         buffer.writeDouble(position.z)
+        buffer.writeFloat(rotation)
     }
 }

@@ -13,6 +13,7 @@ import com.cobblemon.mod.common.client.particle.BedrockParticleOptionsRepository
 import com.cobblemon.mod.common.client.particle.ParticleStorm
 import com.cobblemon.mod.common.client.render.MatrixWrapper
 import com.cobblemon.mod.common.net.messages.client.effect.SpawnSnowstormParticlePacket
+import com.mojang.math.Axis
 import net.minecraft.client.Minecraft
 import com.mojang.blaze3d.vertex.PoseStack
 
@@ -20,6 +21,7 @@ object SpawnSnowstormParticleHandler : ClientNetworkPacketHandler<SpawnSnowstorm
     override fun handle(packet: SpawnSnowstormParticlePacket, client: Minecraft) {
         val wrapper = MatrixWrapper()
         val matrix = PoseStack()
+        matrix.mulPose(Axis.YP.rotationDegrees(packet.rotation))
         wrapper.updateMatrix(matrix.last().pose())
         wrapper.updatePosition(packet.position)
         val world = Minecraft.getInstance().level ?: return

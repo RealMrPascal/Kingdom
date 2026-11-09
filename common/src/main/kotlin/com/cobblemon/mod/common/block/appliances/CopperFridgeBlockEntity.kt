@@ -5,6 +5,7 @@ import com.cobblemon.mod.common.CobblemonNetwork.sendPacket
 import com.cobblemon.mod.common.net.messages.client.effect.SpawnSnowstormParticlePacket
 import com.cobblemon.mod.common.util.cobblemonResource
 import net.minecraft.core.BlockPos
+import net.minecraft.core.Direction
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.Container
 import net.minecraft.world.item.ItemStack
@@ -20,23 +21,34 @@ class CopperFridgeBlockEntity(val pos: BlockPos, val state: BlockState) : BlockE
 ), ContainerSingleItem.BlockContainerSingleItem {
 
     private var item: ItemStack = Items.AIR.defaultInstance
+    private var spawnedReadyParticle = false
     var timer: Int = -1
 
     fun processTick() {
         val serverLevel = level as? ServerLevel ?: return
 
-        if (item.`is`(Items.ICE) && serverLevel.gameTime % 20L == 0L) {
+        if (item.`is`(Items.ICE) && !spawnedReadyParticle) {
             val facing = state.getValue(CopperFridgeBlock.FACING)
             val particlePosition = Vec3(
-                pos.x + 0.5 + facing.stepX * 0.55,
-                pos.y + 1.0,
-                pos.z + 0.5 + facing.stepZ * 0.55
+                pos.x + 0.5,
+                pos.y + 1.5,
+                pos.z + 0.5
             )
-            val packet = SpawnSnowstormParticlePacket(cobblemonResource("rotomfridge_doorready"), particlePosition)
+            val rotation = when (facing) {
+                Direction.NORTH -> 180F
+                Direction.EAST -> 90F
+                Direction.SOUTH -> 0F
+                Direction.WEST -> 270F
+                else -> 0F
+            }
+            val packet = SpawnSnowstormParticlePacket(cobblemonResource("rotomfridge_doorready"), particlePosition, rotation)
 
             serverLevel.players()
                 .filter { it.distanceToSqr(particlePosition.x, particlePosition.y, particlePosition.z) <= 32.0 * 32.0 }
                 .forEach { it.sendPacket(packet) }
+            spawnedReadyParticle = true
+        } else if (!item.`is`(Items.ICE)) {
+            spawnedReadyParticle = false
         }
 
         if (!serverLevel.getBlockState(pos).getValue(CopperFridgeBlock.POWERED)) return

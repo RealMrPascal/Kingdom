@@ -414,6 +414,14 @@ object CobblemonSounds : PlatformRegistry<Registry<SoundEvent>, ResourceKey<Regi
     val APPLIANCE_BREAK = this.create("block.appliance.roto_appliance_break")
     @JvmField
     val MOWER_CUT = this.create("block.appliance.roto_mower_cut")
+    @JvmField
+    val WASHER_WASH = this.create("block.appliance.roto_washer_wash")
+    @JvmField
+    val FAN_BLOW = this.create("block.appliance.roto_fan_blow")
+    @JvmField
+    val FAN_START = this.create("block.appliance.roto_fan_start")
+    @JvmField
+    val FAN_STOP = this.create("block.appliance.roto_fan_stop")
 
     // Note to self or whoever's peeking, block sounds have to be at 1.1f pitch
     // For some reason, the game pitches them down and compensating for it here returns them to normal

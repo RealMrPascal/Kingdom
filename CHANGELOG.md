@@ -6,6 +6,7 @@
 - A Pokémon holding a Power item now gains 1 point in the corresponding riding stat every two minutes while being ridden. The interval is configurable, and can be disabled with `-1`.
 - Added sounds to Gigaton Hammer and Pyro Ball
 - Added stepsounds to Venusaur, Blastoise, Dewgong, Rhydon, Rhyhorn, Parasect and Mr. Mime.
+- Added the Copper Oven, Copper Fridge, Copper Washer, Copper Fan, and Copper Mower.
 
 ### Changes
 - Amethyst now grows from Typegem core blocks like typegems do
