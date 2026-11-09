@@ -13,21 +13,16 @@ import com.cobblemon.mod.common.CobblemonMemories
 import com.cobblemon.mod.common.api.Priority
 import com.cobblemon.mod.common.api.ai.BehaviourConfigurationContext
 import com.cobblemon.mod.common.api.ai.CobblemonAttackTargetData
-import com.cobblemon.mod.common.api.ai.ExpressionOrEntityVariable
 import com.cobblemon.mod.common.api.ai.asSimplifiedExpression
-import com.cobblemon.mod.common.api.ai.asVariables
 import com.cobblemon.mod.common.api.ai.biggerbrain.BiggerBrain
 import com.cobblemon.mod.common.api.ai.config.objective.ObjectiveConfig
 import com.cobblemon.mod.common.api.molang.MoLangFunctions.asMostSpecificMoLangValue
-import com.cobblemon.mod.common.api.npc.configuration.MoLangConfigVariable
 import com.cobblemon.mod.common.entity.pokemon.PokemonEntity
 import com.cobblemon.mod.common.util.asExpression
-import com.cobblemon.mod.common.util.mainThreadRuntime
 import com.cobblemon.mod.common.util.resolveBoolean
 import com.cobblemon.mod.common.util.resolveFloat
 import com.cobblemon.mod.common.util.resolveInt
 import com.cobblemon.mod.common.util.withQueryValue
-import com.mojang.datafixers.util.Either
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.ai.memory.MemoryModuleType
 import net.minecraft.world.entity.ai.memory.NearestVisibleLivingEntities
@@ -62,7 +57,7 @@ class Defensive(
                 return ObjectiveStatus.ACTIVE
             } else if (avoidTarget != null && trackedEntity?.uuid === avoidTarget.uuid) {
                 // Check if we continue
-                val runtime = mainThreadRuntime.withQueryValue("entity", (trackedEntity!!).asMostSpecificMoLangValue())
+                val runtime = molang.withQueryValue("entity", (trackedEntity!!).asMostSpecificMoLangValue())
                 val disengageDistance = runtime.resolveFloat(disengageRange)
                 if (disengageDistance < entity.distanceTo(trackedEntity!!)) {
                     brain.eraseMemory(MemoryModuleType.AVOID_TARGET)
@@ -78,9 +73,10 @@ class Defensive(
                 brain.getMemory(MemoryModuleType.NEAREST_VISIBLE_LIVING_ENTITIES) ?: return ObjectiveStatus.INACTIVE
 
             val entity = entities.findClosest { it ->
-                val runtime = mainThreadRuntime.withQueryValue("entity", (it).asMostSpecificMoLangValue())
-                runtime.resolveBoolean(condition) && runtime.resolveFloat(engageRange) > entity.distanceTo(it)
+                molang.withQueryValue("entity", it.asMostSpecificMoLangValue())
+                molang.resolveBoolean(condition) && molang.resolveFloat(engageRange) > entity.distanceTo(it)
             }.orElse(null)
+
             if (entity != null) {
                 trackedEntity = entity
                 brain.setMemory(MemoryModuleType.AVOID_TARGET, entity)
@@ -110,12 +106,11 @@ class Defensive(
     fun onHurtByEntityChanged(brain: BiggerBrain, livingEntity: LivingEntity?, labels: MutableSet<String>): Boolean {
         if (livingEntity != null) {
             // Something just smacked us, see if we should get mad about it.
-            val livingEntity = livingEntity as LivingEntity
-            val runtime = mainThreadRuntime.withQueryValue("entity", (livingEntity).asMostSpecificMoLangValue())
-            val shouldTarget = runtime.resolveBoolean(condition)
+            molang.withQueryValue("entity", livingEntity.asMostSpecificMoLangValue())
+            val shouldTarget = molang.resolveBoolean(condition)
             if (shouldTarget) {
                 brain.setMemory(MemoryModuleType.ATTACK_TARGET, livingEntity,
-                    runtime.resolveInt(maxAttackDuration).toLong()
+                    molang.resolveInt(maxAttackDuration).toLong()
                 )
                 brain.eraseMemory(MemoryModuleType.AVOID_TARGET)
                 trackedEntity = livingEntity
@@ -128,8 +123,8 @@ class Defensive(
         if (attackData != null) {
             // We smacked them, check if it's time for tactical retreat
             val livingEntity = brain.getMemory(MemoryModuleType.ATTACK_TARGET) ?: return true
-            val runtime = mainThreadRuntime.withQueryValue("entity", (livingEntity).asMostSpecificMoLangValue())
-            if (attackData.hitsLanded >= runtime.resolveInt(retaliationHitCount)) {
+            molang.withQueryValue("entity", livingEntity.asMostSpecificMoLangValue())
+            if (attackData.hitsLanded >= molang.resolveInt(retaliationHitCount)) {
                 // Justice served, carry on
                 brain.eraseMemory(MemoryModuleType.ATTACK_TARGET)
                 brain.eraseMemory(CobblemonMemories.ATTACK_TARGET_DATA)
@@ -140,18 +135,16 @@ class Defensive(
     }
 
     class Config : ObjectiveConfig {
-        val speedMultiplier: ExpressionOrEntityVariable = Either.left("0.5".asExpression())
-        val engageRange: ExpressionOrEntityVariable = Either.left("10.0".asExpression())
-        val disengageRange: ExpressionOrEntityVariable = Either.left("10.0".asExpression())
-        val condition: ExpressionOrEntityVariable = Either.left("10.0".asExpression())
-        val maxAttackDuration: ExpressionOrEntityVariable = Either.left("300".asExpression())
-        val retaliationHitCount: ExpressionOrEntityVariable = Either.left("1".asExpression())
+        val speedMultiplier = createVariable("0.5")
+        val engageRange = createVariable("10.0")
+        val disengageRange = createVariable("10.0")
+        val condition = createVariable("10.0")
+        val maxAttackDuration = createVariable("300")
+        val retaliationHitCount = createVariable("1")
         override fun getVariables(
             entity: LivingEntity,
             ctx: BehaviourConfigurationContext
-        ): List<MoLangConfigVariable> {
-            return listOf(condition, speedMultiplier, engageRange, disengageRange, maxAttackDuration, retaliationHitCount).asVariables()
-        }
+        ) = variables(condition, speedMultiplier, engageRange, disengageRange, maxAttackDuration, retaliationHitCount)
 
         override fun create(
             entity: LivingEntity,
@@ -164,7 +157,7 @@ class Defensive(
                 disengageRange = disengageRange.asSimplifiedExpression(entity),
                 maxAttackDuration = maxAttackDuration.asSimplifiedExpression(entity),
                 retaliationHitCount = retaliationHitCount.asSimplifiedExpression(entity),
-                )
+            )
         }
     }
 }

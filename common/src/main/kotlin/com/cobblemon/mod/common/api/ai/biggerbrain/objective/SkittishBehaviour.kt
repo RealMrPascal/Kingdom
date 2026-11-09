@@ -11,15 +11,11 @@ package com.cobblemon.mod.common.api.ai.biggerbrain.objective
 import com.bedrockk.molang.Expression
 import com.cobblemon.mod.common.CobblemonMemories
 import com.cobblemon.mod.common.api.ai.BehaviourConfigurationContext
-import com.cobblemon.mod.common.api.ai.ExpressionOrEntityVariable
 import com.cobblemon.mod.common.api.ai.asSimplifiedExpression
-import com.cobblemon.mod.common.api.ai.asVariables
 import com.cobblemon.mod.common.api.ai.biggerbrain.BiggerBrain
 import com.cobblemon.mod.common.api.ai.config.objective.ObjectiveConfig
-import com.cobblemon.mod.common.api.npc.configuration.MoLangConfigVariable
 import com.cobblemon.mod.common.entity.pokemon.PokemonEntity
 import com.cobblemon.mod.common.util.asExpression
-import com.mojang.datafixers.util.Either
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.ai.memory.MemoryModuleType
 
@@ -78,23 +74,21 @@ class SkittishBehaviour(
 
 
     class Config : ObjectiveConfig {
-        val engageRange: ExpressionOrEntityVariable = Either.left("10.0".asExpression())
-        val disengageRange: ExpressionOrEntityVariable = Either.left("10.0".asExpression())
-        val condition: ExpressionOrEntityVariable = Either.left("true".asExpression())
-        val targetCondition: ExpressionOrEntityVariable = Either.left("false".asExpression())
-        val description: ExpressionOrEntityVariable = Either.left("'Skittish Behaviour'".asExpression())
+        val engageRange = createVariable("10.0")
+        val disengageRange = createVariable("10.0")
+        val condition = createVariable("true")
+        val targetCondition = createVariable("false")
+        val description = createVariable("'Skittish Behaviour'")
         override fun getVariables(
             entity: LivingEntity,
             ctx: BehaviourConfigurationContext
-        ): List<MoLangConfigVariable> {
-            return listOf(
-                condition,
-                targetCondition,
-                engageRange,
-                disengageRange,
-                description,
-            ).asVariables()
-        }
+        ) = variables(
+            condition,
+            targetCondition,
+            engageRange,
+            disengageRange,
+            description,
+        )
 
         override fun create(
             entity: LivingEntity,

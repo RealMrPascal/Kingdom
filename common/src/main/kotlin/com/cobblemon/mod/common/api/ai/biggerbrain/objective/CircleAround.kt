@@ -10,8 +10,6 @@ package com.cobblemon.mod.common.api.ai.biggerbrain.objective
 
 
 import com.cobblemon.mod.common.api.ai.BehaviourConfigurationContext
-import com.cobblemon.mod.common.api.ai.ExpressionOrEntityVariable
-import com.cobblemon.mod.common.api.ai.asVariables
 import com.cobblemon.mod.common.api.ai.biggerbrain.BiggerBrain
 import com.cobblemon.mod.common.api.ai.biggerbrain.MovementTracker
 import com.cobblemon.mod.common.api.ai.biggerbrain.distraction.Distraction
@@ -23,8 +21,6 @@ import com.cobblemon.mod.common.api.ai.resolveInt
 import com.cobblemon.mod.common.entity.PoseType
 import com.cobblemon.mod.common.entity.pokemon.PokemonEntity
 import com.cobblemon.mod.common.entity.pokemon.ai.PokemonMoveControl
-import com.cobblemon.mod.common.util.asExpression
-import com.mojang.datafixers.util.Either
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.ai.memory.MemoryModuleType
 
@@ -51,11 +47,11 @@ class CircleAround(
         brain: BiggerBrain,
         activeObjectiveTags: MutableSet<String>
     ): ObjectiveStatus {
-        if (entity !is PokemonEntity) {
-            return ObjectiveStatus.INVALID
-        } else if (brain.isFixation(fixation)) {
-            return ObjectiveStatus.FIXATED
-        } else if (entity.getCurrentPoseType() !in poseTypes) {
+        brain.checkObjectivePrerequisites<PokemonEntity>(fixation = fixation)?.let { return it }
+
+        entity as PokemonEntity
+
+        if (entity.getCurrentPoseType() !in poseTypes) {
             return ObjectiveStatus.BLOCKED
         } else if (brain.fixation != null) {
             fixation = null
@@ -127,25 +123,25 @@ class CircleAround(
 
     class Config : ObjectiveConfig {
         val poseTypes: Set<PoseType> = setOf(PoseType.FLY, PoseType.HOVER)
-        val minAngularVelocityDegrees: ExpressionOrEntityVariable = Either.left("0.0".asExpression())
-        val maxAngularVelocityDegrees: ExpressionOrEntityVariable = Either.left("1.0".asExpression())
-        val speed: ExpressionOrEntityVariable = Either.left("0.6".asExpression())
-        val verticalSpeed: ExpressionOrEntityVariable = Either.left("0.0".asExpression())
-        val minDurationTicks: ExpressionOrEntityVariable = Either.left("60".asExpression())
-        val maxDurationTicks: ExpressionOrEntityVariable = Either.left("180".asExpression())
+        val minAngularVelocityDegrees = createVariable("0.0")
+        val maxAngularVelocityDegrees = createVariable("1.0")
+        val speed = createVariable("0.6")
+        val verticalSpeed = createVariable("0.0")
+        val minDurationTicks = createVariable("60")
+        val maxDurationTicks = createVariable("180")
 
 
         override fun getVariables(
             entity: LivingEntity,
             ctx: BehaviourConfigurationContext
-        ) = listOf(
+        ) = variables(
             minAngularVelocityDegrees,
             maxAngularVelocityDegrees,
             speed,
             verticalSpeed,
             minDurationTicks,
             maxDurationTicks
-        ).asVariables()
+        )
 
         override fun create(
             entity: LivingEntity,

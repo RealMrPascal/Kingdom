@@ -19,7 +19,6 @@ import com.cobblemon.mod.common.api.ai.biggerbrain.fixation.MovementTrackerFixat
 import com.cobblemon.mod.common.api.ai.config.objective.ObjectiveConfig
 import com.cobblemon.mod.common.entity.ai.CobblemonWalkTarget
 import com.cobblemon.mod.common.util.*
-import com.mojang.datafixers.util.Either
 import net.minecraft.core.BlockPos
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.PathfinderMob
@@ -71,15 +70,14 @@ class MoveOutOfWater(
 
         remainingCooldownTicks = ticksBetweenAttempts
 
-        val maxDistance = mainThreadRuntime.resolveInt(maxDistance)
-        val speedMultiplier = mainThreadRuntime.resolveFloat(speedMultiplier)
+        val maxDistance = molang.resolveInt(maxDistance)
+        val speedMultiplier = molang.resolveFloat(speedMultiplier)
 
-        val runtime = mainThreadRuntime
         val wanderControl = entity.brain.getMemorySafely(CobblemonMemories.WANDER_CONTROL).orElse(null)
         val allowLand = wanderControl?.allowLand
-            ?: runtime.resolveBoolean("(q.entity.movement.can_walk && !q.entity.movement.avoids_land) || q.entity.movement.can_fly".asExpression())
+            ?: molang.resolveBoolean("(q.entity.movement.can_walk && !q.entity.movement.avoids_land) || q.entity.movement.can_fly".asExpression())
         val allowAir = wanderControl?.allowAir
-            ?: runtime.resolveBoolean("q.entity.movement.can_fly && !q.entity.movement.can_walk".asExpression())
+            ?: molang.resolveBoolean("q.entity.movement.can_fly && !q.entity.movement.can_walk".asExpression())
 
         val types = mutableSetOf<WanderType>()
         if ((allowLand || allowAir)) {
@@ -220,18 +218,18 @@ class MoveOutOfWater(
     }
 
     class Config : ObjectiveConfig {
-        val ticksBetweenAttempts: ExpressionOrEntityVariable = Either.left("60".asExpression())
-        val maxDistance: ExpressionOrEntityVariable = Either.left("10.0".asExpression())
-        val speedMultiplier: ExpressionOrEntityVariable = Either.left("0.4".asExpression())
+        val ticksBetweenAttempts = createVariable("60")
+        val maxDistance = createVariable("10.0")
+        val speedMultiplier = createVariable("0.4")
 
         override fun getVariables(
             entity: LivingEntity,
             ctx: BehaviourConfigurationContext
-        ) = listOf(
+        ) = variables(
             ticksBetweenAttempts,
             maxDistance,
             speedMultiplier
-        ).asVariables()
+        )
 
         override fun create(
             entity: LivingEntity,

@@ -11,9 +11,7 @@ package com.cobblemon.mod.common.api.ai.biggerbrain.objective
 import com.bedrockk.molang.Expression
 import com.cobblemon.mod.common.CobblemonMemories
 import com.cobblemon.mod.common.api.ai.BehaviourConfigurationContext
-import com.cobblemon.mod.common.api.ai.ExpressionOrEntityVariable
 import com.cobblemon.mod.common.api.ai.asSimplifiedExpression
-import com.cobblemon.mod.common.api.ai.asVariables
 import com.cobblemon.mod.common.api.ai.biggerbrain.BiggerBrain
 import com.cobblemon.mod.common.api.ai.biggerbrain.LookingTracker
 import com.cobblemon.mod.common.api.ai.biggerbrain.RegularMovementTracker
@@ -25,7 +23,6 @@ import com.cobblemon.mod.common.api.ai.biggerbrain.fixation.LookAndMoveFixation
 import com.cobblemon.mod.common.api.ai.config.objective.ObjectiveConfig
 import com.cobblemon.mod.common.api.ai.resolveInt
 import com.cobblemon.mod.common.api.molang.MoLangFunctions.asMostSpecificMoLangValue
-import com.cobblemon.mod.common.api.npc.configuration.MoLangConfigVariable
 import com.cobblemon.mod.common.util.asExpression
 import com.cobblemon.mod.common.util.getMemorySafely
 import com.cobblemon.mod.common.util.mainThreadRuntime
@@ -33,7 +30,6 @@ import com.cobblemon.mod.common.util.resolveBoolean
 import com.cobblemon.mod.common.util.resolveFloat
 import com.cobblemon.mod.common.util.resolveInt
 import com.cobblemon.mod.common.util.withQueryValue
-import com.mojang.datafixers.util.Either
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.PathfinderMob
 import net.minecraft.world.entity.ai.memory.WalkTarget
@@ -82,10 +78,7 @@ class WanderAround(
 
         fixation = null
 
-        val runtime = mainThreadRuntime
-        runtime.withQueryValue("entity", entity.asMostSpecificMoLangValue())
-
-        if (!runtime.resolveBoolean(condition)) {
+        if (!molang.resolveBoolean(condition)) {
             return ObjectiveStatus.INACTIVE
         } else if (Objective.OBJECTIVE_TAG_WANDERING in activeObjectiveTags) {
             return ObjectiveStatus.BLOCKED
@@ -97,14 +90,14 @@ class WanderAround(
         }
 
         val wanderControl = entity.brain.getMemorySafely(CobblemonMemories.WANDER_CONTROL).orElse(null)
-        val wanderChance = runtime.resolveFloat(this.wanderChance) * (wanderControl?.wanderChanceMultiplier ?: 1.0F)
+        val wanderChance = molang.resolveFloat(this.wanderChance) * (wanderControl?.wanderChanceMultiplier ?: 1.0F)
         if (wanderChance <= 1.0F && entity.level().random.nextFloat() > wanderChance) {
             return ObjectiveStatus.ACTIVE
         }
 
-        val allowLand = wanderControl?.allowLand ?: runtime.resolveBoolean(allowLand)
-        val allowWater = wanderControl?.allowWater ?: runtime.resolveBoolean(allowWater)
-        val allowAir = wanderControl?.allowAir ?: runtime.resolveBoolean(allowAir)
+        val allowLand = wanderControl?.allowLand ?: molang.resolveBoolean(allowLand)
+        val allowWater = wanderControl?.allowWater ?: molang.resolveBoolean(allowWater)
+        val allowAir = wanderControl?.allowAir ?: molang.resolveBoolean(allowAir)
 
         val types = mutableSetOf<WanderType>()
         if ((allowLand || allowAir) && WanderType.LAND.isValid(entity)) {
@@ -126,12 +119,12 @@ class WanderAround(
         val walkTarget = types.firstNotNullOfOrNull {
             it.generateWalkTarget(
                 entity = entity,
-                horizontalRange = runtime.resolveInt(horizontalRange),
-                verticalRange = runtime.resolveInt(verticalRange),
-                minimumHeight = runtime.resolveInt(minimumHeight),
-                maximumHeight = runtime.resolveInt(maximumHeight),
-                avoidTargetingAir = runtime.resolveBoolean(avoidTargetingAir),
-                speedMultiplier = runtime.resolveFloat(speedMultiplier),
+                horizontalRange = molang.resolveInt(horizontalRange),
+                verticalRange = molang.resolveInt(verticalRange),
+                minimumHeight = molang.resolveInt(minimumHeight),
+                maximumHeight = molang.resolveInt(maximumHeight),
+                avoidTargetingAir = molang.resolveBoolean(avoidTargetingAir),
+                speedMultiplier = molang.resolveFloat(speedMultiplier),
                 center = wanderControl?.center,
                 maxAttempts = wanderControl?.maxAttempts ?: 4
             )
@@ -159,38 +152,36 @@ class WanderAround(
     }
 
     class Config : ObjectiveConfig {
-        val condition: ExpressionOrEntityVariable = Either.left("true".asExpression())
-        val cooldownTicks: ExpressionOrEntityVariable = Either.left("80".asExpression())
-        val allowLand: ExpressionOrEntityVariable = Either.left("(q.entity.movement.can_walk && !q.entity.movement.avoids_land) || q.entity.movement.can_fly".asExpression())
-        val allowWater: ExpressionOrEntityVariable = Either.left("q.entity.movement.can_swim_in_water && !q.entity.movement.avoids_water".asExpression())
-        val allowAir: ExpressionOrEntityVariable = Either.left("q.entity.movement.can_fly && !q.entity.movement.can_walk".asExpression())
-        val wanderChance: ExpressionOrEntityVariable = Either.left("1/(20*6)".asExpression())
-        val horizontalRange: ExpressionOrEntityVariable = Either.left("10".asExpression())
-        val verticalRange: ExpressionOrEntityVariable = Either.left("5".asExpression())
-        val speedMultiplier: ExpressionOrEntityVariable = Either.left("0.35".asExpression())
-        val avoidTargetingAir: ExpressionOrEntityVariable = Either.left("false".asExpression())
-        val minimumHeight: ExpressionOrEntityVariable = Either.left("0".asExpression())
-        val maximumHeight: ExpressionOrEntityVariable = Either.left("6".asExpression())
+        val condition = createVariable("true")
+        val cooldownTicks = createVariable("80")
+        val allowLand = createVariable("(q.entity.movement.can_walk && !q.entity.movement.avoids_land) || q.entity.movement.can_fly")
+        val allowWater = createVariable("q.entity.movement.can_swim_in_water && !q.entity.movement.avoids_water")
+        val allowAir = createVariable("q.entity.movement.can_fly && !q.entity.movement.can_walk")
+        val wanderChance = createVariable("1/(20*6)")
+        val horizontalRange = createVariable("10")
+        val verticalRange = createVariable("5")
+        val speedMultiplier = createVariable("0.35")
+        val avoidTargetingAir = createVariable("false")
+        val minimumHeight = createVariable("0")
+        val maximumHeight = createVariable("6")
 
         override fun getVariables(
             entity: LivingEntity,
             ctx: BehaviourConfigurationContext
-        ): List<MoLangConfigVariable> {
-            return listOf(
-                condition,
-                cooldownTicks,
-                allowLand,
-                allowWater,
-                allowAir,
-                wanderChance,
-                horizontalRange,
-                verticalRange,
-                speedMultiplier,
-                avoidTargetingAir,
-                minimumHeight,
-                maximumHeight
-            ).asVariables()
-        }
+        ) = variables(
+            condition,
+            cooldownTicks,
+            allowLand,
+            allowWater,
+            allowAir,
+            wanderChance,
+            horizontalRange,
+            verticalRange,
+            speedMultiplier,
+            avoidTargetingAir,
+            minimumHeight,
+            maximumHeight
+        )
 
         override fun create(
             entity: LivingEntity,

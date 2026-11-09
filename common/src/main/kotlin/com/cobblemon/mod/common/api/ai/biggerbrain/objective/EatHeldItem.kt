@@ -9,8 +9,6 @@
 package com.cobblemon.mod.common.api.ai.biggerbrain.objective
 
 import com.cobblemon.mod.common.api.ai.BehaviourConfigurationContext
-import com.cobblemon.mod.common.api.ai.ExpressionOrEntityVariable
-import com.cobblemon.mod.common.api.ai.asVariables
 import com.cobblemon.mod.common.api.ai.biggerbrain.BiggerBrain
 import com.cobblemon.mod.common.api.ai.biggerbrain.distraction.Distraction
 import com.cobblemon.mod.common.api.ai.biggerbrain.distraction.DistractionType
@@ -22,13 +20,11 @@ import com.cobblemon.mod.common.api.ai.resolveInt
 import com.cobblemon.mod.common.api.molang.MoLangFunctions.asMostSpecificMoLangValue
 import com.cobblemon.mod.common.entity.pokemon.PokemonEntity
 import com.cobblemon.mod.common.pokemon.ai.ObtainableItem
-import com.cobblemon.mod.common.util.asExpression
 import com.cobblemon.mod.common.util.findMatchingEntry
 import com.cobblemon.mod.common.util.getObjectList
 import com.cobblemon.mod.common.util.mainThreadRuntime
 import com.cobblemon.mod.common.util.resolve
 import com.cobblemon.mod.common.util.withQueryValue
-import com.mojang.datafixers.util.Either
 import net.minecraft.core.component.DataComponents
 import net.minecraft.core.particles.ItemParticleOption
 import net.minecraft.core.particles.ParticleTypes
@@ -57,14 +53,14 @@ class EatHeldItem(
         brain: BiggerBrain,
         activeObjectiveTags: MutableSet<String>
     ): ObjectiveStatus {
-        if (brain.isFixation(fixation)) {
-            return ObjectiveStatus.FIXATED
-        } else if (entity !is PokemonEntity) {
-            return ObjectiveStatus.INVALID
-        } else if (remainingCooldownTicks > 0) {
-            remainingCooldownTicks--
-            return ObjectiveStatus.INACTIVE
-        }
+        brain.checkObjectivePrerequisites<PokemonEntity>(
+            cooldownTicks = remainingCooldownTicks--,
+            fixation = fixation,
+            ifIneligible = { remainingCooldownTicks = 120 }
+        )?.let { return it }
+
+        entity as PokemonEntity
+
         val itemStack = entity.pokemon.heldItem()
         if (canEat(itemStack, entity) && brain.distract(distraction)) {
             fixation = brain.fixate(EatHeldItemFixation(this))
@@ -143,13 +139,8 @@ class EatHeldItem(
     }
 
     class Config : ObjectiveConfig {
-        var cooldownTicks: ExpressionOrEntityVariable = Either.left("120".asExpression())
-        override fun getVariables(
-            entity: LivingEntity,
-            ctx: BehaviourConfigurationContext
-        ) = listOf(
-            cooldownTicks
-        ).asVariables()
+        var cooldownTicks = createVariable("120")
+        override fun getVariables(entity: LivingEntity, ctx: BehaviourConfigurationContext) = variables(cooldownTicks)
 
         override fun create(
             entity: LivingEntity,

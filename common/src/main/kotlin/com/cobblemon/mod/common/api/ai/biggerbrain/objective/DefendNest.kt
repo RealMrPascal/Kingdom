@@ -12,9 +12,7 @@ import com.bedrockk.molang.Expression
 import com.cobblemon.mod.common.CobblemonMemories
 import com.cobblemon.mod.common.api.Priority
 import com.cobblemon.mod.common.api.ai.BehaviourConfigurationContext
-import com.cobblemon.mod.common.api.ai.ExpressionOrEntityVariable
 import com.cobblemon.mod.common.api.ai.asSimplifiedExpression
-import com.cobblemon.mod.common.api.ai.asVariables
 import com.cobblemon.mod.common.api.ai.biggerbrain.BiggerBrain
 import com.cobblemon.mod.common.api.ai.biggerbrain.LookingTracker
 import com.cobblemon.mod.common.api.ai.biggerbrain.RegularMovementTracker
@@ -26,27 +24,24 @@ import com.cobblemon.mod.common.api.ai.biggerbrain.fixation.EntityFixation
 import com.cobblemon.mod.common.api.ai.biggerbrain.fixation.LookAndLockFixation
 import com.cobblemon.mod.common.api.ai.biggerbrain.fixation.LookAndMoveFixation
 import com.cobblemon.mod.common.api.ai.config.objective.ObjectiveConfig
-import com.cobblemon.mod.common.api.ai.resolveInt as resolveVariableInt
 import com.cobblemon.mod.common.api.molang.MoLangFunctions.asMostSpecificMoLangValue
-import com.cobblemon.mod.common.api.npc.configuration.MoLangConfigVariable
 import com.cobblemon.mod.common.entity.pokemon.PokemonEntity
 import com.cobblemon.mod.common.util.asExpression
 import com.cobblemon.mod.common.util.isInBattle
-import com.cobblemon.mod.common.util.mainThreadRuntime
 import com.cobblemon.mod.common.util.resolveBoolean
 import com.cobblemon.mod.common.util.resolveFloat
 import com.cobblemon.mod.common.util.resolveInt
 import com.cobblemon.mod.common.util.withQueryValue
-import com.mojang.datafixers.util.Either
 import net.minecraft.core.BlockPos
 import net.minecraft.core.particles.ParticleTypes
 import net.minecraft.server.level.ServerLevel
+import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.ai.memory.MemoryModuleType
 import net.minecraft.world.entity.ai.memory.WalkTarget
-import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.phys.Vec3
+import com.cobblemon.mod.common.api.ai.resolveInt as resolveVariableInt
 
 class DefendNest(
     speedMultiplier: Expression = "0.5".asExpression(),
@@ -173,18 +168,16 @@ class DefendNest(
             return false
         if (brain.getMemory(CobblemonMemories.EGG_THIEF)?.uuid == tracked.uuid)
             return true
-        val runtime = mainThreadRuntime.withQueryValue("entity", entity.asMostSpecificMoLangValue())
-        return tracked.position().distanceTo(nestCenter) <= runtime.resolveFloat(disengageRange)
+        return tracked.position().distanceTo(nestCenter) <= molang.resolveFloat(disengageRange)
     }
 
     // warn players that get too close or that steal an egg
     private fun respondToIntruder(entity: PokemonEntity, brain: BiggerBrain, tracked: LivingEntity, nestCenter: Vec3): ObjectiveStatus {
-        val runtime = mainThreadRuntime.withQueryValue("entity", entity.asMostSpecificMoLangValue())
         val distanceToNest = tracked.position().distanceTo(nestCenter)
         val isThief = brain.getMemory(CobblemonMemories.EGG_THIEF)?.uuid == tracked.uuid
         return when {
-            isThief || distanceToNest <= runtime.resolveFloat(attackRange) -> attack(entity, brain, tracked) // stop you have violated the law!
-            distanceToNest <= runtime.resolveFloat(engageRange) -> warn(entity, brain, tracked, nestCenter) // almost too close!
+            isThief || distanceToNest <= molang.resolveFloat(attackRange) -> attack(entity, brain, tracked) // stop you have violated the law!
+            distanceToNest <= molang.resolveFloat(engageRange) -> warn(entity, brain, tracked, nestCenter) // almost too close!
             else -> ObjectiveStatus.ACTIVE
         }
     }
@@ -195,7 +188,7 @@ class DefendNest(
             return ObjectiveStatus.FIXATED
         if (!brain.distract(Distraction.FORCE))
             return ObjectiveStatus.BLOCKED
-        val runtime = mainThreadRuntime.withQueryValue("entity", entity.asMostSpecificMoLangValue())
+        molang.withQueryValue("entity", entity.asMostSpecificMoLangValue())
         entity.cry()
         // todo we can use our own particles later
         (entity.level() as? ServerLevel)?.sendParticles(
@@ -210,7 +203,7 @@ class DefendNest(
             0.02
         )
 
-        brain.setMemory(MemoryModuleType.ATTACK_TARGET, target, runtime.resolveInt(maxAttackDuration).toLong())
+        brain.setMemory(MemoryModuleType.ATTACK_TARGET, target, molang.resolveInt(maxAttackDuration).toLong())
         brain.setMemory(MemoryModuleType.ANGRY_AT, target.uuid)
         brain.eraseMemory(CobblemonMemories.EGG_SEARCH_COUNTDOWN)
         fixation = brain.fixate(
@@ -246,9 +239,8 @@ class DefendNest(
             return ObjectiveStatus.FIXATED
         if (!brain.distract(Distraction.FORCE))
             return ObjectiveStatus.BLOCKED
-        val runtime = mainThreadRuntime.withQueryValue("entity", entity.asMostSpecificMoLangValue())
-        val warnRange = runtime.resolveFloat(engageRange)
-        val attackRange = runtime.resolveFloat(attackRange)
+        val warnRange = molang.resolveFloat(engageRange)
+        val attackRange = molang.resolveFloat(attackRange)
         fixation = brain.fixate(
             LookAndLockFixation(
                 lookingTracker = LookingTracker.forTargetEntity(entity, target),
@@ -264,10 +256,9 @@ class DefendNest(
 
     // looks for player within the warn range and too close to the nest
     private fun findIntruder(entity: PokemonEntity, brain: BiggerBrain, nestCenter: Vec3): LivingEntity? {
-        val runtime = mainThreadRuntime.withQueryValue("entity", entity.asMostSpecificMoLangValue())
-        if (!runtime.resolveBoolean(condition))
+        if (!molang.resolveBoolean(condition))
             return null
-        val warnRange = runtime.resolveFloat(engageRange)
+        val warnRange = molang.resolveFloat(engageRange)
         val visible = brain.getMemory(MemoryModuleType.NEAREST_VISIBLE_LIVING_ENTITIES) ?: return null
 
         // todo how should we handle creative players?
@@ -275,7 +266,7 @@ class DefendNest(
             candidate is Player &&
                 !(candidate is ServerPlayer && candidate.isInBattle()) &&
                 candidate.position().distanceTo(nestCenter) <= warnRange &&
-                runtime.withQueryValue("target", candidate.asMostSpecificMoLangValue()).resolveBoolean(targetCondition)
+                molang.withQueryValue("target", candidate.asMostSpecificMoLangValue()).resolveBoolean(targetCondition)
         }.minByOrNull { it.position().distanceToSqr(nestCenter) }
     }
 
@@ -292,7 +283,7 @@ class DefendNest(
         val target = findPatrolPosition(world, nestCenter, entity) ?: return ObjectiveStatus.ACTIVE
         if (!brain.distract(comfortDistraction))
             return ObjectiveStatus.BLOCKED
-        val speed = mainThreadRuntime.withQueryValue("entity", entity.asMostSpecificMoLangValue()).resolveFloat(speedMultiplier)
+        val speed = molang.resolveFloat(speedMultiplier)
         val tracker = RegularMovementTracker.attempt(entity, WalkTarget(target, speed, 1)) ?: return ObjectiveStatus.ACTIVE
         fixation = brain.fixate(
             LookAndMoveFixation(
@@ -321,31 +312,29 @@ class DefendNest(
     }
 
     class Config : ObjectiveConfig {
-        val speedMultiplier: ExpressionOrEntityVariable = Either.left("0.5".asExpression())
-        val warnRange: ExpressionOrEntityVariable = Either.left("15.0".asExpression())
-        val attackRange: ExpressionOrEntityVariable = Either.left("8.0".asExpression())
-        val disengageRange: ExpressionOrEntityVariable = Either.left("20.0".asExpression())
-        val condition: ExpressionOrEntityVariable = Either.left("true".asExpression())
-        val targetCondition: ExpressionOrEntityVariable = Either.left("true".asExpression())
-        val maxAttackDuration: ExpressionOrEntityVariable = Either.left("300".asExpression())
-        val description: ExpressionOrEntityVariable = Either.left("'Defend Nest'".asExpression())
-        val patrolMinRadius: ExpressionOrEntityVariable = Either.left("4".asExpression())
-        val patrolMaxRadius: ExpressionOrEntityVariable = Either.left("8".asExpression())
+        val speedMultiplier = createVariable("0.5")
+        val warnRange = createVariable("15.0")
+        val attackRange = createVariable("8.0")
+        val disengageRange = createVariable("20.0")
+        val condition = createVariable("true")
+        val targetCondition = createVariable("true")
+        val maxAttackDuration = createVariable("300")
+        val description = createVariable("'Defend Nest'")
+        val patrolMinRadius = createVariable("4")
+        val patrolMaxRadius = createVariable("8")
 
-        override fun getVariables(entity: LivingEntity, ctx: BehaviourConfigurationContext): List<MoLangConfigVariable> {
-            return listOf(
-                speedMultiplier,
-                warnRange,
-                attackRange,
-                disengageRange,
-                condition,
-                targetCondition,
-                maxAttackDuration,
-                description,
-                patrolMinRadius,
-                patrolMaxRadius
-            ).asVariables()
-        }
+        override fun getVariables(entity: LivingEntity, ctx: BehaviourConfigurationContext) = variables(
+            speedMultiplier,
+            warnRange,
+            attackRange,
+            disengageRange,
+            condition,
+            targetCondition,
+            maxAttackDuration,
+            description,
+            patrolMinRadius,
+            patrolMaxRadius
+        )
 
         override fun create(entity: LivingEntity, ctx: BehaviourConfigurationContext): Objective {
             // I don't think we need any other memory than these

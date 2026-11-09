@@ -9,8 +9,6 @@
 package com.cobblemon.mod.common.api.ai.biggerbrain.objective
 
 import com.cobblemon.mod.common.api.ai.BehaviourConfigurationContext
-import com.cobblemon.mod.common.api.ai.ExpressionOrEntityVariable
-import com.cobblemon.mod.common.api.ai.asVariables
 import com.cobblemon.mod.common.api.ai.biggerbrain.BiggerBrain
 import com.cobblemon.mod.common.api.ai.biggerbrain.MovementTracker
 import com.cobblemon.mod.common.api.ai.biggerbrain.distraction.Distraction
@@ -20,8 +18,6 @@ import com.cobblemon.mod.common.api.ai.biggerbrain.fixation.MovementTrackerFixat
 import com.cobblemon.mod.common.api.ai.config.objective.ObjectiveConfig
 import com.cobblemon.mod.common.api.ai.resolveInt
 import com.cobblemon.mod.common.entity.pokemon.PokemonEntity
-import com.cobblemon.mod.common.util.asExpression
-import com.mojang.datafixers.util.Either
 import net.minecraft.core.BlockPos
 import net.minecraft.sounds.SoundEvents
 import net.minecraft.tags.FluidTags
@@ -32,7 +28,6 @@ import kotlin.math.atan2
 
 /**
  * Swimming Pokemon perform a cool little jump out of the water if they're near the surface
- *
  */
 class JumpOutOfWater(
     val ticksBetweenAttempts: Int = 60,
@@ -46,17 +41,13 @@ class JumpOutOfWater(
         brain: BiggerBrain,
         activeObjectiveTags: MutableSet<String>
     ): ObjectiveStatus {
-        if (entity !is PokemonEntity) {
-            return ObjectiveStatus.INVALID
-        } else if (brain.isFixation(fixation)) {
-            remainingCooldownTicks = ticksBetweenAttempts
-            return ObjectiveStatus.FIXATED
-        }
+        brain.checkObjectivePrerequisites<PokemonEntity>(
+            fixation = fixation,
+            cooldownTicks = remainingCooldownTicks--,
+            ifIneligible = { remainingCooldownTicks = ticksBetweenAttempts }
+        )?.let { return it }
 
-        if (remainingCooldownTicks > 0) {
-            remainingCooldownTicks--
-            return ObjectiveStatus.ACTIVE
-        }
+        entity as PokemonEntity
 
         if (entity.random.nextInt(CHANCE) != 0) {
             return ObjectiveStatus.INACTIVE
@@ -76,6 +67,7 @@ class JumpOutOfWater(
             val newVelocity = entity.deltaMovement.add(direction.stepX.toDouble() * 0.6, 0.7, direction.stepZ.toDouble() * 0.6)
             entity.deltaMovement = newVelocity
             entity.getNavigation().stop()
+            remainingCooldownTicks = ticksBetweenAttempts
             fixation = brain.fixate(
                 fixation = JumpOutOfWaterFixation(
                     this,
@@ -127,14 +119,14 @@ class JumpOutOfWater(
     }
 
     class Config : ObjectiveConfig {
-        val ticksBetweenAttempts: ExpressionOrEntityVariable = Either.left("60".asExpression())
+        val ticksBetweenAttempts = createVariable("60")
 
         override fun getVariables(
             entity: LivingEntity,
             ctx: BehaviourConfigurationContext
-        ) = listOf(
+        ) = variables(
             ticksBetweenAttempts,
-        ).asVariables()
+        )
 
         override fun create(
             entity: LivingEntity,

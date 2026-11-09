@@ -10,9 +10,7 @@ package com.cobblemon.mod.common.api.ai.biggerbrain.objective
 
 import com.bedrockk.molang.Expression
 import com.cobblemon.mod.common.api.ai.BehaviourConfigurationContext
-import com.cobblemon.mod.common.api.ai.ExpressionOrEntityVariable
 import com.cobblemon.mod.common.api.ai.asSimplifiedExpression
-import com.cobblemon.mod.common.api.ai.asVariables
 import com.cobblemon.mod.common.api.ai.biggerbrain.BiggerBrain
 import com.cobblemon.mod.common.api.ai.biggerbrain.LookingTracker
 import com.cobblemon.mod.common.api.ai.biggerbrain.MovementStatus
@@ -29,11 +27,9 @@ import com.cobblemon.mod.common.api.ai.movement.TraversalPolicy
 import com.cobblemon.mod.common.api.ai.resolveInt
 import com.cobblemon.mod.common.api.molang.MoLangFunctions.asMostSpecificMoLangValue
 import com.cobblemon.mod.common.util.asExpression
-import com.cobblemon.mod.common.util.mainThreadRuntime
 import com.cobblemon.mod.common.util.resolveFloat
 import com.cobblemon.mod.common.util.resolveInt
 import com.cobblemon.mod.common.util.withQueryValue
-import com.mojang.datafixers.util.Either
 import kotlin.math.abs
 import kotlin.math.ceil
 import net.minecraft.core.BlockPos
@@ -71,12 +67,12 @@ class StayNearOwner(
         brain: BiggerBrain,
         activeObjectiveTags: MutableSet<String>
     ): ObjectiveStatus {
-        if (entity !is TamableAnimal) {
-            return ObjectiveStatus.INVALID
-        } else if (brain.isFixation(followTask)) {
-            remainingCooldownTicks = ticksBetweenAttempts
-            return ObjectiveStatus.FIXATED
-        }
+        brain.checkObjectivePrerequisites<TamableAnimal>(
+            fixation = followTask,
+            ifIneligible = { remainingCooldownTicks = ticksBetweenAttempts }
+        )?.let { return it }
+
+        entity as TamableAnimal
 
         val owner = entity.owner ?: return ObjectiveStatus.INVALID
         if (owner.level() != entity.level()) {
@@ -87,12 +83,10 @@ class StayNearOwner(
             remainingCooldownTicks--
         }
 
-        mainThreadRuntime.withQueryValue("entity", entity.asMostSpecificMoLangValue())
-
-        val teleportDistance = mainThreadRuntime.resolveFloat(teleportDistance)
-        val maxDistance = mainThreadRuntime.resolveFloat(maxDistance)
-        val speedMultiplier = mainThreadRuntime.resolveFloat(speedMultiplier)
-        val completionRange = mainThreadRuntime.resolveInt(completionRange)
+        val teleportDistance = molang.resolveFloat(teleportDistance)
+        val maxDistance = molang.resolveFloat(maxDistance)
+        val speedMultiplier = molang.resolveFloat(speedMultiplier)
+        val completionRange = molang.resolveInt(completionRange)
 
         val horizontalHitboxRadius = maxOf(entity.boundingBox.xsize, entity.boundingBox.zsize) / 2
 
@@ -213,22 +207,22 @@ class StayNearOwner(
     }
 
     class Config : ObjectiveConfig {
-        val ticksBetweenAttempts: ExpressionOrEntityVariable = Either.left("60".asExpression())
-        val completionRange: ExpressionOrEntityVariable = Either.left("4.0".asExpression())
-        val maxDistance: ExpressionOrEntityVariable = Either.left("10.0".asExpression())
-        val teleportDistance: ExpressionOrEntityVariable = Either.left("24.0".asExpression())
-        val speedMultiplier: ExpressionOrEntityVariable = Either.left("0.4".asExpression())
+        val ticksBetweenAttempts = createVariable("60")
+        val completionRange = createVariable("4.0")
+        val maxDistance = createVariable("10.0")
+        val teleportDistance = createVariable("24.0")
+        val speedMultiplier = createVariable("0.4")
 
         override fun getVariables(
             entity: LivingEntity,
             ctx: BehaviourConfigurationContext
-        ) = listOf(
+        ) = variables(
             ticksBetweenAttempts,
             completionRange,
             maxDistance,
             teleportDistance,
             speedMultiplier
-        ).asVariables()
+        )
 
         override fun create(entity: LivingEntity, ctx: BehaviourConfigurationContext): Objective {
             val ticksBetweenAttempts = ticksBetweenAttempts.resolveInt(ctx.runtime)

@@ -12,9 +12,7 @@ import com.bedrockk.molang.Expression
 import com.cobblemon.mod.common.CobblemonBlocks
 import com.cobblemon.mod.common.CobblemonMemories
 import com.cobblemon.mod.common.api.ai.BehaviourConfigurationContext
-import com.cobblemon.mod.common.api.ai.ExpressionOrEntityVariable
 import com.cobblemon.mod.common.api.ai.asSimplifiedExpression
-import com.cobblemon.mod.common.api.ai.asVariables
 import com.cobblemon.mod.common.api.ai.biggerbrain.BiggerBrain
 import com.cobblemon.mod.common.api.ai.biggerbrain.LookingTracker
 import com.cobblemon.mod.common.api.ai.biggerbrain.MovementStatus
@@ -33,9 +31,7 @@ import com.cobblemon.mod.common.entity.pokemon.PokemonEntity
 import com.cobblemon.mod.common.util.asExpression
 import com.cobblemon.mod.common.util.distanceTo
 import com.cobblemon.mod.common.util.getMemorySafely
-import com.cobblemon.mod.common.util.mainThreadRuntime
 import com.cobblemon.mod.common.util.resolveFloat
-import com.mojang.datafixers.util.Either
 import net.minecraft.core.BlockPos
 import net.minecraft.sounds.SoundEvents
 import net.minecraft.world.entity.LivingEntity
@@ -67,13 +63,15 @@ class GatherNectar(
         brain: BiggerBrain,
         activeObjectiveTags: MutableSet<String>
     ): ObjectiveStatus {
-        if (entity !is PokemonEntity) {
-            return ObjectiveStatus.INVALID
-        } else if (brain.isFixation(shelterFixation)) {
-            // Never preempt the shelter fixation
-            remainingCooldownTicks = ticksBetweenAttempts
-            return ObjectiveStatus.FIXATED
-        } else if (!entity.biggerBrain.hasMemoryValue(CobblemonMemories.HIVE_LOCATION) && !entity.biggerBrain.hasMemoryValue(CobblemonMemories.NEARBY_SACC_LEAVES)) {
+        // Never preempt the shelter fixation
+        brain.checkObjectivePrerequisites<PokemonEntity>(
+            fixation = shelterFixation,
+            ifIneligible = { remainingCooldownTicks = ticksBetweenAttempts }
+        )?.let { return it }
+
+        entity as PokemonEntity
+
+        if (!entity.biggerBrain.hasMemoryValue(CobblemonMemories.HIVE_LOCATION) && !entity.biggerBrain.hasMemoryValue(CobblemonMemories.NEARBY_SACC_LEAVES)) {
             return ObjectiveStatus.INACTIVE
         }
 
@@ -149,7 +147,7 @@ class GatherNectar(
                 val flowerPos =
                     entity.biggerBrain.getMemory(CobblemonMemories.NEARBY_FLOWER) ?: return ObjectiveStatus.INACTIVE
                 val distance = entity.distanceTo(flowerPos)
-                val maxDistance = mainThreadRuntime.resolveFloat(maxDistance)
+                val maxDistance = molang.resolveFloat(maxDistance)
                 if (distance < 1.0) {
                     // Pollinate/Gather nectar from the flower
                     if (workerFixation !is PollinateFlowerFixation && brain.distract(idleBoredomDistraction)) {
@@ -341,18 +339,18 @@ class GatherNectar(
     }
 
     class Config : ObjectiveConfig {
-        val ticksBetweenAttempts: ExpressionOrEntityVariable = Either.left("60".asExpression())
-        val maxDistance: ExpressionOrEntityVariable = Either.left("10.0".asExpression())
-        val speedMultiplier: ExpressionOrEntityVariable = Either.left("0.4".asExpression())
+        val ticksBetweenAttempts = createVariable("60")
+        val maxDistance = createVariable("10.0")
+        val speedMultiplier = createVariable("0.4")
 
         override fun getVariables(
             entity: LivingEntity,
             ctx: BehaviourConfigurationContext
-        ) = listOf(
+        ) = variables(
             ticksBetweenAttempts,
             maxDistance,
             speedMultiplier
-        ).asVariables()
+        )
 
         override fun create(
             entity: LivingEntity,
@@ -380,7 +378,7 @@ class GatherNectar(
         description : String,
         onMovementComplete : ((entity: LivingEntity, brain: BiggerBrain, status: MovementStatus?) -> Unit)? = null,
     ) : EntityFixation? {
-        val speedMultiplier = mainThreadRuntime.resolveFloat(speedMultiplier)
+        val speedMultiplier = molang.resolveFloat(speedMultiplier)
 
         val movementTracker = RegularMovementTracker.attempt(
             entity = entity,

@@ -11,8 +11,6 @@ package com.cobblemon.mod.common.api.ai.biggerbrain.objective
 import com.cobblemon.mod.common.CobblemonMemories
 import com.cobblemon.mod.common.api.Priority
 import com.cobblemon.mod.common.api.ai.BehaviourConfigurationContext
-import com.cobblemon.mod.common.api.ai.ExpressionOrEntityVariable
-import com.cobblemon.mod.common.api.ai.asVariables
 import com.cobblemon.mod.common.api.ai.biggerbrain.BiggerBrain
 import com.cobblemon.mod.common.api.ai.biggerbrain.fixation.EntityFixation
 import com.cobblemon.mod.common.api.ai.biggerbrain.LookingTracker
@@ -28,8 +26,6 @@ import com.cobblemon.mod.common.battles.BattleRegistry
 import com.cobblemon.mod.common.entity.npc.NPCEntity
 import com.cobblemon.mod.common.entity.pokemon.PokemonBehaviourFlag
 import com.cobblemon.mod.common.entity.pokemon.PokemonEntity
-import com.cobblemon.mod.common.util.asExpression
-import com.mojang.datafixers.util.Either
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.ai.behavior.EntityTracker
@@ -222,18 +218,18 @@ class FocusDuringBattle(
     }
 
     class Config : ObjectiveConfig {
-        var stopBattleIfHurt: ExpressionOrEntityVariable = Either.left("true".asExpression())
-        var minDurationTicks: ExpressionOrEntityVariable = Either.left("40".asExpression())
-        var maxDurationTicks: ExpressionOrEntityVariable = Either.left("80".asExpression())
+        var stopBattleIfHurt = createVariable("true")
+        var minDurationTicks = createVariable("40")
+        var maxDurationTicks = createVariable("80")
 
         override fun getVariables(
             entity: LivingEntity,
             ctx: BehaviourConfigurationContext
-        ) = listOf(
+        ) = variables(
             stopBattleIfHurt,
             minDurationTicks,
             maxDurationTicks
-        ).asVariables()
+        )
 
         override fun create(entity: LivingEntity, ctx: BehaviourConfigurationContext): Objective {
             val stopBattleIfHurt = stopBattleIfHurt.resolveBoolean(ctx.runtime)

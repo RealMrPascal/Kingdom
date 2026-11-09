@@ -11,8 +11,6 @@ package com.cobblemon.mod.common.api.ai.biggerbrain.objective
 import com.cobblemon.mod.common.CobblemonMemories
 import com.cobblemon.mod.common.api.ai.BehaviourConfigurationContext
 import com.cobblemon.mod.common.api.ai.CobblemonWanderControl
-import com.cobblemon.mod.common.api.ai.ExpressionOrEntityVariable
-import com.cobblemon.mod.common.api.ai.asVariables
 import com.cobblemon.mod.common.api.ai.biggerbrain.BiggerBrain
 import com.cobblemon.mod.common.api.ai.biggerbrain.LookingTracker
 import com.cobblemon.mod.common.api.ai.biggerbrain.MovementStatus
@@ -34,9 +32,7 @@ import com.cobblemon.mod.common.entity.pokemon.PokemonEntity
 import com.cobblemon.mod.common.entity.pokemon.ai.PokemonMoveControl
 import com.cobblemon.mod.common.pokemon.ai.ToleratedHerdLeader
 import com.cobblemon.mod.common.pokemon.status.PersistentStatusContainer
-import com.cobblemon.mod.common.util.asExpression
 import com.cobblemon.mod.common.util.toBlockPos
-import com.mojang.datafixers.util.Either
 import java.util.UUID
 import kotlin.math.cos
 import kotlin.math.sin
@@ -381,15 +377,15 @@ class Herd(
 
     class Config : ObjectiveConfig {
         // How frequently to check for whether it should herd. Probably isn't that expensive but might use this for chance.
-        val checkTicks: ExpressionOrEntityVariable = Either.left("60".asExpression())
-        val tooFar: ExpressionOrEntityVariable = Either.left("8".asExpression())
-        val closeEnough: ExpressionOrEntityVariable = Either.left("4".asExpression())
-        val chance: ExpressionOrEntityVariable = Either.left("1 / 60".asExpression())
+        val checkTicks = createVariable("60")
+        val tooFar = createVariable("8")
+        val closeEnough = createVariable("4")
+        val chance = createVariable("1 / 60")
 
         override fun getVariables(
             entity: LivingEntity,
             ctx: BehaviourConfigurationContext
-        ) = listOf(checkTicks, tooFar, closeEnough, chance).asVariables()
+        ) = variables(checkTicks, tooFar, closeEnough, chance)
 
         override fun create(
             entity: LivingEntity,

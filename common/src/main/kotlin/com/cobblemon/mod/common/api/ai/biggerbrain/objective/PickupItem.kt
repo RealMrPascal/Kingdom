@@ -11,9 +11,7 @@ package com.cobblemon.mod.common.api.ai.biggerbrain.objective
 import com.bedrockk.molang.Expression
 import com.cobblemon.mod.common.CobblemonMemories
 import com.cobblemon.mod.common.api.ai.BehaviourConfigurationContext
-import com.cobblemon.mod.common.api.ai.ExpressionOrEntityVariable
 import com.cobblemon.mod.common.api.ai.asSimplifiedExpression
-import com.cobblemon.mod.common.api.ai.asVariables
 import com.cobblemon.mod.common.api.ai.biggerbrain.BiggerBrain
 import com.cobblemon.mod.common.api.ai.biggerbrain.LookingTracker
 import com.cobblemon.mod.common.api.ai.biggerbrain.MovementStatus
@@ -29,11 +27,9 @@ import com.cobblemon.mod.common.api.ai.resolveInt
 import com.cobblemon.mod.common.api.molang.MoLangFunctions.asMostSpecificMoLangValue
 import com.cobblemon.mod.common.entity.pokemon.PokemonEntity
 import com.cobblemon.mod.common.util.asExpression
-import com.cobblemon.mod.common.util.mainThreadRuntime
 import com.cobblemon.mod.common.util.resolveDouble
 import com.cobblemon.mod.common.util.resolveFloat
 import com.cobblemon.mod.common.util.withQueryValue
-import com.mojang.datafixers.util.Either
 import net.minecraft.sounds.SoundEvents
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.LivingEntity
@@ -69,12 +65,12 @@ class PickupItem(
         brain: BiggerBrain,
         activeObjectiveTags: MutableSet<String>
     ): ObjectiveStatus {
-        if (entity !is PokemonEntity) {
-            return ObjectiveStatus.INVALID
-        } else if (brain.isFixation(collectItemTask)) {
-            remainingCooldownTicks = ticksBetweenAttempts
-            return ObjectiveStatus.FIXATED
-        }
+        brain.checkObjectivePrerequisites<PokemonEntity>(
+            fixation = collectItemTask,
+            ifIneligible = { remainingCooldownTicks = ticksBetweenAttempts }
+        )?.let { return it }
+
+        entity as PokemonEntity
 
         val itemEntity = entity.biggerBrain.getMemory(MemoryModuleType.NEAREST_VISIBLE_WANTED_ITEM) ?: return ObjectiveStatus.INACTIVE
 
@@ -83,8 +79,7 @@ class PickupItem(
             return ObjectiveStatus.ACTIVE
         }
 
-        mainThreadRuntime.withQueryValue("entity", entity.asMostSpecificMoLangValue())
-        val speedMultiplier = mainThreadRuntime.resolveFloat(speedMultiplier)
+        val speedMultiplier = molang.resolveFloat(speedMultiplier)
 
         // See if the item can be picked up without needing to path to it
         val success = tryPickupItem(entity, itemEntity)
@@ -123,7 +118,7 @@ class PickupItem(
     }
 
     fun tryPickupItem(entity: PokemonEntity, itemEntity: ItemEntity) : Boolean {
-        val maxReach = mainThreadRuntime.resolveDouble(maxReach) + maxOf(entity.boundingBox.xsize, entity.boundingBox.zsize) / 2
+        val maxReach = molang.resolveDouble(maxReach) + maxOf(entity.boundingBox.xsize, entity.boundingBox.zsize) / 2
         if (itemEntity.distanceTo(entity) > maxReach || !entity.hasLineOfSight(itemEntity)) {
             return false
         }
@@ -189,18 +184,18 @@ class PickupItem(
 
 
     class Config : ObjectiveConfig {
-        val ticksBetweenAttempts: ExpressionOrEntityVariable = Either.left("60".asExpression())
-        val maxDistance: ExpressionOrEntityVariable = Either.left("10.0".asExpression())
-        val speedMultiplier: ExpressionOrEntityVariable = Either.left("0.4".asExpression())
+        val ticksBetweenAttempts = createVariable("60")
+        val maxDistance = createVariable("10.0")
+        val speedMultiplier = createVariable("0.4")
 
         override fun getVariables(
             entity: LivingEntity,
             ctx: BehaviourConfigurationContext
-        ) = listOf(
+        ) = variables(
             ticksBetweenAttempts,
             maxDistance,
             speedMultiplier
-        ).asVariables()
+        )
 
         override fun create(entity: LivingEntity, ctx: BehaviourConfigurationContext): Objective {
             val ticksBetweenAttempts = ticksBetweenAttempts.resolveInt(ctx.runtime)

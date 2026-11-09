@@ -112,6 +112,8 @@ class BiggerBrain(val entity: LivingEntity) {
     }
 
     fun tick() {
+        mainThreadRuntime.withQueryValue("entity", entity.asMostSpecificMoLangValue())
+
         senses.forEach {
             it.ticksUntilNextExecution--
             if (it.ticksUntilNextExecution <= 0) {

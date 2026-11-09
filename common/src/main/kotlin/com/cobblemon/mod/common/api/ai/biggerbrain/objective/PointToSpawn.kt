@@ -9,8 +9,6 @@
 package com.cobblemon.mod.common.api.ai.biggerbrain.objective
 
 import com.cobblemon.mod.common.api.ai.BehaviourConfigurationContext
-import com.cobblemon.mod.common.api.ai.ExpressionOrEntityVariable
-import com.cobblemon.mod.common.api.ai.asVariables
 import com.cobblemon.mod.common.api.ai.biggerbrain.BiggerBrain
 import com.cobblemon.mod.common.api.ai.biggerbrain.fixation.EntityFixation
 import com.cobblemon.mod.common.api.ai.biggerbrain.LookingTracker
@@ -18,8 +16,6 @@ import com.cobblemon.mod.common.api.ai.biggerbrain.distraction.Distraction
 import com.cobblemon.mod.common.api.ai.biggerbrain.fixation.LookingTrackerFixation
 import com.cobblemon.mod.common.api.ai.config.objective.ObjectiveConfig
 import com.cobblemon.mod.common.api.ai.resolveInt
-import com.cobblemon.mod.common.util.asExpression
-import com.mojang.datafixers.util.Either
 import net.minecraft.core.Direction
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.PathfinderMob
@@ -103,16 +99,10 @@ class PointToSpawn(
     }
 
     class Config : ObjectiveConfig {
-        val minDuration: ExpressionOrEntityVariable = Either.left("20".asExpression())
-        val maxDuration: ExpressionOrEntityVariable = Either.left("80".asExpression())
+        val minDuration = createVariable("20")
+        val maxDuration = createVariable("80")
 
-        override fun getVariables(
-            entity: LivingEntity,
-            ctx: BehaviourConfigurationContext
-        ) = listOf(
-            minDuration,
-            maxDuration
-        ).asVariables()
+        override fun getVariables(entity: LivingEntity, ctx: BehaviourConfigurationContext) = variables(minDuration, maxDuration)
 
         override fun create(
             entity: LivingEntity,

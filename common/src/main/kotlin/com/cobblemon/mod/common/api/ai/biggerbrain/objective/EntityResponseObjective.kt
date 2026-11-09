@@ -15,7 +15,6 @@ import com.cobblemon.mod.common.api.pokemon.status.Statuses
 import com.cobblemon.mod.common.entity.pokemon.PokemonEntity
 import com.cobblemon.mod.common.pokemon.ai.moves.RealTimeMove
 import com.cobblemon.mod.common.util.asExpression
-import com.cobblemon.mod.common.util.mainThreadRuntime
 import com.cobblemon.mod.common.util.resolveBoolean
 import com.cobblemon.mod.common.util.resolveFloat
 import com.cobblemon.mod.common.util.resolveString
@@ -23,7 +22,6 @@ import com.cobblemon.mod.common.util.withQueryValue
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.ai.memory.MemoryModuleType
 import net.minecraft.world.entity.ai.memory.NearestVisibleLivingEntities
-
 
 abstract class EntityResponseObjective(
     val speedMultiplier: Expression = "0.5".asExpression(), // How do we transfer speed to the attack behaviour? Do we want to?
@@ -34,7 +32,7 @@ abstract class EntityResponseObjective(
     description: Expression = "'EntityResponseObjective'".asExpression(),
 ) : Objective {
     var trackedEntity: LivingEntity? = null
-    private val objectiveDescription: String = mainThreadRuntime.resolveString(description)
+    private val objectiveDescription: String = molang.resolveString(description)
 
     override fun getDescription(entity: LivingEntity) = objectiveDescription
 
@@ -49,19 +47,16 @@ abstract class EntityResponseObjective(
         }
 
         // Check if we're in the mood to fight
-        if (mainThreadRuntime.withQueryValue("entity", (entity).asMostSpecificMoLangValue())
-                .resolveBoolean(condition)
-        ) {
+        if (molang.resolveBoolean(condition)) {
             // Scan visible livingEntities
             val entities: NearestVisibleLivingEntities =
                 brain.getMemory(MemoryModuleType.NEAREST_VISIBLE_LIVING_ENTITIES) ?: return null
             val targetEntity = entities.findClosest { it ->
-                val runtime = mainThreadRuntime.withQueryValue("target", (it).asMostSpecificMoLangValue())
-                val isValidTarget =
-                    runtime.resolveBoolean(targetCondition) && runtime.resolveFloat(engageRange) > entity.distanceTo(it)
-                isValidTarget
+                molang.withQueryValue("target", (it).asMostSpecificMoLangValue())
+                molang.resolveBoolean(targetCondition) && molang.resolveFloat(engageRange) > entity.distanceTo(it)
             }.orElse(null)
-            if (targetEntity != null) return targetEntity
+
+            return targetEntity
         }
         return null
     }
@@ -69,11 +64,10 @@ abstract class EntityResponseObjective(
     open fun shouldContinue(entity: LivingEntity, brain: BiggerBrain): Boolean {
         trackedEntity ?: return false
         if (trackedEntity!!.isDeadOrDying) return false
-        val runtime = mainThreadRuntime.withQueryValue("entity", entity.asMostSpecificMoLangValue())
-            .withQueryValue("target", (trackedEntity!!).asMostSpecificMoLangValue())
-        return (runtime.resolveBoolean(condition) // self condition
-                && runtime.resolveBoolean(targetCondition) // target condition
-                && (runtime.resolveFloat(disengageRange) > entity.distanceTo(trackedEntity!!)))
+        molang.withQueryValue("target", trackedEntity!!.asMostSpecificMoLangValue())
+        return molang.resolveBoolean(condition) // self condition
+                && molang.resolveBoolean(targetCondition) // target condition
+                && (molang.resolveFloat(disengageRange) > entity.distanceTo(trackedEntity!!))
     }
 
     open fun getRealTimeMoves(entity: LivingEntity) : List<RealTimeMove> {

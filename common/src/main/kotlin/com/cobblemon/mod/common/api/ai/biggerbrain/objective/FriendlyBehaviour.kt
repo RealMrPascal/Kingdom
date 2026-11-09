@@ -12,9 +12,7 @@ import com.bedrockk.molang.Expression
 import com.cobblemon.mod.common.CobblemonMemories
 import com.cobblemon.mod.common.api.Priority
 import com.cobblemon.mod.common.api.ai.BehaviourConfigurationContext
-import com.cobblemon.mod.common.api.ai.ExpressionOrEntityVariable
 import com.cobblemon.mod.common.api.ai.asSimplifiedExpression
-import com.cobblemon.mod.common.api.ai.asVariables
 import com.cobblemon.mod.common.api.ai.biggerbrain.*
 import com.cobblemon.mod.common.api.ai.biggerbrain.distraction.Distraction
 import com.cobblemon.mod.common.api.ai.biggerbrain.distraction.DistractionType
@@ -25,10 +23,8 @@ import com.cobblemon.mod.common.api.ai.biggerbrain.fixation.LookAndMoveFixation
 import com.cobblemon.mod.common.api.ai.biggerbrain.fixation.LookingTrackerFixation
 import com.cobblemon.mod.common.api.ai.config.objective.ObjectiveConfig
 import com.cobblemon.mod.common.api.molang.MoLangFunctions.asMostSpecificMoLangValue
-import com.cobblemon.mod.common.api.npc.configuration.MoLangConfigVariable
 import com.cobblemon.mod.common.entity.pokemon.PokemonEntity
 import com.cobblemon.mod.common.util.*
-import com.mojang.datafixers.util.Either
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.PathfinderMob
 import net.minecraft.world.entity.ai.behavior.EntityTracker
@@ -100,7 +96,7 @@ class FriendlyBehaviour(
                 trackedEntity = targetEntity
                 val status = attemptFixation(entity, brain)
                 if (status == ObjectiveStatus.FIXATED) {
-                    remainingTicks = mainThreadRuntime.resolveInt(maxDuration)
+                    remainingTicks = molang.resolveInt(maxDuration)
                 }
                 return status
             }
@@ -112,10 +108,9 @@ class FriendlyBehaviour(
     fun attemptFixation(entity: PathfinderMob, brain: BiggerBrain) : ObjectiveStatus {
         if (trackedEntity != null) {
             // Check if we continue
-            val runtime = mainThreadRuntime.withQueryValue("entity", (entity).asMostSpecificMoLangValue())
-                .withQueryValue("target", trackedEntity!!.asMostSpecificMoLangValue())
+            molang.withQueryValue("target", trackedEntity!!.asMostSpecificMoLangValue())
             val distance = entity.distanceTo(trackedEntity!!)
-            if (runtime.resolveFloat(disengageRange) < distance || !shouldContinue(entity, brain)) {
+            if (molang.resolveFloat(disengageRange) < distance || !shouldContinue(entity, brain)) {
                 brain.distract(comfortDistraction)
                 trackedEntity = null
                 fixation = null
@@ -143,7 +138,7 @@ class FriendlyBehaviour(
                 val distraction = if(brain.isFixation(fixation)) Distraction.FORCE else idleBoredomDistraction
                 if (brain.distract(distraction)) {
                     val walkTarget =
-                        WalkTarget(EntityTracker(trackedEntity!!, true), runtime.resolveFloat(speedMultiplier), 0)
+                        WalkTarget(EntityTracker(trackedEntity!!, true), molang.resolveFloat(speedMultiplier), 0)
                     val movementTracker = RegularMovementTracker.attempt(entity, walkTarget)
                         ?: return ObjectiveStatus.INACTIVE
                     this.fixation = brain.fixate(
@@ -206,8 +201,8 @@ class FriendlyBehaviour(
                 val livingEntity = brain.getMemory(MemoryModuleType.ATTACK_TARGET) ?: return@subscribe true
                 if (trackedEntity?.uuid == livingEntity.uuid) {
                     // We smacked them, refresh our attack timer
-                    val runtime = mainThreadRuntime.withQueryValue("entity", (livingEntity).asMostSpecificMoLangValue())
-                    val attackDuration = runtime.resolveInt(maxDuration)
+                    molang.withQueryValue("entity", livingEntity.asMostSpecificMoLangValue())
+                    val attackDuration = molang.resolveInt(maxDuration)
                     brain.setMemory(MemoryModuleType.ATTACK_TARGET, livingEntity, attackDuration.toLong())
                 }
             }
@@ -216,28 +211,26 @@ class FriendlyBehaviour(
     }
 
     class Config : ObjectiveConfig {
-        val speedMultiplier: ExpressionOrEntityVariable = Either.left("0.5".asExpression())
-        val engageRange: ExpressionOrEntityVariable = Either.left("10.0".asExpression())
-        val disengageRange: ExpressionOrEntityVariable = Either.left("20.0".asExpression())
-        val condition: ExpressionOrEntityVariable = Either.left("true".asExpression())
-        val targetCondition: ExpressionOrEntityVariable = Either.left("true".asExpression())
-        val maxDuration: ExpressionOrEntityVariable = Either.left("300".asExpression())
-        val description: ExpressionOrEntityVariable = Either.left("Test".asExpression())
+        val speedMultiplier = createVariable("0.5")
+        val engageRange = createVariable("10.0")
+        val disengageRange = createVariable("20.0")
+        val condition = createVariable("true")
+        val targetCondition = createVariable("true")
+        val maxDuration = createVariable("300")
+        val description = createVariable("Test")
 
         override fun getVariables(
             entity: LivingEntity,
             ctx: BehaviourConfigurationContext
-        ): List<MoLangConfigVariable> {
-            return listOf(
-                condition,
-                targetCondition,
-                speedMultiplier,
-                engageRange,
-                disengageRange,
-                maxDuration,
-                description,
-            ).asVariables()
-        }
+        ) = variables(
+            condition,
+            targetCondition,
+            speedMultiplier,
+            engageRange,
+            disengageRange,
+            maxDuration,
+            description,
+        )
 
         override fun create(
             entity: LivingEntity,
