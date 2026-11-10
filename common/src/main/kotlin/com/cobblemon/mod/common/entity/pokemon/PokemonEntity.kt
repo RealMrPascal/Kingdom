@@ -107,6 +107,7 @@ import com.cobblemon.mod.common.pokemon.feature.SlowpokeTailRegrowthSpeciesFeatu
 import com.cobblemon.mod.common.pokemon.feature.StashHandler
 import com.cobblemon.mod.common.pokemon.properties.UncatchableProperty
 import com.cobblemon.mod.common.util.*
+import com.cobblemon.mod.common.util.adapters.RegistryAccessResolver
 import com.cobblemon.mod.common.util.math.geometry.toRadians
 import com.cobblemon.mod.common.world.gamerules.CobblemonGameRules
 import com.google.common.collect.UnmodifiableIterator
@@ -1296,17 +1297,11 @@ open class PokemonEntity(
     private fun showInteractionWheel(player: ServerPlayer, itemStack: ItemStack) {
         val canRide = isRideableFor(player)
         if (pokemon.getOwnerPlayer() == player) {
-            val cosmeticItemDefinition = CobblemonCosmeticItems.findValidCosmeticForPokemonAndItem(
-                player.level().registryAccess(),
-                pokemon,
-                itemStack
-            )
-
             InteractPokemonUIPacket(
                 this.getUUID(),
                 canSitOnShoulder() && pokemon in player.party(),
                 !(pokemon.heldItemNoCopy().isEmpty && itemStack.isEmpty),
-                (!pokemon.cosmeticItem.isEmpty && itemStack.isEmpty) || cosmeticItemDefinition != null,
+                canGiveCosmetic(itemStack),
                 canRide
             ).sendToPlayer(player)
         }
@@ -1326,6 +1321,17 @@ open class PokemonEntity(
         if (pokemon.effectiveScale < Cobblemon.config.minimumRidingScale) return@canRide false
         if (beamMode == 3) return@canRide false
         return@canRide behaviour.isActive(settings, state, this)
+    }
+
+    fun canGiveCosmetic(itemStack: ItemStack): Boolean {
+        val cosmeticItemDefinition = CobblemonCosmeticItems.findValidCosmeticForPokemonAndItem(
+            RegistryAccessResolver.getAccess(),
+            pokemon,
+            itemStack
+        )
+
+        return (!pokemon.cosmeticItem().isEmpty && itemStack.isEmpty)
+            || (itemStack.has(CobblemonItemComponents.ASPECT) || cosmeticItemDefinition != null)
     }
 
     override fun getDimensions(pose: Pose): EntityDimensions {
@@ -1560,7 +1566,7 @@ open class PokemonEntity(
             return false
         }
 
-        val possibleReturn = if (isCosmetic) this.pokemon.cosmeticItem.copy() else this.pokemon.heldItemNoCopy()
+        val possibleReturn = if (isCosmetic) this.pokemon.cosmeticItem() else this.pokemon.heldItemNoCopy()
         val giving = stack.copy().apply { count = 1 }
 
         if (ItemStack.isSameItemSameComponents(giving, possibleReturn)) {

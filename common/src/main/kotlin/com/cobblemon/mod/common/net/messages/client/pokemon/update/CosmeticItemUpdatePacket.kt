@@ -22,9 +22,7 @@ class CosmeticItemUpdatePacket(pokemon: () -> Pokemon?, value: ItemStack) : Sing
         buffer.writeItemStack(this.value)
     }
 
-    override fun set(pokemon: Pokemon, value: ItemStack) {
-        pokemon.cosmeticItem = value
-    }
+    override fun set(pokemon: Pokemon, value: ItemStack) { pokemon.swapCosmeticItem(this.value, false) }
 
     companion object {
         val ID = cobblemonResource("cosmetic_item_update")
