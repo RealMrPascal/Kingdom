@@ -331,7 +331,6 @@ object VaryingModelRepository {
         inbuilt("cetitan", ::CetitanModel)
         inbuilt("aipom", ::AipomModel)
         inbuilt("ambipom", ::AmbipomModel)
-        inbuilt("hoothoot", ::HoothootModel)
         inbuilt("wingull", ::WingullModel)
         inbuilt("pelipper", ::PelipperModel)
         inbuilt("numel", ::NumelModel)
