@@ -6974,7 +6974,7 @@
     "advancements.cobblemon.use_all_berry_bait": "莓完霉了",
     "advancements.cobblemon.use_all_berry_bait.description": "使用每一种树果钓上一只宝可梦",
     "advancements.cobblemon.craft_pokedex": "研究员招募",
-    "advancements.cobblemon.craft_pokedex.description": "用树果，铁，铜和任何闪光材料做一个宝可梦图鉴",
+    "advancements.cobblemon.craft_pokedex.description": "用树果，铁，铜和任何发光材料做一个宝可梦图鉴",
     "cobblemon.config.ui.party_portrait_animations.animate_selected.tooltip": "选中的宝可梦播放动画，除非已昏厥",
     "cobblemon.config.ui.battle_spectate_max_distance": "观战的最大距离",
     "cobblemon.config.ui.max_pokedex_scanning_detection_range.tooltip": "宝可梦图鉴可以检测和扫描宝可梦的最大距离。",
