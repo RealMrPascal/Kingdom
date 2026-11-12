@@ -29,6 +29,7 @@
 - Added `v.spawnable_position` to the weight spawn rule component's "weight" expression
 
 ### Particles
+- Fixes emitters being rotated by a model's locators when local rotation was off. This should fix some niche unexpected rotation issues from occurring.
 
 ### Localization
 - Updated translations for:
