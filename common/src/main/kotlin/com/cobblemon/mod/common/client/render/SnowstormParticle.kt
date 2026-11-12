@@ -150,7 +150,7 @@ class SnowstormParticle(
          * should emit particles in their animations that utilise local space.
          */
         storm.entity?.let {
-            if (it is PokemonEntity) {
+            if (storm.effect.space.localPosition && it is PokemonEntity) {
                 MountedPokemonAnimationRenderController.setup(it, tickDelta)
             }
         }
