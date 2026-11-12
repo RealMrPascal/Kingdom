@@ -266,6 +266,9 @@ object EntityMoLangFunctions : AbstractMoLangFunctionHolder<Entity>() {
             entity.noPhysics = intangible
             DoubleValue.ONE
         }
+        functions["is_alive"] = { params ->
+            if (entity.isAlive) DoubleValue.ONE else DoubleValue.ZERO
+        }
 
         when (entity) {
             is PosableEntity -> {
