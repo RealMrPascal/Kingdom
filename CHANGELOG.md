@@ -27,8 +27,10 @@
 - Pokémon can now have their Minecraft footstep sounds silenced in their poser. This doesn't affect emitting game events.
 - Fixed the Molang coalescing operator not working the way you'd expect a coalesce operator to. 
 - Added `v.spawnable_position` to the weight spawn rule component's "weight" expression
+- Added `is_alive` function to entities. Can be useful for terminating particles bound to them.
 
 ### Particles
+- Fixed local space settings for particles that are attached to Pokemon locators. Should fix a lot of jitters and rotation issues.
 
 ### Localization
 - Updated translations for:
