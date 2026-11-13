@@ -11,7 +11,7 @@ package com.cobblemon.mod.common.block.dispenser
 import com.cobblemon.mod.common.block.SaccharineLeafBlock
 import com.cobblemon.mod.common.block.SaccharineLogBlock
 import com.cobblemon.mod.common.block.SaccharineLogSlatheredBlock
-import com.cobblemon.mod.common.block.appliances.CopperFridgeBlock
+import com.cobblemon.mod.common.block.appliances.fridge.CopperFridgeBlock
 import com.cobblemon.mod.common.mixin.accessor.DispenserBlockAccessor
 import net.minecraft.core.dispenser.DispenseItemBehavior
 import net.minecraft.sounds.SoundEvents

@@ -6,19 +6,20 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
-package com.cobblemon.mod.common.block.appliances
+package com.cobblemon.mod.common.block.appliances.fridge
 
+import com.cobblemon.mod.common.block.appliances.WeatheringCopperAppliance
 import net.minecraft.core.BlockPos
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.util.RandomSource
-import net.minecraft.world.level.block.Block
+import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.WeatheringCopper
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.block.state.properties.BlockStateProperties
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf
 
-class WeatheringCopperFridgeBlock(val weatherState: WeatheringCopper.WeatherState, properties: Properties) :
-    CopperFridgeBlock(properties), WeatheringCopper {
+class WeatheringCopperFridgeBlock(override val weatherState: WeatheringCopper.WeatherState, properties: Properties) :
+    CopperFridgeBlock(properties), WeatheringCopperAppliance {
 
     override fun randomTick(state: BlockState, level: ServerLevel, pos: BlockPos, random: RandomSource) {
         if (state.getValue(HALF) == DoubleBlockHalf.LOWER) {
@@ -35,6 +36,7 @@ class WeatheringCopperFridgeBlock(val weatherState: WeatheringCopper.WeatherStat
 
         if (random.nextFloat() < 0.05688889F) {
             getNextState(state, level, pos, random).ifPresent { nextState ->
+                val blockEntityTag = level.getBlockEntity(pos)?.saveWithFullMetadata(level.registryAccess())
                 val nextLowerState = nextState.setValue(HALF, DoubleBlockHalf.LOWER)
                 val nextUpperState = nextState
                     .setValue(HALF, DoubleBlockHalf.UPPER)
@@ -44,6 +46,14 @@ class WeatheringCopperFridgeBlock(val weatherState: WeatheringCopper.WeatherStat
 
                 level.setBlock(pos, nextLowerState, UPDATE_CLIENTS)
                 level.setBlock(upperPos, nextUpperState, UPDATE_ALL)
+                blockEntityTag?.let { tag ->
+                    level.getBlockEntity(pos)?.let { blockEntity ->
+                        blockEntity.loadWithComponents(tag, level.registryAccess())
+                        blockEntity.setChanged()
+                        val restoredState = level.getBlockState(pos)
+                        level.sendBlockUpdated(pos, restoredState, restoredState, UPDATE_ALL)
+                    }
+                }
             }
         }
     }

@@ -1,4 +1,4 @@
-package com.cobblemon.mod.common.block.appliances
+package com.cobblemon.mod.common.block.appliances.fridge
 
 import com.cobblemon.mod.common.CobblemonBlockEntities
 import com.cobblemon.mod.common.CobblemonNetwork.sendPacket
@@ -6,6 +6,8 @@ import com.cobblemon.mod.common.net.messages.client.effect.SpawnSnowstormParticl
 import com.cobblemon.mod.common.util.cobblemonResource
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
+import net.minecraft.core.HolderLookup
+import net.minecraft.nbt.CompoundTag
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.Container
 import net.minecraft.world.item.ItemStack
@@ -65,10 +67,29 @@ class CopperFridgeBlockEntity(val pos: BlockPos, val state: BlockState) : BlockE
     override fun setTheItem(item: ItemStack) {
         this.item = item
         level?.updateNeighborsAt(pos, state.block)
+        setChanged()
     }
 
     override fun canTakeItem(target: Container, slot: Int, stack: ItemStack): Boolean {
         return stack.item == Items.ICE
+    }
+
+    override fun saveAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
+        super.saveAdditional(tag, registries)
+        if (!theItem.isEmpty) {
+            tag.put("Item", theItem.save(registries))
+        }
+        tag.putInt("Timer", timer)
+    }
+
+    override fun loadAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
+        super.loadAdditional(tag, registries)
+        theItem = if (tag.contains("Item")) {
+            ItemStack.parse(registries, tag.get("Item")).orElse(ItemStack.EMPTY)
+        } else {
+            ItemStack.EMPTY
+        }
+        timer = if (tag.contains("Timer")) tag.getInt("Timer") else -1
     }
 
     companion object {

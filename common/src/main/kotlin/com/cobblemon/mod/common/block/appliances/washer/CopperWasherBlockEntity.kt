@@ -1,12 +1,15 @@
-package com.cobblemon.mod.common.block.appliances
+package com.cobblemon.mod.common.block.appliances.washer
 
 import com.cobblemon.mod.common.CobblemonBlockEntities
 import com.cobblemon.mod.common.CobblemonRecipeTypes
 import com.cobblemon.mod.common.CobblemonSounds
 import com.cobblemon.mod.common.item.crafting.washer.WasherInput
-import com.cobblemon.mod.common.util.isServerSide
 import net.minecraft.core.BlockPos
+import net.minecraft.core.HolderLookup
+import net.minecraft.core.NonNullList
+import net.minecraft.nbt.CompoundTag
 import net.minecraft.sounds.SoundSource
+import net.minecraft.world.ContainerHelper
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.block.entity.BlockEntity
 import net.minecraft.world.level.block.state.BlockState
@@ -24,6 +27,7 @@ class CopperWasherBlockEntity(val pos: BlockPos, val state: BlockState): BlockEn
     override fun setTheItem(item: ItemStack) {
         this.item = item
         level?.updateNeighborsAt(pos, state.block)
+        setChanged()
     }
 
     fun craft() {
@@ -39,5 +43,21 @@ class CopperWasherBlockEntity(val pos: BlockPos, val state: BlockState): BlockEn
         setChanged()
         level.playSound(null, pos, CobblemonSounds.WASHER_WASH, SoundSource.BLOCKS)
         level.sendBlockUpdated(worldPosition, blockState, blockState, 3)
+    }
+
+    override fun saveAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
+        super.saveAdditional(tag, registries)
+        if (!theItem.isEmpty) {
+            tag.put("Item", theItem.save(registries))
+        }
+    }
+
+    override fun loadAdditional(tag: CompoundTag, registries: HolderLookup.Provider) {
+        super.loadAdditional(tag, registries)
+        theItem = if (tag.contains("Item")) {
+            ItemStack.parse(registries, tag.get("Item")).orElse(ItemStack.EMPTY)
+        } else {
+            ItemStack.EMPTY
+        }
     }
 }

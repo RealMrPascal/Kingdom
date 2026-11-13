@@ -6,9 +6,10 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
-package com.cobblemon.mod.common.block.appliances
+package com.cobblemon.mod.common.block.appliances.fridge
 
 import com.cobblemon.mod.common.CobblemonBlockEntities
+import com.cobblemon.mod.common.block.appliances.WeatheringCopperAppliance
 import com.cobblemon.mod.common.util.isServerSide
 import com.cobblemon.mod.common.util.rotateShape
 import com.mojang.serialization.MapCodec
@@ -280,4 +281,22 @@ open class CopperFridgeBlock(settings: Properties) : BaseEntityBlock(settings), 
     }
 
     fun getBottomPos(level: Level, pos: BlockPos) = if (level.getBlockState(pos).getValue(HALF) == DoubleBlockHalf.UPPER) pos.below() else pos
+
+    override fun onRemove(
+        state: BlockState,
+        level: Level,
+        pos: BlockPos,
+        newState: BlockState,
+        movedByPiston: Boolean
+    ) {
+        val replacementBlock = newState.block as? CopperFridgeBlock
+        if (state.block != replacementBlock && replacementBlock != null) {
+            val otherPos = if (state.getValue(HALF) == DoubleBlockHalf.LOWER) pos.above() else pos.below()
+            val otherState = level.getBlockState(otherPos)
+            if (otherState.block == state.block && otherState.getValue(HALF) != state.getValue(HALF)) {
+                level.setBlock(otherPos, replacementBlock.withPropertiesOf(otherState), UPDATE_ALL)
+            }
+        }
+        WeatheringCopperAppliance.handleOnRemove(state, level, pos, newState, movedByPiston)
+    }
 }

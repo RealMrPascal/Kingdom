@@ -1,4 +1,4 @@
-package com.cobblemon.mod.common.block.appliances
+package com.cobblemon.mod.common.block.appliances.mower
 
 import com.cobblemon.mod.common.CobblemonBlockEntities
 import net.minecraft.core.BlockPos

@@ -1185,6 +1185,7 @@
   "cobblemon.container.campfire_pot": "Campfire Pot",
   "cobblemon.container.campfire_pot.recipe_book.toggle_recipes": "Showing Cookable",
   "cobblemon.container.tm_machine": "TM Machine",
+  "cobblemon.container.copper_oven": "Copper Oven",
   "cobblemon.ui.edit.habitat": "Habitat Editor",
   "cobblemon.ui.edit.habitat.mimic_id": "Mimic Block ID",
   "cobblemon.ui.edit.habitat.phase_order": "Phase Order: %s",
