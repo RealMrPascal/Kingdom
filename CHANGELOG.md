@@ -17,6 +17,7 @@
 - Fixed Ponigiri food values for AppleSkin integration
 - Fixed errors emitted by typos in Parched Peat bog structure files
 - Fixed Unown punctuation forms (? and !) resolving to duplicate Showdown IDs and colliding in form displays.
+- Fixed flying mounts taking off after a single jump press on NeoForge instead of a double press
 
 ### Developer
 - Fixed JsonArray to MoValue conversion not working properly. 
