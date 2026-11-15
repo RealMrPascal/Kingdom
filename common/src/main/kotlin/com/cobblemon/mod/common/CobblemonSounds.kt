@@ -444,7 +444,7 @@ object CobblemonSounds : PlatformRegistry<Registry<SoundEvent>, ResourceKey<Regi
     )
 
     @JvmField
-    val APPLIANCE_BLOCK_SOUNDS = SoundType(1f, 1.1f,
+    val APPLIANCE_BLOCK_SOUNDS = SoundType(1f, 1.0f,
         APPLIANCE_BREAK,
         APPLIANCE_STEP,
         APPLIANCE_PLACE,
