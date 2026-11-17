@@ -7,6 +7,7 @@
 - Added sounds to Gigaton Hammer and Pyro Ball
 - Added stepsounds to Venusaur, Blastoise, Dewgong, Rhydon, Rhyhorn, Parasect and Mr. Mime.
 - Added the Copper Oven, Copper Fridge, Copper Washer, Copper Fan, and Copper Mower.
+- Added the Rotom Data Monitor.
 
 ### Changes
 - Amethyst now grows from Typegem core blocks like typegems do
