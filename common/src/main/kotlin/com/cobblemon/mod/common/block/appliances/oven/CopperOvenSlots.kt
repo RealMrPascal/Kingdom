@@ -20,6 +20,8 @@ import net.minecraft.world.item.ItemStack
 abstract class OvenInputSlot(
     container: Container, slot: Int, x: Int, y: Int, val menu: CopperOvenMenu
 ) : Slot(container, slot, x, y) {
+    val containerSlotIndex = slot
+
     override fun setChanged() {
         super.setChanged()
         this.menu.slotsChanged(this.container)
@@ -35,29 +37,6 @@ class OvenSeasoningSlot(menu: CopperOvenMenu, container: Container, slot: Int, x
 
 class OvenIngredientSlot(container: Container, slot: Int, x: Int, y: Int, menu: CopperOvenMenu) : OvenInputSlot(container, slot, x, y, menu) {
     override fun mayPlace(stack: ItemStack): Boolean {
-        return !this.menu.isSlotDisabled(this.index) && super.mayPlace(stack)
+        return !this.menu.isSlotDisabled(this.containerSlotIndex) && super.mayPlace(stack)
     }
-}
-
-class OvenResultSlot(
-    container: CraftingContainer,
-    index: Int,
-    x: Int,
-    y: Int
-) : Slot(container, index, x, y) {
-
-    override fun onTake(player: Player, stack: ItemStack) {
-        if (stack.has(CobblemonItemComponents.FLAVOUR)) {
-            stack.set(CobblemonItemComponents.CRAFTED, true)
-        }
-
-        val menu = player.containerMenu
-        if (menu is CopperOvenMenu) {
-            menu.broadcastChanges()
-            player.playNotifySound(CobblemonSounds.CAMPFIRE_POT_TAKE_ITEM, SoundSource.MASTER, 1.0f, 1.0f)
-        }
-
-        super.onTake(player, stack)
-    }
-    override fun mayPlace(stack: ItemStack): Boolean = false
 }

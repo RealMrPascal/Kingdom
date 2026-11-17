@@ -1,5 +1,5 @@
 {
-  "parent": "cobblemon:block/copper_fan_pushing",
+  "parent": "cobblemon:block/copper_wall_fan_pushing",
 	"textures": {
 		"blades": "cobblemon:block/functional/copper_appliances/copper_fan_blades_fast"
 	}

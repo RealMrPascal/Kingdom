@@ -40,14 +40,13 @@ import net.minecraft.world.phys.shapes.CollisionContext
 import net.minecraft.world.phys.shapes.Shapes
 import net.minecraft.world.phys.shapes.VoxelShape
 //TODO: All the Fan appliance stuff
-//TODO: Able to place the Fan on Walls, models and hitbox are there (blockstate would need edits to support it)
 open class CopperFanBlock(settings: Properties) : HorizontalDirectionalBlock(settings), SimpleWaterloggedBlock {
 
     companion object {
         val CODEC: MapCodec<CopperFanBlock> = RecordCodecBuilder.mapCodec {
             it.group(propertiesCodec()).apply(it, ::CopperFanBlock) }
-        //val FACE = //TODO: Floor/Wall
-        val POWER = BlockStateProperties.POWER;
+        val WALL = BooleanProperty.create("wall")
+        val POWER = BlockStateProperties.POWER
         val PUSH = BooleanProperty.create("push")
 
         val FLOOR_HITBOX = Shapes.or(
@@ -60,7 +59,7 @@ open class CopperFanBlock(settings: Properties) : HorizontalDirectionalBlock(set
         registerDefaultState(stateDefinition.any()
             .setValue(HORIZONTAL_FACING, Direction.NORTH)
             .setValue(WATERLOGGED, false)
-            //.setValue(FACE, AttachFace.FLOOR)
+            .setValue(WALL, false)
             .setValue(POWER, 0)
             .setValue(PUSH, true) //If True, fan pushes entities, If False, fan is cosmetic only
         )
@@ -87,7 +86,7 @@ open class CopperFanBlock(settings: Properties) : HorizontalDirectionalBlock(set
     override fun codec(): MapCodec<CopperFanBlock> = CODEC
 
     override fun createBlockStateDefinition(builder: StateDefinition.Builder<Block, BlockState>) {
-        builder.add(HORIZONTAL_FACING, WATERLOGGED, /*FACE,*/ POWER, PUSH)
+        builder.add(HORIZONTAL_FACING, WATERLOGGED, WALL, POWER, PUSH)
     }
 
     override fun getFluidState(blockState: BlockState): FluidState? = if (blockState.getValue(WATERLOGGED)) Fluids.WATER.getSource(false) else super.getFluidState(blockState)
@@ -102,7 +101,11 @@ open class CopperFanBlock(settings: Properties) : HorizontalDirectionalBlock(set
 
     override fun getCollisionShape(state: BlockState, level: BlockGetter, pos: BlockPos, context: CollisionContext): VoxelShape {
         val direction = state.getValue(HORIZONTAL_FACING)
-        return rotateShape(Direction.NORTH, direction, FLOOR_HITBOX)
+        return if (state.getValue(WALL)) {
+            rotateShape(Direction.NORTH, direction, WALL_HITBOX)
+        } else {
+            rotateShape(Direction.NORTH, direction, FLOOR_HITBOX)
+        }
     }
 
     override fun neighborChanged(
@@ -171,6 +174,29 @@ open class CopperFanBlock(settings: Properties) : HorizontalDirectionalBlock(set
 
     override fun getStateForPlacement(context: BlockPlaceContext): BlockState? {
         val fluidState = context.level.getFluidState(context.clickedPos)
-        return super.getStateForPlacement(context)?.setValue(HORIZONTAL_FACING, context.horizontalDirection.opposite)?.setValue(WATERLOGGED, fluidState.type === Fluids.WATER)
+        val face = context.clickedFace
+        val wall = face.axis != Direction.Axis.Y
+        val power = context.level.getBestNeighborSignal(context.clickedPos)
+        val state = super.getStateForPlacement(context)
+            ?.setValue(HORIZONTAL_FACING, if (wall) face else context.horizontalDirection.opposite)
+            ?.setValue(WATERLOGGED, fluidState.type === Fluids.WATER)
+            ?.setValue(WALL, wall)
+            ?.setValue(POWER, power)
+            ?: return null
+
+        context.level.scheduleTick(context.clickedPos, this, 1) // Tick to check if there's power
+        return state.takeIf { it.canSurvive(context.level, context.clickedPos) }
+    }
+
+    override fun onRemove(
+        state: BlockState,
+        level: Level,
+        pos: BlockPos,
+        newState: BlockState,
+        movedByPiston: Boolean
+    ) {
+        if (BlockEntitySoundTracker.isActive(pos, CobblemonSounds.FAN_BLOW.location)) {
+            BlockEntitySoundTracker.stop(pos, CobblemonSounds.FAN_BLOW.location)
+        }
     }
 }

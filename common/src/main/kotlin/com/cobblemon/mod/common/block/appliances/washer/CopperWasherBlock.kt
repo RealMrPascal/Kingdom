@@ -70,8 +70,19 @@ open class CopperWasherBlock(settings: Properties) : BaseEntityBlock(settings), 
         if (state.getValue(WATERLOGGED)) {
             world.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(world))
         }
+
+        world.setBlock(pos, state.setValue(POWERED, world.hasNeighborSignal(pos)), 3)
+        attemptCraft(world, pos)
+
         return if (state.getValue(HORIZONTAL_FACING).opposite == direction && !state.canSurvive(world, pos)) Blocks.AIR.defaultBlockState()
         else super.updateShape(state, direction, neighborState, world, pos, neighborPos)
+    }
+
+    fun attemptCraft(level: LevelAccessor, pos: BlockPos) {
+        val entity = level.getBlockEntity(pos) as CopperWasherBlockEntity
+        if (level.getBlockState(pos).getValue(POWERED) && !entity.theItem.isEmpty) {
+            entity.craft()
+        }
     }
 
     override fun getCollisionShape(state: BlockState, level: BlockGetter, pos: BlockPos, context: CollisionContext): VoxelShape {
@@ -95,7 +106,7 @@ open class CopperWasherBlock(settings: Properties) : BaseEntityBlock(settings), 
     override fun hasAnalogOutputSignal(state: BlockState) = true
 
     override fun getAnalogOutputSignal(state: BlockState, level: Level, pos: BlockPos): Int {
-        return if ((level.getBlockEntity(pos) as CopperWasherBlockEntity).theItem != ItemStack.EMPTY) 1 else 0
+        return if (!(level.getBlockEntity(pos) as CopperWasherBlockEntity).theItem.isEmpty) 1 else 0
     }
 
     override fun useItemOn(
@@ -108,12 +119,11 @@ open class CopperWasherBlock(settings: Properties) : BaseEntityBlock(settings), 
         hitResult: BlockHitResult
     ): ItemInteractionResult {
         val entity = level.getBlockEntity(pos) as CopperWasherBlockEntity
-        val item = entity.theItem
-        if (item == ItemStack.EMPTY) {
+        if (entity.theItem.isEmpty) {
             if (level.isServerSide()) {
                 entity.theItem = stack.copyWithCount(1)
                 if (!player.isCreative) stack.shrink(1)
-                entity.craft()
+                attemptCraft(level, pos)
             }
             return ItemInteractionResult.SUCCESS
         } else {

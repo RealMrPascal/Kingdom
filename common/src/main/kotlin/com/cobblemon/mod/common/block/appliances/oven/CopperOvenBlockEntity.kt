@@ -12,6 +12,8 @@ import com.cobblemon.mod.common.CobblemonBlockEntities
 import com.cobblemon.mod.common.CobblemonRecipeTypes
 import com.cobblemon.mod.common.CobblemonSounds
 import com.cobblemon.mod.common.api.cooking.Seasonings
+import com.cobblemon.mod.common.block.appliances.oven.CopperOvenBlock.Companion.COOKING
+import com.cobblemon.mod.common.block.appliances.oven.CopperOvenBlock.CookingState
 import com.cobblemon.mod.common.item.crafting.CookingPotRecipeBase
 import com.cobblemon.mod.common.util.lang
 import com.cobblemon.mod.common.util.playSoundServer
@@ -24,9 +26,9 @@ import net.minecraft.core.HolderLookup
 import net.minecraft.core.NonNullList
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.nbt.ListTag
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket
 import net.minecraft.resources.ResourceLocation
 import net.minecraft.server.level.ServerLevel
-import net.minecraft.sounds.SoundEvent
 import net.minecraft.sounds.SoundEvents
 import net.minecraft.sounds.SoundSource
 import net.minecraft.world.Container
@@ -34,6 +36,7 @@ import net.minecraft.world.ContainerHelper
 import net.minecraft.world.WorldlyContainer
 import net.minecraft.world.entity.item.ItemEntity
 import net.minecraft.world.entity.player.Inventory
+import net.minecraft.world.entity.player.Player
 import net.minecraft.world.entity.player.StackedContents
 import net.minecraft.world.inventory.*
 import net.minecraft.world.item.ItemStack
@@ -44,6 +47,7 @@ import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.HorizontalDirectionalBlock
 import net.minecraft.world.level.block.entity.BaseContainerBlockEntity
+import net.minecraft.world.level.block.entity.ContainerOpenersCounter
 import net.minecraft.world.level.block.entity.HopperBlockEntity
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.phys.Vec3
@@ -99,27 +103,46 @@ class CopperOvenBlockEntity(pos: BlockPos, state: BlockState) : BaseContainerBlo
         fun serverTick(level: Level, pos: BlockPos, state: BlockState, ovenBlockEntity: CopperOvenBlockEntity) {
             if (level.isClientSide) return
 
-            if (ovenBlockEntity.closeDelay > 0) ovenBlockEntity.closeDelay--
+            ovenBlockEntity.stateManager.recheckOpeners(level, pos, state)
             var hasChanged = false
             val craftingInput = CraftingInput.of(3, 3, ovenBlockEntity.items.subList(1, 10))
 
             val powered = level.hasNeighborSignal(pos)
-            val wasCooking = state.getValue(CopperOvenBlock.COOKING) == CopperOvenBlock.CookingState.COOKING
-            val cookingState = if (powered) {
-                CopperOvenBlock.CookingState.COOKING
-            } else {
-                CopperOvenBlock.CookingState.CLOSED
+            val powerRose = powered && !ovenBlockEntity.lastPowered
+            val powerFell = !powered && ovenBlockEntity.lastPowered
+            if (powerRose || powerFell) {
+                ovenBlockEntity.lastPowered = powered
+                ovenBlockEntity.setChanged()
             }
+
+            var currentState = level.getBlockState(pos)
             if (powered) {
-                level.setBlockAndUpdate(pos, state.setValue(CopperOvenBlock.COOKING, cookingState))
+                ovenBlockEntity.ejectDelay = NO_EJECT_PENDING
+                ovenBlockEntity.closeDelay = 0
+                if (currentState.getValue(COOKING) != CookingState.COOKING ||
+                    currentState.getValue(CopperOvenBlock.EJECTING)
+                ) {
+                    currentState = currentState
+                        .setValue(COOKING, CookingState.COOKING)
+                        .setValue(CopperOvenBlock.EJECTING, false)
+                    level.setBlockAndUpdate(pos, currentState)
+                }
+            } else if (powerFell) {
+                ovenBlockEntity.ejectDelay = EJECT_DELAY_TICKS
+                ovenBlockEntity.closeDelay = 0
+                currentState = currentState
+                    .setValue(COOKING, CookingState.CLOSED)
+                    .setValue(CopperOvenBlock.EJECTING, true)
+                level.setBlockAndUpdate(pos, currentState)
+            } else {
+                if (currentState.getValue(COOKING) == CookingState.COOKING) {
+                    currentState = currentState.setValue(COOKING, CookingState.CLOSED)
+                    level.setBlockAndUpdate(pos, currentState)
+                }
             }
 
             val previousEjectDelay = ovenBlockEntity.ejectDelay
-            if (powered) {
-                ovenBlockEntity.ejectDelay = NO_EJECT_PENDING
-            } else if (wasCooking) {
-                ovenBlockEntity.ejectDelay = EJECT_DELAY_TICKS
-            } else if (ovenBlockEntity.ejectDelay in 1..EJECT_DELAY_TICKS) {
+            if (!powered && !powerFell && ovenBlockEntity.ejectDelay in 1..EJECT_DELAY_TICKS) {
                 ovenBlockEntity.ejectDelay--
             }
             if (ovenBlockEntity.ejectDelay != previousEjectDelay) {
@@ -203,15 +226,23 @@ class CopperOvenBlockEntity(pos: BlockPos, state: BlockState) : BaseContainerBlo
 //                level.setBlock(pos, state.setValue(CopperOvenBlock.COOKING, newCookingState), 3)
 //            }
 
-            if (ovenBlockEntity.ejectDelay == 0 && ovenBlockEntity.getItem(RESULT_SLOT).isEmpty) {
+            if (!powered && ovenBlockEntity.ejectDelay == 0 && ovenBlockEntity.getItem(RESULT_SLOT).isEmpty) {
                 ovenBlockEntity.ejectDelay = NO_EJECT_PENDING
                 ovenBlockEntity.setChanged()
+                currentState = level.getBlockState(pos)
+                if (currentState.getValue(CopperOvenBlock.EJECTING)) {
+                    level.setBlockAndUpdate(pos, currentState.setValue(CopperOvenBlock.EJECTING, false))
+                }
             }
 
             if (!powered && ovenBlockEntity.ejectDelay == 0 && !ovenBlockEntity.getItem(RESULT_SLOT).isEmpty) {
-                ovenBlockEntity.eject(level as ServerLevel, state, pos)
-            } else if (level.getBlockState(pos).getValue(CopperOvenBlock.EJECTING) && ovenBlockEntity.closeDelay == 0) {
-                level.setBlockAndUpdate(pos, state.setValue(CopperOvenBlock.EJECTING, false))
+                ovenBlockEntity.eject(level as ServerLevel, level.getBlockState(pos), pos)
+            } else if (!powered && ovenBlockEntity.ejectDelay == NO_EJECT_PENDING) {
+                if (ovenBlockEntity.closeDelay > 0) ovenBlockEntity.closeDelay--
+                if (level.getBlockState(pos).getValue(CopperOvenBlock.EJECTING) && ovenBlockEntity.closeDelay == 0) {
+                    currentState = level.getBlockState(pos)
+                    level.setBlockAndUpdate(pos, currentState.setValue(CopperOvenBlock.EJECTING, false))
+                }
             }
 
             if (hasChanged) setChanged(level, pos, state)
@@ -225,18 +256,74 @@ class CopperOvenBlockEntity(pos: BlockPos, state: BlockState) : BaseContainerBlo
     private var cookingProgress: Int = 0
     private var cookingTotalTime: Int = COOKING_TOTAL_TIME
     private var ejectDelay: Int = NO_EJECT_PENDING
+    private var lastPowered: Boolean = state.getValue(COOKING) == CookingState.COOKING
     var time: Int = 0
-    private val disabledSlots = BooleanArray(12)
+    private val disabledSlots = BooleanArray(ITEMS_SIZE)
     var closeDelay: Int = 0
+
+    private val stateManager: ContainerOpenersCounter = object : ContainerOpenersCounter() {
+        override fun onOpen(
+            level: Level,
+            pos: BlockPos,
+            state: BlockState
+        ) {
+            level.setBlockAndUpdate(pos, state.setValue(COOKING, CookingState.OPEN))
+            level.playSound(null, pos, SoundEvents.CHEST_OPEN, SoundSource.BLOCKS)
+        }
+
+        override fun onClose(
+            level: Level,
+            pos: BlockPos,
+            state: BlockState
+        ) {
+            level.setBlockAndUpdate(pos, state.setValue(COOKING, CookingState.CLOSED))
+            level.playSound(null, pos, SoundEvents.CHEST_CLOSE, SoundSource.BLOCKS)
+        }
+
+        override fun openerCountChanged(
+            level: Level,
+            pos: BlockPos,
+            state: BlockState,
+            old: Int,
+            new: Int
+        ) {
+            this@CopperOvenBlockEntity.onViewerCountUpdate(level, pos, state, old, new)
+        }
+
+        override fun isOwnContainer(player: Player): Boolean {
+            if (player.containerMenu is CopperOvenMenu) {
+                val inventory = (player.containerMenu as CopperOvenMenu).container
+                return inventory === this@CopperOvenBlockEntity
+            }
+            return false
+        }
+    }
+
+    override fun startOpen(player: Player) {
+        if (!this.remove && !player.isSpectator) {
+            stateManager.incrementOpeners(player, level, blockPos, blockState)
+        }
+    }
+
+    override fun stopOpen(player: Player) {
+        if (!this.remove && !player.isSpectator) {
+            stateManager.decrementOpeners(player, level, blockPos, blockState)
+        }
+    }
+
+    fun onViewerCountUpdate(world: Level, pos: BlockPos, state: BlockState, oldViewerCount: Int, newViewerCount: Int) {
+        val block = state.block
+        world.blockEvent(pos, block, 1, newViewerCount)
+    }
 
     val dataAccess: ContainerData = object : ContainerData {
         override fun get(index: Int): Int = when (index) {
             COOKING_PROGRESS_INDEX -> cookingProgress
             COOKING_PROGRESS_TOTAL_TIME_INDEX -> cookingTotalTime
-            IS_DOOR_OPEN_INDEX -> if (blockState.getValue(CopperOvenBlock.COOKING) == CopperOvenBlock.CookingState.OPEN) 1 else 0
+            IS_DOOR_OPEN_INDEX -> if (blockState.getValue(COOKING) == CookingState.OPEN) 1 else 0
             COOKING_POT_COLOR_INDEX -> 0
             DISABLED_SLOTS_INDEX -> {
-                disabledSlots.indices.fold(0) { mask, slot ->
+                (CRAFTING_GRID_SLOTS.first..SEASONING_SLOTS.last).fold(0) { mask, slot ->
                     if (disabledSlots[slot]) mask or (1 shl slot) else mask
                 }
             }
@@ -248,8 +335,8 @@ class CopperOvenBlockEntity(pos: BlockPos, state: BlockState) : BaseContainerBlo
                 COOKING_PROGRESS_INDEX -> cookingProgress = value
                 COOKING_PROGRESS_TOTAL_TIME_INDEX -> cookingTotalTime = value
                 DISABLED_SLOTS_INDEX -> {
-                    disabledSlots.indices.forEach { index ->
-                        disabledSlots[index] = value and (1 shl index) != 0
+                    for (slot in CRAFTING_GRID_SLOTS.first..SEASONING_SLOTS.last) {
+                        disabledSlots[slot] = value and (1 shl slot) != 0
                     }
                     setChanged()
                 }
@@ -324,8 +411,7 @@ class CopperOvenBlockEntity(pos: BlockPos, state: BlockState) : BaseContainerBlo
 
     fun isSlotDisabled(slot: Int): Boolean {
         if (slot !in 1..12) return false
-        val mask = dataAccess.get(DISABLED_SLOTS_INDEX)
-        return mask and (1 shl (slot - 1)) != 0
+        return disabledSlots[slot]
     }
 
     override fun getDefaultName() = lang("container.copper_oven")
@@ -359,12 +445,11 @@ class CopperOvenBlockEntity(pos: BlockPos, state: BlockState) : BaseContainerBlo
         tag.put("PendingRemainders", remainderList)
         tag.putInt("CookingProgress", cookingProgress)
         tag.putInt("EjectDelay", ejectDelay)
+        tag.putBoolean("LastPowered", lastPowered)
         val intList: IntList = IntArrayList()
 
-        for (slot in 1..12) {
-            if (this.isSlotDisabled(slot)) {
-                intList.add(slot)
-            }
+        for (slot in CRAFTING_GRID_SLOTS.first..SEASONING_SLOTS.last) {
+            if (disabledSlots[slot]) intList.add(slot)
         }
 
         tag.putIntArray("DisabledSlots", intList)
@@ -387,12 +472,17 @@ class CopperOvenBlockEntity(pos: BlockPos, state: BlockState) : BaseContainerBlo
         } else {
             NO_EJECT_PENDING
         }
+        lastPowered = if (tag.contains("LastPowered")) {
+            tag.getBoolean("LastPowered")
+        } else {
+            blockState.getValue(COOKING) == CookingState.COOKING
+        }
         val slots = tag.getIntArray("DisabledSlots")
 
         disabledSlots.fill(false)
         for (slot in slots) {
             if (slot in 1..12) {
-                disabledSlots[slot - 1] = true
+                disabledSlots[slot] = true
             }
         }
     }
@@ -404,9 +494,9 @@ class CopperOvenBlockEntity(pos: BlockPos, state: BlockState) : BaseContainerBlo
         val state = level.getBlockState(worldPosition)
         if (state.block !is CopperOvenBlock) return
 
-        val newCookingState = if (open) CopperOvenBlock.CookingState.OPEN else CopperOvenBlock.CookingState.CLOSED
-        if (state.getValue(CopperOvenBlock.COOKING) != newCookingState) {
-            level.setBlock(worldPosition, state.setValue(CopperOvenBlock.COOKING, newCookingState), Block.UPDATE_ALL)
+        val newCookingState = if (open) CookingState.OPEN else CookingState.CLOSED
+        if (state.getValue(COOKING) != newCookingState) {
+            level.setBlock(worldPosition, state.setValue(COOKING, newCookingState), Block.UPDATE_ALL)
             setChanged()
         }
     }
@@ -414,7 +504,8 @@ class CopperOvenBlockEntity(pos: BlockPos, state: BlockState) : BaseContainerBlo
     override fun getContainerSize() = items.size
 
     override fun getSlotsForFace(side: Direction): IntArray {
-        val inputSlots = (CRAFTING_GRID_SLOTS + SEASONING_SLOTS).toList()
+        val inputSlots = (CRAFTING_GRID_SLOTS + SEASONING_SLOTS)
+            .filterNot(::isSlotDisabled)
         return if (side == Direction.DOWN) {
             inputSlots.toIntArray()
         } else {
@@ -464,7 +555,6 @@ class CopperOvenBlockEntity(pos: BlockPos, state: BlockState) : BaseContainerBlo
         val oldState = level.getBlockState(blockPos)
         level.sendBlockUpdated(blockPos, oldState, level.getBlockState(blockPos), Block.UPDATE_ALL)
         setChanged()
-        level.sendBlockUpdated(blockPos, oldState, level.getBlockState(blockPos), Block.UPDATE_ALL)
     }
 
     fun consumeCraftingIngredients(recipe: CookingPotRecipeBase, level: Level, pos: BlockPos, state: BlockState,  ovenBlockEntity: CopperOvenBlockEntity) {
@@ -547,33 +637,41 @@ class CopperOvenBlockEntity(pos: BlockPos, state: BlockState) : BaseContainerBlo
             .filter { it != null && !it.isEmpty }
 
     override fun canPlaceItem(slot: Int, stack: ItemStack): Boolean {
-        return if (
-            slot !in CRAFTING_GRID_SLOTS && slot !in SEASONING_SLOTS ||
-            isSlotDisabled(slot)
+        if (slot !in CRAFTING_GRID_SLOTS && slot !in SEASONING_SLOTS || isSlotDisabled(slot)) return false
+
+        val itemStack = items[slot]
+        if (!itemStack.isEmpty &&
+            (!ItemStack.isSameItemSameComponents(itemStack, stack) || itemStack.count >= itemStack.maxStackSize)
         ) {
-            false
-        } else {
-            val itemStack = this.items[slot]
-            val i = itemStack.count
-            i < itemStack.maxStackSize && (itemStack.isEmpty || !this.smallerStackExist(i, itemStack, slot))
+            return false
         }
+
+        return !smallerStackExists(itemStack.count, stack, slot)
     }
 
-    private fun smallerStackExist(currentSize: Int, stack: ItemStack, slot: Int): Boolean {
-        val lastSlot = if (slot in CRAFTING_GRID_SLOTS) CRAFTING_GRID_SLOTS.last else SEASONING_SLOTS.last
-        for (i in slot + 1..lastSlot) {
-            if (!this.isSlotDisabled(i)) {
-                val itemStack = this.getItem(i)
-                if (itemStack.isEmpty || itemStack.count < currentSize && ItemStack.isSameItemSameComponents(
-                        itemStack,
-                        stack
-                    )
-                ) {
-                    return true
-                }
+    private fun smallerStackExists(currentSize: Int, stack: ItemStack, slot: Int): Boolean {
+        for (candidateSlot in slot + 1..SEASONING_SLOTS.last) {
+            if (isSlotDisabled(candidateSlot)) continue
+
+            val candidate = items[candidateSlot]
+            if (candidate.isEmpty && currentSize > 0) return true
+            if (!candidate.isEmpty &&
+                ItemStack.isSameItemSameComponents(candidate, stack) &&
+                candidate.count < currentSize &&
+                candidate.count < candidate.maxStackSize
+            ) {
+                return true
             }
         }
 
         return false
+    }
+
+    override fun getUpdateTag(registries: HolderLookup.Provider): CompoundTag {
+        return saveWithoutMetadata(registries)
+    }
+
+    override fun getUpdatePacket(): ClientboundBlockEntityDataPacket {
+        return ClientboundBlockEntityDataPacket.create(this)
     }
 }

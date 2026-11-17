@@ -110,20 +110,17 @@ open class CopperMowerBlock(settings: Properties) : HorizontalDirectionalBlock(s
 
         val result = lootTable.getRandomItems(params, random)
         val block = result.getOrNull(0)?.item as? BlockItem
-        val item = result.getOrNull(1)
+        val items = result.subList(1, result.size)
 
         if (block == null || block == Blocks.AIR) {
             level.destroyBlock(pos.below(), false)
         } else {
             level.setBlockAndUpdate(pos.below(), block.block.defaultBlockState())
         }
-        item?.let {
-            val facing = state.getValue(HORIZONTAL_FACING).opposite
-            val itemEntity =
-                ItemEntity(level,
-                    pos.x + 0.5, pos.y + 0.5, pos.z + 0.5,
-                    it
-                )
+
+        val facing = state.getValue(HORIZONTAL_FACING).opposite
+        items.forEach {
+            val itemEntity = ItemEntity(level, pos.x + 0.5, pos.y + 0.5, pos.z + 0.5, it)
             itemEntity.deltaMovement = Vec3(facing.stepX.toDouble(), 0.0, facing.stepZ.toDouble()).scale(0.2)
             level.addFreshEntity(itemEntity)
         }
@@ -160,6 +157,6 @@ open class CopperMowerBlock(settings: Properties) : HorizontalDirectionalBlock(s
 
     override fun getStateForPlacement(context: BlockPlaceContext): BlockState? {
         val fluidState = context.level.getFluidState(context.clickedPos)
-        return super.getStateForPlacement(context)?.setValue(HORIZONTAL_FACING, context.horizontalDirection.opposite)?.setValue(WATERLOGGED, fluidState.type === Fluids.WATER)
+        return super.getStateForPlacement(context)?.setValue(HORIZONTAL_FACING, context.horizontalDirection)?.setValue(WATERLOGGED, fluidState.type === Fluids.WATER)
     }
 }

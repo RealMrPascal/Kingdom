@@ -705,6 +705,7 @@ open class FossilMultiblockEntity(
     private var lastLightningBolt: UUID? = null
 
     fun checkLightning(level: ServerLevel): Boolean {
+        if (this.multiblockStructure != null) return false
         val bolt = level.getEntitiesOfClass(
             LightningBolt::class.java,
             AABB.ofSize(blockPos.center, 1.0, 4.0, 1.0)

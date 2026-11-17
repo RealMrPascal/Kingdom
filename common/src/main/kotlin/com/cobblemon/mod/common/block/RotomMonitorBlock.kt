@@ -10,7 +10,6 @@ package com.cobblemon.mod.common.block
 
 import com.cobblemon.mod.common.CobblemonBlocks
 import com.cobblemon.mod.common.CobblemonSounds
-import com.cobblemon.mod.common.block.DamagedMonitorBlock.BrokenMonitorScreen
 import com.cobblemon.mod.common.block.DamagedMonitorBlock.Companion.HITBOX_EAST
 import com.cobblemon.mod.common.block.DamagedMonitorBlock.Companion.HITBOX_NORTH
 import com.cobblemon.mod.common.block.DamagedMonitorBlock.Companion.HITBOX_SOUTH
@@ -25,7 +24,6 @@ import net.minecraft.world.level.BlockGetter
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.HorizontalDirectionalBlock
-import net.minecraft.world.level.block.state.BlockBehaviour
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.block.state.StateDefinition
 import net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING
@@ -52,11 +50,11 @@ class RotomMonitorBlock(settings: Properties) : Block(settings), PokemonDisguise
         builder.add(MonitorBlock.SCREEN)
     }
 
-    override fun playerWillDestroy(level: Level, pos: BlockPos, state: BlockState, player: Player): BlockState? {
+    override fun attack(state: BlockState, level: Level, pos: BlockPos, player: Player) {
         if (!level.isClientSide) {
             spawnPokemon(level, pos, state, player as ServerPlayer)
         }
-        return super.playerWillDestroy(level, pos, state, player)
+        return super.attack(state, level, pos, player)
     }
 
     override fun getShape(

@@ -14,10 +14,9 @@ import com.cobblemon.mod.common.CobblemonSounds
 import com.cobblemon.mod.common.item.crafting.washer.WasherInput
 import net.minecraft.core.BlockPos
 import net.minecraft.core.HolderLookup
-import net.minecraft.core.NonNullList
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.sounds.SoundSource
-import net.minecraft.world.ContainerHelper
+import net.minecraft.world.Container
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.block.entity.BlockEntity
 import net.minecraft.world.level.block.state.BlockState
@@ -36,6 +35,10 @@ class CopperWasherBlockEntity(val pos: BlockPos, val state: BlockState): BlockEn
         this.item = item
         level?.updateNeighborsAt(pos, state.block)
         setChanged()
+        level?.let { level ->
+            val block = level.getBlockState(pos).block as? CopperWasherBlock
+            block?.attemptCraft(level, pos)
+        }
     }
 
     fun craft() {
@@ -67,5 +70,12 @@ class CopperWasherBlockEntity(val pos: BlockPos, val state: BlockState): BlockEn
         } else {
             ItemStack.EMPTY
         }
+    }
+
+    override fun canPlaceItem(slot: Int, stack: ItemStack) = theItem.isEmpty
+
+    override fun canTakeItem(target: Container, slot: Int, stack: ItemStack): Boolean {
+        setChanged()
+        return !stack.isEmpty
     }
 }

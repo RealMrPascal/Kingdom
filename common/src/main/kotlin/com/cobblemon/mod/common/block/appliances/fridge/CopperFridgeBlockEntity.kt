@@ -9,35 +9,35 @@
 package com.cobblemon.mod.common.block.appliances.fridge
 
 import com.cobblemon.mod.common.CobblemonBlockEntities
-import com.cobblemon.mod.common.CobblemonNetwork.sendPacket
-import com.cobblemon.mod.common.net.messages.client.effect.SpawnSnowstormParticlePacket
-import com.cobblemon.mod.common.util.cobblemonResource
+import com.cobblemon.mod.common.util.sendParticlesServer
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.core.HolderLookup
+import net.minecraft.core.particles.ParticleTypes
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.Container
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
+import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.block.entity.BlockEntity
 import net.minecraft.world.level.block.entity.BlockEntityTicker
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.phys.Vec3
 import net.minecraft.world.ticks.ContainerSingleItem
+import kotlin.random.Random
 
 class CopperFridgeBlockEntity(val pos: BlockPos, val state: BlockState) : BlockEntity(
     CobblemonBlockEntities.COPPER_FRIDGE, pos, state
 ), ContainerSingleItem.BlockContainerSingleItem {
 
     private var item: ItemStack = Items.AIR.defaultInstance
-    private var spawnedReadyParticle = false
     var timer: Int = -1
 
     fun processTick() {
         val serverLevel = level as? ServerLevel ?: return
 
-        if (item.`is`(Items.ICE) && !spawnedReadyParticle) {
+        if (item.`is`(Items.ICE)) {
             val facing = state.getValue(CopperFridgeBlock.FACING)
             val particlePosition = Vec3(
                 pos.x + 0.5,
@@ -51,14 +51,24 @@ class CopperFridgeBlockEntity(val pos: BlockPos, val state: BlockState) : BlockE
                 Direction.WEST -> 270F
                 else -> 0F
             }
-            val packet = SpawnSnowstormParticlePacket(cobblemonResource("rotomfridge_doorready"), particlePosition, rotation)
+//            val packet = SpawnSnowstormParticlePacket(cobblemonResource("rotomfridge_doorready"), particlePosition, rotation)
 
-            serverLevel.players()
-                .filter { it.distanceToSqr(particlePosition.x, particlePosition.y, particlePosition.z) <= 32.0 * 32.0 }
-                .forEach { it.sendPacket(packet) }
-            spawnedReadyParticle = true
-        } else if (!item.`is`(Items.ICE)) {
-            spawnedReadyParticle = false
+//            serverLevel.players()
+//                .filter { it.distanceToSqr(particlePosition.x, particlePosition.y, particlePosition.z) <= 32.0 * 32.0 }
+//                .forEach { it.sendPacket(packet) }
+        } else if (item.`is`(Items.WATER_BUCKET) && serverLevel.gameTime % 15L == 0L) {
+            val blockPos = if (serverLevel.getBlockState(pos.below()).`is`(Blocks.AIR)) pos
+                else if (serverLevel.getBlockState(pos.below(2)).`is`(Blocks.AIR)) pos.below()
+                else null
+
+            blockPos?.let {
+                val pos = Vec3(
+                    blockPos.x + Random.nextDouble(0.1, 0.9),
+                    blockPos.y - 0.1,
+                    blockPos.z + Random.nextDouble(0.1, 0.9)
+                )
+                serverLevel.sendParticlesServer(ParticleTypes.DRIPPING_WATER, pos, 5, Vec3.ZERO, 1.0)
+            }
         }
 
         if (!serverLevel.getBlockState(pos).getValue(CopperFridgeBlock.POWERED)) return

@@ -79,13 +79,6 @@ open class CopperOvenBlock(settings: Properties) : BaseEntityBlock(settings), Si
         if (state.getValue(WATERLOGGED)) {
             world.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(world))
         }
-        val powered = world.hasNeighborSignal(pos)
-        if (powered) {
-            world.setBlock(pos, state.setValue(COOKING, CookingState.COOKING), 3)
-        } else {
-            world.setBlock(pos, state.setValue(COOKING, CookingState.CLOSED), 3)
-        }
-
         if (state.getValue(HORIZONTAL_FACING).opposite == direction && !state.canSurvive(world, pos)) return Blocks.AIR.defaultBlockState()
         return super.updateShape(state, direction, neighborState, world, pos, neighborPos)
     }
@@ -174,11 +167,10 @@ open class CopperOvenBlock(settings: Properties) : BaseEntityBlock(settings), Si
 
     override fun getAnalogOutputSignal(state: BlockState, level: Level, pos: BlockPos): Int {
         val entity = level.getBlockEntity(pos) as CopperOvenBlockEntity
-        val itemCount = entity.items.count { !it.isEmpty }
         var disabledSlotCount = 0
         for (slot in 1..12) {
-            if (entity.isSlotDisabled(slot)) disabledSlotCount++
+            if (entity.isSlotDisabled(slot) || !entity.items[slot].isEmpty) disabledSlotCount++
         }
-        return itemCount + disabledSlotCount
+        return disabledSlotCount
     }
 }

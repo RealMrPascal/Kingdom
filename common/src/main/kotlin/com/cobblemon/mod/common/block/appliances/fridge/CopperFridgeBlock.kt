@@ -211,11 +211,11 @@ open class CopperFridgeBlock(settings: Properties) : BaseEntityBlock(settings), 
                     }
                 }
 
-                Items.ICE -> {
+                else -> { // In vanilla only applies to ice, but idk what if map creators wanna put some bullshit in there
                     val facing = state.getValue(HORIZONTAL_FACING)
                     val spawnPos = getBottomPos(level, pos)
                     val itemEntity =
-                        ItemEntity(level, spawnPos.x + 0.5, spawnPos.y + 0.5, spawnPos.z + 0.5, Items.ICE.defaultInstance)
+                        ItemEntity(level, spawnPos.x + 0.5, spawnPos.y + 0.5, spawnPos.z + 0.5, stack)
                     itemEntity.deltaMovement = Vec3(facing.stepX.toDouble(), 0.0, facing.stepZ.toDouble()).scale(0.2)
                     level.addFreshEntity(itemEntity)
                     getBlockEntity(level, pos).theItem = Items.AIR.defaultInstance
@@ -226,7 +226,6 @@ open class CopperFridgeBlock(settings: Properties) : BaseEntityBlock(settings), 
             return if (stack.`is`(Items.WATER_BUCKET)) ItemInteractionResult.SUCCESS
             else ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION
         }
-        return ItemInteractionResult.SUCCESS // should not be reachable, but intellij doesnt like that its not there
     }
 
     override fun getAnalogOutputSignal(state: BlockState, level: Level, pos: BlockPos): Int {

@@ -12,7 +12,6 @@ import com.cobblemon.mod.common.Cobblemon
 import com.cobblemon.mod.common.api.gui.blitk
 import com.cobblemon.mod.common.block.appliances.oven.CopperOvenMenu
 import com.cobblemon.mod.common.block.appliances.oven.OvenSeasoningSlot
-import com.cobblemon.mod.common.block.appliances.oven.OvenIngredientSlot
 import com.cobblemon.mod.common.block.appliances.oven.OvenInputSlot
 import com.cobblemon.mod.common.integration.jei.CobblemonJeiPlugin
 import com.cobblemon.mod.common.integration.jei.cooking.CampfirePotRecipeCategory
@@ -23,7 +22,6 @@ import net.fabricmc.api.Environment
 import net.minecraft.client.gui.GuiGraphics
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen
 import net.minecraft.network.chat.Component
-import net.minecraft.references.Items
 import net.minecraft.resources.ResourceLocation
 import net.minecraft.world.entity.player.Inventory
 import net.minecraft.world.inventory.Slot
@@ -32,7 +30,7 @@ import kotlin.math.ceil
 @Environment(EnvType.CLIENT)
 class CopperOvenScreen(
     menu: CopperOvenMenu,
-    val playerInventory: Inventory,
+    playerInventory: Inventory,
     title: Component
 ) : AbstractContainerScreen<CopperOvenMenu>(
     menu, playerInventory, lang("container.copper_oven")
@@ -100,7 +98,10 @@ class CopperOvenScreen(
         super.render(context, mouseX, mouseY, partialTicks)
 
         this.renderTooltip(context, mouseX, mouseY)
-        if (hoveredSlot is OvenInputSlot && !menu.isSlotDisabled(hoveredSlot!!.index) && hoveredSlot!!.item.isEmpty) {
+        if (hoveredSlot is OvenInputSlot &&
+            !menu.isSlotDisabled((hoveredSlot as OvenInputSlot).containerSlotIndex) &&
+            hoveredSlot!!.item.isEmpty
+        ) {
             context.renderTooltip(font, Component.translatable("gui.togglable_slot"), mouseX, mouseY)
         }
 
@@ -122,7 +123,7 @@ class CopperOvenScreen(
         }
 
         if (slot is OvenInputSlot) {
-            if ((menu as CopperOvenMenu).isSlotDisabled(slot.index)) {
+            if ((menu as CopperOvenMenu).isSlotDisabled(slot.containerSlotIndex)) {
                 guiGraphics.blitSprite(DISABLED_SLOT_LOCATION_SPRITE, slot.x - 1, slot.y - 1, 18, 18)
                 return
             }

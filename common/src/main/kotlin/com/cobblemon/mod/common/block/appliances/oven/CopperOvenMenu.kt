@@ -73,7 +73,7 @@ class CopperOvenMenu : RecipeBookMenu<CraftingInput, CookingPotRecipeBase>, Cont
         if (slot !in 1..12) return
 
         val maskIndex = CopperOvenBlockEntity.DISABLED_SLOTS_INDEX
-        val slotMask = 1 shl (slot - 1)
+        val slotMask = 1 shl slot
         val disabledSlots = containerData.get(maskIndex)
         containerData.set(maskIndex,
             if (enabled) disabledSlots and slotMask.inv() else disabledSlots or slotMask
@@ -84,7 +84,7 @@ class CopperOvenMenu : RecipeBookMenu<CraftingInput, CookingPotRecipeBase>, Cont
     fun isSlotDisabled(slot: Int): Boolean {
         if (slot !in 1..12) return false
         val mask = containerData.get(CopperOvenBlockEntity.DISABLED_SLOTS_INDEX)
-        return mask and (1 shl (slot - 1)) != 0
+        return mask and (1 shl slot) != 0
     }
 
     override fun clicked(slotId: Int, button: Int, clickType: ClickType, player: Player) {
@@ -97,21 +97,18 @@ class CopperOvenMenu : RecipeBookMenu<CraftingInput, CookingPotRecipeBase>, Cont
             return
         }
 
+        val containerSlot = CopperOvenBlockEntity.CRAFTING_GRID_SLOTS.first + slotId
         if (carried.isEmpty) {
-            if (isSlotDisabled(slot.index)) {
-                setSlotState(slot.index, true)
+            if (isSlotDisabled(containerSlot)) {
+                setSlotState(containerSlot, true)
                 player.playSound(SoundEvents.UI_BUTTON_CLICK.value())
             } else {
-                setSlotState(slot.index, false)
+                setSlotState(containerSlot, false)
                 player.playSound(SoundEvents.UI_BUTTON_CLICK.value(), 1.0f, 0.75f)
             }
             return
         }
 
-        if (isSlotDisabled(slot.index)) {
-            setSlotState(slot.index, true)
-            player.playSound(SoundEvents.UI_BUTTON_CLICK.value())
-        }
         super.clicked(slotId, button, clickType, player)
     }
 
@@ -306,7 +303,7 @@ class CopperOvenMenu : RecipeBookMenu<CraftingInput, CookingPotRecipeBase>, Cont
         return if (j != 0 && i != 0) {
             Mth.clamp((i.toFloat() / j.toFloat()), 0.0F, 1.0F)
         } else {
-            0.0F;
+            0.0F
         }
     }
 }
