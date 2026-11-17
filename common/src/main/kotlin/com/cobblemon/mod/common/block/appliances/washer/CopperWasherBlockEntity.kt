@@ -50,7 +50,8 @@ class CopperWasherBlockEntity(val pos: BlockPos, val state: BlockState): BlockEn
             .getRecipeFor(CobblemonRecipeTypes.WASHER, input, level)
             .orElse(null) ?: return
 
-        theItem = recipe.value().assemble(input, level.registryAccess())
+        item = recipe.value().assemble(input, level.registryAccess())
+        level.updateNeighborsAt(pos, state.block)
         setChanged()
         level.playSound(null, pos, CobblemonSounds.WASHER_WASH, SoundSource.BLOCKS)
         level.sendBlockUpdated(worldPosition, blockState, blockState, 3)
