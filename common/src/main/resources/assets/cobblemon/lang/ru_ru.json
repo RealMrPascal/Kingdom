@@ -3582,11 +3582,11 @@
     "cobblemon.species.koffing.name": "Коффинг",
     "cobblemon.species.koffing.desc": "Коффинг воплощает токсичные вещества. Он смешивает токсины с сырым мусором, вызывая химическую реакцию, в результате которой образуется ужасно сильный ядовитый газ. Чем выше температура, тем больше газа вырабатывает этот покемон.",
     "cobblemon.species.weezing.name": "Визинг",
-    "cobblemon.species.weezing.desc": "It can’t suck in air quite as well as a Galarian Weezing, but the toxins it creates are more potent than those of its counterpart.",
+    "cobblemon.species.weezing.desc": "Визинг поочерёдно сжимает и раздувает свои два тела, чтобы смешать внутри них ядовитые газы. Чем больше смешиваются газы, тем сильнее становятся токсины. При этом покемон также становится всё более зловонным.",
     "cobblemon.species.rhyhorn.name": "Райхорн",
-    "cobblemon.species.rhyhorn.desc": "Ludicrously strong—when it butts heads with a mountain, it is the mountain that shatters. But its short legs struggle with turns, and it is incapable of stopping unless it collides with something.",
+    "cobblemon.species.rhyhorn.desc": "У Райхорна очень маленький мозг. Он настолько недалёкий, что во время бега забывает, зачем вообще начал бежать. Видимо, иногда он вспоминает, если разгромит что-нибудь.",
     "cobblemon.species.rhydon.name": "Райдон",
-    "cobblemon.species.rhydon.desc": "Rapidly rotates its horn to bore through bedrock. It swaggers around volcanic regions, protected from the lava's heat by its tough, armorlike hide.",
+    "cobblemon.species.rhydon.desc": "У Райдона есть рог, который служит ему сверлом. Он использует его для разрушения камней и валунов. Иногда этот покемон врезается в потоки магмы, но его бронеподобная кожа не даёт ему почувствовать жар.",
     "cobblemon.species.chansey.name": "Ченси",
     "cobblemon.species.chansey.desc": "This purehearted Pokémon shares its eggs with the injured.",
     "cobblemon.species.tangela.name": "Тангела",
@@ -6797,7 +6797,7 @@
     "cobblemon.ui.pokedex.info.form.slowking-galar": "Галарский",
     "cobblemon.ui.pokedex.info.form.ampharos-mega": "Мега",
     "cobblemon.ui.pokedex.info.form.mewtwo-megax": "Мега X",
-    "cobblemon.ui.pokedex.info.form.weezing-galar": "Галарский",
+    "cobblemon.ui.pokedex.info.form.weezing-galar": "Галарская форма",
     "cobblemon.ui.pokedex.info.form.kingler-gmax": "Гигантамакс",
     "cobblemon.ui.pokedex.info.form.slowbro-galar": "Галарская форма",
     "cobblemon.ui.pokedex.info.form.persian-alola": "Алольская форма",
@@ -9148,5 +9148,6 @@
     "cobblemon.species.voltorb-hisui.desc": "Загадочный покемон, внешне напоминающий покебол. Когда он возбуждается, он разряжает электрический заряд, накопленный в животе, а затем громко и хохотливо смеётся.",
     "cobblemon.species.electrode-hisui.desc": "Ткань на поверхности его тела по своему составу удивительно похожа на априкорн. При раздражении этот покемон выделяет электрический ток, равный 20 молниям.",
     "cobblemon.species.exeggutor-alola.desc": "Психические способности этого покемона уже не так сильны, как раньше. Голова на хвосте этого Экзекьютора сканирует окружение с помощью слабой телепатии.",
-    "cobblemon.species.marowak-alola.desc": "Когда он бьёт противников своей костью, на них распространяется проклятое пламя. Никакое количество воды не сможет погасить это пламя."
+    "cobblemon.species.marowak-alola.desc": "Когда он бьёт противников своей костью, на них распространяется проклятое пламя. Никакое количество воды не сможет погасить это пламя.",
+    "cobblemon.species.weezing-galar.desc": "Этот покемон поглощает частицы, загрязняющие воздух. Вместо того чтобы оставлять помёт, он выделяет чистый воздух."
 }
