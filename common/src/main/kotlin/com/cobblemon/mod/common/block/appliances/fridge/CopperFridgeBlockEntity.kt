@@ -9,6 +9,7 @@
 package com.cobblemon.mod.common.block.appliances.fridge
 
 import com.cobblemon.mod.common.CobblemonBlockEntities
+import com.cobblemon.mod.common.CobblemonSounds
 import com.cobblemon.mod.common.util.sendParticlesServer
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
@@ -16,6 +17,7 @@ import net.minecraft.core.HolderLookup
 import net.minecraft.core.particles.ParticleTypes
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.server.level.ServerLevel
+import net.minecraft.sounds.SoundSource
 import net.minecraft.world.Container
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
@@ -75,6 +77,7 @@ class CopperFridgeBlockEntity(val pos: BlockPos, val state: BlockState) : BlockE
         if (timer > 0) timer--
         if (timer == 0 && item.item == Items.WATER_BUCKET) {
             theItem = Items.ICE.defaultInstance
+            (level as? ServerLevel)?.playSound(null, pos, CobblemonSounds.FRIDGE_FROST, SoundSource.BLOCKS, 1.0f, 1.0f)
             timer = -1
         }
     }

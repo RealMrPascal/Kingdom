@@ -1225,6 +1225,33 @@
       { "name": "cobblemon:block/appliance/roto_washer_wash_4", "volume": 0.7 }
     ]
   },
+  "block.appliance.roto_fridge_input": {
+    "subtitle": "cobblemon.subtitle.block.fridge.input",
+    "sounds": [
+      { "name": "cobblemon:block/appliance/roto_fridge_input_1", "volume": 0.7 },
+      { "name": "cobblemon:block/appliance/roto_fridge_input_2", "volume": 0.7 },
+      { "name": "cobblemon:block/appliance/roto_fridge_input_3", "volume": 0.7 },
+      { "name": "cobblemon:block/appliance/roto_fridge_input_4", "volume": 0.7 }
+    ]
+  },
+  "block.appliance.roto_fridge_output": {
+    "subtitle": "cobblemon.subtitle.block.fridge.output",
+    "sounds": [
+      { "name": "cobblemon:block/appliance/roto_fridge_output_1", "volume": 0.7 },
+      { "name": "cobblemon:block/appliance/roto_fridge_output_2", "volume": 0.7 },
+      { "name": "cobblemon:block/appliance/roto_fridge_output_3", "volume": 0.7 },
+      { "name": "cobblemon:block/appliance/roto_fridge_output_4", "volume": 0.7 }
+    ]
+  },
+  "block.appliance.roto_fridge_frost": {
+    "subtitle": "cobblemon.subtitle.block.fridge.frost",
+    "sounds": [
+      { "name": "cobblemon:block/appliance/roto_fridge_frost_1", "volume": 0.7 },
+      { "name": "cobblemon:block/appliance/roto_fridge_frost_2", "volume": 0.7 },
+      { "name": "cobblemon:block/appliance/roto_fridge_frost_3", "volume": 0.7 },
+      { "name": "cobblemon:block/appliance/roto_fridge_frost_4", "volume": 0.7 }
+    ]
+  },
   "move.absorb.actor": {
     "sounds": [ { "name": "cobblemon:move/absorb/absorb_actor", "volume": 0.3 } ]
   },

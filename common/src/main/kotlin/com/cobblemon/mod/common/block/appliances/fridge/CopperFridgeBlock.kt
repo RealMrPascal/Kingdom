@@ -9,6 +9,7 @@
 package com.cobblemon.mod.common.block.appliances.fridge
 
 import com.cobblemon.mod.common.CobblemonBlockEntities
+import com.cobblemon.mod.common.CobblemonSounds
 import com.cobblemon.mod.common.block.appliances.WeatheringCopperAppliance
 import com.cobblemon.mod.common.util.isServerSide
 import com.cobblemon.mod.common.util.rotateShape
@@ -192,7 +193,7 @@ open class CopperFridgeBlock(settings: Properties) : BaseEntityBlock(settings), 
                         if (!player.isCreative) player.setItemInHand(hand, Items.BUCKET.defaultInstance)
                         getBlockEntity(level, pos).timer = 100
                         getBlockEntity(level, pos).theItem = Items.WATER_BUCKET.defaultInstance
-                        level.playSound(null, pos, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 1.0f, 1.0f)
+                        level.playSound(null, pos, CobblemonSounds.FRIDGE_INPUT, SoundSource.BLOCKS, 1.0f, 1.0f)
                         return ItemInteractionResult.SUCCESS
                     } else {
                         return ItemInteractionResult.FAIL
@@ -218,6 +219,7 @@ open class CopperFridgeBlock(settings: Properties) : BaseEntityBlock(settings), 
                         ItemEntity(level, spawnPos.x + 0.5, spawnPos.y + 0.5, spawnPos.z + 0.5, stack)
                     itemEntity.deltaMovement = Vec3(facing.stepX.toDouble(), 0.0, facing.stepZ.toDouble()).scale(0.2)
                     level.addFreshEntity(itemEntity)
+                    level.playSound(null, pos, CobblemonSounds.FRIDGE_OUTPUT, SoundSource.BLOCKS, 1.0f, 1.0f)
                     getBlockEntity(level, pos).theItem = Items.AIR.defaultInstance
                     return ItemInteractionResult.SUCCESS
                 }

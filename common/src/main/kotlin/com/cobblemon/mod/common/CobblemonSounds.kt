@@ -417,6 +417,12 @@ object CobblemonSounds : PlatformRegistry<Registry<SoundEvent>, ResourceKey<Regi
     @JvmField
     val WASHER_WASH = this.create("block.appliance.roto_washer_wash")
     @JvmField
+    val FRIDGE_INPUT = this.create("block.appliance.roto_fridge_input")
+    @JvmField
+    val FRIDGE_OUTPUT = this.create("block.appliance.roto_fridge_output")
+    @JvmField
+    val FRIDGE_FROST = this.create("block.appliance.roto_fridge_frost")
+    @JvmField
     val FAN_BLOW = this.create("block.appliance.roto_fan_blow")
     @JvmField
     val FAN_START = this.create("block.appliance.roto_fan_start")
