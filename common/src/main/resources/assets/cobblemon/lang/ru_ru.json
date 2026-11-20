@@ -3678,11 +3678,11 @@
     "cobblemon.species.typhlosion.name": "Тайфлоужн",
     "cobblemon.species.typhlosion.desc": "Тайфлоужн скрывается за мерцающим маревом, которое он создаёт с помощью своего невероятно жаркого пламени. Этот покемон создаёт мощные огненные взрывы, превращающие всё вокруг в пепел.",
     "cobblemon.species.totodile.name": "Тотодайл",
-    "cobblemon.species.totodile.desc": "Despite the smallness of its body, Totodile’s jaws are very powerful. While the Pokémon may think it is just playfully nipping, its bite has enough power to cause serious injury.",
+    "cobblemon.species.totodile.desc": "Несмотря на небольшие размеры тела, челюсти Тотодайла очень мощные. Хотя сам покемон может думать, что он просто игриво покусывает, его укус обладает достаточной силой, чтобы нанести серьёзную травму.",
     "cobblemon.species.croconaw.name": "Кроконав",
-    "cobblemon.species.croconaw.desc": "Once Croconaw has clamped its jaws on its foe, it will absolutely not let go. Because the tips of its fangs are forked back like barbed fishhooks, they become impossible to remove when they have sunk in.",
+    "cobblemon.species.croconaw.desc": "Когда Кроконав смыкает челюсти на противнике, он уже ни за что его не отпустит. Поскольку концы его клыков загнуты назад, подобно рыболовным крючкам, их невозможно убрать, как только они вонзаются в плоть.",
     "cobblemon.species.feraligatr.name": "Фералигатр",
-    "cobblemon.species.feraligatr.desc": "Feraligatr intimidates its foes by opening its huge mouth. In battle, it will kick the ground hard with its thick and powerful hind legs to charge at the foe at an incredible speed.",
+    "cobblemon.species.feraligatr.desc": "Фералигатр запугивает противников, открывая свою огромную пасть. В битве он с силой отталкивается от земли мощными задними лапами и бросается на врага с невероятной скоростью.",
     "cobblemon.species.sentret.name": "Сентрет",
     "cobblemon.species.sentret.desc": "When Sentret sleeps, it does so while another stands guard. The sentry wakes the others at the first sign of danger. When this Pokémon becomes separated from its pack, it becomes incapable of sleep due to fear.",
     "cobblemon.species.furret.name": "Фуррет",
@@ -9171,5 +9171,8 @@
     "cobblemon.species.mewtwo-megax.desc": "Психическая энергия укрепила его мышцы. Сила его хвата составляет одну тонну, и он может преодолеть стометровку ровно за две секунды!",
     "cobblemon.species.mewtwo-megay.desc": "Несмотря на уменьшившиеся размеры, его психическая сила феноменально возросла. Он может разнести небоскрёб вдребезги одной лишь мыслью.",
     "cobblemon.ui.pokedex.info.form.meganium-mega": "Мега Меганиум",
-    "cobblemon.species.meganium-mega.desc": "Этот покемон может выпустить невероятно мощный Солнечный луч из своих четырёх цветков. Это также называют Мега солнечной пушкой."
+    "cobblemon.species.meganium-mega.desc": "Этот покемон может выпустить невероятно мощный Солнечный луч из своих четырёх цветков. Это также называют Мега солнечной пушкой.",
+    "cobblemon.species.typhlosion-hisui.desc": "Говорят, что своим пламенем он очищает заблудшие, покинутые души и указывает им путь в загробный мир. Полагаю, на его облик повлияла энергия священной горы, возвышающейся в центре Хисуи.",
+    "cobblemon.ui.pokedex.info.form.feraligatr-mega": "Мега Фералигатр",
+    "cobblemon.species.feraligatr-mega.desc": "Благодаря своим конечностям и капюшоноподобному плавнику, этот покемон образует гигантские челюсти, сила укуса которых в 10 раз превышает силу укуса настоящих челюстей Мега Фералигатра."
 }
