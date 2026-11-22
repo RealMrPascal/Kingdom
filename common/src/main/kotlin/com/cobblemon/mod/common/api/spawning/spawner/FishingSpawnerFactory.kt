@@ -9,7 +9,6 @@
 package com.cobblemon.mod.common.api.spawning.spawner
 
 import com.cobblemon.mod.common.Cobblemon
-import com.cobblemon.mod.common.CobblemonPoiTypes
 import com.cobblemon.mod.common.api.spawning.BestSpawner
 import com.cobblemon.mod.common.api.spawning.CobblemonSpawnPools
 import com.cobblemon.mod.common.api.spawning.detail.SpawnPool
@@ -23,11 +22,8 @@ import com.cobblemon.mod.common.api.spawning.spawner.FishingSpawnerFactory.build
 import com.cobblemon.mod.common.block.habitat.HabitatBlockEntity
 import com.cobblemon.mod.common.util.mutableLazy
 import net.minecraft.core.BlockPos
-import net.minecraft.core.Holder
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.server.level.ServerPlayer
-import net.minecraft.world.entity.ai.village.poi.PoiManager
-import net.minecraft.world.entity.ai.village.poi.PoiType
 import net.minecraft.world.item.ItemStack
 
 
@@ -78,22 +74,9 @@ object FishingSpawnerFactory {
     }
 
     fun findHabitatInfluences(world: ServerLevel, position: BlockPos, spawner: Spawner): Array<HabitatBlockEntity> {
-
-        val habitatBlockPositions = world.poiManager.findAll(
-            { holder: Holder<PoiType> -> holder.`is`(CobblemonPoiTypes.HABITAT_BLOCK_KEY) },
-            { true },
-            position,
-            HabitatBlockDetector.RANGE,
-            PoiManager.Occupancy.ANY
-        ).toList()
-
-        // just fyi, HabitatBlockEntity implements SpawningInfluence
-        val influentialHabitats = habitatBlockPositions
-            .mapNotNull { pos -> world.getBlockEntity(pos) as? HabitatBlockEntity }
-            .filter { habitatBlockEntity -> habitatBlockEntity.getInfluentialRange(spawner) > 0 }
+        return HabitatBlockDetector
+            .findLoadedHabitats(world, position, HabitatBlockDetector.RANGE, spawner)
             .toTypedArray()
-
-        return influentialHabitats
     }
 
     /**
