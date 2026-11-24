@@ -14,6 +14,8 @@ import com.cobblemon.mod.common.CobblemonSounds
 import com.cobblemon.mod.common.api.cooking.Seasonings
 import com.cobblemon.mod.common.block.appliances.oven.CopperOvenBlock.Companion.COOKING
 import com.cobblemon.mod.common.block.appliances.oven.CopperOvenBlock.CookingState
+import com.cobblemon.mod.common.client.sound.BlockEntitySoundTracker
+import com.cobblemon.mod.common.client.sound.instances.CancellableSoundInstance
 import com.cobblemon.mod.common.item.crafting.CookingPotRecipeBase
 import com.cobblemon.mod.common.util.lang
 import com.cobblemon.mod.common.util.playSoundServer
@@ -81,23 +83,26 @@ class CopperOvenBlockEntity(pos: BlockPos, state: BlockState) : BaseContainerBlo
         const val IS_DOOR_OPEN_INDEX = 2
         const val COOKING_POT_COLOR_INDEX = 3
         const val DISABLED_SLOTS_INDEX = 4
+        val RUNNING_SOUND = CobblemonSounds.OVEN_COOK
 
         fun clientTick(level: Level, pos: BlockPos, state: BlockState, ovenBlockEntity: CopperOvenBlockEntity) {
             if (!level.isClientSide) return
 
-            val isCooking = state.getValue(CopperOvenBlock.COOKING) == CopperOvenBlock.CookingState.COOKING
-//            val isRunningSoundActive = BlockEntitySoundTracker.isActive(pos, campfireBlockEntity.runningSound.location)
+            val isCooking = state.getValue(COOKING) == CookingState.COOKING
+            val isRunningSoundActive = BlockEntitySoundTracker.isActive(pos, RUNNING_SOUND.location)
             val containsItems = ovenBlockEntity.getSeasonings().isNotEmpty() || ovenBlockEntity.getIngredients().isNotEmpty()
 
-//            if (containsItems) {
-//                if (isCooking) {
-////                    if (!isRunningSoundActive) BlockEntitySoundTracker.play(pos, CancellableSoundInstance(campfireBlockEntity.runningSound, pos, true, 1.0f, 1.0f))
-//                } else {
-////                    BlockEntitySoundTracker.stop(pos, campfireBlockEntity.runningSound.location)
-//                }
-//            } else {
-////                BlockEntitySoundTracker.stop(pos, campfireBlockEntity.runningSound.location)
-//            }
+            if (containsItems) {
+                if (isCooking) {
+                    if (!isRunningSoundActive) BlockEntitySoundTracker.play(pos,
+                        CancellableSoundInstance(RUNNING_SOUND, pos, true, 1.0f, 1.0f)
+                    )
+                } else {
+                    BlockEntitySoundTracker.stop(pos, RUNNING_SOUND.location)
+                }
+            } else {
+                BlockEntitySoundTracker.stop(pos, RUNNING_SOUND.location)
+            }
         }
 
         fun serverTick(level: Level, pos: BlockPos, state: BlockState, ovenBlockEntity: CopperOvenBlockEntity) {
@@ -128,11 +133,12 @@ class CopperOvenBlockEntity(pos: BlockPos, state: BlockState) : BaseContainerBlo
                     level.setBlockAndUpdate(pos, currentState)
                 }
             } else if (powerFell) {
-                ovenBlockEntity.ejectDelay = EJECT_DELAY_TICKS
                 ovenBlockEntity.closeDelay = 0
+                val hasResult = !ovenBlockEntity.getItem(RESULT_SLOT).isEmpty
+                ovenBlockEntity.ejectDelay = if (hasResult) EJECT_DELAY_TICKS else NO_EJECT_PENDING
                 currentState = currentState
                     .setValue(COOKING, CookingState.CLOSED)
-                    .setValue(CopperOvenBlock.EJECTING, true)
+                    .setValue(CopperOvenBlock.EJECTING, hasResult)
                 level.setBlockAndUpdate(pos, currentState)
             } else {
                 if (currentState.getValue(COOKING) == CookingState.COOKING) {
@@ -206,25 +212,12 @@ class CopperOvenBlockEntity(pos: BlockPos, state: BlockState) : BaseContainerBlo
                                     ovenBlockEntity
                                 )
 
-                                level.playSoundServer(
-                                    position = pos.bottomCenter,
-                                    sound = CobblemonSounds.CAMPFIRE_POT_COOK,
-                                )
-
                                 hasChanged = true
                             }
                         }
                     }
                 }
             }
-
-            val isCookingNow = ovenBlockEntity.cookingProgress > 0
-
-//            if (isCookingBefore != isCookingNow) {
-//                hasChanged = true
-//                val newCookingState = if (isCookingNow) CopperOvenBlock.CookingState.COOKING else CopperOvenBlock.CookingState.CLOSED
-//                level.setBlock(pos, state.setValue(CopperOvenBlock.COOKING, newCookingState), 3)
-//            }
 
             if (!powered && ovenBlockEntity.ejectDelay == 0 && ovenBlockEntity.getItem(RESULT_SLOT).isEmpty) {
                 ovenBlockEntity.ejectDelay = NO_EJECT_PENDING
@@ -268,7 +261,7 @@ class CopperOvenBlockEntity(pos: BlockPos, state: BlockState) : BaseContainerBlo
             state: BlockState
         ) {
             level.setBlockAndUpdate(pos, state.setValue(COOKING, CookingState.OPEN))
-            level.playSound(null, pos, SoundEvents.CHEST_OPEN, SoundSource.BLOCKS)
+            level.playSound(null, pos, CobblemonSounds.OVEN_OPEN, SoundSource.BLOCKS)
         }
 
         override fun onClose(
@@ -277,7 +270,7 @@ class CopperOvenBlockEntity(pos: BlockPos, state: BlockState) : BaseContainerBlo
             state: BlockState
         ) {
             level.setBlockAndUpdate(pos, state.setValue(COOKING, CookingState.CLOSED))
-            level.playSound(null, pos, SoundEvents.CHEST_CLOSE, SoundSource.BLOCKS)
+            level.playSound(null, pos, CobblemonSounds.OVEN_CLOSE, SoundSource.BLOCKS)
         }
 
         override fun openerCountChanged(
@@ -404,7 +397,7 @@ class CopperOvenBlockEntity(pos: BlockPos, state: BlockState) : BaseContainerBlo
         container?.setChanged()
         dispenseRemainders(level, pos, container, facing)
         level.setBlockAndUpdate(pos, level.getBlockState(pos).setValue(CopperOvenBlock.EJECTING, true))
-        level.playSound(null, pos, SoundEvents.DISPENSER_DISPENSE, SoundSource.BLOCKS)
+        level.playSound(null, pos, CobblemonSounds.OVEN_EJECT, SoundSource.BLOCKS)
         closeDelay = 10
         onItemUpdate(level)
     }

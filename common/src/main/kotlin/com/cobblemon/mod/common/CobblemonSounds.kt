@@ -415,6 +415,14 @@ object CobblemonSounds : PlatformRegistry<Registry<SoundEvent>, ResourceKey<Regi
     @JvmField
     val MOWER_CUT = this.create("block.appliance.roto_mower_cut")
     @JvmField
+    val OVEN_OPEN = this.create("block.appliance.roto_oven_open")
+    @JvmField
+    val OVEN_CLOSE = this.create("block.appliance.roto_oven_close")
+    @JvmField
+    val OVEN_EJECT = this.create("block.appliance.roto_oven_eject")
+    @JvmField
+    val OVEN_COOK = this.create("block.appliance.roto_oven_cook")
+    @JvmField
     val WASHER_WASH = this.create("block.appliance.roto_washer_wash")
     @JvmField
     val FRIDGE_INPUT = this.create("block.appliance.roto_fridge_input")

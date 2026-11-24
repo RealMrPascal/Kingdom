@@ -9,12 +9,14 @@
 package com.cobblemon.mod.common.block.appliances.oven
 
 import com.cobblemon.mod.common.CobblemonBlockEntities
+import com.cobblemon.mod.common.CobblemonSounds
 import com.cobblemon.mod.common.block.appliances.WeatheringCopperAppliance
 import com.cobblemon.mod.common.util.rotateShape
 import com.mojang.serialization.MapCodec
 import com.mojang.serialization.codecs.RecordCodecBuilder
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
+import net.minecraft.sounds.SoundSource
 import net.minecraft.util.StringRepresentable
 import net.minecraft.world.InteractionResult
 import net.minecraft.world.entity.player.Player
@@ -118,8 +120,10 @@ open class CopperOvenBlock(settings: Properties) : BaseEntityBlock(settings), Si
             if (player.isCrouching) {
                 if (cooking == CookingState.OPEN) {
                     level.setBlockAndUpdate(pos, state.setValue(COOKING, CookingState.CLOSED))
+                    level.playSound(null, pos, CobblemonSounds.OVEN_CLOSE, SoundSource.BLOCKS)
                 } else {
                     level.setBlockAndUpdate(pos, state.setValue(COOKING, CookingState.OPEN))
+                    level.playSound(null, pos, CobblemonSounds.OVEN_OPEN, SoundSource.BLOCKS)
                 }
             } else {
                 openContainer(level, pos, player)

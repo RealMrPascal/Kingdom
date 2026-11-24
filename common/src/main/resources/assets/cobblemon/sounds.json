@@ -1201,28 +1201,61 @@
   "block.appliance.roto_fan_start": {
     "subtitle": "cobblemon.subtitle.block.fan.start",
     "sounds": [
-      { "name": "cobblemon:block/appliance/roto_fan_start_1", "volume": 0.7 },
-      { "name": "cobblemon:block/appliance/roto_fan_start_2", "volume": 0.7 },
-      { "name": "cobblemon:block/appliance/roto_fan_start_3", "volume": 0.7 },
-      { "name": "cobblemon:block/appliance/roto_fan_start_4", "volume": 0.7 }
+      { "name": "cobblemon:block/appliance/roto_fan_start1", "volume": 0.7 },
+      { "name": "cobblemon:block/appliance/roto_fan_start2", "volume": 0.7 },
+      { "name": "cobblemon:block/appliance/roto_fan_start3", "volume": 0.7 },
+      { "name": "cobblemon:block/appliance/roto_fan_start4", "volume": 0.7 }
     ]
   },
   "block.appliance.roto_fan_stop": {
     "subtitle": "cobblemon.subtitle.block.fan.stop",
     "sounds": [
-      { "name": "cobblemon:block/appliance/roto_fan_stop_1", "volume": 0.7 },
-      { "name": "cobblemon:block/appliance/roto_fan_stop_2", "volume": 0.7 },
-      { "name": "cobblemon:block/appliance/roto_fan_stop_3", "volume": 0.7 },
-      { "name": "cobblemon:block/appliance/roto_fan_stop_4", "volume": 0.7 }
+      { "name": "cobblemon:block/appliance/roto_fan_stop1", "volume": 0.7 },
+      { "name": "cobblemon:block/appliance/roto_fan_stop2", "volume": 0.7 },
+      { "name": "cobblemon:block/appliance/roto_fan_stop3", "volume": 0.7 },
+      { "name": "cobblemon:block/appliance/roto_fan_stop4", "volume": 0.7 }
+    ]
+  },
+  "block.appliance.roto_oven_open": {
+    "subtitle": "cobblemon.subtitle.block.oven.open",
+    "sounds": [
+      { "name": "cobblemon:block/appliance/roto_oven_open_1", "volume": 0.7 },
+      { "name": "cobblemon:block/appliance/roto_oven_open_2", "volume": 0.7 },
+      { "name": "cobblemon:block/appliance/roto_oven_open_3", "volume": 0.7 },
+      { "name": "cobblemon:block/appliance/roto_oven_open_4", "volume": 0.7 }
+    ]
+  },
+  "block.appliance.roto_oven_close": {
+    "subtitle": "cobblemon.subtitle.block.oven.close",
+    "sounds": [
+      { "name": "cobblemon:block/appliance/roto_oven_close_1", "volume": 0.7 },
+      { "name": "cobblemon:block/appliance/roto_oven_close_2", "volume": 0.7 },
+      { "name": "cobblemon:block/appliance/roto_oven_close_3", "volume": 0.7 },
+      { "name": "cobblemon:block/appliance/roto_oven_close_4", "volume": 0.7 }
+    ]
+  },
+  "block.appliance.roto_oven_eject": {
+    "subtitle": "cobblemon.subtitle.block.oven.eject",
+    "sounds": [
+      { "name": "cobblemon:block/appliance/roto_oven_eject_1", "volume": 0.7 },
+      { "name": "cobblemon:block/appliance/roto_oven_eject_2", "volume": 0.7 },
+      { "name": "cobblemon:block/appliance/roto_oven_eject_3", "volume": 0.7 },
+      { "name": "cobblemon:block/appliance/roto_oven_eject_4", "volume": 0.7 }
+    ]
+  },
+  "block.appliance.roto_oven_cook": {
+    "subtitle": "cobblemon.subtitle.block.oven.cook",
+    "sounds": [
+      { "name": "cobblemon:block/appliance/roto_oven_cook", "volume": 0.7 }
     ]
   },
   "block.appliance.roto_washer_wash": {
     "subtitle": "cobblemon.subtitle.block.washer.wash",
     "sounds": [
-      { "name": "cobblemon:block/appliance/roto_washer_wash_1", "volume": 0.7 },
-      { "name": "cobblemon:block/appliance/roto_washer_wash_2", "volume": 0.7 },
-      { "name": "cobblemon:block/appliance/roto_washer_wash_3", "volume": 0.7 },
-      { "name": "cobblemon:block/appliance/roto_washer_wash_4", "volume": 0.7 }
+      { "name": "cobblemon:block/appliance/roto_washer_wash1", "volume": 0.7 },
+      { "name": "cobblemon:block/appliance/roto_washer_wash2", "volume": 0.7 },
+      { "name": "cobblemon:block/appliance/roto_washer_wash3", "volume": 0.7 },
+      { "name": "cobblemon:block/appliance/roto_washer_wash4", "volume": 0.7 }
     ]
   },
   "block.appliance.roto_fridge_input": {
