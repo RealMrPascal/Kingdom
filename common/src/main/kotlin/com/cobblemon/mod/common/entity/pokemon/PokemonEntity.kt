@@ -245,12 +245,6 @@ open class PokemonEntity(
 
     override val schedulingTracker = SchedulingTracker()
 
-    override fun getDefaultLootTable(): ResourceKey<LootTable?>? {
-        println(cobblemonResource("pokemon/${this.pokemon.species.resourceIdentifier.path}"))
-//        return ResourceKey.create(Registries.LOOT_TABLE, )
-        return super.getDefaultLootTable()
-    }
-
     val form: FormData
         get() = pokemon.form
     val behaviour: FormPokemonBehaviour
