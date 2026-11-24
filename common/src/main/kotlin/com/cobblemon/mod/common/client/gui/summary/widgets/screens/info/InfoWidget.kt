@@ -186,15 +186,6 @@ class InfoWidget(
 
         metDataWidget.render(context, pMouseX, pMouseY, pPartialTicks)
 
-
-//        val textLines = mutableListOf<MutableComponent>()
-//        pokemon.metData?.let { metData ->
-
-//        }
-//
-//        metDataWidget.textLines = textLines
-//        metDataWidget.render(context, pMouseX, pMouseY, pPartialTicks)
-
         drawScaledText(
             context = context,
             text = lang("ui.info.experience_points"),
