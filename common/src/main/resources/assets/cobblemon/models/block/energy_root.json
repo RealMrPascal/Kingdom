@@ -24,11 +24,11 @@
 			"rotation": {"angle": 0, "axis": "y", "origin": [8, 16, 8]},
 			"faces": {
 				"north": {"uv": [1, 7, 8, 15], "texture": "#0"},
-				"east": {"uv": [16, 16, 16, 22], "texture": "#0"},
+				"east": {"uv": [16, 16, 16, 16], "texture": "#0"},
 				"south": {"uv": [8, 7, 1, 15], "texture": "#0"},
-				"west": {"uv": [16, 16, 16, 22], "texture": "#0"},
+				"west": {"uv": [16, 16, 16, 16], "texture": "#0"},
 				"up": {"uv": [16, 16, 16, 16], "rotation": 270, "texture": "#0"},
-				"down": {"uv": [16, 24, 16, 16], "rotation": 90, "texture": "#0"}
+				"down": {"uv": [16, 16, 16, 16], "rotation": 90, "texture": "#0"}
 			}
 		},
 		{
