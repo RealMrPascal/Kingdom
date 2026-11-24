@@ -5,7 +5,7 @@
       "identifier": "cobblemon:explosion_charge_accretion",
       "basic_render_parameters": {
         "material": "particles_blend",
-        "texture": "textures/particle/generic/orb/orb"
+        "texture": "textures/particles/generic/orb/orb"
       }
     },
     "components": {
