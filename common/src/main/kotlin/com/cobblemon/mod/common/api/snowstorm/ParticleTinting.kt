@@ -34,7 +34,7 @@ interface ParticleTinting : CodecMapped {
         stringFromKey = { it.name },
         keyFromValue = { it.type }
     ) {
-        init {
+        override fun registerSubtypes() {
             registerSubtype(ParticleTintingType.EXPRESSION, ExpressionParticleTinting::class.java, ExpressionParticleTinting.CODEC)
             registerSubtype(ParticleTintingType.GRADIENT, GradientParticleTinting::class.java, GradientParticleTinting.CODEC)
         }

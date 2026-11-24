@@ -43,7 +43,7 @@ interface ParticleEmitterShape : CodecMapped {
         stringFromKey = { it.name },
         keyFromValue = { it.type }
     ) {
-        init {
+        override fun registerSubtypes() {
             registerSubtype(ParticleEmitterShapeType.SPHERE, SphereParticleEmitterShape::class.java, SphereParticleEmitterShape.CODEC)
             registerSubtype(ParticleEmitterShapeType.POINT, PointParticleEmitterShape::class.java, PointParticleEmitterShape.CODEC)
             registerSubtype(ParticleEmitterShapeType.BOX, BoxParticleEmitterShape::class.java, BoxParticleEmitterShape.CODEC)

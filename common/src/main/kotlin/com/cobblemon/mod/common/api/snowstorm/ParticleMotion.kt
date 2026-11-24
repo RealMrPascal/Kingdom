@@ -32,7 +32,7 @@ interface ParticleMotion : CodecMapped {
         keyFromString = ParticleMotionType::valueOf,
         stringFromKey = { it.name }
     ) {
-        init {
+        override fun registerSubtypes() {
             registerSubtype(ParticleMotionType.DYNAMIC, DynamicParticleMotion::class.java, DynamicParticleMotion.CODEC)
             registerSubtype(ParticleMotionType.STATIC, StaticParticleMotion::class.java, StaticParticleMotion.CODEC)
             registerSubtype(ParticleMotionType.PARAMETRIC, ParametricParticleMotion::class.java, ParametricParticleMotion.CODEC)
@@ -190,7 +190,7 @@ interface ParticleMotionDirection : CodecMapped {
         stringFromKey = { it.name },
         keyFromValue = { it.type }
     ) {
-        init {
+        override fun registerSubtypes() {
             // class map adapter
             registerSubtype(ParticleMotionDirectionType.INWARDS, InwardsMotionDirection::class.java, InwardsMotionDirection.CODEC)
             registerSubtype(ParticleMotionDirectionType.OUTWARDS, OutwardsMotionDirection::class.java, OutwardsMotionDirection.CODEC)

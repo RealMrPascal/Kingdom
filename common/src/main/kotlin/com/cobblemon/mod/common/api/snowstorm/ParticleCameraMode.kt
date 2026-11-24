@@ -35,7 +35,7 @@ interface ParticleCameraMode : CodecMapped {
         stringFromKey = { it.name },
         keyFromValue = { it.type }
     ) {
-        init {
+        override fun registerSubtypes() {
             registerSubtype(ParticleCameraModeType.ROTATE_XYZ, RotateXYZCameraMode::class.java, RotateXYZCameraMode.CODEC)
             registerSubtype(ParticleCameraModeType.ROTATE_Y, RotateYCameraMode::class.java, RotateYCameraMode.CODEC)
             registerSubtype(ParticleCameraModeType.LOOK_AT_XYZ, LookAtXYZ::class.java, LookAtXYZ.CODEC)

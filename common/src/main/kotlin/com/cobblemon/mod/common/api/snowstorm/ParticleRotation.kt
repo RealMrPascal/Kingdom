@@ -32,7 +32,7 @@ interface ParticleRotation : CodecMapped {
         keyFromString = ParticleRotationType::valueOf,
         stringFromKey = { it.name }
     ) {
-        init {
+        override fun registerSubtypes() {
             registerSubtype(ParticleRotationType.DYNAMIC, DynamicParticleRotation::class.java, DynamicParticleRotation.CODEC)
             registerSubtype(ParticleRotationType.PARAMETRIC, ParametricParticleRotation::class.java, ParametricParticleRotation.CODEC)
         }
