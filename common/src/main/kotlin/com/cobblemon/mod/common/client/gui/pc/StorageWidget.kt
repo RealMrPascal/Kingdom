@@ -291,9 +291,10 @@ class StorageWidget(
 
         val moves = mutableListOf<PCPokemonMove>()
         val selectedSources = mutableSetOf<PCPosition>()
-        for (row in 0 until height) {
-            for (column in 0 until width) {
-                val pokemon = selection.getPokemon(column, row) ?: continue
+
+        repeat(height) { row ->
+            repeat(width) { column ->
+                val pokemon = selection.getPokemon(column, row) ?: return@repeat
                 val source = PCPosition(selection.sourceBox, (selection.sourceRow + row) * 6 + selection.sourceColumn + column)
                 val target = PCPosition(destination.box, (destinationRow + row) * 6 + destinationColumn + column)
                 selectedSources.add(source)
@@ -303,12 +304,12 @@ class StorageWidget(
 
         if (moves.isEmpty()) return false
 
-        for (row in 0 until height) {
-            for (column in 0 until width) {
-                if (selection.getPokemon(column, row) == null) continue
+        repeat(height) { row ->
+            repeat(width) { column ->
+                if (selection.getPokemon(column, row) == null) return@repeat
                 val target = PCPosition(destination.box, (destinationRow + row) * 6 + destinationColumn + column)
-                val displacedPokemon = pc.get(target) ?: continue
-                if (target in selectedSources) continue
+                val displacedPokemon = pc.get(target) ?: return@repeat
+                if (target in selectedSources) return@repeat
 
                 val displacedSource = PCPosition(
                     selection.sourceBox,

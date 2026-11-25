@@ -286,13 +286,10 @@ open class PCStore(
         }
         if (pokemonMoves.any { (_, target, _) -> get(target) != null && target !in sourcePositions }) return false
 
-        pokemonMoves.forEach { (source, _, _) -> setAtPosition(source, null) }
-        pokemonMoves.forEach { (_, target, pokemon) -> setAtPosition(target, pokemon) }
-
-        pokemonMoves.forEach { (_, _, pokemon) ->
+        pokemonMoves.forEach { (source, target, pokemon) ->
+            setAtPosition(source, null)
+            setAtPosition(target, pokemon)
             sendPacketToObservers(RemoveClientPokemonPacket(this, pokemon.uuid))
-        }
-        pokemonMoves.forEach { (_, target, pokemon) ->
             sendPacketToObservers(SetPCPokemonPacket(uuid, target) { pokemon })
         }
         pcChangeObservable.emit(Unit)

@@ -29,8 +29,7 @@ class BoxStorageSlot(
 
         val grabbedSlot = parent.grabbedSlot
         return if (grabbedSlot == null) {
-            val pokemon = getPokemon()
-            pokemon == null || !parent.isInMultiSelection(pokemon, position)
+            getPokemon().let { it == null || !parent.isInMultiSelection(it, position) }
         } else {
             grabbedSlot.getPokemon() != getPokemon()
         }

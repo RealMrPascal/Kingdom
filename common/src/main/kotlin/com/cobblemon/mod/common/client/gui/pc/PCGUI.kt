@@ -51,6 +51,7 @@ import net.minecraft.sounds.SoundEvent
 import kotlin.isInitialized
 import net.minecraft.resources.ResourceLocation
 import net.minecraft.util.FastColor
+import org.lwjgl.glfw.GLFW
 
 class PCGUI(
     val pc: ClientPC,
@@ -870,7 +871,7 @@ class PCGUI(
 
     override fun mouseReleased(mouseX: Double, mouseY: Double, button: Int): Boolean {
         val handled = super.mouseReleased(mouseX, mouseY, button)
-        if (button == 0) {
+        if (button == GLFW.GLFW_MOUSE_BUTTON_LEFT) {
             if (selectionDragActive) {
                 dragEndX = mouseX.toInt()
                 dragEndY = mouseY.toInt()
