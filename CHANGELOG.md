@@ -5,7 +5,8 @@
 - Added the `healersSetSpawn` gamerule. When enabled, using a healing machine will set your spawnpoint.
 - A Pokémon holding a Power item now gains 1 point in the corresponding riding stat every two minutes while being ridden. The interval is configurable, and can be disabled with `-1`.
 - Added sounds to Gigaton Hammer and Pyro Ball
-- Added stepsounds to Venusaur, Blastoise, Dewgong, Rhydon, Rhyhorn, Parasect and Mr. Mime.
+- Certain Pokémon now have custom, animation-driven footstep sounds that change based on the surface! We're working on adding them to all animated Pokémon, but for now we've covered most that are rideable.
+  - Added footstep sounds to Venusaur, Blastoise, Dewgong, Rhydon, Rhyhorn, Parasect, Mr. Mime, Lapras and Aerodactyl.
 
 ### Changes
 - Amethyst now grows from Typegem core blocks like typegems do
@@ -19,7 +20,7 @@
 ### Molang & Datapacks
 - `q.is_standing_on_blocks` now properly checks for non-full blocks like slabs, Mud or Soul Sand
 - Added Molang functions to play footstep sounds based on the corresponding surface. These are intended to be used by Pokémon animations.
-- Pokémon can now have their Minecraft footstep sounds silenced in their poser. This doesn't affect emitting game events.
+- Pokémon can now have their Minecraft footstep sounds silenced in their species file. This doesn't affect emitting game events.
 
 ### Particles
 
