@@ -10,6 +10,7 @@
 
 ### Changes
 - Amethyst now grows from Typegem core blocks like typegems do
+- Pokémon that received footstep sounds this update no longer make the usual Minecraft footstep sounds. This is also the case for Crobat. (Note, game event detection like with Sculk Shriekers still functions as normal.)
 
 ### Fixes
 - Fixed Ponigiri food values for AppleSkin integration
