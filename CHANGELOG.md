@@ -17,6 +17,7 @@
 - Fixed Ponigiri food values for AppleSkin integration
 - Fixed errors emitted by typos in Parched Peat bog structure files
 - Fixed Unown punctuation forms (? and !) resolving to duplicate Showdown IDs and colliding in form displays.
+- Removed unimplemented Sweet Heart recipe 
 
 ### Developer
 - Fixed JsonArray to MoValue conversion not working properly. 
