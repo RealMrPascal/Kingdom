@@ -485,6 +485,10 @@
 				"locator_seat_1": {
 					"rotation": ["-12.5+math.cos(q.anim_time*90*3*2)*3", "0-math.cos(q.anim_time*90*3-180)*6", "0-math.cos(q.anim_time*90*3)*6"]
 				}
+			},
+			"timeline": {
+				"0.0": "q.run_molang('cobblemon:stepsound_minecraft');",
+				"0.6667": "q.run_molang('cobblemon:stepsound_minecraft');"
 			}
 		},
 		"animation.ariados.ground_run": {
@@ -1535,6 +1539,14 @@
 				"locator_seat_1": {
 					"rotation": ["-17.5+math.cos(q.anim_time*90*9*2)*4", "0+math.cos(q.anim_time*90*9-60)*4", 0]
 				}
+			},
+			"timeline": {
+				"0.125": "q.run_molang('cobblemon:stepsound_minecraft');",
+				"0.375": "q.run_molang('cobblemon:stepsound_minecraft');",
+				"0.5833": "q.run_molang('cobblemon:stepsound_minecraft');",
+				"0.7917": "q.run_molang('cobblemon:stepsound_minecraft');",
+				"1.0417": "q.run_molang('cobblemon:stepsound_minecraft');",
+				"1.25": "q.run_molang('cobblemon:stepsound_minecraft');"
 			}
 		},
 		"animation.ariados.ride_ground_walk": {
