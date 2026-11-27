@@ -17,7 +17,7 @@
 				"active_time": 1
 			},
 			"minecraft:emitter_shape_point": {
-				"offset": [-0.68571, 1.16204, -0.68571],
+				"offset": [0.68571, 1.16204, -0.68571],
 				"direction": ["((v.particle_random_1)-0.5)*4", "((v.particle_random_2)-0.5)/3", "((v.particle_random_3)-0.5)*4"]
 			},
 			"minecraft:particle_lifetime_expression": {

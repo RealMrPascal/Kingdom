@@ -22,6 +22,7 @@ import com.cobblemon.mod.common.battles.ShowdownInterpreter
 import com.cobblemon.mod.common.battles.dispatch.ActionEffectInstruction
 import com.cobblemon.mod.common.battles.dispatch.GO
 import com.cobblemon.mod.common.battles.dispatch.UntilDispatch
+import com.cobblemon.mod.common.battles.dispatch.WaitDispatch
 import com.cobblemon.mod.common.util.battleLang
 import com.cobblemon.mod.common.util.cobblemonResource
 import java.util.concurrent.CompletableFuture
@@ -82,6 +83,7 @@ class BoostInstruction(battle: PokemonBattle, val message: BattleMessage, val is
                 else -> battleLang("$rootKey.$severity", pokemon.getName(), stat)
             }
             battle.broadcastChatMessage(lang)
+            if (stages == 0) return@dispatch WaitDispatch(1F)
 
             val boostBucket = if (isBoost) BattleContext.Type.BOOST else BattleContext.Type.UNBOOST
             val context = ShowdownInterpreter.getContextFromAction(message, boostBucket, battle)
