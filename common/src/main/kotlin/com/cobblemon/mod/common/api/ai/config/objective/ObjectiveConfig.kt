@@ -11,6 +11,7 @@ package com.cobblemon.mod.common.api.ai.config.objective
 import com.cobblemon.mod.common.api.ai.BehaviourConfigurationContext
 import com.cobblemon.mod.common.api.ai.ExpressionOrEntityVariable
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.AggressiveBehaviour
+import com.cobblemon.mod.common.api.ai.biggerbrain.objective.AvoidScarekrow
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.CircleAround
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.AvoidTarget
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.Dance
@@ -92,7 +93,7 @@ interface ObjectiveConfig {
             cobblemonResource("combat_skittish") to SkittishBehaviour.Config::class.java,
             cobblemonResource("behaviour_friendly") to FriendlyBehaviour.Config::class.java,
             cobblemonResource("sleep_on_trainer_bed") to SleepOnTrainerBed.Config::class.java,
-
+            cobblemonResource("avoid_scarekrow") to AvoidScarekrow.Config::class.java
             )
     }
 
