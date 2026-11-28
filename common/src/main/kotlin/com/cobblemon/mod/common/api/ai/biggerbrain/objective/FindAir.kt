@@ -20,13 +20,14 @@ import com.cobblemon.mod.common.api.ai.biggerbrain.fixation.EntityFixation
 import com.cobblemon.mod.common.api.ai.biggerbrain.fixation.LookAndMoveFixation
 import com.cobblemon.mod.common.api.ai.config.objective.ObjectiveConfig
 import com.cobblemon.mod.common.api.ai.movement.MovementIntent
+import com.cobblemon.mod.common.api.ai.movement.PathValidation
 import com.cobblemon.mod.common.api.ai.movement.TraversalPolicy
-import com.cobblemon.mod.common.api.molang.MoLangFunctions.asMostSpecificMoLangValue
-import com.cobblemon.mod.common.util.closestPosition
+import com.cobblemon.mod.common.entity.ai.OmniPathNavigation
+import com.cobblemon.mod.common.util.distanceTo
 import com.cobblemon.mod.common.util.getIsSubmerged
 import com.cobblemon.mod.common.util.resolveFloat
-import com.cobblemon.mod.common.util.withQueryValue
 import net.minecraft.core.BlockPos
+import net.minecraft.core.Direction
 import net.minecraft.util.Mth
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.PathfinderMob
@@ -64,6 +65,7 @@ class FindAir(
             return ObjectiveStatus.BLOCKED
         }
 
+        val level = entity.level()
         val iterable = BlockPos.betweenClosed(
             Mth.floor(entity.x - 4.0),
             entity.blockY - 1,
@@ -73,19 +75,27 @@ class FindAir(
             Mth.floor(entity.z + 4.0)
         )
 
-        val blockPos = entity.closestPosition(iterable) { isAirPos(entity.level(), it) }
+        val policy = TraversalPolicy.forIntent(entity, MovementIntent.URGENT)
+        val escape = iterable.asSequence()
+            .map { it.immutable() }
+            .filter { isAirPos(level, it) }
+            .map { it.above() }
+            .sortedBy { entity.distanceTo(it) }
+            .take(MAX_CANDIDATES)
+            .mapNotNull { target ->
+                val path = when (val navigation = entity.navigation) {
+                    is OmniPathNavigation -> navigation.planPath(target, 0, policy)
+                    else -> navigation.createPath(target, 0)
+                }
+                if (path != null && path.canReach() && path.target == target &&
+                    PathValidation.isTraversable(level, entity, path)
+                ) target to path else null
+            }
+            .minByOrNull { it.second.nodeCount }
             ?: return ObjectiveStatus.INACTIVE
 
-        val walkTarget = WalkTarget(blockPos, speedMultiplier, 0)
-
-        val tracker = RegularMovementTracker.attempt(
-            entity = entity,
-            walkTarget = walkTarget,
-            policy = TraversalPolicy.forIntent(
-                entity = entity,
-                intent = MovementIntent.URGENT,
-            ),
-        )
+        val walkTarget = WalkTarget(escape.first, speedMultiplier, 0)
+        val tracker = RegularMovementTracker.following(entity, walkTarget, escape.second, policy)
 
         if (tracker != null && brain.distract(distraction)) {
             brain.fixate(
@@ -102,17 +112,21 @@ class FindAir(
     }
 
     private fun isAirPos(world: LevelReader, pos: BlockPos): Boolean {
-        val blockState = world.getBlockState(pos)
-        val aboveState = world.getBlockState(pos.above())
-        val notFluid = world.getFluidState(pos.above()).isEmpty || blockState.`is`(Blocks.BUBBLE_COLUMN)
-        val canPathfindThroughAbove = aboveState.isPathfindable(PathComputationType.LAND)
-        val solidBelow = !blockState.isPathfindable(PathComputationType.LAND)
+        val above = pos.above()
+        val state = world.getBlockState(pos)
+        val aboveState = world.getBlockState(above)
+        val notFluid = world.getFluidState(above).isEmpty || state.`is`(Blocks.BUBBLE_COLUMN)
+        val shape = state.getCollisionShape(world, pos)
 
-        return notFluid && canPathfindThroughAbove && solidBelow
+        return notFluid &&
+                aboveState.isPathfindable(PathComputationType.LAND) &&
+                !shape.isEmpty && shape.max(Direction.Axis.Y) <= 1.0 &&
+                aboveState.getCollisionShape(world, above).isEmpty
     }
 
     companion object {
         val distraction = Distraction(DistractionType.DAMAGE)
+        private const val MAX_CANDIDATES = 8
     }
 
     class Config : ObjectiveConfig {
@@ -122,10 +136,6 @@ class FindAir(
         override fun create(
             entity: LivingEntity,
             ctx: BehaviourConfigurationContext
-        ): Objective {
-            return FindAir(
-                speedMultiplier = speedMultiplier.asSimplifiedExpression(entity),
-            )
-        }
+        ): Objective = FindAir(speedMultiplier = speedMultiplier.asSimplifiedExpression(entity))
     }
 }
