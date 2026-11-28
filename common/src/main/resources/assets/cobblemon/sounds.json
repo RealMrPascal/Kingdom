@@ -2516,12 +2516,12 @@
   "stepsound.grass.minecraft": {
     "subtitle": "subtitles.block.generic.footsteps",
     "sounds": [
-      { "name": "step/grass1", "volume": 0.05 },
-      { "name": "step/grass2", "volume": 0.05 },
-      { "name": "step/grass3", "volume": 0.05 },
-      { "name": "step/grass4", "volume": 0.05 },
-      { "name": "step/grass5", "volume": 0.05 },
-      { "name": "step/grass6", "volume": 0.05 }
+      { "name": "step/grass1", "volume": 0.1 },
+      { "name": "step/grass2", "volume": 0.1 },
+      { "name": "step/grass3", "volume": 0.1 },
+      { "name": "step/grass4", "volume": 0.1 },
+      { "name": "step/grass5", "volume": 0.1 },
+      { "name": "step/grass6", "volume": 0.1 }
     ]
   },
   "stepsound.glass.minecraft": {
@@ -2547,23 +2547,23 @@
   "stepsound.mud.minecraft": {
     "subtitle": "subtitles.block.generic.footsteps",
     "sounds": [
-      { "name": "block/mud/step1", "volume": 0.2 },
-      { "name": "block/mud/step2", "volume": 0.2 },
-      { "name": "block/mud/step3", "volume": 0.2 },
-      { "name": "block/mud/step4", "volume": 0.2 },
-      { "name": "block/mud/step5", "volume": 0.2 },
-      { "name": "block/mud/step6", "volume": 0.2 }
+      { "name": "block/mud/step1", "volume": 0.08 },
+      { "name": "block/mud/step2", "volume": 0.08 },
+      { "name": "block/mud/step3", "volume": 0.08 },
+      { "name": "block/mud/step4", "volume": 0.08 },
+      { "name": "block/mud/step5", "volume": 0.08 },
+      { "name": "block/mud/step6", "volume": 0.08 }
     ]
   },
   "stepsound.stone.minecraft": {
     "subtitle": "subtitles.block.generic.footsteps",
     "sounds": [
-      { "name": "step/stone1", "volume": 0.08 },
-      { "name": "step/stone2", "volume": 0.08 },
-      { "name": "step/stone3", "volume": 0.08 },
-      { "name": "step/stone4", "volume": 0.08 },
-      { "name": "step/stone5", "volume": 0.08 },
-      { "name": "step/stone6", "volume": 0.08 }
+      { "name": "step/stone1", "volume": 0.1 },
+      { "name": "step/stone2", "volume": 0.1 },
+      { "name": "step/stone3", "volume": 0.1 },
+      { "name": "step/stone4", "volume": 0.1 },
+      { "name": "step/stone5", "volume": 0.1 },
+      { "name": "step/stone6", "volume": 0.1 }
     ]
   },
   "stepsound.wood.minecraft": {
