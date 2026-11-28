@@ -7,6 +7,7 @@
   "maleRatio": 0.5,
   "height": 17,
   "weight": 505,
+  "silenceStepSounds": true,
   "pokedex": [
     "cobblemon.species.skarmory.desc"
   ],
