@@ -863,8 +863,8 @@
 				}
 			},
 			"timeline": {
-				"0.0": "q.run_molang('cobblemon:stepsound_standard_large');",
-				"0.75": "q.run_molang('cobblemon:stepsound_standard_large');"
+				"0.0": "q.run_molang('cobblemon:stepsound_standard_medium');",
+				"0.75": "q.run_molang('cobblemon:stepsound_standard_medium');"
 			}
 		},
 		"animation.flygon.ground_run": {
