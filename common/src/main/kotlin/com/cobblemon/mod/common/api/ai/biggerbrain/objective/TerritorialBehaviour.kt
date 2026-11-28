@@ -12,9 +12,7 @@ import com.bedrockk.molang.Expression
 import com.cobblemon.mod.common.CobblemonMemories
 import com.cobblemon.mod.common.api.Priority
 import com.cobblemon.mod.common.api.ai.BehaviourConfigurationContext
-import com.cobblemon.mod.common.api.ai.ExpressionOrEntityVariable
 import com.cobblemon.mod.common.api.ai.asSimplifiedExpression
-import com.cobblemon.mod.common.api.ai.asVariables
 import com.cobblemon.mod.common.api.ai.biggerbrain.BiggerBrain
 import com.cobblemon.mod.common.api.ai.biggerbrain.LookingTracker
 import com.cobblemon.mod.common.api.ai.biggerbrain.distraction.Distraction
@@ -24,16 +22,13 @@ import com.cobblemon.mod.common.api.ai.biggerbrain.fixation.EntityFixation
 import com.cobblemon.mod.common.api.ai.biggerbrain.fixation.LookAndLockFixation
 import com.cobblemon.mod.common.api.ai.config.objective.ObjectiveConfig
 import com.cobblemon.mod.common.api.molang.MoLangFunctions.asMostSpecificMoLangValue
-import com.cobblemon.mod.common.api.npc.configuration.MoLangConfigVariable
 import com.cobblemon.mod.common.entity.pokemon.PokemonEntity
 import com.cobblemon.mod.common.util.asExpression
-import com.cobblemon.mod.common.util.mainThreadRuntime
 import com.cobblemon.mod.common.util.resolveBoolean
 import com.cobblemon.mod.common.util.resolveFloat
 import com.cobblemon.mod.common.util.resolveInt
 import com.cobblemon.mod.common.util.resolveString
 import com.cobblemon.mod.common.util.withQueryValue
-import com.mojang.datafixers.util.Either
 import com.sun.jna.Memory
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.ai.memory.MemoryModuleType
@@ -57,7 +52,7 @@ class TerritorialBehaviour(
 ) {
 
     private var remainingCooldownTicks = 0
-    private val objectiveDescription: String = mainThreadRuntime.resolveString(description)
+    private val objectiveDescription = molang.resolveString(description)
     private var cryCooldownTicks = 0
     private var proximityAttackCooldown = 0
     private var satiationHitCount = 999
@@ -85,13 +80,12 @@ class TerritorialBehaviour(
 
                 if (attackTarget == null) {
                     // approach, cry, or fight
-                    val runtime = mainThreadRuntime.withQueryValue("entity", entity.asMostSpecificMoLangValue())
-                        .withQueryValue("target", trackedEntity!!.asMostSpecificMoLangValue())
+                    molang.withQueryValue("target", trackedEntity!!.asMostSpecificMoLangValue())
                     val distanceToTarget = entity.distanceTo(trackedEntity!!)
-                    val _attackRange = runtime.resolveFloat(attackRange)
+                    val _attackRange = molang.resolveFloat(attackRange)
                     if (_attackRange > distanceToTarget && proximityAttackCooldown <= 0) {
                         // give em a warning shot
-                        val attackDuration = runtime.resolveInt(maxAttackDuration)
+                        val attackDuration = molang.resolveInt(maxAttackDuration)
                         satiationHitCount = 1
                         brain.setMemory(MemoryModuleType.ATTACK_TARGET, trackedEntity, attackDuration.toLong())
                         fixation = brain.fixate(
@@ -166,8 +160,8 @@ class TerritorialBehaviour(
                         brain.eraseMemory(MemoryModuleType.ATTACK_TARGET)
                     } else {
                         // We smacked them, refresh our attack timer
-                        val runtime = mainThreadRuntime.withQueryValue("entity", (livingEntity).asMostSpecificMoLangValue())
-                        val attackDuration = runtime.resolveInt(maxAttackDuration)
+                        molang.withQueryValue("entity", (livingEntity).asMostSpecificMoLangValue())
+                        val attackDuration = molang.resolveInt(maxAttackDuration)
                         brain.setMemory(MemoryModuleType.ATTACK_TARGET, livingEntity, attackDuration.toLong())
                     }
                 }
@@ -183,13 +177,13 @@ class TerritorialBehaviour(
             if (value != null) {
                 // Something just smacked us, see if we should get mad about it.
                 val livingEntity = value
-                val runtime = mainThreadRuntime.withQueryValue("entity", (entity).asMostSpecificMoLangValue())
+                molang.withQueryValue("entity", (entity).asMostSpecificMoLangValue())
                     .withQueryValue("target", livingEntity.asMostSpecificMoLangValue())
-                val shouldTarget = runtime.resolveBoolean(condition) && runtime.resolveBoolean(targetCondition)
+                val shouldTarget = molang.resolveBoolean(condition) && molang.resolveBoolean(targetCondition)
                 if (shouldTarget && brain.distract(Distraction.FORCE)) {
                     brain.setMemory(
                         MemoryModuleType.ATTACK_TARGET, livingEntity,
-                        runtime.resolveInt(maxAttackDuration).toLong()
+                        molang.resolveInt(maxAttackDuration).toLong()
                     )
                     satiationHitCount = 999
                     trackedEntity = livingEntity
@@ -214,33 +208,31 @@ class TerritorialBehaviour(
     }
 
     class Config : ObjectiveConfig {
-        val speedMultiplier: ExpressionOrEntityVariable = Either.left("0.5".asExpression())
-        val attackRange: ExpressionOrEntityVariable = Either.left("7.0".asExpression())
-        val engageRange: ExpressionOrEntityVariable = Either.left("13.0".asExpression())
-        val disengageRange: ExpressionOrEntityVariable = Either.left("15.0".asExpression())
-        val condition: ExpressionOrEntityVariable = Either.left("true".asExpression())
-        val targetCondition: ExpressionOrEntityVariable = Either.left("false".asExpression())
-        val maxAttackDuration: ExpressionOrEntityVariable = Either.left("300".asExpression())
-        val description: ExpressionOrEntityVariable = Either.left("'Territorial Behaviour'".asExpression())
+        val speedMultiplier = createVariable("0.5")
+        val attackRange = createVariable("7.0")
+        val engageRange = createVariable("13.0")
+        val disengageRange = createVariable("15.0")
+        val condition = createVariable("true")
+        val targetCondition = createVariable("false")
+        val maxAttackDuration = createVariable("300")
+        val description = createVariable("'Territorial Behaviour'")
         override fun getVariables(
             entity: LivingEntity,
-            behaviourConfigurationContext: BehaviourConfigurationContext
-        ): List<MoLangConfigVariable> {
-            return listOf(
-                condition,
-                targetCondition,
-                speedMultiplier,
-                attackRange,
-                engageRange,
-                disengageRange,
-                maxAttackDuration,
-                description
-            ).asVariables()
-        }
+            ctx: BehaviourConfigurationContext
+        ) = variables(
+            condition,
+            targetCondition,
+            speedMultiplier,
+            attackRange,
+            engageRange,
+            disengageRange,
+            maxAttackDuration,
+            description
+        )
 
         override fun create(
             entity: LivingEntity,
-            behaviourConfigurationContext: BehaviourConfigurationContext
+            ctx: BehaviourConfigurationContext
         ): Objective {
             return TerritorialBehaviour(
                 condition = condition.asSimplifiedExpression(entity),

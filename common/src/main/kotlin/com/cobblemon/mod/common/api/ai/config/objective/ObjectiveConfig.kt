@@ -9,6 +9,7 @@
 package com.cobblemon.mod.common.api.ai.config.objective
 
 import com.cobblemon.mod.common.api.ai.BehaviourConfigurationContext
+import com.cobblemon.mod.common.api.ai.ExpressionOrEntityVariable
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.AggressiveBehaviour
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.CircleAround
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.AvoidTarget
@@ -40,15 +41,18 @@ import com.cobblemon.mod.common.api.ai.biggerbrain.objective.WanderAround
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.JumpOutOfWater
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.NeutralBehaviour
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.PointToSpawn
-import com.cobblemon.mod.common.api.ai.biggerbrain.objective.AvoidScarekrow
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.SkittishBehaviour
+import com.cobblemon.mod.common.api.ai.biggerbrain.objective.SleepOnTrainerBed
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.TerritorialBehaviour
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.WalkTowardsParent
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.WalkOutOfWater
 import com.cobblemon.mod.common.api.npc.configuration.MoLangConfigVariable
+import com.cobblemon.mod.common.util.asExpression
 import com.cobblemon.mod.common.util.cobblemonResource
+import com.mojang.datafixers.util.Either
 import net.minecraft.resources.ResourceLocation
 import net.minecraft.world.entity.LivingEntity
+import kotlin.jvm.optionals.getOrNull
 
 interface ObjectiveConfig {
     companion object {
@@ -87,12 +91,15 @@ interface ObjectiveConfig {
             cobblemonResource("combat_neutral") to NeutralBehaviour.Config::class.java,
             cobblemonResource("combat_skittish") to SkittishBehaviour.Config::class.java,
             cobblemonResource("behaviour_friendly") to FriendlyBehaviour.Config::class.java,
-            cobblemonResource("avoid_scarekrow") to AvoidScarekrow.Config::class.java,
+            cobblemonResource("sleep_on_trainer_bed") to SleepOnTrainerBed.Config::class.java,
 
             )
     }
 
+    fun variables(vararg variables: ExpressionOrEntityVariable) = variables.mapNotNull { it.right().getOrNull() }
+    fun createVariable(defaultExpression: String): ExpressionOrEntityVariable = Either.left(defaultExpression.asExpression())
+
     /** The variables that this objective config uses. These are used to declare variables on the entity cleanly. */
-    fun getVariables(entity: LivingEntity, behaviourConfigurationContext: BehaviourConfigurationContext): List<MoLangConfigVariable>
-    fun create(entity: LivingEntity, behaviourConfigurationContext: BehaviourConfigurationContext): Objective?
+    fun getVariables(entity: LivingEntity, ctx: BehaviourConfigurationContext): List<MoLangConfigVariable>
+    fun create(entity: LivingEntity, ctx: BehaviourConfigurationContext): Objective?
 }

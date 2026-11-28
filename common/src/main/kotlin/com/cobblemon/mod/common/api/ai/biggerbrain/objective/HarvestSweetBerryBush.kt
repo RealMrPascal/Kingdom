@@ -11,9 +11,7 @@ package com.cobblemon.mod.common.api.ai.biggerbrain.objective
 import com.bedrockk.molang.Expression
 import com.cobblemon.mod.common.CobblemonMemories
 import com.cobblemon.mod.common.api.ai.BehaviourConfigurationContext
-import com.cobblemon.mod.common.api.ai.ExpressionOrEntityVariable
 import com.cobblemon.mod.common.api.ai.asSimplifiedExpression
-import com.cobblemon.mod.common.api.ai.asVariables
 import com.cobblemon.mod.common.api.ai.biggerbrain.BiggerBrain
 import com.cobblemon.mod.common.api.ai.biggerbrain.MovementStatus
 import com.cobblemon.mod.common.api.ai.biggerbrain.distraction.DistractionType
@@ -21,14 +19,10 @@ import com.cobblemon.mod.common.api.ai.biggerbrain.distraction.idleBoredomDistra
 import com.cobblemon.mod.common.api.ai.biggerbrain.fixation.EntityFixation
 import com.cobblemon.mod.common.api.ai.config.objective.ObjectiveConfig
 import com.cobblemon.mod.common.api.ai.resolveInt
-import com.cobblemon.mod.common.api.molang.MoLangFunctions.asMostSpecificMoLangValue
 import com.cobblemon.mod.common.entity.pokemon.PokemonEntity
 import com.cobblemon.mod.common.util.asExpression
 import com.cobblemon.mod.common.util.distanceTo
-import com.cobblemon.mod.common.util.mainThreadRuntime
 import com.cobblemon.mod.common.util.resolveFloat
-import com.cobblemon.mod.common.util.withQueryValue
-import com.mojang.datafixers.util.Either
 import net.minecraft.sounds.SoundEvents
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.item.ItemStack
@@ -64,12 +58,13 @@ class HarvestSweetBerryBush(
         brain: BiggerBrain,
         activeObjectiveTags: MutableSet<String>
     ): ObjectiveStatus {
-        if (entity !is PokemonEntity) {
-            return ObjectiveStatus.INVALID
-        } else if (brain.isFixation(harvestTask)) {
-            remainingCooldownTicks = ticksBetweenAttempts
-            return ObjectiveStatus.FIXATED
-        }
+        brain.checkObjectivePrerequisites<PokemonEntity>(
+            fixation = harvestTask,
+            cooldownTicks = remainingCooldownTicks--,
+            ifIneligible = { remainingCooldownTicks = ticksBetweenAttempts }
+        )?.let { return it }
+
+        entity as PokemonEntity
 
         if (!entity.level().gameRules.getRule(GameRules.RULE_MOBGRIEFING).get()) {
             // Not allowed to alter the world
@@ -78,13 +73,7 @@ class HarvestSweetBerryBush(
 
         val berryPosition = entity.biggerBrain.getMemory(CobblemonMemories.NEARBY_SWEET_BERRY_BUSH) ?: return ObjectiveStatus.INACTIVE
 
-        if (remainingCooldownTicks > 0) {
-            remainingCooldownTicks--
-            return ObjectiveStatus.ACTIVE
-        }
-
-        mainThreadRuntime.withQueryValue("entity", entity.asMostSpecificMoLangValue())
-        val maxDistance = mainThreadRuntime.resolveFloat(maxDistance)
+        val maxDistance = molang.resolveFloat(maxDistance)
 
         val distance = entity.distanceTo(berryPosition)
         if (distance < maxDistance) {
@@ -141,21 +130,21 @@ class HarvestSweetBerryBush(
     }
 
     class Config : ObjectiveConfig {
-        val ticksBetweenAttempts: ExpressionOrEntityVariable = Either.left("60".asExpression())
-        val maxDistance: ExpressionOrEntityVariable = Either.left("10.0".asExpression())
-        val speedMultiplier: ExpressionOrEntityVariable = Either.left("0.4".asExpression())
+        val ticksBetweenAttempts = createVariable("60")
+        val maxDistance = createVariable("10.0")
+        val speedMultiplier = createVariable("0.4")
 
         override fun getVariables(
             entity: LivingEntity,
-            behaviourConfigurationContext: BehaviourConfigurationContext
-        ) = listOf(
+            ctx: BehaviourConfigurationContext
+        ) = variables(
             ticksBetweenAttempts,
             maxDistance,
             speedMultiplier
-        ).asVariables()
+        )
 
-        override fun create(entity: LivingEntity, behaviourConfigurationContext: BehaviourConfigurationContext): Objective {
-            val ticksBetweenAttempts = ticksBetweenAttempts.resolveInt(behaviourConfigurationContext.runtime)
+        override fun create(entity: LivingEntity, ctx: BehaviourConfigurationContext): Objective {
+            val ticksBetweenAttempts = ticksBetweenAttempts.resolveInt(ctx.runtime)
             return HarvestSweetBerryBush(
                 ticksBetweenAttempts = ticksBetweenAttempts,
                 maxDistance = maxDistance.asSimplifiedExpression(entity),

@@ -10,8 +10,6 @@ package com.cobblemon.mod.common.api.ai.biggerbrain.objective
 
 
 import com.cobblemon.mod.common.api.ai.BehaviourConfigurationContext
-import com.cobblemon.mod.common.api.ai.ExpressionOrEntityVariable
-import com.cobblemon.mod.common.api.ai.asVariables
 import com.cobblemon.mod.common.api.ai.biggerbrain.BiggerBrain
 import com.cobblemon.mod.common.api.ai.biggerbrain.MovementStatus
 import com.cobblemon.mod.common.api.ai.biggerbrain.MovementTracker
@@ -25,9 +23,7 @@ import com.cobblemon.mod.common.api.ai.resolveInt
 import com.cobblemon.mod.common.entity.pokemon.PokemonBehaviourFlag
 import com.cobblemon.mod.common.entity.pokemon.PokemonEntity
 import com.cobblemon.mod.common.net.messages.client.effect.RunPosableMoLangPacket
-import com.cobblemon.mod.common.util.asExpression
 import com.cobblemon.mod.common.util.getMemorySafely
-import com.mojang.datafixers.util.Either
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.ai.memory.MemoryModuleType
 
@@ -47,19 +43,13 @@ class Dance(
         brain: BiggerBrain,
         activeObjectiveTags: MutableSet<String>
     ): ObjectiveStatus {
-        if (entity !is PokemonEntity) {
-            return ObjectiveStatus.INVALID
-        } else if (brain.isFixation(fixation)) {
-            remainingCooldownTicks = ticksBetweenAttempts
-            return ObjectiveStatus.FIXATED
-        } else if (brain.fixation != null) {
-            fixation = null
-        }
+        brain.checkObjectivePrerequisites<PokemonEntity>(
+            cooldownTicks = remainingCooldownTicks--,
+            fixation = fixation,
+            ifIneligible = { remainingCooldownTicks = ticksBetweenAttempts }
+        )?.let { return it }
 
-        if (remainingCooldownTicks > 0) {
-            remainingCooldownTicks--
-            return ObjectiveStatus.INACTIVE
-        }
+        entity as PokemonEntity
 
         // Only dance if we feel like it
         val danceMemory = brain.getMemory(MemoryModuleType.DANCING) ?: false
@@ -129,23 +119,20 @@ class Dance(
     }
 
     class Config : ObjectiveConfig {
-        var danceChance: ExpressionOrEntityVariable = Either.left("1/2".asExpression())
-        var minDuration: ExpressionOrEntityVariable = Either.left("60".asExpression())
+        var danceChance = createVariable("1/2")
+        var minDuration = createVariable("60")
 
         override fun getVariables(
             entity: LivingEntity,
-            behaviourConfigurationContext: BehaviourConfigurationContext
-        ) = listOf(
-            minDuration,
-            danceChance
-        ).asVariables()
+            ctx: BehaviourConfigurationContext
+        ) = variables(minDuration, danceChance)
 
         override fun create(
             entity: LivingEntity,
-            behaviourConfigurationContext: BehaviourConfigurationContext
+            ctx: BehaviourConfigurationContext
         ): Objective {
-            val minDuration = minDuration.resolveInt(behaviourConfigurationContext.runtime)
-            val danceChance = danceChance.resolveFloat(behaviourConfigurationContext.runtime)
+            val minDuration = minDuration.resolveInt(ctx.runtime)
+            val danceChance = danceChance.resolveFloat(ctx.runtime)
             return Dance(
                 minDuration,
                 danceChance)

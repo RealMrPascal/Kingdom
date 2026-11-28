@@ -11,9 +11,7 @@ package com.cobblemon.mod.common.api.ai.biggerbrain.objective
 import com.bedrockk.molang.Expression
 import com.cobblemon.mod.common.CobblemonMemories
 import com.cobblemon.mod.common.api.ai.BehaviourConfigurationContext
-import com.cobblemon.mod.common.api.ai.ExpressionOrEntityVariable
 import com.cobblemon.mod.common.api.ai.asSimplifiedExpression
-import com.cobblemon.mod.common.api.ai.asVariables
 import com.cobblemon.mod.common.api.ai.biggerbrain.BiggerBrain
 import com.cobblemon.mod.common.api.ai.biggerbrain.distraction.comfortDistraction
 import com.cobblemon.mod.common.api.ai.biggerbrain.fixation.EntityFixation
@@ -25,11 +23,9 @@ import com.cobblemon.mod.common.api.pokemon.status.Statuses
 import com.cobblemon.mod.common.entity.pokemon.PokemonEntity
 import com.cobblemon.mod.common.util.asExpression
 import com.cobblemon.mod.common.util.getBlockPositions
-import com.cobblemon.mod.common.util.mainThreadRuntime
 import com.cobblemon.mod.common.util.random
 import com.cobblemon.mod.common.util.resolveBoolean
 import com.cobblemon.mod.common.util.resolveDouble
-import com.mojang.datafixers.util.Either
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.phys.AABB
 
@@ -55,27 +51,22 @@ class MoveToRestingPlace(
         brain: BiggerBrain,
         activeObjectiveTags: MutableSet<String>
     ): ObjectiveStatus {
-        if (entity !is PokemonEntity) {
-            return ObjectiveStatus.INVALID
-        }
+        brain.checkObjectivePrerequisites<PokemonEntity>(
+            fixation = movementTask,
+            cooldownTicks = remainingCooldownTicks--,
+            ifIneligible = { remainingCooldownTicks = ticksBetweenAttempts }
+        )?.let { return it }
+
+        entity as PokemonEntity
+
         brain.getMemory(CobblemonMemories.POKEMON_DROWSY)
             ?: return ObjectiveStatus.INACTIVE
-
-
-        if (brain.isFixation(movementTask)) {
-            remainingCooldownTicks = ticksBetweenAttempts
-            return ObjectiveStatus.FIXATED
-        }
-
-        if (remainingCooldownTicks > 0) {
-            remainingCooldownTicks--
-        }
 
         val hasSleepStatus = entity.pokemon.status?.status === Statuses.SLEEP
         if (hasSleepStatus) return ObjectiveStatus.INACTIVE // Already sleeping
 
         if (entity.behaviour.resting.canSleep) {
-            if (mainThreadRuntime.resolveBoolean(onlyFromStatus)) {
+            if (molang.resolveBoolean(onlyFromStatus)) {
                 return ObjectiveStatus.BLOCKED
             }
 
@@ -84,8 +75,8 @@ class MoveToRestingPlace(
                 return ObjectiveStatus.INACTIVE
             }
 
-            val hSearchDistance = mainThreadRuntime.resolveDouble(horizontalSearchDistance)
-            val vSearchDistance = mainThreadRuntime.resolveDouble(verticalSearchDistance)
+            val hSearchDistance = molang.resolveDouble(horizontalSearchDistance)
+            val vSearchDistance = molang.resolveDouble(verticalSearchDistance)
 
             val (movementTask, status) = brain.tryMovementFixation(
                 blockPos = {
@@ -108,28 +99,28 @@ class MoveToRestingPlace(
     }
 
     class Config : ObjectiveConfig {
-        val ticksBetweenAttempts: ExpressionOrEntityVariable = Either.left("60".asExpression())
-        val horizontalSearchDistance: ExpressionOrEntityVariable = Either.left("10.0".asExpression())
-        val verticalSearchDistance: ExpressionOrEntityVariable = Either.left("10.0".asExpression())
-        val speedMultiplier: ExpressionOrEntityVariable = Either.left("0.4".asExpression())
-        val onlyFromStatus: ExpressionOrEntityVariable = Either.left("false".asExpression())
+        val ticksBetweenAttempts = createVariable("60")
+        val horizontalSearchDistance = createVariable("10.0")
+        val verticalSearchDistance = createVariable("10.0")
+        val speedMultiplier = createVariable("0.4")
+        val onlyFromStatus = createVariable("false")
 
         override fun getVariables(
             entity: LivingEntity,
-            behaviourConfigurationContext: BehaviourConfigurationContext
-        ) = listOf(
+            ctx: BehaviourConfigurationContext
+        ) = variables(
             ticksBetweenAttempts,
             horizontalSearchDistance,
             verticalSearchDistance,
             speedMultiplier,
             onlyFromStatus
-        ).asVariables()
+        )
 
         override fun create(
             entity: LivingEntity,
-            behaviourConfigurationContext: BehaviourConfigurationContext
+            ctx: BehaviourConfigurationContext
         ): Objective {
-            val ticksBetweenAttempts = ticksBetweenAttempts.resolveInt(behaviourConfigurationContext.runtime)
+            val ticksBetweenAttempts = ticksBetweenAttempts.resolveInt(ctx.runtime)
             return MoveToRestingPlace(
                 ticksBetweenAttempts = ticksBetweenAttempts,
                 horizontalSearchDistance = horizontalSearchDistance.asSimplifiedExpression(entity),

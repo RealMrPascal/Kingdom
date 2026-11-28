@@ -9,8 +9,6 @@
 package com.cobblemon.mod.common.api.ai.biggerbrain.objective
 
 import com.cobblemon.mod.common.api.ai.BehaviourConfigurationContext
-import com.cobblemon.mod.common.api.ai.ExpressionOrEntityVariable
-import com.cobblemon.mod.common.api.ai.asVariables
 import com.cobblemon.mod.common.api.ai.biggerbrain.BiggerBrain
 import com.cobblemon.mod.common.api.ai.biggerbrain.MovementStatus
 import com.cobblemon.mod.common.api.ai.biggerbrain.MovementTracker
@@ -26,8 +24,6 @@ import com.cobblemon.mod.common.api.ai.movement.TraversalPolicy
 import com.cobblemon.mod.common.api.ai.resolveFloat
 import com.cobblemon.mod.common.api.ai.resolveInt
 import com.cobblemon.mod.common.entity.ai.OmniPathNavigation
-import com.cobblemon.mod.common.util.asExpression
-import com.mojang.datafixers.util.Either
 import net.minecraft.core.BlockPos
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.PathfinderMob
@@ -182,17 +178,17 @@ class WalkOutOfWater(
     }
 
     class Config : ObjectiveConfig {
-        val horizontalRange: ExpressionOrEntityVariable = Either.left("12".asExpression())
-        val verticalRange: ExpressionOrEntityVariable = Either.left("12".asExpression())
-        val maxExits: ExpressionOrEntityVariable = Either.left("48".asExpression())
-        val speedMultiplier: ExpressionOrEntityVariable = Either.left("0.4".asExpression())
-        val maxSearches: ExpressionOrEntityVariable = Either.left("3".asExpression())
+        val horizontalRange = createVariable("12")
+        val verticalRange = createVariable("12")
+        val maxExits = createVariable("48")
+        val speedMultiplier = createVariable("0.4")
+        val maxSearches = createVariable("3")
 
-        override fun getVariables(entity: LivingEntity, behaviourConfigurationContext: BehaviourConfigurationContext) =
-            listOf(horizontalRange, verticalRange, maxExits, speedMultiplier, maxSearches).asVariables()
+        override fun getVariables(entity: LivingEntity, ctx: BehaviourConfigurationContext) =
+            variables(horizontalRange, verticalRange, maxExits, speedMultiplier, maxSearches)
 
-        override fun create(entity: LivingEntity, behaviourConfigurationContext: BehaviourConfigurationContext): Objective {
-            val runtime = behaviourConfigurationContext.runtime
+        override fun create(entity: LivingEntity, ctx: BehaviourConfigurationContext): Objective {
+            val runtime = ctx.runtime
             return WalkOutOfWater(
                 horizontalRange = horizontalRange.resolveInt(runtime),
                 verticalRange = verticalRange.resolveInt(runtime),

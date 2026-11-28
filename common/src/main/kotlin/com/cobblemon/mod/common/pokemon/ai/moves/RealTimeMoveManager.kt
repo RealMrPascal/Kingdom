@@ -8,6 +8,7 @@
 
 package com.cobblemon.mod.common.pokemon.ai.moves
 
+import com.cobblemon.mod.common.util.toBlockPos
 import java.util.UUID
 import java.util.concurrent.ConcurrentHashMap
 
@@ -34,11 +35,15 @@ object RealTimeMoveManager {
     }
 
     fun tick() {
-        // TODO: Handle whether stuff is loaded in chunks
         realTimeMoveMap.forEachEntry(Long.MAX_VALUE) { it ->
-            if (!it.value.tick()) {
-                it.value.end()
-                realTimeMoveMap.remove(it.key)
+            // Only tick instances whose parent currently exists and is loaded
+            val level = it.value.parentEntity?.level() ?: it.value.pokemonEntity.level()
+            val blockPos = it.value.position?.toBlockPos()
+            if (  blockPos != null && level.hasChunk( blockPos.x.shr(4), blockPos.z.shr(4))) {
+                if (!it.value.tick()) {
+                    it.value.end()
+                    realTimeMoveMap.remove(it.key)
+                }
             }
         }
     }

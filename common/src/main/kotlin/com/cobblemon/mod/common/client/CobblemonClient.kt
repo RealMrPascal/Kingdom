@@ -8,8 +8,6 @@
 
 package com.cobblemon.mod.common.client
 
-import RealtimeAoeEntityRenderer
-import RealtimeProjectileEntityRenderer
 import com.cobblemon.mod.common.Cobblemon.LOGGER
 import com.cobblemon.mod.common.CobblemonBlockEntities
 import com.cobblemon.mod.common.CobblemonBlocks
@@ -26,7 +24,6 @@ import com.cobblemon.mod.common.api.storage.player.client.ClientPokedexManager
 import com.cobblemon.mod.common.api.storage.player.client.ClientTMMoveManager
 import com.cobblemon.mod.common.api.tags.CobblemonItemTags
 import com.cobblemon.mod.common.block.entity.TintBlockEntity
-import com.cobblemon.mod.common.block.sign.CobblemonSignBlock
 import com.cobblemon.mod.common.client.battle.ClientBattle
 import com.cobblemon.mod.common.client.gui.BrainDebugOverlay
 import com.cobblemon.mod.common.client.gui.PartyOverlay
@@ -47,6 +44,8 @@ import com.cobblemon.mod.common.client.render.color.PokeSnackItemColorProvider
 import com.cobblemon.mod.common.client.render.color.PonigiriItemColorProvider
 import com.cobblemon.mod.common.client.render.color.SinisterTeaItemColorProvider
 import com.cobblemon.mod.common.client.render.entity.PokeBobberEntityRenderer
+import com.cobblemon.mod.common.client.render.entity.RealtimeAoeEntityRenderer
+import com.cobblemon.mod.common.client.render.entity.RealtimeProjectileEntityRenderer
 import com.cobblemon.mod.common.client.render.generic.GenericBedrockRenderer
 import com.cobblemon.mod.common.client.render.item.CobblemonBuiltinItemRendererRegistry
 import com.cobblemon.mod.common.client.render.item.PokemonItemRenderer
@@ -79,7 +78,6 @@ import com.cobblemon.mod.common.pokedex.scanner.PokedexUsageContext
 import com.cobblemon.mod.common.util.isLookingAt
 import net.minecraft.client.Minecraft
 import net.minecraft.client.color.block.BlockColor
-import net.minecraft.client.color.item.ItemColor
 import net.minecraft.client.gui.GuiGraphics
 import net.minecraft.client.gui.screens.MenuScreens
 import net.minecraft.client.gui.screens.Screen
@@ -534,7 +532,9 @@ object CobblemonClient {
         LOGGER.info("Registering PokéBall renderer")
         this.implementation.registerEntityRenderer(CobblemonEntities.EMPTY_POKEBALL, ::PokeBallRenderer)
         LOGGER.info("Registering Realtime move Projectile renderer")
-        this.implementation.registerEntityRenderer(CobblemonEntities.REALTIME_MOVE_PROJECTILE_ENTITY, ::RealtimeProjectileEntityRenderer)
+        this.implementation.registerEntityRenderer(CobblemonEntities.REALTIME_MOVE_PROJECTILE_ENTITY,
+            ::RealtimeProjectileEntityRenderer
+        )
         LOGGER.info("Registering Realtime move AOE renderer")
         this.implementation.registerEntityRenderer(CobblemonEntities.REALTIME_MOVE_PROJECTILE_AOE, ::RealtimeAoeEntityRenderer)
         LOGGER.info("Registering Boat renderer")

@@ -9,8 +9,6 @@
 package com.cobblemon.mod.common.api.ai.biggerbrain.objective
 
 import com.cobblemon.mod.common.api.ai.BehaviourConfigurationContext
-import com.cobblemon.mod.common.api.ai.ExpressionOrEntityVariable
-import com.cobblemon.mod.common.api.ai.asVariables
 import com.cobblemon.mod.common.api.ai.biggerbrain.BiggerBrain
 import com.cobblemon.mod.common.api.ai.biggerbrain.distraction.Distraction
 import com.cobblemon.mod.common.api.ai.biggerbrain.distraction.comfortDistraction
@@ -21,8 +19,6 @@ import com.cobblemon.mod.common.api.ai.resolveInt
 import com.cobblemon.mod.common.api.pokemon.feature.FlagSpeciesFeature
 import com.cobblemon.mod.common.entity.pokemon.PokemonEntity
 import com.cobblemon.mod.common.util.DataKeys
-import com.cobblemon.mod.common.util.asExpression
-import com.mojang.datafixers.util.Either
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.level.GameRules
@@ -51,11 +47,11 @@ class EatGrass(
         brain: BiggerBrain,
         activeObjectiveTags: MutableSet<String>
     ): ObjectiveStatus {
-        if (brain.isFixation(fixation)) {
-            return ObjectiveStatus.FIXATED
-        } else if (entity !is PokemonEntity) {
-            return ObjectiveStatus.INVALID
-        } else if (!brain.canDistract(comfortDistraction)) {
+        brain.checkObjectivePrerequisites<PokemonEntity>(fixation = fixation)?.let { return it }
+
+        entity as PokemonEntity
+
+        if (!brain.canDistract(comfortDistraction)) {
             return ObjectiveStatus.BLOCKED
         } else if (remainingCooldownTicks > 0) {
             remainingCooldownTicks--
@@ -117,23 +113,23 @@ class EatGrass(
     }
 
     class Config : ObjectiveConfig {
-        var cooldownTicks: ExpressionOrEntityVariable = Either.left("400".asExpression())
-        var eatGrassChance: ExpressionOrEntityVariable = Either.left("1/400".asExpression())
+        var cooldownTicks = createVariable("400")
+        var eatGrassChance = createVariable("1/400")
 
         override fun getVariables(
             entity: LivingEntity,
-            behaviourConfigurationContext: BehaviourConfigurationContext
-        ) = listOf(
+            ctx: BehaviourConfigurationContext
+        ) = variables(
             cooldownTicks,
             eatGrassChance
-        ).asVariables()
+        )
 
         override fun create(
             entity: LivingEntity,
-            behaviourConfigurationContext: BehaviourConfigurationContext
+            ctx: BehaviourConfigurationContext
         ): Objective? {
-            val cooldownTicks = cooldownTicks.resolveInt(behaviourConfigurationContext.runtime)
-            val eatGrassChance = eatGrassChance.resolveFloat(behaviourConfigurationContext.runtime)
+            val cooldownTicks = cooldownTicks.resolveInt(ctx.runtime)
+            val eatGrassChance = eatGrassChance.resolveFloat(ctx.runtime)
             return if (eatGrassChance == 0F) {
                 null
             } else {

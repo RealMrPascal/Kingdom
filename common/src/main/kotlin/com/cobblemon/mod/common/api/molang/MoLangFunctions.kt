@@ -282,18 +282,9 @@ object MoLangFunctions {
      */
     fun Entity.asMostSpecificMoLangValue(): ObjectValue<out Entity> =
         when (this) {
-            is Player -> {
-                asMoLangValue()
-            }
-
-            is PokemonEntity -> {
-                struct
-            }
-
-            is NPCEntity -> {
-                struct
-            }
-
+            is Player -> asMoLangValue()
+            is PokemonEntity -> struct
+            is NPCEntity -> struct
             is ItemEntity -> {
                 ObjectValue(this).also { item ->
                     item.addStandardFunctions()
@@ -301,7 +292,6 @@ object MoLangFunctions {
                     item.addFunctions(ItemStackMoLangFunctions.attach(Pair(this.item, this.registryAccess())))
                 }
             }
-
             else -> {
                 ObjectValue(this).also { objectValue ->
                     objectValue.addStandardFunctions()

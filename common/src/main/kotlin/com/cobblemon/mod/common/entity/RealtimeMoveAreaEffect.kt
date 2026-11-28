@@ -10,8 +10,6 @@ package com.example.mod.entity
 
 import com.cobblemon.mod.common.Cobblemon
 import com.cobblemon.mod.common.CobblemonEntities.REALTIME_MOVE_PROJECTILE_AOE
-import com.cobblemon.mod.common.CobblemonMemories
-import com.cobblemon.mod.common.api.ai.CobblemonAttackTargetData
 import com.cobblemon.mod.common.pokemon.ai.moves.AreaOfEffectMove
 import com.cobblemon.mod.common.pokemon.ai.moves.AreaOfEffectMoveInstance
 import net.minecraft.nbt.CompoundTag

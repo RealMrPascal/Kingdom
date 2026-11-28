@@ -10,9 +10,7 @@ package com.cobblemon.mod.common.api.ai.biggerbrain.objective
 
 import com.bedrockk.molang.Expression
 import com.cobblemon.mod.common.api.ai.BehaviourConfigurationContext
-import com.cobblemon.mod.common.api.ai.ExpressionOrEntityVariable
 import com.cobblemon.mod.common.api.ai.asSimplifiedExpression
-import com.cobblemon.mod.common.api.ai.asVariables
 import com.cobblemon.mod.common.api.ai.biggerbrain.BiggerBrain
 import com.cobblemon.mod.common.api.ai.biggerbrain.LookingTracker
 import com.cobblemon.mod.common.api.ai.biggerbrain.RegularMovementTracker
@@ -24,14 +22,10 @@ import com.cobblemon.mod.common.api.ai.config.objective.ObjectiveConfig
 import com.cobblemon.mod.common.api.ai.movement.MovementIntent
 import com.cobblemon.mod.common.api.ai.movement.TraversalPolicy
 import com.cobblemon.mod.common.api.molang.MoLangFunctions.asMostSpecificMoLangValue
-import com.cobblemon.mod.common.api.npc.configuration.MoLangConfigVariable
-import com.cobblemon.mod.common.util.asExpression
 import com.cobblemon.mod.common.util.closestPosition
 import com.cobblemon.mod.common.util.getIsSubmerged
-import com.cobblemon.mod.common.util.mainThreadRuntime
 import com.cobblemon.mod.common.util.resolveFloat
 import com.cobblemon.mod.common.util.withQueryValue
-import com.mojang.datafixers.util.Either
 import net.minecraft.core.BlockPos
 import net.minecraft.util.Mth
 import net.minecraft.world.entity.LivingEntity
@@ -52,11 +46,9 @@ class FindAir(
         brain: BiggerBrain,
         activeObjectiveTags: MutableSet<String>
     ): ObjectiveStatus {
-        if (entity !is PathfinderMob) {
-            return ObjectiveStatus.INVALID
-        } else if (brain.isFixation(fixation)) {
-            return ObjectiveStatus.FIXATED
-        }
+        brain.checkObjectivePrerequisites<PathfinderMob>(fixation = fixation)?.let { return it }
+
+        entity as PathfinderMob
 
         fixation = null
 
@@ -66,8 +58,7 @@ class FindAir(
 
         cooldownTicks = 20
 
-        mainThreadRuntime.withQueryValue("entity", entity.asMostSpecificMoLangValue())
-        val speedMultiplier = mainThreadRuntime.resolveFloat(speedMultiplier)
+        val speedMultiplier = molang.resolveFloat(speedMultiplier)
 
         if (!brain.canDistract(distraction)) {
             return ObjectiveStatus.BLOCKED
@@ -125,18 +116,12 @@ class FindAir(
     }
 
     class Config : ObjectiveConfig {
-        val speedMultiplier: ExpressionOrEntityVariable = Either.left("0.5".asExpression())
-
-        override fun getVariables(
-            entity: LivingEntity,
-            behaviourConfigurationContext: BehaviourConfigurationContext
-        ): List<MoLangConfigVariable> {
-            return listOf(speedMultiplier).asVariables()
-        }
+        val speedMultiplier = createVariable("0.5")
+        override fun getVariables(entity: LivingEntity, ctx: BehaviourConfigurationContext) = variables(speedMultiplier)
 
         override fun create(
             entity: LivingEntity,
-            behaviourConfigurationContext: BehaviourConfigurationContext
+            ctx: BehaviourConfigurationContext
         ): Objective {
             return FindAir(
                 speedMultiplier = speedMultiplier.asSimplifiedExpression(entity),

@@ -14,9 +14,7 @@ import com.cobblemon.mod.common.CobblemonItems
 import com.cobblemon.mod.common.CobblemonMemories
 import com.cobblemon.mod.common.api.Priority
 import com.cobblemon.mod.common.api.ai.BehaviourConfigurationContext
-import com.cobblemon.mod.common.api.ai.ExpressionOrEntityVariable
 import com.cobblemon.mod.common.api.ai.asSimplifiedExpression
-import com.cobblemon.mod.common.api.ai.asVariables
 import com.cobblemon.mod.common.api.ai.biggerbrain.BiggerBrain
 import com.cobblemon.mod.common.api.ai.biggerbrain.LookingTracker
 import com.cobblemon.mod.common.api.ai.biggerbrain.MovementStatus
@@ -31,16 +29,10 @@ import com.cobblemon.mod.common.api.ai.biggerbrain.fixation.LookAndMoveFixation
 import com.cobblemon.mod.common.api.ai.biggerbrain.fixation.LookingTrackerFixation
 import com.cobblemon.mod.common.api.ai.biggerbrain.fixation.MovementTrackerFixation
 import com.cobblemon.mod.common.api.ai.config.objective.ObjectiveConfig
-import com.cobblemon.mod.common.api.ai.resolveInt as resolveVariableInt
-import com.cobblemon.mod.common.api.molang.MoLangFunctions.asMostSpecificMoLangValue
-import com.cobblemon.mod.common.api.npc.configuration.MoLangConfigVariable
 import com.cobblemon.mod.common.block.entity.NestBlockEntity
 import com.cobblemon.mod.common.entity.pokemon.PokemonEntity
 import com.cobblemon.mod.common.util.asExpression
-import com.cobblemon.mod.common.util.mainThreadRuntime
 import com.cobblemon.mod.common.util.resolveFloat
-import com.cobblemon.mod.common.util.withQueryValue
-import com.mojang.datafixers.util.Either
 import net.minecraft.core.BlockPos
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.InteractionHand
@@ -50,6 +42,7 @@ import net.minecraft.world.entity.ai.memory.WalkTarget
 import net.minecraft.world.entity.item.ItemEntity
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.phys.Vec3
+import com.cobblemon.mod.common.api.ai.resolveInt as resolveVariableInt
 
 class EggRecovery(
     private val speedMultiplier: Expression = "0.4".asExpression(),
@@ -121,7 +114,8 @@ class EggRecovery(
         val searchPos = chooseRandomPos(entity, Vec3.atCenterOf(nestPos)) ?: return ObjectiveStatus.ACTIVE
         if (!brain.distract(comfortDistraction))
             return ObjectiveStatus.BLOCKED
-        val tracker = RegularMovementTracker.attempt(entity, WalkTarget(searchPos, mainThreadRuntime.withQueryValue("entity", entity.asMostSpecificMoLangValue()).resolveFloat(speedMultiplier), 1)) ?: return ObjectiveStatus.ACTIVE
+        val tracker = RegularMovementTracker.attempt(entity, WalkTarget(searchPos, molang.resolveFloat(speedMultiplier), 1))
+            ?: return ObjectiveStatus.ACTIVE
         fixation = brain.fixate(
             LookAndMoveFixation(
                 distractionTypes = setOf(DistractionType.DAMAGE, DistractionType.FORCE, DistractionType.COMFORT),
@@ -163,7 +157,8 @@ class EggRecovery(
         }
         if (!brain.distract(comfortDistraction))
             return ObjectiveStatus.BLOCKED
-        val tracker = RegularMovementTracker.attempt(entity, WalkTarget(eggCenter, mainThreadRuntime.withQueryValue("entity", entity.asMostSpecificMoLangValue()).resolveFloat(speedMultiplier), 1)) ?: return ObjectiveStatus.ACTIVE
+        val tracker = RegularMovementTracker.attempt(entity, WalkTarget(eggCenter, molang.resolveFloat(speedMultiplier), 1))
+            ?: return ObjectiveStatus.ACTIVE
         fixation = brain.fixate(FetchEggFixation(this, tracker, LookingTracker.fromNavigationPathOrWalkTarget(entity, tracker.walkTarget)))
         return ObjectiveStatus.FIXATED
     }
@@ -208,7 +203,8 @@ class EggRecovery(
         // make sure only forced distactions stop the parent from bringing the egg back
         if (!brain.distract(Distraction.FORCE))
             return ObjectiveStatus.BLOCKED
-        val tracker = RegularMovementTracker.attempt(entity, WalkTarget(nestCenter, mainThreadRuntime.withQueryValue("entity", entity.asMostSpecificMoLangValue()).resolveFloat(speedMultiplier), 1)) ?: return ObjectiveStatus.ACTIVE
+        val tracker = RegularMovementTracker.attempt(entity, WalkTarget(nestCenter, molang.resolveFloat(speedMultiplier), 1))
+            ?: return ObjectiveStatus.ACTIVE
         fixation = brain.fixate(ReturnEggFixation(this, nestPos, tracker, LookingTracker.fromNavigationPathOrWalkTarget(entity, tracker.walkTarget)))
         return ObjectiveStatus.FIXATED
     }
@@ -314,16 +310,14 @@ class EggRecovery(
     }
 
     class Config : ObjectiveConfig {
-        val speedMultiplier: ExpressionOrEntityVariable = Either.left("0.4".asExpression())
-        val searchRadius: ExpressionOrEntityVariable = Either.left("20".asExpression())
-        val searchIntervalTicks: ExpressionOrEntityVariable = Either.left("20".asExpression())
+        val speedMultiplier = createVariable("0.4")
+        val searchRadius = createVariable("20")
+        val searchIntervalTicks = createVariable("20")
 
-        override fun getVariables(entity: LivingEntity, behaviourConfigurationContext: BehaviourConfigurationContext): List<MoLangConfigVariable> {
-            return listOf(speedMultiplier, searchRadius, searchIntervalTicks).asVariables()
-        }
+        override fun getVariables(entity: LivingEntity, ctx: BehaviourConfigurationContext) = variables(speedMultiplier, searchRadius, searchIntervalTicks)
 
-        override fun create(entity: LivingEntity, behaviourConfigurationContext: BehaviourConfigurationContext): Objective {
-            behaviourConfigurationContext.addMemories(
+        override fun create(entity: LivingEntity, ctx: BehaviourConfigurationContext): Objective {
+            ctx.addMemories(
                 CobblemonMemories.PATERNAL_NEST_LOCATION,
                 CobblemonMemories.EGG_IN_NEST,
                 CobblemonMemories.EGG_LOCATION,
@@ -334,8 +328,8 @@ class EggRecovery(
             )
             return EggRecovery(
                 speedMultiplier = speedMultiplier.asSimplifiedExpression(entity),
-                searchRadius = searchRadius.resolveVariableInt(behaviourConfigurationContext.runtime),
-                searchIntervalTicks = searchIntervalTicks.resolveVariableInt(behaviourConfigurationContext.runtime)
+                searchRadius = searchRadius.resolveVariableInt(ctx.runtime),
+                searchIntervalTicks = searchIntervalTicks.resolveVariableInt(ctx.runtime)
             )
         }
     }
