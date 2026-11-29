@@ -30,6 +30,7 @@
 - Fixed the Molang coalescing operator not working the way you'd expect a coalesce operator to. 
 - Added `v.spawnable_position` to the weight spawn rule component's "weight" expression
 - Pokémon can now have their Minecraft footstep sounds silenced in their species file. This doesn't affect emitting game events.
+- Dialogue options will now render a scrollbar if there are too many options to fit on screen
 
 ### Particles
 
