@@ -390,7 +390,10 @@
         "herd": {
           "maxSize": 4
         }
-      }
+      },
+      "nestTypes": [
+        "rocky"
+      ]
     }
   ],
   "behaviour": {
@@ -417,5 +420,8 @@
     "herd": {
       "maxSize": 3
     }
-  }
+  },
+  "nestTypes": [
+    "rocky"
+  ]
 }

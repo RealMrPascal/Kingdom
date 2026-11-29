@@ -296,5 +296,8 @@
         "item": "cobblemon:metal_coat"
       }
     ]
-  }
+  },
+  "nestTypes": [
+    "leafy"
+  ]
 }

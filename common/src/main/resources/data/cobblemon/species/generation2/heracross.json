@@ -334,13 +334,13 @@
       "battleOnly": true,
       "dynamaxBlocked": true,
       "nestTypes": [
-        "grassy",
+        "leafy",
         "shroomy"
       ]
     }
   ],
   "nestTypes": [
-    "grassy",
+    "leafy",
     "shroomy"
   ]
 }

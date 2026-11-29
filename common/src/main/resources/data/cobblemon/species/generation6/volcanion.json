@@ -190,5 +190,9 @@
     "herd": {
       "maxSize": 3
     }
-  }
+  },
+  "nestTypes": [
+    "fiery",
+    "rocky"
+  ]
 }

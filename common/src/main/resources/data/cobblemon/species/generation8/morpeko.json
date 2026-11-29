@@ -224,7 +224,7 @@
         }
       },
       "nestTypes": [
-        "grassy",
+        "leafy",
         "twiggy"
       ]
     }
@@ -262,6 +262,7 @@
     }
   },
   "nestTypes": [
-    "grassy"
+    "leafy",
+    "twiggy"
   ]
 }

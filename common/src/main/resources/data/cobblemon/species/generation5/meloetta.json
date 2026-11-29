@@ -268,7 +268,10 @@
         "herd": {
           "maxSize": 3
         }
-      }
+      },
+      "nestTypes": [
+        "leafy"
+      ]
     }
   ],
   "behaviour": {
@@ -291,5 +294,8 @@
     "herd": {
       "maxSize": 3
     }
-  }
+  },
+  "nestTypes": [
+    "leafy"
+  ]
 }

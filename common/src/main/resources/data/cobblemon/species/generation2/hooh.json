@@ -293,5 +293,9 @@
       "willFlee": false
     },
     "fireImmune": true
-  }
+  },
+  "nestTypes": [
+    "fiery",
+    "twiggy"
+  ]
 }

@@ -56,7 +56,7 @@
         "canFly": true
       },
       "swim": {
-        "avoidsWater": true
+        "canBreatheUnderwater": true
       },
       "walk": {
         "canWalk": false
@@ -662,5 +662,9 @@
     "behaviour": {
       "key": "cobblemon:land/vehicle"
     }
-  }
+  },
+  "nestTypes": [
+    "leafy",
+    "watery"
+  ]
 }

@@ -111,5 +111,10 @@
         "canFly": true
       }
     }
-  }
+  },
+  "nestTypes": [
+    "grassy",
+    "leafy",
+    "rocky"
+  ]
 }

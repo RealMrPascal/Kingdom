@@ -221,6 +221,7 @@
   "preEvolution": "roselia",
   "evolutions": [],
   "nestTypes": [
-    "grassy"
+    "grassy",
+    "leafy"
   ]
 }

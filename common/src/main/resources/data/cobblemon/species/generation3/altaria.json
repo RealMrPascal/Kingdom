@@ -367,6 +367,14 @@
       "dynamaxBlocked": true,
       "nestTypes": [
         "twiggy"
+      ],
+      "ai": [
+        {
+          "type": "apply_behaviours",
+          "behaviours": [
+            "cobblemon:pokemon_avoids_rain"
+          ]
+        }
       ]
     }
   ],
@@ -375,5 +383,13 @@
   "swimmingEyeHeight": 0.87,
   "nestTypes": [
     "twiggy"
+  ],
+  "ai": [
+    {
+      "type": "apply_behaviours",
+      "behaviours": [
+        "cobblemon:pokemon_avoids_rain"
+      ]
+    }
   ]
 }

@@ -197,7 +197,10 @@
         "herd": {
           "maxSize": 4
         }
-      }
+      },
+      "nestTypes": [
+        "rocky"
+      ]
     }
   ],
   "behaviour": {
@@ -231,5 +234,8 @@
   "lightingData": {
     "lightLevel": 13,
     "liquidGlowMode": "BOTH"
-  }
+  },
+  "nestTypes": [
+    "rocky"
+  ]
 }

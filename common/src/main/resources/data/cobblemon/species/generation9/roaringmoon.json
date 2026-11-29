@@ -185,5 +185,9 @@
         }
       ]
     }
-  }
+  },
+  "nestTypes": [
+    "leafy",
+    "rocky"
+  ]
 }

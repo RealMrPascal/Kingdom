@@ -252,8 +252,8 @@
     }
   ],
   "nestTypes": [
-    "fiery",
     "grassy",
+    "fiery",
     "rocky",
     "sandy"
   ]

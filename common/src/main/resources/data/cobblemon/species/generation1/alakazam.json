@@ -349,7 +349,7 @@
         }
       },
       "nestTypes": [
-        "grassy",
+        "leafy",
         "rocky",
         "shroomy"
       ]
@@ -379,7 +379,7 @@
     }
   },
   "nestTypes": [
-    "grassy",
+    "leafy",
     "rocky",
     "shroomy"
   ]

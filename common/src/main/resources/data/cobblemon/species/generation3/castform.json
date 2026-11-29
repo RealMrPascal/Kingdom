@@ -247,6 +247,7 @@
       "nestTypes": [
         "grassy",
         "icy",
+        "leafy",
         "sandy",
         "watery"
       ]
@@ -280,6 +281,7 @@
       "nestTypes": [
         "grassy",
         "icy",
+        "leafy",
         "sandy",
         "watery"
       ]
@@ -313,6 +315,7 @@
       "nestTypes": [
         "grassy",
         "icy",
+        "leafy",
         "sandy",
         "watery"
       ]
@@ -321,6 +324,7 @@
   "nestTypes": [
     "grassy",
     "icy",
+    "leafy",
     "sandy",
     "watery"
   ]

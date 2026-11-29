@@ -41,6 +41,7 @@ import com.cobblemon.mod.common.api.ai.biggerbrain.objective.WanderAround
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.JumpOutOfWater
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.NeutralBehaviour
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.PointToSpawn
+import com.cobblemon.mod.common.api.ai.biggerbrain.objective.SeekShelter
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.SkittishBehaviour
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.SleepOnTrainerBed
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.TerritorialBehaviour
@@ -92,7 +93,7 @@ interface ObjectiveConfig {
             cobblemonResource("combat_skittish") to SkittishBehaviour.Config::class.java,
             cobblemonResource("behaviour_friendly") to FriendlyBehaviour.Config::class.java,
             cobblemonResource("sleep_on_trainer_bed") to SleepOnTrainerBed.Config::class.java,
-
+            cobblemonResource("seek_shelter") to SeekShelter.Config::class.java
             )
     }
 

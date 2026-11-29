@@ -223,7 +223,10 @@
         "herd": {
           "maxSize": 4
         }
-      }
+      },
+      "nestTypes": [
+        "watery"
+      ]
     }
   ],
   "behaviour": {
@@ -257,5 +260,8 @@
       "drowsyChance": 0.0333,
       "rouseChance": 0.0042
     }
-  }
+  },
+  "nestTypes": [
+    "watery"
+  ]
 }

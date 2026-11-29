@@ -382,7 +382,6 @@
       "evolutions": [],
       "battleOnly": false,
       "nestTypes": [
-        "grassy",
         "icy",
         "twiggy"
       ]
@@ -417,7 +416,6 @@
     }
   },
   "nestTypes": [
-    "grassy",
     "twiggy"
   ]
 }

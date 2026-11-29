@@ -225,5 +225,9 @@
     "herd": {
       "maxSize": 3
     }
-  }
+  },
+  "nestTypes": [
+    "leafy",
+    "rocky"
+  ]
 }

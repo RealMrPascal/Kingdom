@@ -325,14 +325,13 @@
         }
       },
       "nestTypes": [
-        "grassy",
+        "leafy",
         "twiggy"
       ]
     }
   ],
   "nestTypes": [
     "leafy",
-    "grassy",
     "twiggy"
   ]
 }

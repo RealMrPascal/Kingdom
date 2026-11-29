@@ -214,8 +214,8 @@
   ],
   "evolutions": [],
   "nestTypes": [
-    "fiery",
     "grassy",
+    "fiery",
     "rocky"
   ]
 }

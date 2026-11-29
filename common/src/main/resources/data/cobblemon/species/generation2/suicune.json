@@ -200,5 +200,10 @@
         }
       ]
     }
-  }
+  },
+  "nestTypes": [
+    "grassy",
+    "icy",
+    "watery"
+  ]
 }

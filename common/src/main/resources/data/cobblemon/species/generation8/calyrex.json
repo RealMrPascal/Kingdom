@@ -377,7 +377,11 @@
             "item": "cobblemon:never_melt_ice"
           }
         ]
-      }
+      },
+      "nestTypes": [
+        "grassy",
+        "icy"
+      ]
     },
     {
       "name": "Shadow",
@@ -592,7 +596,10 @@
             "item": "cobblemon:spell_tag"
           }
         ]
-      }
+      },
+      "nestTypes": [
+        "grassy"
+      ]
     }
   ],
   "behaviour": {
@@ -613,5 +620,8 @@
       "drowsyChance": 0.0333,
       "rouseChance": 0.0042
     }
-  }
+  },
+  "nestTypes": [
+    "grassy"
+  ]
 }

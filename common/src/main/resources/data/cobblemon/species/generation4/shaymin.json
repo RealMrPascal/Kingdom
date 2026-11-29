@@ -312,7 +312,11 @@
           "willDefendOwner": true,
           "willFlee": false
         }
-      }
+      },
+      "nestTypes": [
+        "grassy",
+        "leafy"
+      ]
     }
   ],
   "behaviour": {
@@ -342,5 +346,9 @@
     "combat": {
       "willDefendOwner": true
     }
-  }
+  },
+  "nestTypes": [
+    "grassy",
+    "leafy"
+  ]
 }

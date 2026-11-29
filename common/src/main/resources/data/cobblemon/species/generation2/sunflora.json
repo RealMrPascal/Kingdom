@@ -197,6 +197,7 @@
   "preEvolution": "sunkern",
   "evolutions": [],
   "nestTypes": [
-    "grassy"
+    "grassy",
+    "leafy"
   ]
 }

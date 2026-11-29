@@ -157,5 +157,9 @@
     "tutor:wildcharge",
     "tutor:zenheadbutt"
   ],
-  "evolutions": []
+  "evolutions": [],
+  "nestTypes": [
+    "grassy",
+    "leafy"
+  ]
 }

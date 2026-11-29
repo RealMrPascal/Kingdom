@@ -356,7 +356,11 @@
         "herd": {
           "maxSize": 4
         }
-      }
+      },
+      "nestTypes": [
+        "rocky",
+        "watery"
+      ]
     }
   ],
   "behaviour": {
@@ -380,5 +384,9 @@
     "herd": {
       "maxSize": 3
     }
-  }
+  },
+  "nestTypes": [
+    "rocky",
+    "watery"
+  ]
 }

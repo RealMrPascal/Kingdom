@@ -465,7 +465,11 @@
             }
           ]
         }
-      }
+      },
+      "nestTypes": [
+        "shroomy",
+        "watery"
+      ]
     }
   ],
   "nestTypes": [

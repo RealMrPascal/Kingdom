@@ -192,5 +192,8 @@
     "herd": {
       "maxSize": 3
     }
-  }
+  },
+  "nestTypes": [
+    "rocky"
+  ]
 }

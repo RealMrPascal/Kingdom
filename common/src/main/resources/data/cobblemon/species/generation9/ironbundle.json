@@ -144,5 +144,9 @@
   "lightingData": {
     "lightLevel": 6,
     "liquidGlowMode": "BOTH"
-  }
+  },
+  "nestTypes": [
+    "icy",
+    "rocky"
+  ]
 }

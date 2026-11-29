@@ -220,6 +220,7 @@
     }
   },
   "nestTypes": [
+    "leafy",
     "twiggy"
   ]
 }

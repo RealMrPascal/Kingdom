@@ -221,6 +221,7 @@
   "preEvolution": "munna",
   "evolutions": [],
   "nestTypes": [
-    "grassy"
+    "grassy",
+    "leafy"
   ]
 }

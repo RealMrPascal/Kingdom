@@ -243,5 +243,9 @@
     "combat": {
       "willDefendOwner": true
     }
-  }
+  },
+  "nestTypes": [
+    "leafy",
+    "shroomy"
+  ]
 }

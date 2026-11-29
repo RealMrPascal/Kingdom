@@ -208,7 +208,10 @@
       "lightingData": {
         "lightLevel": 10,
         "liquidGlowMode": "BOTH"
-      }
+      },
+      "nestTypes": [
+        "rocky"
+      ]
     },
     {
       "name": "Stellar",
@@ -277,5 +280,8 @@
   "lightingData": {
     "lightLevel": 7,
     "liquidGlowMode": "BOTH"
-  }
+  },
+  "nestTypes": [
+    "rocky"
+  ]
 }

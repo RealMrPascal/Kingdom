@@ -521,11 +521,31 @@
           "willDefendOwner": true,
           "willFlee": false
         }
-      }
+      },
+      "ai": [
+        {
+          "type": "apply_behaviours",
+          "behaviours": [
+            "cobblemon:pokemon_avoids_rain"
+          ]
+        }
+      ],
+      "nestTypes": [
+        "leafy",
+        "shroomy"
+      ]
     }
   ],
   "nestTypes": [
-    "grassy",
+    "leafy",
     "shroomy"
+  ],
+  "ai": [
+    {
+      "type": "apply_behaviours",
+      "behaviours": [
+        "cobblemon:pokemon_avoids_rain"
+      ]
+    }
   ]
 }

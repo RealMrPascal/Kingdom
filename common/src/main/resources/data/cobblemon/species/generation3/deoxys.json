@@ -434,7 +434,10 @@
         "tutor:zenheadbutt"
       ],
       "evolutions": [],
-      "battleOnly": false
+      "battleOnly": false,
+      "nestTypes": [
+        "rocky"
+      ]
     },
     {
       "name": "Defense",
@@ -634,7 +637,10 @@
         "tutor:zenheadbutt"
       ],
       "evolutions": [],
-      "battleOnly": false
+      "battleOnly": false,
+      "nestTypes": [
+        "rocky"
+      ]
     },
     {
       "name": "Speed",
@@ -829,7 +835,10 @@
         "tutor:zenheadbutt"
       ],
       "evolutions": [],
-      "battleOnly": false
+      "battleOnly": false,
+      "nestTypes": [
+        "rocky"
+      ]
     }
   ],
   "behaviour": {
@@ -862,5 +871,8 @@
         }
       ]
     }
-  }
+  },
+  "nestTypes": [
+    "rocky"
+  ]
 }

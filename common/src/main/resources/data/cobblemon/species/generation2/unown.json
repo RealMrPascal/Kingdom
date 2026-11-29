@@ -578,5 +578,9 @@
       "evolutions": [],
       "battleOnly": false
     }
+  ],
+  "nestTypes": [
+    "rocky",
+    "leafy"
   ]
 }

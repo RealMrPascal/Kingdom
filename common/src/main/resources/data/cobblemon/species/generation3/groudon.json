@@ -294,7 +294,17 @@
           "maxSize": 4
         },
         "fireImmune": true
-      }
+      },
+      "nestTypes": [
+        "fiery",
+        "rocky",
+        "sandy"
+      ]
     }
+  ],
+  "nestTypes": [
+    "fiery",
+    "rocky",
+    "sandy"
   ]
 }

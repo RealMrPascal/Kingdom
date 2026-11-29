@@ -221,5 +221,8 @@
     "legacy:snore"
   ],
   "preEvolution": "poipole",
-  "evolutions": []
+  "evolutions": [],
+  "nestTypes": [
+    "leafy"
+  ]
 }

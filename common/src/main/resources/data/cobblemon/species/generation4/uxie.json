@@ -235,7 +235,7 @@
     },
     "moving": {
       "swim": {
-        "avoidsWater": true
+        "canBreatheUnderwater": true
       },
       "fly": {
         "canFly": true
@@ -247,5 +247,11 @@
     "combat": {
       "willDefendOwner": true
     }
-  }
+  },
+  "nestTypes": [
+    "leafy",
+    "grassy",
+    "rocky",
+    "watery"
+  ]
 }

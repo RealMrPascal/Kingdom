@@ -187,6 +187,15 @@
     }
   ],
   "nestTypes": [
-    "grassy"
+    "grassy",
+    "leafy"
+  ],
+  "ai": [
+    {
+      "type": "apply_behaviours",
+      "behaviours": [
+        "cobblemon:pokemon_avoids_rain"
+      ]
+    }
   ]
 }

@@ -379,7 +379,10 @@
         "herd": {
           "maxSize": 4
         }
-      }
+      },
+      "nestTypes": [
+        "rocky"
+      ]
     },
     {
       "name": "Dawn-Wings",
@@ -576,7 +579,10 @@
         "herd": {
           "maxSize": 4
         }
-      }
+      },
+      "nestTypes": [
+        "rocky"
+      ]
     },
     {
       "name": "Ultra",
@@ -654,7 +660,10 @@
         "herd": {
           "maxSize": 5
         }
-      }
+      },
+      "nestTypes": [
+        "rocky"
+      ]
     }
   ],
   "behaviour": {
@@ -684,5 +693,8 @@
     "herd": {
       "maxSize": 3
     }
-  }
+  },
+  "nestTypes": [
+    "rocky"
+  ]
 }

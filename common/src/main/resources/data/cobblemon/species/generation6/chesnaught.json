@@ -265,7 +265,6 @@
   "evolutions": [],
   "nestTypes": [
     "leafy",
-    "grassy",
     "twiggy"
   ]
 }

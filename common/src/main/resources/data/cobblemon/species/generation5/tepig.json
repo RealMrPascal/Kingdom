@@ -243,8 +243,8 @@
     }
   ],
   "nestTypes": [
-    "fiery",
     "grassy",
+    "fiery",
     "rocky",
     "shroomy"
   ]

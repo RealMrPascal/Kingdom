@@ -391,7 +391,15 @@
           "willDefendOwner": true,
           "willFlee": false
         }
-      }
+      },
+      "nestTypes": [
+        "leafy",
+        "watery"
+      ]
     }
+  ],
+  "nestTypes": [
+    "leafy",
+    "watery"
   ]
 }

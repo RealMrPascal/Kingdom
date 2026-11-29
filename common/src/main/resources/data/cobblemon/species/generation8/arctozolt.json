@@ -181,5 +181,9 @@
         "quantityRange": "0-2"
       }
     ]
-  }
+  },
+  "nestTypes": [
+    "icy",
+    "sandy"
+  ]
 }

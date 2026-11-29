@@ -188,5 +188,9 @@
         "quantityRange": "0-2"
       }
     ]
-  }
+  },
+  "nestTypes": [
+    "grassy",
+    "sandy"
+  ]
 }

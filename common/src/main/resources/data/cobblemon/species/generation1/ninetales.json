@@ -478,7 +478,6 @@
         }
       },
       "nestTypes": [
-        "grassy",
         "icy",
         "twiggy"
       ]
@@ -486,7 +485,6 @@
   ],
   "nestTypes": [
     "fiery",
-    "grassy",
     "twiggy"
   ]
 }

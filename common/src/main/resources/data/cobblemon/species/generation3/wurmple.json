@@ -153,8 +153,8 @@
     }
   },
   "nestTypes": [
-    "leafy",
     "grassy",
+    "leafy",
     "shroomy"
   ]
 }

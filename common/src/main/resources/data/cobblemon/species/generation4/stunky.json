@@ -232,7 +232,6 @@
     }
   },
   "nestTypes": [
-    "grassy",
-    "twiggy"
+    "grassy"
   ]
 }

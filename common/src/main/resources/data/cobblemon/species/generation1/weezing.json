@@ -437,8 +437,9 @@
         }
       },
       "nestTypes": [
-        "grassy",
-        "rocky"
+        "leafy",
+        "rocky",
+        "shroomy"
       ]
     }
   ],
@@ -464,7 +465,8 @@
     "behaviour": null
   },
   "nestTypes": [
-    "grassy",
-    "rocky"
+    "leafy",
+    "rocky",
+    "shroomy"
   ]
 }

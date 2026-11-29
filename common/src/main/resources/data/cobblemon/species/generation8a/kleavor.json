@@ -231,6 +231,7 @@
   "preEvolution": "scyther",
   "evolutions": [],
   "nestTypes": [
-    "grassy"
+    "grassy",
+    "leafy"
   ]
 }

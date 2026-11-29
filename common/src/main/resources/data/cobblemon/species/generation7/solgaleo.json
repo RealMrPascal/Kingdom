@@ -210,5 +210,10 @@
     "legacy:toxic"
   ],
   "preEvolution": "cosmoem",
-  "evolutions": []
+  "evolutions": [],
+  "nestTypes": [
+    "grassy",
+    "leafy",
+    "rocky"
+  ]
 }

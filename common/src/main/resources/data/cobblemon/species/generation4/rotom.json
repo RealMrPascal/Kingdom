@@ -311,7 +311,8 @@
         "liquidGlowMode": "BOTH"
       },
       "nestTypes": [
-        "grassy"
+        "grassy",
+        "rocky"
       ]
     },
     {
@@ -469,7 +470,8 @@
         "liquidGlowMode": "BOTH"
       },
       "nestTypes": [
-        "grassy"
+        "grassy",
+        "rocky"
       ]
     },
     {
@@ -627,7 +629,8 @@
         "liquidGlowMode": "BOTH"
       },
       "nestTypes": [
-        "grassy"
+        "grassy",
+        "rocky"
       ]
     },
     {
@@ -785,7 +788,8 @@
         "liquidGlowMode": "BOTH"
       },
       "nestTypes": [
-        "grassy"
+        "grassy",
+        "rocky"
       ]
     },
     {
@@ -943,7 +947,8 @@
         "liquidGlowMode": "BOTH"
       },
       "nestTypes": [
-        "grassy"
+        "grassy",
+        "rocky"
       ]
     }
   ],
@@ -985,6 +990,7 @@
     "liquidGlowMode": "BOTH"
   },
   "nestTypes": [
-    "grassy"
+    "grassy",
+    "rocky"
   ]
 }

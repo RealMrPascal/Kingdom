@@ -178,5 +178,9 @@
         "item": "minecraft:cod"
       }
     ]
-  }
+  },
+  "nestTypes": [
+    "grassy",
+    "watery"
+  ]
 }

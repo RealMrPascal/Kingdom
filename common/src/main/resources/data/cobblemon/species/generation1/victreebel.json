@@ -224,6 +224,7 @@
   "preEvolution": "weepinbell",
   "evolutions": [],
   "nestTypes": [
-    "grassy"
+    "grassy",
+    "leafy"
   ]
 }

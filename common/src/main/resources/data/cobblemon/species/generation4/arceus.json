@@ -1105,5 +1105,10 @@
     "herd": {
       "maxSize": 3
     }
-  }
+  },
+  "nestTypes": [
+    "grassy",
+    "leafy",
+    "rocky"
+  ]
 }

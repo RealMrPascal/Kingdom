@@ -210,5 +210,9 @@
         "quantityRange": "2-4"
       }
     ]
-  }
+  },
+  "nestTypes": [
+    "fiery",
+    "rocky"
+  ]
 }

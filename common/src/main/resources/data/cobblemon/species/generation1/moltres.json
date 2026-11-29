@@ -450,11 +450,34 @@
       "lightingData": {
         "lightLevel": 12,
         "liquidGlowMode": "LAND"
-      }
+      },
+      "ai": [
+        {
+          "type": "apply_behaviours",
+          "behaviours": [
+            "cobblemon:pokemon_avoids_rain"
+          ]
+        }
+      ],
+      "nestTypes": [
+        "twiggy"
+      ]
     }
   ],
   "lightingData": {
     "lightLevel": 15,
     "liquidGlowMode": "LAND"
-  }
+  },
+  "ai": [
+    {
+      "type": "apply_behaviours",
+      "behaviours": [
+        "cobblemon:pokemon_avoids_rain"
+      ]
+    }
+  ],
+  "nestTypes": [
+    "fiery",
+    "twiggy"
+  ]
 }

@@ -3808,6 +3808,8 @@
   "cobblemon.behaviour.pokemon_bee.desc": "Pollinates flowers and adds honey to hives and Saccharine tree leaves.",
   "cobblemon.behaviour.pokemon_picks_up_items.name": "Picks Up Items",
   "cobblemon.behaviour.pokemon_picks_up_items.desc": "The Pokémon will pick up items that it cares about.",
+  "cobblemon.behaviour.pokemon_avoids_rain.name": "Avoids rain",
+  "cobblemon.behaviour.pokemon_avoids_rain.desc": "The Pokémon seek shelter during rain.",
   "cobblemon.behaviour.configurable_resource_identifier.name": "Configurable Resource Identifier",
   "cobblemon.behaviour.configurable_resource_identifier.desc": "Allows changing the resource identifier that controls the NPC's appearance.",
   "cobblemon.entity.variable.resource_identifier.name": "Resource Identifier",

@@ -232,7 +232,6 @@
   "preEvolution": "skiddo",
   "evolutions": [],
   "nestTypes": [
-    "leafy",
     "grassy",
     "rocky"
   ]

@@ -257,7 +257,10 @@
           "willFlee": false
         },
         "fireImmune": true
-      }
+      },
+      "nestTypes": [
+        "rocky"
+      ]
     }
   ],
   "behaviour": {
@@ -299,5 +302,8 @@
       "willFlee": false
     },
     "fireImmune": true
-  }
+  },
+  "nestTypes": [
+    "rocky"
+  ]
 }

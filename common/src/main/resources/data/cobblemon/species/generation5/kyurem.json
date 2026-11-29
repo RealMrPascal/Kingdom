@@ -371,7 +371,12 @@
         "herd": {
           "maxSize": 4
         }
-      }
+      },
+      "nestTypes": [
+        "fiery",
+        "icy",
+        "rocky"
+      ]
     },
     {
       "name": "Black",
@@ -564,7 +569,11 @@
         "herd": {
           "maxSize": 4
         }
-      }
+      },
+      "nestTypes": [
+        "icy",
+        "rocky"
+      ]
     }
   ],
   "behaviour": {
@@ -597,5 +606,9 @@
         "quantityRange": "2-3"
       }
     ]
-  }
+  },
+  "nestTypes": [
+    "icy",
+    "rocky"
+  ]
 }

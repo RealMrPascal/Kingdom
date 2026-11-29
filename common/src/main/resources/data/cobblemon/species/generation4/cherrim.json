@@ -258,7 +258,8 @@
       "evolutions": [],
       "battleOnly": true,
       "nestTypes": [
-        "grassy"
+        "grassy",
+        "leafy"
       ]
     }
   ],
@@ -287,7 +288,7 @@
     }
   },
   "nestTypes": [
-    "leafy",
-    "grassy"
+    "grassy",
+    "leafy"
   ]
 }

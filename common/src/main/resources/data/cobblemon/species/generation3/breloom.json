@@ -75,7 +75,7 @@
       ]
     },
     "combat": {
-      "willDefendSelf": false,
+      "willDefendSelf": true,
       "willDefendOwner": true,
       "willFlee": false,
       "moves": [

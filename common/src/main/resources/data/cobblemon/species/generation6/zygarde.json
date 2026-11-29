@@ -329,7 +329,13 @@
             }
           ]
         }
-      }
+      },
+      "nestTypes": [
+        "grassy",
+        "rocky",
+        "sandy",
+        "watery"
+      ]
     },
     {
       "name": "10%-C",
@@ -761,7 +767,13 @@
             }
           ]
         }
-      }
+      },
+      "nestTypes": [
+        "grassy",
+        "rocky",
+        "sandy",
+        "watery"
+      ]
     }
   ],
   "behaviour": {
@@ -791,5 +803,11 @@
         }
       ]
     }
-  }
+  },
+  "nestTypes": [
+    "grassy",
+    "rocky",
+    "sandy",
+    "watery"
+  ]
 }

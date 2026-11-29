@@ -337,16 +337,16 @@
       "battleOnly": true,
       "dynamaxBlocked": true,
       "nestTypes": [
-        "fiery",
         "grassy",
+        "fiery",
         "rocky",
         "sandy"
       ]
     }
   ],
   "nestTypes": [
-    "fiery",
     "grassy",
+    "fiery",
     "rocky",
     "sandy"
   ]

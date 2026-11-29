@@ -225,6 +225,7 @@
   "evolutions": [],
   "nestTypes": [
     "grassy",
+    "leafy",
     "rocky"
   ]
 }

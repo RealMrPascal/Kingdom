@@ -220,7 +220,7 @@
       ],
       "battleOnly": false,
       "nestTypes": [
-        "grassy",
+        "leafy",
         "sandy",
         "twiggy"
       ]
@@ -304,7 +304,7 @@
       ],
       "battleOnly": false,
       "nestTypes": [
-        "grassy",
+        "leafy",
         "sandy",
         "twiggy"
       ]
@@ -339,7 +339,6 @@
   },
   "nestTypes": [
     "leafy",
-    "grassy",
     "sandy",
     "twiggy"
   ]

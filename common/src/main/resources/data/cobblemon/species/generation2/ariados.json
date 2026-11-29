@@ -72,9 +72,13 @@
   },
   "behaviour": {
     "combat": {
-      "willDefendOwner": true,
       "willDefendSelf": true,
-      "willFlee": false
+      "willDefendOwner": true,
+      "willFlee": false,
+      "moves": [
+        "cobblemon:poison_sting",
+        "cobblemon:string_shot"
+      ]
     },
     "herd": {
       "maxSize": 5,
@@ -101,20 +105,6 @@
     },
     "walking": {
       "walkSpeed": 0.18
-    },
-    "moving": {
-      "swim": {
-        "avoidsWater": true
-      }
-    },
-    "combat": {
-      "willDefendSelf": true,
-      "willDefendOwner": true,
-      "willFlee": false,
-      "moves": [
-        "cobblemon:poison_sting",
-        "cobblemon:string_shot"
-      ]
     },
     "blockInteract": {
       "immuneToCobwebBlock": true
@@ -293,7 +283,6 @@
   "evolutions": [],
   "nestTypes": [
     "leafy",
-    "grassy",
     "shroomy"
   ]
 }

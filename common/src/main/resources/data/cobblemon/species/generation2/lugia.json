@@ -324,5 +324,9 @@
     "special:featherdance",
     "special:psychoboost"
   ],
-  "evolutions": []
+  "evolutions": [],
+  "nestTypes": [
+    "twiggy",
+    "watery"
+  ]
 }

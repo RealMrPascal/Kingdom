@@ -205,5 +205,8 @@
       "willDefendOwner": true,
       "willFlee": false
     }
-  }
+  },
+  "nestTypes": [
+    "icy"
+  ]
 }

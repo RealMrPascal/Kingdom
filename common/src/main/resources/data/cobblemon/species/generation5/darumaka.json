@@ -373,14 +373,16 @@
       },
       "nestTypes": [
         "icy",
-        "rocky"
+        "rocky",
+        "twiggy"
       ]
     }
   ],
   "nestTypes": [
     "fiery",
-    "grassy",
+    "leafy",
     "rocky",
-    "sandy"
+    "sandy",
+    "twiggy"
   ]
 }

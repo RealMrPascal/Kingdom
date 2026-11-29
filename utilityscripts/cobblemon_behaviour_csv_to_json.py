@@ -236,6 +236,11 @@ def apply_behaviour(pokemon_form, behaviour_row):
         behaviour['herd'] = herd
     elif 'herd' in behaviour:
         del behaviour['herd']
+    ai = build_species_specific(behaviour_row, pokemon_form.get('ai', []))
+    if ai:
+        pokemon_form['ai'] = ai
+    elif 'ai' in pokemon_form:
+        del pokemon_form['ai']
 
     assign(behaviour, 'fireImmune', behaviour_row['Fire Immune'] == True, False)
 
@@ -383,6 +388,34 @@ def build_herd(behaviour_row, herd):
         if leaders:
             herd['toleratedLeaders'] = leaders
     return herd
+
+ai_behaviour_mapping = {
+    'eats_grass': 'cobblemon:pokemon_eats_grass',
+    'faces_spawn': 'cobblemon:pokemon_points_to_spawn',
+    'avoids_rain': 'cobblemon:pokemon_avoids_rain'
+}
+
+def build_species_specific(behaviour_row, ai):
+    specific = behaviour_row['Species Specific']
+    wanted = [b for tag, b in ai_behaviour_mapping.items() if tag in specific]
+    managed = set(ai_behaviour_mapping.values())
+
+    ai = ai if isinstance(ai, list) else []
+    entry = next((e for e in ai if e.get('type') == 'apply_behaviours'), None)
+
+    existing = entry.get('behaviours', []) if entry else []
+    kept = [b for b in existing if b not in managed]
+    behaviours = kept + [b for b in wanted if b not in kept]
+
+    if behaviours:
+        if entry is None:
+            ai.append({'type': 'apply_behaviours', 'behaviours': behaviours})
+        else:
+            entry['behaviours'] = behaviours
+    elif entry is not None:
+        ai.remove(entry)
+
+    return ai
 
 def download_spreadsheet_data(url, max_retries=10):
     delay = 1

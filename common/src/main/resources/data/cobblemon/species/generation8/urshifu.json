@@ -301,7 +301,11 @@
       ],
       "preEvolution": "kubfu",
       "evolutions": [],
-      "battleOnly": false
+      "battleOnly": false,
+      "nestTypes": [
+        "grassy",
+        "rocky"
+      ]
     },
     {
       "name": "Gmax",
@@ -473,5 +477,9 @@
       "drowsyChance": 0.0333,
       "rouseChance": 0.0042
     }
-  }
+  },
+  "nestTypes": [
+    "grassy",
+    "rocky"
+  ]
 }

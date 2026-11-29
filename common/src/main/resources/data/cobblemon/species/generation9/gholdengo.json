@@ -167,5 +167,10 @@
     "tutor:trick"
   ],
   "preEvolution": "gimmighoul",
-  "evolutions": []
+  "evolutions": [],
+  "nestTypes": [
+    "grassy",
+    "rocky",
+    "shroomy"
+  ]
 }

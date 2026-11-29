@@ -126,5 +126,8 @@
       "willDefendOwner": true,
       "willFlee": false
     }
-  }
+  },
+  "nestTypes": [
+    "leafy"
+  ]
 }

@@ -301,11 +301,13 @@
         }
       },
       "nestTypes": [
-        "grassy"
+        "grassy",
+        "leafy"
       ]
     }
   ],
   "nestTypes": [
-    "grassy"
+    "grassy",
+    "leafy"
   ]
 }

@@ -218,9 +218,17 @@
   "preEvolution": "litleo",
   "evolutions": [],
   "nestTypes": [
-    "fiery",
     "grassy",
+    "fiery",
     "rocky",
     "sandy"
+  ],
+  "ai": [
+    {
+      "type": "apply_behaviours",
+      "behaviours": [
+        "cobblemon:pokemon_avoids_rain"
+      ]
+    }
   ]
 }

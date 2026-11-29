@@ -215,8 +215,8 @@
   ],
   "evolutions": [],
   "nestTypes": [
-    "grassy",
     "sandy",
+    "shroomy",
     "watery"
   ]
 }

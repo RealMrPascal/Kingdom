@@ -215,5 +215,9 @@
       "willFlee": false
     },
     "fireImmune": true
-  }
+  },
+  "nestTypes": [
+    "rocky",
+    "sandy"
+  ]
 }

@@ -246,6 +246,7 @@
   },
   "nestTypes": [
     "grassy",
+    "leafy",
     "rocky"
   ]
 }

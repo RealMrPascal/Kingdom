@@ -221,5 +221,9 @@
     "herd": {
       "maxSize": 3
     }
-  }
+  },
+  "nestTypes": [
+    "fiery",
+    "leafy"
+  ]
 }

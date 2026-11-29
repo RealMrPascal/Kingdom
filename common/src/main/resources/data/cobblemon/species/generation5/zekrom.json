@@ -228,5 +228,8 @@
         "quantityRange": "2-3"
       }
     ]
-  }
+  },
+  "nestTypes": [
+    "rocky"
+  ]
 }

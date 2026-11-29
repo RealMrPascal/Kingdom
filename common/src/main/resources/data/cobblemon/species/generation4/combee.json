@@ -96,7 +96,8 @@
       "type": "apply_behaviours",
       "behaviours": [
         "cobblemon:pokemon_bee",
-        "cobblemon:fights_melee"
+        "cobblemon:fights_melee",
+        "cobblemon:pokemon_avoids_rain"
       ]
     },
     {
@@ -189,7 +190,7 @@
     }
   ],
   "nestTypes": [
-    "leafy",
-    "grassy"
+    "grassy",
+    "leafy"
   ]
 }

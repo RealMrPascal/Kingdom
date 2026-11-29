@@ -453,9 +453,10 @@
       "battleOnly": true,
       "nestTypes": [
         "fiery",
-        "grassy",
+        "leafy",
         "rocky",
-        "sandy"
+        "sandy",
+        "twiggy"
       ]
     },
     {
@@ -638,7 +639,8 @@
       "battleOnly": false,
       "nestTypes": [
         "icy",
-        "rocky"
+        "rocky",
+        "twiggy"
       ]
     },
     {
@@ -843,7 +845,8 @@
       },
       "nestTypes": [
         "icy",
-        "rocky"
+        "rocky",
+        "twiggy"
       ]
     }
   ],
@@ -857,8 +860,9 @@
   },
   "nestTypes": [
     "fiery",
-    "grassy",
+    "leafy",
     "rocky",
-    "sandy"
+    "sandy",
+    "twiggy"
   ]
 }

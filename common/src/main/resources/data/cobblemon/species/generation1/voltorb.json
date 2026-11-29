@@ -342,7 +342,8 @@
       ],
       "battleOnly": false,
       "nestTypes": [
-        "grassy"
+        "grassy",
+        "leafy"
       ]
     }
   ],

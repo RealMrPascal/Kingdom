@@ -142,5 +142,9 @@
     "herd": {
       "maxSize": 6
     }
-  }
+  },
+  "nestTypes": [
+    "grassy",
+    "rocky"
+  ]
 }
