@@ -45,6 +45,7 @@ class Cry(
 
     private fun doRandomCry(entity: PokemonEntity, brain: BiggerBrain): ObjectiveStatus {
         brain.sendDebugMessage("[CryObjective] Running random cry")
+        brain.sendDebugMessage("[CryObjective] Running random cry")
         if (!entity.cry()) {
             brain.sendDebugMessage("[CryObjective] entity.cry() ran, but was on cooldown.")
             return ObjectiveStatus.BLOCKED

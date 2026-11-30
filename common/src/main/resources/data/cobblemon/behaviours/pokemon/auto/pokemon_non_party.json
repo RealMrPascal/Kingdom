@@ -71,6 +71,16 @@
       "senses": [
         "cobblemon:pokemon_nearby_wanted_item"
       ]
+    },
+    {
+      "type": "add_memories_and_sensors",
+      "condition": "q.entity.is_wild",
+      "memories": [
+        "cobblemon:nearby_players"
+      ],
+      "sensors": [
+        "cobblemon:nearby_players_sense"
+      ]
     }
   ]
 }
