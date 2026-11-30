@@ -392,7 +392,10 @@ def build_herd(behaviour_row, herd):
 ai_behaviour_mapping = {
     'eats_grass': 'cobblemon:pokemon_eats_grass',
     'faces_spawn': 'cobblemon:pokemon_points_to_spawn',
-    'avoids_rain': 'cobblemon:pokemon_avoids_rain'
+    'avoids_rain': 'cobblemon:pokemon_avoids_rain',
+    'avoids_light': 'cobblemon:pokemon_avoids_light',
+    'avoids_sky_light': 'cobblemon:pokemon_avoids_sky_light',
+    'faces_sun': 'cobblemon:pokemon_faces_sun'
 }
 
 def build_species_specific(behaviour_row, ai):

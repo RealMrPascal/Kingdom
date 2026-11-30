@@ -262,5 +262,13 @@
   "evolutions": [],
   "nestTypes": [
     "rocky"
+  ],
+  "ai": [
+    {
+      "type": "apply_behaviours",
+      "behaviours": [
+        "cobblemon:pokemon_points_to_spawn"
+      ]
+    }
   ]
 }

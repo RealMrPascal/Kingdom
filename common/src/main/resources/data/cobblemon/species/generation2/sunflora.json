@@ -199,5 +199,13 @@
   "nestTypes": [
     "grassy",
     "leafy"
+  ],
+  "ai": [
+    {
+      "type": "apply_behaviours",
+      "behaviours": [
+        "cobblemon:pokemon_faces_sun"
+      ]
+    }
   ]
 }

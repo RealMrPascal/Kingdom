@@ -1,0 +1,15 @@
+{
+  "name": "cobblemon.behaviour.pokemon_faces_sun.name",
+  "description": "cobblemon.behaviour.pokemon_faces_sun.desc",
+  "entityType": "cobblemon:pokemon",
+  "configurations": [
+    {
+      "type": "cobblemon:add_objectives",
+      "objectivesByPriority": {
+        "5": [
+          "cobblemon:face_sun"
+        ]
+      }
+    }
+  ]
+}

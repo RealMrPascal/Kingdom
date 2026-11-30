@@ -1,0 +1,20 @@
+{
+  "name": "cobblemon.behaviour.pokemon_avoids_sky_light.name",
+  "description": "cobblemon.behaviour.pokemon_avoids_sky_light.desc",
+  "entityType": "cobblemon:pokemon",
+  "configurations": [
+    {
+      "type": "cobblemon:add_objectives",
+      "condition": "q.entity.is_wild && !q.entity.is_alpha",
+      "objectivesByPriority": {
+        "5": [
+          {
+            "type": "cobblemon:avoid_light",
+            "avoidBlocks": true,
+            "avoidSky": true
+          }
+        ]
+      }
+    }
+  ]
+}

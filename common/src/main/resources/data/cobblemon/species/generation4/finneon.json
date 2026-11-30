@@ -252,5 +252,13 @@
   },
   "nestTypes": [
     "watery"
+  ],
+  "ai": [
+    {
+      "type": "apply_behaviours",
+      "behaviours": [
+        "cobblemon:pokemon_avoids_sky_light"
+      ]
+    }
   ]
 }
