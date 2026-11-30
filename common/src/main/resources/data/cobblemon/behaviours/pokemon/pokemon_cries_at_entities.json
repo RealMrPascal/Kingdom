@@ -1,0 +1,17 @@
+{
+  "name": "cobblemon.brain_preset.pokemon.pokemon_cries_at_entities.name",
+  "description": "cobblemon.brain_preset.pokemon.pokemon_cries_at_entities.desc",
+  "configurations": [
+    {
+      "type": "cobblemon:add_objectives",
+      "objectivesByPriority": {
+        "0": [
+          {
+            "type": "cobblemon:cry",
+            "atEntities": true
+          }
+        ]
+      }
+    }
+  ]
+}

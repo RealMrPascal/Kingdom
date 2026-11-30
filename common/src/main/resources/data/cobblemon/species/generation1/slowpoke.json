@@ -519,10 +519,26 @@
       },
       "nestTypes": [
         "sandy"
+      ],
+      "ai": [
+        {
+          "type": "apply_behaviours",
+          "behaviours": [
+            "cobblemon:pokemon_cries_both"
+          ]
+        }
       ]
     }
   ],
   "nestTypes": [
     "sandy"
+  ],
+  "ai": [
+    {
+      "type": "apply_behaviours",
+      "behaviours": [
+        "cobblemon:pokemon_cries_both"
+      ]
+    }
   ]
 }

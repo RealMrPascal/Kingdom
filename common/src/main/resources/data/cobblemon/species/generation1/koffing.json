@@ -301,5 +301,13 @@
     "leafy",
     "rocky",
     "shroomy"
+  ],
+  "ai": [
+    {
+      "type": "apply_behaviours",
+      "behaviours": [
+        "cobblemon:pokemon_cries_both"
+      ]
+    }
   ]
 }

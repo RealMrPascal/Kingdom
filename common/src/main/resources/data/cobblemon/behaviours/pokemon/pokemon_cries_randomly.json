@@ -1,0 +1,17 @@
+{
+  "name": "cobblemon.brain_preset.pokemon.pokemon_cries_randomly.name",
+  "description": "cobblemon.brain_preset.pokemon.pokemon_cries_randomly.desc",
+  "configurations": [
+    {
+      "type": "cobblemon:add_objectives",
+      "objectivesByPriority": {
+        "0": [
+          {
+            "type": "cobblemon:cry",
+            "atRandom": true
+          }
+        ]
+      }
+    }
+  ]
+}

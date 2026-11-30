@@ -502,11 +502,27 @@
       "nestTypes": [
         "icy",
         "rocky"
+      ],
+      "ai": [
+        {
+          "type": "apply_behaviours",
+          "behaviours": [
+            "cobblemon:pokemon_cries_at_entities"
+          ]
+        }
       ]
     }
   ],
   "nestTypes": [
     "rocky",
     "sandy"
+  ],
+  "ai": [
+    {
+      "type": "apply_behaviours",
+      "behaviours": [
+        "cobblemon:pokemon_cries_at_entities"
+      ]
+    }
   ]
 }

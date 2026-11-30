@@ -69,14 +69,6 @@
       "behaviours": [
         "cobblemon:pokemon_dances"
       ]
-    },
-    {
-      "type": "cobblemon:add_objectives",
-      "objectivesByPriority": {
-        "0": [
-          "cobblemon:cry_at_entity"
-        ]
-      }
     }
   ]
 }

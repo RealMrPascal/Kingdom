@@ -398,10 +398,36 @@ ai_behaviour_mapping = {
     'faces_sun': 'cobblemon:pokemon_faces_sun'
 }
 
+CRY_RANDOM = 'cobblemon:pokemon_cries_randomly'
+CRY_ENTITIES = 'cobblemon:pokemon_cries_at_entities'
+CRY_BOTH = 'cobblemon:pokemon_cries_both'
+cry_behaviours = {CRY_RANDOM, CRY_ENTITIES, CRY_BOTH}
+
+def to_bool(value):
+    if isinstance(value, bool):
+        return value
+    return str(value).strip().lower() in ('true', '1', 'yes', 'y', 'x')
+
+def get_cry_behaviour(behaviour_row):
+    random_cry = to_bool(behaviour_row.get('Cry (Random)', False))
+    entity_cry = to_bool(behaviour_row.get('Cry (Entities)', False))
+    if random_cry and entity_cry:
+        return CRY_BOTH
+    if random_cry:
+        return CRY_RANDOM
+    if entity_cry:
+        return CRY_ENTITIES
+    return None
+
 def build_species_specific(behaviour_row, ai):
     specific = behaviour_row['Species Specific']
     wanted = [b for tag, b in ai_behaviour_mapping.items() if tag in specific]
-    managed = set(ai_behaviour_mapping.values())
+
+    cry = get_cry_behaviour(behaviour_row)
+    if cry:
+        wanted.append(cry)
+
+    managed = set(ai_behaviour_mapping.values()) | cry_behaviours
 
     ai = ai if isinstance(ai, list) else []
     entry = next((e for e in ai if e.get('type') == 'apply_behaviours'), None)

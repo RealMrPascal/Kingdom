@@ -446,11 +446,27 @@
       },
       "nestTypes": [
         "twiggy"
+      ],
+      "ai": [
+        {
+          "type": "apply_behaviours",
+          "behaviours": [
+            "cobblemon:pokemon_cries_both"
+          ]
+        }
       ]
     }
   ],
   "nestTypes": [
     "twiggy",
     "watery"
+  ],
+  "ai": [
+    {
+      "type": "apply_behaviours",
+      "behaviours": [
+        "cobblemon:pokemon_cries_both"
+      ]
+    }
   ]
 }

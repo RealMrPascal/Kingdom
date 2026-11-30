@@ -124,6 +124,12 @@
           }
         ]
       }
+    },
+    {
+      "type": "apply_behaviours",
+      "behaviours": [
+        "cobblemon:pokemon_cries_at_entities"
+      ]
     }
   ],
   "drops": {
@@ -437,6 +443,14 @@
       "nestTypes": [
         "fiery",
         "rocky"
+      ],
+      "ai": [
+        {
+          "type": "apply_behaviours",
+          "behaviours": [
+            "cobblemon:pokemon_cries_at_entities"
+          ]
+        }
       ]
     }
   ],

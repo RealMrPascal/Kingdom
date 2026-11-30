@@ -453,6 +453,14 @@
       "battleOnly": false,
       "nestTypes": [
         "grassy"
+      ],
+      "ai": [
+        {
+          "type": "apply_behaviours",
+          "behaviours": [
+            "cobblemon:pokemon_cries_at_entities"
+          ]
+        }
       ]
     },
     {
@@ -632,6 +640,14 @@
       "nestTypes": [
         "fiery",
         "grassy"
+      ],
+      "ai": [
+        {
+          "type": "apply_behaviours",
+          "behaviours": [
+            "cobblemon:pokemon_cries_at_entities"
+          ]
+        }
       ]
     },
     {
@@ -827,6 +843,14 @@
       "nestTypes": [
         "grassy",
         "watery"
+      ],
+      "ai": [
+        {
+          "type": "apply_behaviours",
+          "behaviours": [
+            "cobblemon:pokemon_cries_at_entities"
+          ]
+        }
       ]
     }
   ],
@@ -836,5 +860,13 @@
   ],
   "nestTypes": [
     "grassy"
+  ],
+  "ai": [
+    {
+      "type": "apply_behaviours",
+      "behaviours": [
+        "cobblemon:pokemon_cries_at_entities"
+      ]
+    }
   ]
 }

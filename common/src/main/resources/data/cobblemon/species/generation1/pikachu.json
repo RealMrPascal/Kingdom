@@ -432,5 +432,13 @@
     "grassy",
     "leafy",
     "twiggy"
+  ],
+  "ai": [
+    {
+      "type": "apply_behaviours",
+      "behaviours": [
+        "cobblemon:pokemon_cries_at_entities"
+      ]
+    }
   ]
 }

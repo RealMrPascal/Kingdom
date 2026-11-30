@@ -109,7 +109,8 @@
     {
       "type": "apply_behaviours",
       "behaviours": [
-        "cobblemon:pokemon_fox"
+        "cobblemon:pokemon_fox",
+        "cobblemon:pokemon_cries_both"
       ]
     }
   ],
