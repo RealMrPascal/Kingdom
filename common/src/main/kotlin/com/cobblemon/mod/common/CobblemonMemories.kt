@@ -114,6 +114,8 @@ object CobblemonMemories {
     val DISABLE_WALK_TO_WANTED_ITEM = register<Boolean>("disable_walk_to_wanted_item")
     @JvmField
     val TIME_TRYING_TO_REACH_WANTED_ITEM = register<Int>("time_trying_to_wanted_item")
+    @JvmField
+    val NEARBY_PLAYERS = register<List<Player>>("nearby_players") // A more "ignorant" memory of nearby players. Use for more stealthy things, where NEAREST_VISIBLE_LIVING_ENTITIES is too lenient with the "visible" part.
 
     @JvmStatic
     fun <U> register(id: String, codec: Codec<U>): MemoryModuleType<U> {

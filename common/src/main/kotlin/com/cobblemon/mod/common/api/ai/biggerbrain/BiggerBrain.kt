@@ -11,6 +11,7 @@ package com.cobblemon.mod.common.api.ai.biggerbrain
 import com.bedrockk.molang.Expression
 import com.bedrockk.molang.runtime.MoLangRuntime
 import com.cobblemon.mod.common.Cobblemon
+import com.cobblemon.mod.common.CobblemonMemories
 import com.cobblemon.mod.common.CobblemonNetwork.sendPacket
 import com.cobblemon.mod.common.api.PrioritizedList
 import com.cobblemon.mod.common.api.Priority
@@ -119,6 +120,13 @@ class BiggerBrain(val entity: LivingEntity) {
             if (it.ticksUntilNextExecution <= 0) {
                 it.tick(entity, this)
             }
+        }
+
+        getMemory(CobblemonMemories.NEARBY_PLAYERS)?.let { players ->
+            players.forEach {
+                sendDebugMessage(it.toString())
+            }
+            sendDebugMessage("----------------------")
         }
 
         val f = fixation

@@ -56,7 +56,7 @@ interface SenseConfig {
             cobblemonResource("pokemon_nearby_wanted_item") to PokemonItemSense.Config::class.java,
             cobblemonResource("flower_sense") to FlowerSense.Config::class.java,
             cobblemonResource("beehive_sense") to BeeHiveSense.Config::class.java,
-            cobblemonResource("sacc_leaf_sense") to SaccLeafSense.Config::class.java,
+            cobblemonResource("sacc_leaf_sense") to SaccLeafSense.Config::class.java
         )
     }
 

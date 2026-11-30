@@ -14,6 +14,7 @@ import com.cobblemon.mod.common.api.ai.config.objective.ObjectiveConfig
 import com.cobblemon.mod.common.api.ai.resolveBoolean
 import com.cobblemon.mod.common.api.ai.resolveInt
 import com.cobblemon.mod.common.entity.pokemon.PokemonEntity
+import com.cobblemon.mod.common.util.effectiveName
 import net.minecraft.world.effect.MobEffects
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.ai.memory.MemoryModuleType
@@ -28,41 +29,50 @@ class Cry(
     val atEntities: Boolean,
     val atRandom: Boolean
 ) : Objective {
-    var remainingCooldownTicks = 0
+    var remainingCooldownTicks = ((cooldownTicks - variation)..(cooldownTicks + variation)).random()
 
-    override fun getDescription(entity: LivingEntity) = if (!atEntities && atRandom) {
-        "Cry (Random)"
-    } else if (atEntities && !atRandom) {
-        "Cry (Entities)"
-    } else {
-        "Cry (Both)"
-    }
+    override fun getDescription(entity: LivingEntity) = when {
+        !atEntities && atRandom -> {
+            "Cry (Random)"
+        }
+        atEntities && !atRandom -> {
+            "Cry (Entities)"
+        }
+        else -> {
+            "Cry (Both)"
+        }
+    }.plus(" (${remainingCooldownTicks})")
 
-    private fun doRandomCry(entity: PokemonEntity): ObjectiveStatus {
-        entity.cry()
+    private fun doRandomCry(entity: PokemonEntity, brain: BiggerBrain): ObjectiveStatus {
+        brain.sendDebugMessage("[CryObjective] Running random cry")
+        if (!entity.cry()) {
+            brain.sendDebugMessage("[CryObjective] entity.cry() ran, but was on cooldown.")
+            return ObjectiveStatus.BLOCKED
+        }
         remainingCooldownTicks = ((cooldownTicks - variation)..(cooldownTicks + variation)).random()
         return ObjectiveStatus.ACTIVE
     }
 
     private fun doEntityCry(entity: PokemonEntity, brain: BiggerBrain): ObjectiveStatus {
-        val nearbyEntities = brain.getMemory(MemoryModuleType.NEAREST_VISIBLE_LIVING_ENTITIES) ?: return ObjectiveStatus.INVALID
-        val toleratedLeaderPokemon = entity.pokemon.species.behaviour.herd.toleratedLeaders.mapNotNull { it.pokemon.species }
+        brain.sendDebugMessage("[CryObjective] Running entity cry")
+        val nearbyEntities = brain.getMemory(MemoryModuleType.NEAREST_VISIBLE_LIVING_ENTITIES) ?: return ObjectiveStatus.INACTIVE
 
         val otherEntity = nearbyEntities.findAll {
-            (it is Player && !it.isSpectator && !it.hasEffect(MobEffects.INVISIBILITY)) ||
-                    (it as? PokemonEntity)?.pokemon?.species == entity.pokemon.species ||
-                    toleratedLeaderPokemon.contains((it as? PokemonEntity)?.pokemon?.species.toString())
+            (it is Player && !it.isSpectator && !it.hasEffect(MobEffects.INVISIBILITY)) || it is PokemonEntity
         }.minByOrNull { it.distanceTo(entity) }
 
         if (otherEntity == null) {
-            brain.sendDebugMessage("Tried to cry, but no candidates found")
+            brain.sendDebugMessage("[CryObjective] Tried to cry, but no candidates found")
             return ObjectiveStatus.INACTIVE
         }
 
-        brain.sendDebugMessage("Crying at entity ${otherEntity.name}")
+        brain.sendDebugMessage("[CryObjective] Crying at entity ${otherEntity.displayName?.string}")
 
+        if (!entity.cry()) {
+            brain.sendDebugMessage("[CryObjective] entity.cry() ran, but was on cooldown.")
+            return ObjectiveStatus.BLOCKED
+        }
         entity.lookAt(otherEntity, 30.0f, 30.0f)
-        entity.cry()
         remainingCooldownTicks = ((cooldownTicks - variation)..(cooldownTicks + variation)).random()
         return ObjectiveStatus.ACTIVE
     }
@@ -79,13 +89,16 @@ class Cry(
 
         entity as PokemonEntity
 
+        if (entity.isBattling) return ObjectiveStatus.BLOCKED
+
         return if (atRandom && !atEntities) {
-            doRandomCry(entity)
+            doRandomCry(entity, brain)
         } else if (!atRandom && atEntities) {
             doEntityCry(entity, brain)
         } else if (atRandom && atEntities) {
+            brain.sendDebugMessage("[CryObjective] Type is both; Picking random type")
             if ((1..2).random() == 1) {
-                doRandomCry(entity)
+                doRandomCry(entity, brain)
             } else {
                 doEntityCry(entity, brain)
             }

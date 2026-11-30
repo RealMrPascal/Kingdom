@@ -42,7 +42,6 @@ import com.cobblemon.mod.common.api.net.serializers.PlatformTypeDataSerializer
 import com.cobblemon.mod.common.api.net.serializers.PoseTypeDataSerializer
 import com.cobblemon.mod.common.api.net.serializers.RideBoostsDataSerializer
 import com.cobblemon.mod.common.api.net.serializers.StringSetDataSerializer
-import com.cobblemon.mod.common.api.pokemon.PokemonSpecies
 import com.cobblemon.mod.common.api.npc.configuration.MoLangConfigVariable
 import com.cobblemon.mod.common.api.pokemon.feature.ChoiceSpeciesFeatureProvider
 import com.cobblemon.mod.common.api.pokemon.feature.FlagSpeciesFeature
@@ -83,7 +82,6 @@ import com.cobblemon.mod.common.entity.ai.OmniPathNavigation
 import com.cobblemon.mod.common.entity.generic.GenericBedrockEntity
 import com.cobblemon.mod.common.entity.npc.NPCEntity
 import com.cobblemon.mod.common.entity.pokemon.ai.PokemonMoveControl
-import com.cobblemon.mod.common.entity.pokemon.ai.sensors.PokemonItemSensor
 import com.cobblemon.mod.common.entity.pokemon.effects.EffectTracker
 import com.cobblemon.mod.common.entity.pokemon.effects.IllusionEffect
 import com.cobblemon.mod.common.net.messages.client.OpenBehaviourEditorPacket
@@ -157,7 +155,6 @@ import net.minecraft.world.entity.ai.Brain
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier
 import net.minecraft.world.entity.ai.attributes.Attributes
 import net.minecraft.world.entity.ai.control.MoveControl
-import net.minecraft.world.entity.ai.goal.Goal
 import net.minecraft.world.entity.ai.memory.MemoryModuleType
 import net.minecraft.world.entity.ai.memory.MemoryStatus
 import net.minecraft.world.entity.ai.sensing.Sensor
@@ -174,7 +171,6 @@ import net.minecraft.world.level.Level
 import net.minecraft.world.level.LightLayer
 import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.block.HorizontalDirectionalBlock
-import net.minecraft.world.level.entity.EntityTypeTest
 import net.minecraft.world.level.block.SuspiciousEffectHolder
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.gameevent.GameEvent
@@ -725,6 +721,8 @@ open class PokemonEntity(
                 }
             }
         }
+
+        if (remainingCryCooldown > 0) remainingCryCooldown--
 
         previousRidingState = ridingController?.context?.state?.copy()
         schedulingTracker.update(1 / 20F)
@@ -1838,14 +1836,24 @@ open class PokemonEntity(
                 && !player.isInPowderSnow
     }
 
+    /** Should help to avoid double cries. */
+    val cryCooldown: Int = 60
+    var remainingCryCooldown: Int = cryCooldown
 
-    fun cry() {
-        if (this.isSilent) return
+    /**
+     * Makes the Pokémon cry.
+     * @return Whether the cry was successful.
+     */
+    fun cry(): Boolean {
+        if (this.isSilent) return false
+        if (this.remainingCryCooldown > 0) return false
         val pkt = PlayPosableAnimationPacket(id, setOf("cry"), emptyList())
         level().getEntitiesOfClass(ServerPlayer::class.java, AABB.ofSize(position(), 64.0, 64.0, 64.0)) { true }
             .forEach {
                 it.sendPacket(pkt)
             }
+        remainingCryCooldown = cryCooldown
+        return true
     }
 
     override fun dropAllDeathLoot(world: ServerLevel, source: DamageSource) {
