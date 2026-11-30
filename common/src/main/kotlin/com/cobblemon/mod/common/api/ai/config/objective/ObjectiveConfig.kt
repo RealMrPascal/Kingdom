@@ -17,6 +17,7 @@ import com.cobblemon.mod.common.api.ai.biggerbrain.objective.AvoidTarget
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.Dance
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.DefendOwner
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.Breed
+import com.cobblemon.mod.common.api.ai.biggerbrain.objective.CryAtEntity
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.DefendNest
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.EggRecovery
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.Defensive
@@ -97,7 +98,8 @@ interface ObjectiveConfig {
             cobblemonResource("sleep_on_trainer_bed") to SleepOnTrainerBed.Config::class.java,
             cobblemonResource("seek_shelter") to SeekShelter.Config::class.java,
             cobblemonResource("avoid_light") to AvoidLight.Config::class.java,
-            cobblemonResource("face_sun") to FaceSun.Config::class.java
+            cobblemonResource("face_sun") to FaceSun.Config::class.java,
+            cobblemonResource("cry_at_entity") to CryAtEntity.Config::class.java
             )
     }
 
