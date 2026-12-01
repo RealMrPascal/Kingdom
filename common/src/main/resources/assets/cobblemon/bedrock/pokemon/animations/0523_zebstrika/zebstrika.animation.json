@@ -1942,10 +1942,6 @@
 					}
 				}
 			},
-			"sound_effects": {
-				"1.1667": {
-					"effect": "zebstrika_cry"
-				}
 			"timeline": {
 				"0.0": "q.run_molang('cobblemon:stepsound_hoof_medium');",
 				"0.5": "q.run_molang('cobblemon:stepsound_hoof_medium');"
