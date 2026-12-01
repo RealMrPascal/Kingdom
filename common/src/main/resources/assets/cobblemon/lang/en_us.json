@@ -1208,6 +1208,11 @@
   "cobblemon.bag_category.tms": "Technical Machines",
   "cobblemon.bag_category.currency": "Currency",
   "cobblemon.bag_categories.all_items": "Bag",
+  "cobblemon.bag.sort.alphabetical": "Alphabetical",
+  "cobblemon.bag.sort.input_order": "Input Order",
+  "cobblemon.bag.sort.creative_menu": "Creative Order",
+  "cobblemon.bag.sort.ascending": "Ascending",
+  "cobblemon.bag.sort.descending": "Descending",
 
   "cobblemon.ui.pokenav.title": "PokéNav",
   "cobblemon.ui.pokenav.narrator.backbutton": "PokéNav button pressed",

@@ -14,13 +14,13 @@ import com.cobblemon.mod.common.CobblemonSounds
 import com.cobblemon.mod.common.advancement.CobblemonCriteria
 import com.cobblemon.mod.common.advancement.criterion.PokemonInteractContext
 import com.cobblemon.mod.common.api.bag.BagCategories
+import com.cobblemon.mod.common.api.bag.BagCategory
 import com.cobblemon.mod.common.api.bag.BagSortComparators
 import com.cobblemon.mod.common.api.item.PokemonSelectingItem
 import com.cobblemon.mod.common.api.storage.party.PartyStore
 import com.cobblemon.mod.common.api.tags.CobblemonItemTags
 import com.cobblemon.mod.common.client.CobblemonClient
 import com.cobblemon.mod.common.util.isInBattle
-import com.google.common.collect.Comparators
 import net.minecraft.CrashReport
 import net.minecraft.ReportedException
 import net.minecraft.client.Minecraft
@@ -59,6 +59,8 @@ class CobblemonBagMenu: AbstractContainerMenu {
     var scroll = 0
     var maxScroll = 0
     var categoryItemCounts = mutableListOf<Int>()
+    var currentlySelectedSort = 0
+    var ascending = true
 
     constructor(containerId: Int, playerInventory: Inventory): super(CobblemonMenuType.COBBLEMON_BAG, containerId) {
         this.playerInventory = playerInventory
@@ -78,6 +80,23 @@ class CobblemonBagMenu: AbstractContainerMenu {
         initializeSlots(playerInventory)
         setupSlotsBasedOnContent()
         calculateCategoriesItemCounts()
+    }
+
+    private fun sort(items: MutableList<ItemStack>, category: BagCategory?): List<ItemStack> {
+        if (category == null) return items
+
+        val sortMethod = category.getAllSortMethods().getOrNull(currentlySelectedSort)
+            ?: category.defaultSort
+            ?: BagSortComparators.DEFAULT_SORT
+        val comparator = BagSortComparators.getComparator(sortMethod)
+            ?: BagSortComparators.getComparator(category.defaultSort ?: BagSortComparators.DEFAULT_SORT)
+            ?: return items
+
+        return if (ascending) {
+            items.sortedWith(comparator)
+        } else {
+            items.sortedWith(comparator).asReversed()
+        }
     }
 
     private fun initializeSlots(playerInventory: Inventory) {
@@ -122,35 +141,22 @@ class CobblemonBagMenu: AbstractContainerMenu {
             }
         }
 
+        val items = bagContainer.items
+        val indexByStack = mutableMapOf<ItemStack, Int>()
+        items.forEachIndexed { i, stack -> indexByStack[stack] = i }
+        val orderedCategories = BagCategories.getOrderedCategoriesList()
+        val category = if (currentlySelectedCategory == -1) null else orderedCategories[currentlySelectedCategory]
+        val sortedItems = sort(items, category)
         var slotId = BAG_SLOTS.first - 8 * scroll
-        val orderedList = bagContainer.items.toMutableList();
-        if (currentlySelectedCategory != -1) {
-            val comparatorList = BagCategories.getOrderedCategoriesList()[currentlySelectedCategory].sortingMethods
-            if (comparatorList != null && comparatorList.isNotEmpty()) {
-                var finalComparator: Comparator<ItemStack>? = null
-                comparatorList.forEach {
-                    var comparator = BagSortComparators.getComparator(it.id)
-                    if (comparator != null) {
-                        if (it.reversed) comparator = comparator.reversed()
 
-                        finalComparator = if (finalComparator == null) comparator
-                        else finalComparator.thenComparing(comparator)
-                    }
-                }
-
-                if (finalComparator != null) {
-                    orderedList.sortWith(finalComparator)
-                }
-            }
-        }
-
-        orderedList.forEach { itemStack ->
-            if (currentlySelectedCategory == -1 || BagCategories.getOrderedCategoriesList()[currentlySelectedCategory].itemIsValid(itemStack)) {
+        sortedItems.forEach { itemStack ->
+            val index = indexByStack[itemStack] ?: return@forEach
+            if (category == null || category.itemIsValid(itemStack)) {
                 val stackCount = ceil(itemStack.count.toFloat() / itemStack.maxStackSize).toInt()
                 for (i in 0..<stackCount) {
                     if (slotId in BAG_SLOTS) {
                         val slot = getSlot(slotId) as CobblemonBagSlot
-                        slot.simulatedSlot = bagContainer.items.indexOf(itemStack)
+                        slot.simulatedSlot = index
                         slot.slotOverflowValue = i
                     }
                     slotId += 1
@@ -181,6 +187,7 @@ class CobblemonBagMenu: AbstractContainerMenu {
 
     fun changeCategory(categoryId: Int) {
         currentlySelectedCategory = categoryId
+        currentlySelectedSort = 0
         scroll = 0
         setupSlotsBasedOnContent()
     }

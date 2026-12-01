@@ -25,6 +25,7 @@ object UpdateBagMenuDataHandler : ServerNetworkPacketHandler<UpdateBagMenuDataPa
         val menu = player.containerMenu as? CobblemonBagMenu ?: return
         menu.currentlySelectedCategory = packet.categoryId
         menu.scroll = packet.scroll
+        menu.currentlySelectedSort = packet.sort
         menu.setupSlotsBasedOnContent()
     }
 }

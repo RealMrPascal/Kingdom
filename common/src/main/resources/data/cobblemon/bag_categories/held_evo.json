@@ -3,5 +3,9 @@
   "icon": "cobblemon:textures/item/held_items/exp_share.png",
   "whiteListTag": "cobblemon:bag/whitelist_held_evo",
   "blackListTag": "cobblemon:bag/blacklist_held_evo",
-  "maxCount": 128
+  "maxCount": 128,
+  "sortMethods": [
+    "cobblemon:input_order",
+    "cobblemon:creative_menu"
+  ]
 }

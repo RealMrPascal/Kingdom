@@ -12,11 +12,11 @@ import com.cobblemon.mod.common.api.net.NetworkPacket
 import com.cobblemon.mod.common.util.cobblemonResource
 import net.minecraft.network.RegistryFriendlyByteBuf
 
-class UpdateBagMenuDataPacket(val categoryId: Int, val scroll: Int): NetworkPacket<UpdateBagMenuDataPacket> {
+class UpdateBagMenuDataPacket(val categoryId: Int, val scroll: Int, val sort: Int): NetworkPacket<UpdateBagMenuDataPacket> {
     companion object {
         val ID = cobblemonResource("update_bag_menu_data")
         fun decode(buffer: RegistryFriendlyByteBuf): UpdateBagMenuDataPacket {
-            return UpdateBagMenuDataPacket(buffer.readInt(), buffer.readInt())
+            return UpdateBagMenuDataPacket(buffer.readInt(), buffer.readInt(), buffer.readInt())
         }
     }
 
@@ -24,5 +24,6 @@ class UpdateBagMenuDataPacket(val categoryId: Int, val scroll: Int): NetworkPack
     override fun encode(buffer: RegistryFriendlyByteBuf) {
         buffer.writeInt(categoryId)
         buffer.writeInt(scroll)
+        buffer.writeInt(sort)
     }
 }

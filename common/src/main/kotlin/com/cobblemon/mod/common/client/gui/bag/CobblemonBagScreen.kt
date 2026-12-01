@@ -74,6 +74,8 @@ class CobblemonBagScreen(
     lateinit var allItemsCategoryWidget: BagCategoryButton
     lateinit var leftCategoryPageButton: BagCategoryPageButton
     lateinit var rightCategoryPageButton: BagCategoryPageButton
+    lateinit var cycleCategorySortButton: BagCycleSortButton
+    lateinit var ascendingButton: BagSortAscendingButton
     var currentCategoryPage = 0
     var lastCategory = menu.currentlySelectedCategory
     var lastScroll = menu.scroll
@@ -94,6 +96,7 @@ class CobblemonBagScreen(
                     BagCategoryButton(leftPos + 76 + i * 33, topPos, this, i) {
                         if (menu.currentlySelectedCategory != i) {
                             menu.changeCategory(i)
+                            updateSortButtonState(false)
                             playSound(CobblemonSounds.ITEM_BAG_CLICK)
                         }
                     }.also { addRenderableWidget(it) }
@@ -104,6 +107,7 @@ class CobblemonBagScreen(
         allItemsCategoryWidget = BagCategoryButton(leftPos + 214, topPos, this, -1) {
             if (menu.currentlySelectedCategory != -1) {
                 menu.changeCategory(-1)
+                updateSortButtonState(false)
                 playSound(CobblemonSounds.ITEM_BAG_CLICK)
             }
         }.also { addRenderableWidget(it) }
@@ -114,10 +118,25 @@ class CobblemonBagScreen(
                 playSound(CobblemonSounds.ITEM_BAG_CLICK)
             }
         }.also { addRenderableWidget(it) }
+        leftCategoryPageButton.enabled = false
         rightCategoryPageButton = BagCategoryPageButton(leftPos + 229, topPos + 32, this, false) {
             if (rightCategoryPageButton.enabled) {
                 cycleCategoryPage(true)
                 playSound(CobblemonSounds.ITEM_BAG_CLICK)
+            }
+        }.also { addRenderableWidget(it) }
+        cycleCategorySortButton = BagCycleSortButton(
+            leftPos + 200, topPos + 32, this
+        ) {
+            updateSortButtonState(true)
+        }.also { addRenderableWidget(it) }
+        ascendingButton = BagSortAscendingButton(
+            leftPos + 180, topPos + 32, this
+        ) {
+            if (ascendingButton.enabled) {
+                playSound(CobblemonSounds.ITEM_BAG_CLICK)
+                menu.ascending = !menu.ascending
+                menu.setupSlotsBasedOnContent()
             }
         }.also { addRenderableWidget(it) }
 
@@ -334,12 +353,38 @@ class CobblemonBagScreen(
                     BagCategoryButton(leftPos + 76 + i * 33, topPos, this, adjustedIndex) {
                         playSound(CobblemonSounds.ITEM_BAG_CLICK)
                         menu.changeCategory(adjustedIndex)
+                        updateSortButtonState(false)
                     }.also { addRenderableWidget(it) }
                 )
             } else break
         }
         leftCategoryPageButton.enabled = currentCategoryPage > 0
         rightCategoryPageButton.enabled = currentCategoryPage < (orderedCategories.size - 1) / 4
+        updateSortButtonState(false)
+    }
+
+    /** Updates the state of [cycleCategorySortButton]. If cycle = true, will cycle to the next sort type. */
+    private fun updateSortButtonState(cycle: Boolean) {
+        val currentCategory = BagCategories.getOrderedCategoriesList().getOrNull(menu.currentlySelectedCategory)
+        if (menu.currentlySelectedCategory == -1) {
+            cycleCategorySortButton.enabled = false
+            ascendingButton.enabled = false
+            return
+        }
+
+        cycleCategorySortButton.enabled = currentCategory != null && currentCategory.getAllSortMethods().size > 1
+        ascendingButton.enabled = currentCategory != null && currentCategory.getAllSortMethods().size > 1
+
+        if (cycle && cycleCategorySortButton.enabled) {
+            val currentCategory = BagCategories.getOrderedCategoriesList().getOrNull(menu.currentlySelectedCategory) ?: return
+
+            playSound(CobblemonSounds.ITEM_BAG_CLICK)
+            if (menu.currentlySelectedSort == currentCategory.getAllSortMethods().size-1) {
+                menu.currentlySelectedSort = 0
+            } else { menu.currentlySelectedSort++ }
+            menu.setupSlotsBasedOnContent()
+            sendToServer(UpdateBagMenuDataPacket(menu.currentlySelectedCategory, menu.scroll, menu.currentlySelectedSort))
+        }
     }
 
     fun updateScrollValue(mouseY: Double) {
@@ -358,7 +403,7 @@ class CobblemonBagScreen(
         if (slotId in CobblemonBagMenu.BAG_SLOTS && (lastCategory != menu.currentlySelectedCategory || lastScroll != menu.scroll)) {
             lastCategory = menu.currentlySelectedCategory
             lastScroll = menu.scroll
-            sendToServer(UpdateBagMenuDataPacket(menu.currentlySelectedCategory, menu.scroll)) // Synchronize this data
+            sendToServer(UpdateBagMenuDataPacket(menu.currentlySelectedCategory, menu.scroll, menu.currentlySelectedSort)) // Synchronize this data
         }
         super.slotClicked(slot, slotId, mouseButton, type)
     }

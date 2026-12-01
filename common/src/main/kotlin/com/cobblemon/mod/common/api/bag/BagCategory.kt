@@ -9,8 +9,6 @@
 package com.cobblemon.mod.common.api.bag
 
 import com.cobblemon.mod.common.util.readIdentifier
-import com.cobblemon.mod.common.util.readList
-import com.cobblemon.mod.common.util.writeCollection
 import com.cobblemon.mod.common.util.writeIdentifier
 import net.minecraft.core.registries.Registries
 import net.minecraft.network.RegistryFriendlyByteBuf
@@ -29,13 +27,9 @@ class BagCategory(
     val whiteListTag: TagKey<Item>,
     val blackListTag: TagKey<Item>,
     val maxCount: Int,
-    val sortingMethods: MutableList<SortingComparator>?
+    val defaultSort: ResourceLocation?,
+    val sortMethods: List<ResourceLocation>?
 ): StringRepresentable {
-    data class SortingComparator(
-        val id: ResourceLocation,
-        val reversed: Boolean = false
-    )
-
     @Transient
     var identifier: ResourceLocation = identifier
         internal set
@@ -50,6 +44,13 @@ class BagCategory(
         return false
     }
 
+    fun getAllSortMethods(): List<ResourceLocation> {
+        val returnList = mutableListOf<ResourceLocation>()
+        returnList.add(defaultSort ?: BagSortComparators.DEFAULT_SORT)
+        sortMethods?.let { returnList.addAll(it) }
+        return returnList
+    }
+
     fun encode(buffer: RegistryFriendlyByteBuf) {
         buffer.writeIdentifier(identifier)
         buffer.writeInt(order)
@@ -57,10 +58,10 @@ class BagCategory(
         buffer.writeIdentifier(whiteListTag.location)
         buffer.writeIdentifier(blackListTag.location)
         buffer.writeInt(maxCount)
-        buffer.writeCollection(sortingMethods) { buffer, method ->
-            buffer.writeIdentifier(method.id)
-            buffer.writeBoolean(method.reversed)
-        }
+        buffer.writeIdentifier(defaultSort ?: BagSortComparators.DEFAULT_SORT)
+        val sortMethods = sortMethods.orEmpty()
+        buffer.writeInt(sortMethods.size)
+        buffer.writeCollection(sortMethods) { buf, method -> buf.writeIdentifier(method) }
     }
 
     companion object {
@@ -72,9 +73,8 @@ class BagCategory(
                 TagKey.create(Registries.ITEM, buffer.readIdentifier()),
                 TagKey.create(Registries.ITEM, buffer.readIdentifier()),
                 buffer.readInt(),
-                buffer.readList {
-                    SortingComparator(buffer.readIdentifier(), buffer.readBoolean())
-                }.toMutableList()
+                buffer.readIdentifier(),
+                buffer.readList { it.readIdentifier() }
             )
         }
     }
