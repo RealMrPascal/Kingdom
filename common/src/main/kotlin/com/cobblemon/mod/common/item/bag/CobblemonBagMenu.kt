@@ -14,11 +14,13 @@ import com.cobblemon.mod.common.CobblemonSounds
 import com.cobblemon.mod.common.advancement.CobblemonCriteria
 import com.cobblemon.mod.common.advancement.criterion.PokemonInteractContext
 import com.cobblemon.mod.common.api.bag.BagCategories
+import com.cobblemon.mod.common.api.bag.BagSortComparators
 import com.cobblemon.mod.common.api.item.PokemonSelectingItem
 import com.cobblemon.mod.common.api.storage.party.PartyStore
 import com.cobblemon.mod.common.api.tags.CobblemonItemTags
 import com.cobblemon.mod.common.client.CobblemonClient
 import com.cobblemon.mod.common.util.isInBattle
+import com.google.common.collect.Comparators
 import net.minecraft.CrashReport
 import net.minecraft.ReportedException
 import net.minecraft.client.Minecraft
@@ -121,17 +123,38 @@ class CobblemonBagMenu: AbstractContainerMenu {
         }
 
         var slotId = BAG_SLOTS.first - 8 * scroll
-        bagContainer.items.forEachIndexed { index, itemStack ->
+        val orderedList = bagContainer.items.toMutableList();
+        if (currentlySelectedCategory != -1) {
+            val comparatorList = BagCategories.getOrderedCategoriesList()[currentlySelectedCategory].sortingMethods
+            if (comparatorList != null && comparatorList.isNotEmpty()) {
+                var finalComparator: Comparator<ItemStack>? = null
+                comparatorList.forEach {
+                    var comparator = BagSortComparators.getComparator(it.id)
+                    if (comparator != null) {
+                        if (it.reversed) comparator = comparator.reversed()
+
+                        finalComparator = if (finalComparator == null) comparator
+                        else finalComparator.thenComparing(comparator)
+                    }
+                }
+
+                if (finalComparator != null) {
+                    orderedList.sortWith(finalComparator)
+                }
+            }
+        }
+
+        orderedList.forEach { itemStack ->
             if (currentlySelectedCategory == -1 || BagCategories.getOrderedCategoriesList()[currentlySelectedCategory].itemIsValid(itemStack)) {
                 val stackCount = ceil(itemStack.count.toFloat() / itemStack.maxStackSize).toInt()
                 for (i in 0..<stackCount) {
                     if (slotId in BAG_SLOTS) {
                         val slot = getSlot(slotId) as CobblemonBagSlot
-                        slot.simulatedSlot = index
+                        slot.simulatedSlot = bagContainer.items.indexOf(itemStack)
                         slot.slotOverflowValue = i
                     }
                     slotId += 1
-                    if (slotId > BAG_SLOTS.last) return@forEachIndexed
+                    if (slotId > BAG_SLOTS.last) return@forEach
                 }
             }
         }

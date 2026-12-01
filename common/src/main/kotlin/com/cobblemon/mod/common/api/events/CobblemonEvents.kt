@@ -8,6 +8,7 @@
 
 package com.cobblemon.mod.common.api.events
 
+import com.cobblemon.mod.common.api.bag.BagSortComparatorRegistryEvent
 import com.cobblemon.mod.common.api.events.battles.BattleFaintedEvent
 import com.cobblemon.mod.common.api.events.battles.BattleFledEvent
 import com.cobblemon.mod.common.api.events.battles.BattleFleeAttemptEvent
@@ -393,4 +394,8 @@ object CobblemonEvents {
     val HABITAT_SETTINGS_SAVED_PRE = CancelableObservable<SaveHabitatBlockSettingsEvent.Pre>()
     @JvmField
     val HABITAT_SETTINGS_SAVED_POST = EventObservable<SaveHabitatBlockSettingsEvent.Post>()
+
+    // Bag
+    @JvmField
+    val BAG_SORTING_REGISTRATION = EventObservable<BagSortComparatorRegistryEvent>()
 }

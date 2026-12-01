@@ -9,6 +9,8 @@
 package com.cobblemon.mod.common.api.bag
 
 import com.cobblemon.mod.common.util.readIdentifier
+import com.cobblemon.mod.common.util.readList
+import com.cobblemon.mod.common.util.writeCollection
 import com.cobblemon.mod.common.util.writeIdentifier
 import net.minecraft.core.registries.Registries
 import net.minecraft.network.RegistryFriendlyByteBuf
@@ -26,8 +28,14 @@ class BagCategory(
     val icon: ResourceLocation,
     val whiteListTag: TagKey<Item>,
     val blackListTag: TagKey<Item>,
-    val maxCount: Int
+    val maxCount: Int,
+    val sortingMethods: MutableList<SortingComparator>?
 ): StringRepresentable {
+    data class SortingComparator(
+        val id: ResourceLocation,
+        val reversed: Boolean = false
+    )
+
     @Transient
     var identifier: ResourceLocation = identifier
         internal set
@@ -49,6 +57,10 @@ class BagCategory(
         buffer.writeIdentifier(whiteListTag.location)
         buffer.writeIdentifier(blackListTag.location)
         buffer.writeInt(maxCount)
+        buffer.writeCollection(sortingMethods) { buffer, method ->
+            buffer.writeIdentifier(method.id)
+            buffer.writeBoolean(method.reversed)
+        }
     }
 
     companion object {
@@ -59,7 +71,10 @@ class BagCategory(
                 buffer.readIdentifier(),
                 TagKey.create(Registries.ITEM, buffer.readIdentifier()),
                 TagKey.create(Registries.ITEM, buffer.readIdentifier()),
-                buffer.readInt()
+                buffer.readInt(),
+                buffer.readList {
+                    SortingComparator(buffer.readIdentifier(), buffer.readBoolean())
+                }.toMutableList()
             )
         }
     }
