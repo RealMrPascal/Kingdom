@@ -1320,9 +1320,9 @@
 				}
 			},
 			"timeline": {
-				"0.1667": "q.run_molang('cobblemon:stepsound_standard_minecraft');",
+				"0.1667": "q.run_molang('cobblemon:stepsound_minecraft');",
 				"0.25": "q.run_molang('cobblemon:stepsound_standard_large');",
-				"0.8333": "q.run_molang('cobblemon:stepsound_standard_minecraft');",
+				"0.8333": "q.run_molang('cobblemon:stepsound_minecraft');",
 				"0.9167": "q.run_molang('cobblemon:stepsound_standard_large');"
 			}
 		},
