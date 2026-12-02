@@ -1,4 +1,4 @@
 {
   "parent": "cobblemon:block/type_plate",
-  "textures": { "texture": "cobblemon:block/type_plates/zap_plate" }
+  "textures": { "particle": "cobblemon:block/type_plates/zap_plate", "texture": "cobblemon:block/type_plates/zap_plate" }
 }

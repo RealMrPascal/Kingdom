@@ -27,7 +27,7 @@ import net.minecraft.world.phys.shapes.Shapes
 import net.minecraft.world.phys.shapes.VoxelShape
 
 /**
- * Most logic should be diverted to a [TypePlateMechanic] class whenever possible.
+ * Logic should be diverted to a [TypePlateMechanic] class whenever possible.
  */
 class TypePlateBlock(properties: Properties, val type: ElementalType) : DirectionalBlock(properties.noOcclusion()), SimpleWaterloggedBlock {
 

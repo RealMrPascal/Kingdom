@@ -8,7 +8,8 @@ import net.minecraft.world.level.block.state.BlockState
 
 /**
  * Represents a mechanic tied to a specific type plate. Used to keep [TypePlateBlock] from turning into spaghetti.
- * [onPlace] and [onScheduledTick] will automatically run if the corresponding type plate is placed.
+ * Methods are automatically called from the base class.
+ * Add new mechanics to [TypePlateBlock.typeToMechanicMap]
  * Add more methods as necessary.
  */
 interface TypePlateMechanic {

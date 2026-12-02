@@ -1,6 +1,7 @@
 {
   "parent": "cobblemon:block/type_plate",
   "textures": {
+    "particle": "cobblemon:block/type_plates/splash_plate",
     "texture": "cobblemon:block/type_plates/splash_plate"
   }
 }
