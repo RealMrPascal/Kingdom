@@ -478,126 +478,127 @@ object CobblemonBlocks : PlatformRegistry<Registry<Block>, ResourceKey<Registry<
     @JvmField
     val BLANK_PLATE = this.create("blank_plate",
         TypePlateBlock(
-            BlockBehaviour.Properties.of().strength(1.0F).sound(SoundType.METAL).requiresCorrectToolForDrops(),
+            BlockBehaviour.Properties.of().strength(1.0F).sound(SoundType.METAL).requiresCorrectToolForDrops().noOcclusion()
+                .lightLevel { if (it.getValue(TypePlateBlock.ACTIVATED)) 6 else 0 },
             ElementalTypes.NORMAL
         )
     )
     @JvmField
     val FLAME_PLATE = this.create("flame_plate",
         TypePlateBlock(
-            BlockBehaviour.Properties.of().strength(1.0F).sound(SoundType.METAL).requiresCorrectToolForDrops(),
+            BlockBehaviour.Properties.ofFullCopy(BLANK_PLATE),
             ElementalTypes.FIRE
         )
     )
     @JvmField
     val SPLASH_PLATE = this.create("splash_plate",
         TypePlateBlock(
-            BlockBehaviour.Properties.of().strength(1.0F).sound(SoundType.METAL).requiresCorrectToolForDrops(),
+            BlockBehaviour.Properties.ofFullCopy(BLANK_PLATE),
             ElementalTypes.WATER
         )
     )
     @JvmField
     val ZAP_PLATE = this.create("zap_plate",
         TypePlateBlock(
-            BlockBehaviour.Properties.of().strength(1.0F).sound(SoundType.METAL).requiresCorrectToolForDrops(),
+            BlockBehaviour.Properties.ofFullCopy(BLANK_PLATE),
             ElementalTypes.ELECTRIC
         )
     )
     @JvmField
     val MEADOW_PLATE = this.create("meadow_plate",
         TypePlateBlock(
-            BlockBehaviour.Properties.of().strength(1.0F).sound(SoundType.METAL).requiresCorrectToolForDrops(),
+            BlockBehaviour.Properties.ofFullCopy(BLANK_PLATE),
             ElementalTypes.GRASS
         )
     )
     @JvmField
     val ICICLE_PLATE = this.create("icicle_plate",
         TypePlateBlock(
-            BlockBehaviour.Properties.of().strength(1.0F).sound(SoundType.METAL).requiresCorrectToolForDrops(),
+            BlockBehaviour.Properties.ofFullCopy(BLANK_PLATE),
             ElementalTypes.ICE
         )
     )
     @JvmField
     val FIST_PLATE = this.create("fist_plate",
         TypePlateBlock(
-            BlockBehaviour.Properties.of().strength(1.0F).sound(SoundType.METAL).requiresCorrectToolForDrops(),
+            BlockBehaviour.Properties.ofFullCopy(BLANK_PLATE),
             ElementalTypes.FIGHTING
         )
     )
     @JvmField
     val TOXIC_PLATE = this.create("toxic_plate",
         TypePlateBlock(
-            BlockBehaviour.Properties.of().strength(1.0F).sound(SoundType.METAL).requiresCorrectToolForDrops(),
+            BlockBehaviour.Properties.ofFullCopy(BLANK_PLATE),
             ElementalTypes.POISON
         )
     )
     @JvmField
     val EARTH_PLATE = this.create("earth_plate",
         TypePlateBlock(
-            BlockBehaviour.Properties.of().strength(1.0F).sound(SoundType.METAL).requiresCorrectToolForDrops(),
+            BlockBehaviour.Properties.ofFullCopy(BLANK_PLATE),
             ElementalTypes.GROUND
         )
     )
     @JvmField
     val SKY_PLATE = this.create("sky_plate",
         TypePlateBlock(
-            BlockBehaviour.Properties.of().strength(1.0F).sound(SoundType.METAL).requiresCorrectToolForDrops(),
+            BlockBehaviour.Properties.ofFullCopy(BLANK_PLATE),
             ElementalTypes.FLYING
         )
     )
     @JvmField
     val MIND_PLATE = this.create("mind_plate",
         TypePlateBlock(
-            BlockBehaviour.Properties.of().strength(1.0F).sound(SoundType.METAL).requiresCorrectToolForDrops(),
+            BlockBehaviour.Properties.ofFullCopy(BLANK_PLATE),
             ElementalTypes.PSYCHIC
         )
     )
     @JvmField
     val INSECT_PLATE = this.create("insect_plate",
         TypePlateBlock(
-            BlockBehaviour.Properties.of().strength(1.0F).sound(SoundType.METAL).requiresCorrectToolForDrops(),
+            BlockBehaviour.Properties.ofFullCopy(BLANK_PLATE),
             ElementalTypes.BUG
         )
     )
     @JvmField
     val STONE_PLATE = this.create("stone_plate",
         TypePlateBlock(
-            BlockBehaviour.Properties.of().strength(1.0F).sound(SoundType.METAL).requiresCorrectToolForDrops(),
+            BlockBehaviour.Properties.ofFullCopy(BLANK_PLATE),
             ElementalTypes.ROCK
         )
     )
     @JvmField
     val SPOOKY_PLATE = this.create("spooky_plate",
         TypePlateBlock(
-            BlockBehaviour.Properties.of().strength(1.0F).sound(SoundType.METAL).requiresCorrectToolForDrops(),
+            BlockBehaviour.Properties.ofFullCopy(BLANK_PLATE),
             ElementalTypes.GHOST
         )
     )
     @JvmField
     val DRACO_PLATE = this.create("draco_plate",
         TypePlateBlock(
-            BlockBehaviour.Properties.of().strength(1.0F).sound(SoundType.METAL).requiresCorrectToolForDrops(),
+            BlockBehaviour.Properties.ofFullCopy(BLANK_PLATE),
             ElementalTypes.DRAGON
         )
     )
     @JvmField
     val DREAD_PLATE = this.create("dread_plate",
         TypePlateBlock(
-            BlockBehaviour.Properties.of().strength(1.0F).sound(SoundType.METAL).requiresCorrectToolForDrops(),
+            BlockBehaviour.Properties.ofFullCopy(BLANK_PLATE),
             ElementalTypes.DARK
         )
     )
     @JvmField
     val IRON_PLATE = this.create("iron_plate",
         TypePlateBlock(
-            BlockBehaviour.Properties.of().strength(1.0F).sound(SoundType.METAL).requiresCorrectToolForDrops(),
+            BlockBehaviour.Properties.ofFullCopy(BLANK_PLATE),
             ElementalTypes.STEEL
         )
     )
     @JvmField
     val PIXIE_PLATE = this.create("pixie_plate",
         TypePlateBlock(
-            BlockBehaviour.Properties.of().strength(1.0F).sound(SoundType.METAL).requiresCorrectToolForDrops(),
+            BlockBehaviour.Properties.ofFullCopy(BLANK_PLATE),
             ElementalTypes.FAIRY
         )
     )

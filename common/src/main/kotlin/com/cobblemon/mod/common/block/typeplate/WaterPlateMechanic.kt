@@ -14,8 +14,11 @@ import net.minecraft.world.level.block.state.BlockState
 
 /**
  * Handles spawning Manaphy.
+ *
+ * @author whatsy
+ * @since December 2nd, 2026
  */
-class WaterPlateMechanic() : TypePlateMechanic {
+class WaterPlateMechanic : TypePlateMechanic {
 
     override fun onPlace(
         state: BlockState,
@@ -27,24 +30,6 @@ class WaterPlateMechanic() : TypePlateMechanic {
     ) {
         if (level.isClientSide) return
 
-        val conduitBlock = level.getBlockEntity(pos.above()) as? ConduitBlockEntity ?: return
-        if (conduitBlock.isActive && state.getValue(DirectionalBlock.FACING) == Direction.UP) {
-            level.setBlockAndUpdate(pos, state.setValue(TypePlateBlock.ACTIVATED, true))
-            level.playSound(null, pos, SoundEvents.ENCHANTMENT_TABLE_USE, SoundSource.BLOCKS)
-            // IF YOU'RE TWEAKING THE EFFECT, THE NUMBER HERE IS THE DELAY BETWEEN START AND END OF ACTION EFFECT
-            level.scheduleTick(pos, block, 100)
-        }
-    }
-
-    override fun tick(
-        state: BlockState,
-        level: ServerLevel,
-        pos: BlockPos,
-        random: RandomSource,
-        block: TypePlateBlock
-    ) {
-        level.setBlockAndUpdate(pos.above(), CobblemonBlocks.FLAME_ORB.defaultBlockState())
-        level.setBlockAndUpdate(pos, state.setValue(TypePlateBlock.ACTIVATED, false))
-        level.playSound(null, pos, SoundEvents.BEACON_ACTIVATE, SoundSource.BLOCKS)
+        // TODO action effect
     }
 }

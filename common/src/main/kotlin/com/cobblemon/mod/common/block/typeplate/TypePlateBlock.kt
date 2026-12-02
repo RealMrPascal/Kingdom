@@ -12,12 +12,17 @@ import net.minecraft.util.RandomSource
 import net.minecraft.world.item.context.BlockPlaceContext
 import net.minecraft.world.level.BlockGetter
 import net.minecraft.world.level.Level
+import net.minecraft.world.level.LevelAccessor
+import net.minecraft.world.level.LevelReader
 import net.minecraft.world.level.block.Block
+import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.block.DirectionalBlock
+import net.minecraft.world.level.block.RenderShape
 import net.minecraft.world.level.block.SimpleWaterloggedBlock
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.block.state.StateDefinition
 import net.minecraft.world.level.block.state.properties.BlockStateProperties
+import net.minecraft.world.level.block.state.properties.BlockStateProperties.WATERLOGGED
 import net.minecraft.world.level.block.state.properties.BooleanProperty
 import net.minecraft.world.level.block.state.properties.IntegerProperty
 import net.minecraft.world.level.material.FluidState
@@ -27,9 +32,13 @@ import net.minecraft.world.phys.shapes.Shapes
 import net.minecraft.world.phys.shapes.VoxelShape
 
 /**
+ * A type plate block (wow)
  * Logic should be diverted to a [TypePlateMechanic] class whenever possible.
+ *
+ * @author whatsy
+ * @since December 2nd, 2026
  */
-class TypePlateBlock(properties: Properties, val type: ElementalType) : DirectionalBlock(properties.noOcclusion()), SimpleWaterloggedBlock {
+class TypePlateBlock(properties: Properties, val type: ElementalType) : DirectionalBlock(properties), SimpleWaterloggedBlock {
 
     companion object {
         val CODEC: MapCodec<TypePlateBlock> = RecordCodecBuilder.mapCodec { instance ->
@@ -41,6 +50,7 @@ class TypePlateBlock(properties: Properties, val type: ElementalType) : Directio
 
         val ACTIVATED = BooleanProperty.create("activated")
         val ROTATION = IntegerProperty.create("rotation", 0, 3)
+        val FACING = DirectionalBlock.FACING
 
         private val SHAPES = mapOf(
             Direction.UP to Shapes.box(3.0 / 16.0, 0.0, 2.0 / 16.0, 13.0 / 16.0, 3.0 / 16.0, 14.0 / 16.0),
@@ -80,6 +90,12 @@ class TypePlateBlock(properties: Properties, val type: ElementalType) : Directio
             )
         }
 
+        /**
+         * Get the [TypePlateMechanic] for the given [ElementalType]
+         *
+         * @param type The [ElementalType] to check.
+         * @return The [TypePlateMechanic], if existing.
+         */
         fun getPlateMechanic(type: ElementalType): TypePlateMechanic? {
             return typeToMechanicMap[type]
         }
@@ -98,7 +114,7 @@ class TypePlateBlock(properties: Properties, val type: ElementalType) : Directio
             .setValue(FACING, Direction.UP)
             .setValue(ROTATION, 0)
             .setValue(ACTIVATED, false)
-            .setValue(BlockStateProperties.WATERLOGGED, false)
+            .setValue(WATERLOGGED, false)
         )
     }
 
@@ -145,5 +161,43 @@ class TypePlateBlock(properties: Properties, val type: ElementalType) : Directio
         return if (state.getValue(BlockStateProperties.WATERLOGGED)) Fluids.WATER.getSource(false) else super.getFluidState(state)
     }
 
-    override fun codec(): MapCodec<out DirectionalBlock> = CODEC
+    override fun getLightBlock(state: BlockState, level: BlockGetter, pos: BlockPos): Int {
+        return 0
+    }
+
+    override fun onRemove(
+        state: BlockState,
+        level: Level,
+        pos: BlockPos,
+        newState: BlockState,
+        movedByPiston: Boolean
+    ) {
+        getPlateMechanic(type)?.onRemove(state, level, pos, newState, movedByPiston, this)
+        super.onRemove(state, level, pos, newState, movedByPiston)
+    }
+
+    override fun codec(): MapCodec<out TypePlateBlock> = CODEC
+
+    override fun updateShape(
+        state: BlockState,
+        direction: Direction,
+        neighborState: BlockState,
+        level: LevelAccessor,
+        pos: BlockPos,
+        neighborPos: BlockPos
+    ): BlockState? {
+        if (state.getValue(WATERLOGGED)) {
+            level.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level))
+        }
+        return if (!state.canSurvive(level, pos)) {
+            Blocks.AIR.defaultBlockState()
+        } else super.updateShape(state, direction, neighborState, level, pos, neighborPos)
+    }
+
+    override fun getRenderShape(state: BlockState) = RenderShape.MODEL
+
+    override fun canSurvive(state: BlockState, level: LevelReader, pos: BlockPos): Boolean {
+        getPlateMechanic(type)?.canSurvive(state, level, pos, this)?.let { return it }
+        return level.getBlockState(pos.relative(state.getValue(FACING).opposite)).isSolid
+    }
 }
