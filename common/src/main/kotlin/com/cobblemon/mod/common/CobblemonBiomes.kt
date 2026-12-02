@@ -10,7 +10,9 @@ package com.cobblemon.mod.common
 
 import com.cobblemon.mod.common.platform.PlatformRegistry
 import com.cobblemon.mod.common.world.biome.CobblemonBiome
+import net.minecraft.core.RegistrationInfo
 import net.minecraft.core.Registry
+import net.minecraft.core.WritableRegistry
 import net.minecraft.core.registries.Registries
 import net.minecraft.resources.ResourceKey
 import net.minecraft.resources.ResourceLocation
@@ -21,9 +23,17 @@ object CobblemonBiomes : PlatformRegistry<Registry<Biome>, ResourceKey<Registry<
 	override val resourceKey: ResourceKey<Registry<Biome>> = Registries.BIOME
 
 	@JvmStatic
-	fun register(data: Map<ResourceLocation, CobblemonBiome>) {
+	fun register(registry: WritableRegistry<Biome>, data: Map<ResourceLocation, CobblemonBiome>) {
+		this.registry = registry
+		queue.clear()
 		data.forEach { (identifier, cobblemonBiome) ->
+			val key = ResourceKey.create(Registries.BIOME, identifier)
+			if (registry.containsKey(key)) {
+				Cobblemon.LOGGER.error("[BIOME] Skipping {}: a biome with that id is already registered (likely also defined under worldgen/biome)", identifier)
+				return@forEach
+			}
 			create(identifier, cobblemonBiome.biome)
+			registry.register(key, cobblemonBiome.biome, RegistrationInfo.BUILT_IN)
 		}
 	}
 }

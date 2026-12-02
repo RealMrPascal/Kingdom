@@ -19,7 +19,13 @@ object CobblemonBiomeJsonParser {
 	private val sectionParsers = mutableListOf(
 		VanillaBiomeSectionParser,
 		ClimateParametersSectionParser,
-		CustomDataSectionParser(setOf("parameters"))
+		CustomDataSectionParser(
+			setOf(
+				"parameters",
+				"has_precipitation", "temperature", "temperature_modifier", "downfall",
+				"effects", "carvers", "features", "spawners", "spawn_costs", "creature_spawn_probability"
+			)
+		)
 	)
 
 	fun parse(reader: Reader, ops: RegistryOps<JsonElement>): CobblemonBiome? {

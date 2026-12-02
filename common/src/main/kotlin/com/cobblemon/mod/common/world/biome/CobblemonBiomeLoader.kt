@@ -44,8 +44,15 @@ object CobblemonBiomeLoader : JsonDataRegistry<CobblemonBiome> {
 
 		val ops = RegistryOps.create(JsonOps.INSTANCE, registryInfoLookup)
 
-		val result = loadJsonData(manager) { reader, _, _ ->
-			parseBiome(reader, ops)
+		val result = loadJsonData(manager) { reader, source, _ ->
+			val biome = try {
+				parseBiome(reader, ops)
+			} catch (e: Exception) {
+				Cobblemon.LOGGER.error("[BIOME] Failed to read {}", source, e)
+				null
+			}
+			if (biome == null) Cobblemon.LOGGER.error("[BIOME] Skipping invalid biome file {}", source)
+			biome
 		}
 
 		loadedBiomes = result.toMap()

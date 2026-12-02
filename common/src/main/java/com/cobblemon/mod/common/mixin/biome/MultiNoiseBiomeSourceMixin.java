@@ -126,11 +126,22 @@ public abstract class MultiNoiseBiomeSourceMixin extends BiomeSource {
 				}
 
 				Map<ResourceLocation, CobblemonBiome> loadedBiomes = CobblemonBiomeLoader.getLoadedBiomes();
+				if (loadedBiomes.isEmpty()) {
+					cobblemon$parameters = originalEntries;
+					return cobblemon$parameters;
+				}
+
+				Optional<? extends HolderGetter<Biome>> biomeLookup = RegistryExtensions.getRegistryLookup(Registries.BIOME);
+				if (biomeLookup.isEmpty()) {
+					Cobblemon.LOGGER.warn("[BIOME] Biome registry not available yet for preset {}; cobblemon biomes not added this call.", presetId);
+					return originalEntries;
+				}
+				HolderGetter<Biome> biomeEntryGetter = biomeLookup.get();
+
 				List<Pair<Climate.ParameterPoint, Holder.Reference<Biome>>> parameterList =
 						new ArrayList<>(originalEntries.values().size() + loadedBiomes.size());
 				parameterList.addAll(originalEntries.values());
 
-				HolderGetter<Biome> biomeEntryGetter = RegistryExtensions.getRegistryLookup(Registries.BIOME).orElseThrow();
 				int appended = 0;
 				int skipped = 0;
 
