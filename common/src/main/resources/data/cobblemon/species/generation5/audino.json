@@ -134,6 +134,7 @@
     "tm:poweruppunch",
     "tm:protect",
     "tm:psychic",
+    "tm:psychup",
     "tm:psyshock",
     "tm:raindance",
     "tm:reflect",
@@ -217,7 +218,6 @@
     "legacy:healbell",
     "legacy:knockoff",
     "legacy:painsplit",
-    "legacy:psychup",
     "legacy:roleplay",
     "legacy:triattack",
     "special:present"

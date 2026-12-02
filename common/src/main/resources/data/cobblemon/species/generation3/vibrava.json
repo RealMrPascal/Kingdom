@@ -140,7 +140,6 @@
     "tm:bugbuzz",
     "tm:bulldoze",
     "tm:crunch",
-    "tm:defog",
     "tm:dig",
     "tm:dracometeor",
     "tm:dragonclaw",
@@ -200,7 +199,6 @@
     "tutor:aircutter",
     "tutor:bugbite",
     "tutor:bulldoze",
-    "tutor:defog",
     "tutor:dracometeor",
     "tutor:dragonpulse",
     "tutor:dualwingbeat",
@@ -244,7 +242,8 @@
     "legacy:secretpower",
     "legacy:snore",
     "legacy:swagger",
-    "legacy:toxic"
+    "legacy:toxic",
+    "legacy:defog"
   ],
   "preEvolution": "trapinch",
   "evolutions": [

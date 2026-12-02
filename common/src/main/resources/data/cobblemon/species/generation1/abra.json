@@ -140,6 +140,7 @@
     "tm:protect",
     "tm:psychic",
     "tm:psychicterrain",
+    "tm:psychup",
     "tm:psyshock",
     "tm:raindance",
     "tm:reflect",
@@ -227,7 +228,6 @@
     "legacy:knockoff",
     "legacy:powertrick",
     "legacy:psychoshift",
-    "legacy:psychup",
     "legacy:recycle",
     "legacy:torment"
   ],

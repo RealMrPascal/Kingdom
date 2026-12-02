@@ -152,6 +152,7 @@
     "tm:poisonjab",
     "tm:powerwhip",
     "tm:protect",
+    "tm:psychup",
     "tm:raindance",
     "tm:rest",
     "tm:seedbomb",
@@ -209,7 +210,6 @@
     "legacy:mindreader",
     "legacy:mudshot",
     "legacy:mudslap",
-    "legacy:psychup",
     "special:sweetkiss"
   ],
   "preEvolution": "budew",

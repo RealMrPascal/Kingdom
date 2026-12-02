@@ -169,7 +169,6 @@
     "tm:waterpulse",
     "tm:mimic",
     "tm:rocksmash",
-    "tm:whirlwind",
     "tutor:aerialace",
     "tutor:aircutter",
     "tutor:bulkup",
@@ -192,7 +191,8 @@
     "legacy:brutalswing",
     "legacy:knockoff",
     "legacy:tripleaxel",
-    "legacy:waterfall"
+    "legacy:waterfall",
+    "legacy:whirlwind"
   ],
   "evolutions": []
 }

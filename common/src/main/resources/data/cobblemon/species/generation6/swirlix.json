@@ -104,6 +104,7 @@
     "tm:playrough",
     "tm:protect",
     "tm:psychic",
+    "tm:psychup",
     "tm:raindance",
     "tm:rest",
     "tm:round",
@@ -146,7 +147,6 @@
     "legacy:dreameater",
     "legacy:gastroacid",
     "legacy:healbell",
-    "legacy:psychup",
     "legacy:selfdestruct",
     "legacy:swordsdance"
   ],

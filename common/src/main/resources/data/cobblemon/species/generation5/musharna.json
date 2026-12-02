@@ -150,6 +150,7 @@
     "tm:psybeam",
     "tm:psychic",
     "tm:psychicterrain",
+    "tm:psychup",
     "tm:psyshock",
     "tm:raindance",
     "tm:reflect",
@@ -218,7 +219,6 @@
     "legacy:gravity",
     "legacy:healbell",
     "legacy:painsplit",
-    "legacy:psychup",
     "legacy:torment",
     "legacy:triattack",
     "legacy:worryseed"

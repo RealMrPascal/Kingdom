@@ -143,6 +143,7 @@
     "tm:speedswap",
     "tm:substitute",
     "tm:swift",
+    "tm:tailwind",
     "tm:taunt",
     "tm:terablast",
     "tm:thunder",
@@ -171,6 +172,7 @@
     "tutor:signalbeam",
     "tutor:sleeptalk",
     "tutor:swift",
+    "tutor:tailwind",
     "tutor:thunderbolt",
     "tutor:wildcharge",
     "tutor:snore",
@@ -183,8 +185,7 @@
     "legacy:toxic",
     "legacy:aerialace",
     "legacy:knockoff",
-    "legacy:lastresort",
-    "legacy:tailwind"
+    "legacy:lastresort"
   ],
   "evolutions": []
 }

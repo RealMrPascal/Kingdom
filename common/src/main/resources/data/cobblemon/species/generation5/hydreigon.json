@@ -241,6 +241,7 @@
     "tm:rockslide",
     "tm:rocksmash",
     "tm:rocktomb",
+    "tm:roost",
     "tm:scaleshot",
     "tm:scaryface",
     "tm:screech",
@@ -296,6 +297,7 @@
     "tutor:rest",
     "tutor:rockslide",
     "tutor:rocksmash",
+    "tutor:roost",
     "tutor:scaleshot",
     "tutor:shockwave",
     "tutor:signalbeam",
@@ -324,7 +326,6 @@
     "legacy:toxic",
     "legacy:aquatail",
     "legacy:defog",
-    "legacy:roost",
     "legacy:torment"
   ],
   "preEvolution": "zweilous",

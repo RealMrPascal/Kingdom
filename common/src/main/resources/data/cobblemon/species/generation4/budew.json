@@ -131,6 +131,7 @@
     "tm:naturepower",
     "tm:pinmissile",
     "tm:protect",
+    "tm:psychup",
     "tm:raindance",
     "tm:rest",
     "tm:seedbomb",
@@ -181,8 +182,7 @@
     "legacy:mindreader",
     "legacy:mudshot",
     "legacy:mudslap",
-    "legacy:poisonjab",
-    "legacy:psychup"
+    "legacy:poisonjab"
   ],
   "evolutions": [
     {

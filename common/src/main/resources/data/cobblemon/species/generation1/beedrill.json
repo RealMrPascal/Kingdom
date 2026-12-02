@@ -157,6 +157,7 @@
     "tm:protect",
     "tm:rest",
     "tm:rocksmash",
+    "tm:roost",
     "tm:screech",
     "tm:silverwind",
     "tm:skittersmack",
@@ -201,6 +202,7 @@
     "tutor:poisonjab",
     "tutor:rest",
     "tutor:rocksmash",
+    "tutor:roost",
     "tutor:skittersmack",
     "tutor:sleeptalk",
     "tutor:sludgebomb",
@@ -232,7 +234,6 @@
     "legacy:takedown",
     "legacy:defog",
     "legacy:infestation",
-    "legacy:roost",
     "legacy:strugglebug",
     "legacy:tailwind"
   ],

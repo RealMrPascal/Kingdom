@@ -112,6 +112,7 @@
     "tm:playrough",
     "tm:protect",
     "tm:psychic",
+    "tm:psychup",
     "tm:raindance",
     "tm:rest",
     "tm:round",
@@ -161,7 +162,6 @@
     "legacy:covet",
     "legacy:gastroacid",
     "legacy:healbell",
-    "legacy:psychup",
     "legacy:selfdestruct",
     "legacy:swordsdance"
   ],

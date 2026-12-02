@@ -109,6 +109,7 @@
     "egg:guardswap",
     "egg:hex",
     "egg:ominouswind",
+    "egg:psychup",
     "tm:amnesia",
     "tm:avalanche",
     "tm:blizzard",
@@ -132,6 +133,7 @@
     "tm:incinerate",
     "tm:ominouswind",
     "tm:protect",
+    "tm:psychup",
     "tm:raindance",
     "tm:rest",
     "tm:retaliate",
@@ -182,7 +184,6 @@
     "legacy:clearsmog",
     "legacy:disable",
     "legacy:lastresort",
-    "legacy:psychup",
     "legacy:reflecttype",
     "legacy:tailwind",
     "legacy:waterpulse"

@@ -166,6 +166,7 @@
     "tm:toxic",
     "tm:trailblaze",
     "tm:weatherball",
+    "tm:wonderroom",
     "tm:workup",
     "tm:mimic",
     "tm:ominouswind",
@@ -198,6 +199,7 @@
     "tutor:spite",
     "tutor:swift",
     "tutor:throatchop",
+    "tutor:wonderroom",
     "tutor:ominouswind",
     "tutor:snore",
     "legacy:attract",
@@ -219,7 +221,6 @@
     "legacy:knockoff",
     "legacy:rocksmash",
     "legacy:suckerpunch",
-    "legacy:wonderroom",
     "special:celebrate",
     "special:sing"
   ],

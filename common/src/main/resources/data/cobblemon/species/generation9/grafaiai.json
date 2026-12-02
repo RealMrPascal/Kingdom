@@ -165,12 +165,11 @@
     "tm:uturn",
     "tm:venoshock",
     "tm:xscissor",
-    "tm:firstimpression",
     "tm:healblock",
     "tm:mimic",
     "tm:poisonfang",
     "tm:razorwind",
-    "tm:triattack",
+    "tm:toxicspikes",
     "tutor:endeavor",
     "tutor:foulplay",
     "tutor:gigaimpact",
@@ -188,10 +187,11 @@
     "tutor:superfang",
     "tutor:throatchop",
     "tutor:xscissor",
+    "legacy:firstimpression",
     "legacy:lightscreen",
     "legacy:reflect",
     "legacy:seedbomb",
-    "legacy:toxicspikes"
+    "legacy:triattack"
   ],
   "preEvolution": "shroodle",
   "evolutions": []

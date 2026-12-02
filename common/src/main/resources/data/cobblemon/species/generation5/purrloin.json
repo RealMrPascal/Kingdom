@@ -155,6 +155,7 @@
     "tm:payday",
     "tm:playrough",
     "tm:protect",
+    "tm:psychup",
     "tm:raindance",
     "tm:rest",
     "tm:screech",
@@ -213,7 +214,6 @@
     "legacy:dreameater",
     "legacy:firstimpression",
     "legacy:partingshot",
-    "legacy:psychup",
     "legacy:roleplay",
     "legacy:spite"
   ],
