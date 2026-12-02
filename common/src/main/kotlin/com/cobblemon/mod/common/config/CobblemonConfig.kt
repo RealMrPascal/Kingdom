@@ -237,6 +237,12 @@ class CobblemonConfig {
     @CobblemonConfigField(Category.Spawning, lang = "honey_slather_shiny_chance", SERVER)
     var honeySlatherShinyChance = 4000
 
+    @CobblemonConfigField(Category.Spawning, lang = "manaphy_shiny_chance", SERVER)
+    var manaphyShinyChance = 200
+
+    @CobblemonConfigField(Category.Spawning, lang = "manaphy_alpha_chance", SERVER)
+    var manaphyAlphaChance = 50
+
     @CobblemonConfigField(Category.Pokemon, lang = "shiny_notice_particles_distance", CLIENT)
     var shinyNoticeParticlesDistance = 24F
 

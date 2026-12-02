@@ -10,6 +10,7 @@ package com.cobblemon.mod.common
 
 import com.cobblemon.mod.common.api.apricorn.Apricorn
 import com.cobblemon.mod.common.api.pokemon.stats.Stats
+import com.cobblemon.mod.common.api.types.ElementalTypes
 import com.cobblemon.mod.common.block.*
 import com.cobblemon.mod.common.block.LecternBlock
 import com.cobblemon.mod.common.block.MintBlock.MintType
@@ -28,6 +29,7 @@ import com.cobblemon.mod.common.block.sign.CobblemonWallHangingSignBlock
 import com.cobblemon.mod.common.block.sign.CobblemonWallSignBlock
 import com.cobblemon.mod.common.block.tmmachine.TMMachineBlock
 import com.cobblemon.mod.common.block.general.MintLitterBlock
+import com.cobblemon.mod.common.block.typeplate.TypePlateBlock
 import com.cobblemon.mod.common.mixin.invoker.BlocksInvoker
 import com.cobblemon.mod.common.mixin.invoker.DoorBlockInvoker
 import com.cobblemon.mod.common.mixin.invoker.FireBlockInvoker
@@ -472,6 +474,133 @@ object CobblemonBlocks : PlatformRegistry<Registry<Block>, ResourceKey<Registry<
     val DAWN_STONE_BLOCK = this.create("dawn_stone_block", Block(BlockBehaviour.Properties.of().mapColor(MapColor.DIAMOND).strength(1.0F).sound(CobblemonSounds.EVOLUTION_STONE_BLOCK_SOUNDS).requiresCorrectToolForDrops().instrument(NoteBlockInstrument.BIT).lightLevel{15}))
     @JvmField
     val DUSK_STONE_BLOCK = this.create("dusk_stone_block", Block(BlockBehaviour.Properties.of().mapColor(MapColor.WARPED_HYPHAE).strength(1.0F).sound(CobblemonSounds.EVOLUTION_STONE_BLOCK_SOUNDS).requiresCorrectToolForDrops().instrument(NoteBlockInstrument.BIT)))
+
+    @JvmField
+    val BLANK_PLATE = this.create("blank_plate",
+        TypePlateBlock(
+            BlockBehaviour.Properties.of().strength(1.0F).sound(SoundType.METAL).requiresCorrectToolForDrops(),
+            ElementalTypes.NORMAL
+        )
+    )
+    @JvmField
+    val FLAME_PLATE = this.create("flame_plate",
+        TypePlateBlock(
+            BlockBehaviour.Properties.of().strength(1.0F).sound(SoundType.METAL).requiresCorrectToolForDrops(),
+            ElementalTypes.FIRE
+        )
+    )
+    @JvmField
+    val SPLASH_PLATE = this.create("splash_plate",
+        TypePlateBlock(
+            BlockBehaviour.Properties.of().strength(1.0F).sound(SoundType.METAL).requiresCorrectToolForDrops(),
+            ElementalTypes.WATER
+        )
+    )
+    @JvmField
+    val ZAP_PLATE = this.create("zap_plate",
+        TypePlateBlock(
+            BlockBehaviour.Properties.of().strength(1.0F).sound(SoundType.METAL).requiresCorrectToolForDrops(),
+            ElementalTypes.ELECTRIC
+        )
+    )
+    @JvmField
+    val MEADOW_PLATE = this.create("meadow_plate",
+        TypePlateBlock(
+            BlockBehaviour.Properties.of().strength(1.0F).sound(SoundType.METAL).requiresCorrectToolForDrops(),
+            ElementalTypes.GRASS
+        )
+    )
+    @JvmField
+    val ICICLE_PLATE = this.create("icicle_plate",
+        TypePlateBlock(
+            BlockBehaviour.Properties.of().strength(1.0F).sound(SoundType.METAL).requiresCorrectToolForDrops(),
+            ElementalTypes.ICE
+        )
+    )
+    @JvmField
+    val FIST_PLATE = this.create("fist_plate",
+        TypePlateBlock(
+            BlockBehaviour.Properties.of().strength(1.0F).sound(SoundType.METAL).requiresCorrectToolForDrops(),
+            ElementalTypes.FIGHTING
+        )
+    )
+    @JvmField
+    val TOXIC_PLATE = this.create("toxic_plate",
+        TypePlateBlock(
+            BlockBehaviour.Properties.of().strength(1.0F).sound(SoundType.METAL).requiresCorrectToolForDrops(),
+            ElementalTypes.POISON
+        )
+    )
+    @JvmField
+    val EARTH_PLATE = this.create("earth_plate",
+        TypePlateBlock(
+            BlockBehaviour.Properties.of().strength(1.0F).sound(SoundType.METAL).requiresCorrectToolForDrops(),
+            ElementalTypes.GROUND
+        )
+    )
+    @JvmField
+    val SKY_PLATE = this.create("sky_plate",
+        TypePlateBlock(
+            BlockBehaviour.Properties.of().strength(1.0F).sound(SoundType.METAL).requiresCorrectToolForDrops(),
+            ElementalTypes.FLYING
+        )
+    )
+    @JvmField
+    val MIND_PLATE = this.create("mind_plate",
+        TypePlateBlock(
+            BlockBehaviour.Properties.of().strength(1.0F).sound(SoundType.METAL).requiresCorrectToolForDrops(),
+            ElementalTypes.PSYCHIC
+        )
+    )
+    @JvmField
+    val INSECT_PLATE = this.create("insect_plate",
+        TypePlateBlock(
+            BlockBehaviour.Properties.of().strength(1.0F).sound(SoundType.METAL).requiresCorrectToolForDrops(),
+            ElementalTypes.BUG
+        )
+    )
+    @JvmField
+    val STONE_PLATE = this.create("stone_plate",
+        TypePlateBlock(
+            BlockBehaviour.Properties.of().strength(1.0F).sound(SoundType.METAL).requiresCorrectToolForDrops(),
+            ElementalTypes.ROCK
+        )
+    )
+    @JvmField
+    val SPOOKY_PLATE = this.create("spooky_plate",
+        TypePlateBlock(
+            BlockBehaviour.Properties.of().strength(1.0F).sound(SoundType.METAL).requiresCorrectToolForDrops(),
+            ElementalTypes.GHOST
+        )
+    )
+    @JvmField
+    val DRACO_PLATE = this.create("draco_plate",
+        TypePlateBlock(
+            BlockBehaviour.Properties.of().strength(1.0F).sound(SoundType.METAL).requiresCorrectToolForDrops(),
+            ElementalTypes.DRAGON
+        )
+    )
+    @JvmField
+    val DREAD_PLATE = this.create("dread_plate",
+        TypePlateBlock(
+            BlockBehaviour.Properties.of().strength(1.0F).sound(SoundType.METAL).requiresCorrectToolForDrops(),
+            ElementalTypes.DARK
+        )
+    )
+    @JvmField
+    val IRON_PLATE = this.create("iron_plate",
+        TypePlateBlock(
+            BlockBehaviour.Properties.of().strength(1.0F).sound(SoundType.METAL).requiresCorrectToolForDrops(),
+            ElementalTypes.STEEL
+        )
+    )
+    @JvmField
+    val PIXIE_PLATE = this.create("pixie_plate",
+        TypePlateBlock(
+            BlockBehaviour.Properties.of().strength(1.0F).sound(SoundType.METAL).requiresCorrectToolForDrops(),
+            ElementalTypes.FAIRY
+        )
+    )
 
     @JvmField
     val BLACK_APRICORN = apricornBlock("black_apricorn", Apricorn.BLACK)

@@ -1,0 +1,17 @@
+{
+  "multipart": [
+    { "when": { "facing": "down", "rotation": 0, "waterlogged": "true|false"}, "apply": { "model": "cobblemon:block/iron_plate", "x": 180 } },
+    { "when": { "facing": "down", "rotation": 1, "waterlogged": "true|false"}, "apply": { "model": "cobblemon:block/iron_plate", "x": 180, "y": 90 } },
+    { "when": { "facing": "down", "rotation": 2, "waterlogged": "true|false"}, "apply": { "model": "cobblemon:block/iron_plate", "x": 180, "y": 180 } },
+    { "when": { "facing": "down", "rotation": 3, "waterlogged": "true|false"}, "apply": { "model": "cobblemon:block/iron_plate", "x": 180, "y": 270 } },
+    { "when": { "facing": "east", "waterlogged": "true|false"}, "apply": { "model": "cobblemon:block/iron_plate", "x": 90, "y": 90 } },
+    { "when": { "facing": "north", "waterlogged": "true|false"}, "apply": { "model": "cobblemon:block/iron_plate", "x": 90 } },
+    { "when": { "facing": "south", "waterlogged": "true|false"}, "apply": { "model": "cobblemon:block/iron_plate", "x": 90, "y": 180 } },
+    { "when": { "facing": "west", "waterlogged": "true|false"}, "apply": { "model": "cobblemon:block/iron_plate", "x": 90, "y": 270 } },
+    { "when": { "facing": "up", "rotation": 0, "waterlogged": "true|false"}, "apply": { "model": "cobblemon:block/iron_plate" } },
+    { "when": { "facing": "up", "rotation": 1, "waterlogged": "true|false"}, "apply": { "model": "cobblemon:block/iron_plate", "y": 90 } },
+    { "when": { "facing": "up", "rotation": 2, "waterlogged": "true|false"}, "apply": { "model": "cobblemon:block/iron_plate", "y": 180 } },
+    { "when": { "facing": "up", "rotation": 3, "waterlogged": "true|false"}, "apply": { "model": "cobblemon:block/iron_plate", "y": 270 } }
+  ]
+}
+

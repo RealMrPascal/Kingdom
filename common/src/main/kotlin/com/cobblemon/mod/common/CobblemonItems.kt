@@ -1213,6 +1213,43 @@ object CobblemonItems : PlatformRegistry<Registry<Item>, ResourceKey<Registry<It
     val BLACK_TUMBLESTONE_BLOCK = blockItem("black_tumblestone_block", CobblemonBlocks.BLACK_TUMBLESTONE_BLOCK)
 
     @JvmField
+    val BLANK_PLATE = blockItem("blank_plate", CobblemonBlocks.BLANK_PLATE)
+    @JvmField
+    val FLAME_PLATE = blockItem("flame_plate", CobblemonBlocks.FLAME_PLATE)
+    @JvmField
+    val SPLASH_PLATE = blockItem("splash_plate", CobblemonBlocks.SPLASH_PLATE)
+    @JvmField
+    val ZAP_PLATE = blockItem("zap_plate", CobblemonBlocks.ZAP_PLATE)
+    @JvmField
+    val MEADOW_PLATE = blockItem("meadow_plate", CobblemonBlocks.MEADOW_PLATE)
+    @JvmField
+    val ICICLE_PLATE = blockItem("icicle_plate", CobblemonBlocks.ICICLE_PLATE)
+    @JvmField
+    val FIST_PLATE = blockItem("fist_plate", CobblemonBlocks.FIST_PLATE)
+    @JvmField
+    val TOXIC_PLATE = blockItem("toxic_plate", CobblemonBlocks.TOXIC_PLATE)
+    @JvmField
+    val EARTH_PLATE = blockItem("earth_plate", CobblemonBlocks.EARTH_PLATE)
+    @JvmField
+    val SKY_PLATE = blockItem("sky_plate", CobblemonBlocks.SKY_PLATE)
+    @JvmField
+    val MIND_PLATE = blockItem("mind_plate", CobblemonBlocks.MIND_PLATE)
+    @JvmField
+    val INSECT_PLATE = blockItem("insect_plate", CobblemonBlocks.INSECT_PLATE)
+    @JvmField
+    val STONE_PLATE = blockItem("stone_plate", CobblemonBlocks.STONE_PLATE)
+    @JvmField
+    val SPOOKY_PLATE = blockItem("spooky_plate", CobblemonBlocks.SPOOKY_PLATE)
+    @JvmField
+    val DRACO_PLATE = blockItem("draco_plate", CobblemonBlocks.DRACO_PLATE)
+    @JvmField
+    val DREAD_PLATE = blockItem("dread_plate", CobblemonBlocks.DREAD_PLATE)
+    @JvmField
+    val IRON_PLATE = blockItem("iron_plate", CobblemonBlocks.IRON_PLATE)
+    @JvmField
+    val PIXIE_PLATE = blockItem("pixie_plate", CobblemonBlocks.PIXIE_PLATE)
+
+    @JvmField
     val TYPE_GEM_CORE = blockItem("deepslate_crystal_core", CobblemonBlocks.TYPE_GEM_CORE)
 
     @JvmField
