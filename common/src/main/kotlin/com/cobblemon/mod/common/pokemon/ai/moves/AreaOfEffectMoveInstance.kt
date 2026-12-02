@@ -15,7 +15,6 @@ import net.minecraft.core.Direction
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.phys.Vec3
-import kotlin.math.ceil
 
 
 class AreaOfEffectMoveInstance(
@@ -60,7 +59,6 @@ class AreaOfEffectMoveInstance(
             // no collsion in the block
             if (shape.isEmpty) break
 
-
             // test current position does not collide with the block
             val localY = pos.y - blockPos.y
             if (!shape.bounds().contains(
@@ -79,6 +77,7 @@ class AreaOfEffectMoveInstance(
 
         newEntity.setPos(pos)
         pokemonEntity.level().addFreshEntity(newEntity)
+        newEntity.syncDebugShape()
 
 
         if (recoveryTicks > 0) {

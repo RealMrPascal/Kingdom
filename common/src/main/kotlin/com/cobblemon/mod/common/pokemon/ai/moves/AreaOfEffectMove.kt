@@ -12,6 +12,7 @@ import com.bedrockk.molang.Expression
 import com.cobblemon.mod.common.api.types.ElementalType
 import com.cobblemon.mod.common.api.types.ElementalTypes
 import com.cobblemon.mod.common.entity.pokemon.PokemonEntity
+import com.cobblemon.mod.common.pokemon.ai.moves.collisionShapes.CollisionShape
 import com.cobblemon.mod.common.util.asExpression
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.LivingEntity
@@ -29,12 +30,11 @@ class AreaOfEffectMove(
     effectChance: Float = 1.0f,
     priority : Int = 1,
     val radius : Float = 0.4f,
-    val innerRadius : Float = 0.0f, // Allows for big aoes with an inner "safe" zone
     val height : Float = 2.0f,
     val durationTicks: Int = 20, // How long the aoe is active
     val damageTickRate: Int = 4, // Deals damage once every four ticks
     val anchoredToGround: Boolean = true, // If started in air, drops to the ground
-    val shape : AOEShape = AOEShape.CYLINDER
+    val shape : CollisionShape
     // TODO: Explosion
     // TODO: Sticky
     // TODO: selfEffect

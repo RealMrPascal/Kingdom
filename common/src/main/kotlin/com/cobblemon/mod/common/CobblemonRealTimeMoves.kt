@@ -15,7 +15,9 @@ import com.cobblemon.mod.common.api.reactive.SimpleObservable
 import com.cobblemon.mod.common.api.types.ElementalType
 import com.cobblemon.mod.common.api.types.adapters.ElementalTypeAdapter
 import com.cobblemon.mod.common.pokemon.ai.moves.RealTimeMove
+import com.cobblemon.mod.common.pokemon.ai.moves.collisionShapes.CollisionShape
 import com.cobblemon.mod.common.pokemon.ai.moves.events.MoveEventAction
+import com.cobblemon.mod.common.util.adapters.CollisionShapeConfigAdapter
 import com.cobblemon.mod.common.util.adapters.ExpressionAdapter
 import com.cobblemon.mod.common.util.adapters.ExpressionLikeAdapter
 import com.cobblemon.mod.common.util.adapters.IdentifierAdapter
@@ -43,6 +45,7 @@ object CobblemonRealTimeMoves : JsonDataRegistry<RealTimeMove> {
         .registerTypeAdapter(RealTimeMove::class.java, RealTimeMoveConfigAdapter)
         .registerTypeAdapter(MoveEventAction::class.java, RealTimeMoveEventActionConfigAdapter)
         .registerTypeAdapter(ElementalType::class.java, ElementalTypeAdapter)
+        .registerTypeAdapter(CollisionShape::class.java, CollisionShapeConfigAdapter)
         .create()
 
     val realTimeMoves = mutableMapOf<ResourceLocation, RealTimeMove>()

@@ -34,34 +34,12 @@ class RealtimeAoeEntityRenderer(
         buffer: MultiBufferSource,
         packedLight: Int
     ) {
-        poseStack.pushPose()
-        // Move origin to entity center
 
         val consumer = buffer.getBuffer(RenderType.lines())
-        when (entity.shape) {
-            AreaOfEffectMove.Companion.AOEShape.CYLINDER -> {
-                poseStack.translate(0.0, entity.height * 0.5, 0.0)
-                drawCylinder(
-                    poseStack,
-                    consumer,
-                    entity.radius,
-                    entity.height,
-                    32,
-                    0f, 1f, 0f, 1f
-                )
-                poseStack.popPose()
-
-            }
-            AreaOfEffectMove.Companion.AOEShape.SPHERE -> {
-                drawSphere(
-                    poseStack,
-                    consumer,
-                    entity.radius,
-                    32,
-                    1f, 0f, 0f, 1f
-                )
-            }
+        if (true) {
+            entity.shape?.debugRender(poseStack, consumer)
         }
+
 
         super.render(entity, entityYaw, partialTick, poseStack, buffer, packedLight)
     }
