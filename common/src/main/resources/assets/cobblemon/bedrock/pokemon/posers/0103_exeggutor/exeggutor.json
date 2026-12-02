@@ -1,0 +1,81 @@
+{
+  "portraitScale": 1.2,
+  "portraitTranslation": [
+    -1,
+    1.77,
+    0
+  ],
+  "profileScale": 0.45,
+  "profileTranslation": [
+    0,
+    1.1,
+    0
+  ],
+  "poses": {
+    "sleep": {
+      "poseTypes": [
+        "SLEEP"
+      ],
+      "animations": [
+        "q.bedrock('exeggutor', 'sleep')"
+      ]
+    },
+    "standing": {
+      "poseTypes": [
+        "STAND",
+        "FLOAT",
+        "HOVER",
+        "PROFILE",
+        "PORTRAIT"
+      ],
+      "isBattle": false,
+      "animations": [
+        "q.look('head')",
+        "q.look('head2', false, false, 70, -45, 45, -45)",
+        "q.look('head3', false, false, 70, -45, 45, -45)",
+        "q.bedrock('exeggutor', 'ground_idle')"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('exeggutor', 'blink')",
+        "q.bedrock_quirk('exeggutor', 'blink2')",
+        "q.bedrock_quirk('exeggutor', 'blink3')"
+      ]
+    },
+    "walk": {
+      "poseTypes": [
+        "WALK",
+        "SWIM",
+        "FLY"
+      ],
+      "animations": [
+        "q.look('head')",
+        "q.look('head2', false, false, 70, -45, 45, -45)",
+        "q.look('head3', false, false, 70, -45, 45, -45)",
+        "q.bedrock('exeggutor', 'ground_walk')"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('exeggutor', 'blink')",
+        "q.bedrock_quirk('exeggutor', 'blink2')",
+        "q.bedrock_quirk('exeggutor', 'blink3')"
+      ]
+    },
+    "battle_idle": {
+      "poseTypes": [
+        "STAND",
+        "FLOAT",
+        "HOVER"
+      ],
+      "isBattle": true,
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('exeggutor', 'battle_idle')"
+      ],
+      "transformTicks": 10,
+      "quirks": [
+        "q.bedrock_quirk('exeggutor', 'blink')",
+        "q.bedrock_quirk('exeggutor', 'blink2')",
+        "q.bedrock_quirk('exeggutor', 'blink3')"
+      ]
+    }
+  }
+}

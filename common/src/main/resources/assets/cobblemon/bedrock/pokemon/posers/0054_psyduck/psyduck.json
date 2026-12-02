@@ -1,0 +1,80 @@
+{
+  "rootBone": "psyduck",
+  "portraitScale": 2,
+  "portraitTranslation": [
+    -0.1,
+    -0.55,
+    0
+  ],
+  "profileScale": 0.95,
+  "profileTranslation": [
+    0,
+    0.32,
+    0
+  ],
+  "animations": {
+    "cry": "q.bedrock_stateful('psyduck', 'cry')"
+  },
+  "poses": {
+    "standing": {
+      "poseTypes": [
+        "PROFILE",
+        "PORTRAIT",
+        "STAND"
+      ],
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('psyduck', 'ground_idle')"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('psyduck', 'blink')"
+      ]
+    },
+    "sleep": {
+      "poseTypes": [
+        "SLEEP"
+      ],
+      "animations": [
+        "q.bedrock('psyduck', 'sleep')"
+      ]
+    },
+    "walk": {
+      "poseTypes": [
+        "WALK"
+      ],
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('psyduck', 'ground_walk')"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('psyduck', 'blink')"
+      ]
+    },
+    "float": {
+      "poseTypes": [
+        "FLOAT"
+      ],
+      "isTouchingWater": true,
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('psyduck', 'water_idle')"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('psyduck', 'blink')"
+      ]
+    },
+    "swim": {
+      "poseTypes": [
+        "SWIM"
+      ],
+      "isTouchingWater": true,
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('psyduck', 'water_swim')"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('psyduck', 'blink')"
+      ]
+    }
+  }
+}
