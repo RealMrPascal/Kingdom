@@ -8,6 +8,9 @@
 
 package com.cobblemon.mod.common.client
 
+import net.minecraft.world.item.DyeColor
+import net.minecraft.util.FastColor
+import com.cobblemon.mod.common.CobblemonItemComponents
 import com.cobblemon.mod.common.Cobblemon.LOGGER
 import com.cobblemon.mod.common.CobblemonBlockEntities
 import com.cobblemon.mod.common.CobblemonBlocks
@@ -32,6 +35,7 @@ import com.cobblemon.mod.common.client.gui.cookingpot.CookingPotScreen
 import com.cobblemon.mod.common.client.gui.party.PartyTutorialToasts
 import com.cobblemon.mod.common.client.gui.tmmachine.TMMachineScreen
 import com.cobblemon.mod.common.client.particle.BedrockParticleOptionsRepository
+import com.cobblemon.mod.common.client.pokeradar.ClientPokeRadar
 import com.cobblemon.mod.common.client.render.ClientPlayerIcon
 import com.cobblemon.mod.common.client.render.DeferredRenderer
 import com.cobblemon.mod.common.client.render.block.*
@@ -133,6 +137,7 @@ object CobblemonClient {
 //        CobblemonDataProvider.canReload = true
         DeferredRenderer.clearAll()
         ClientPlayerIcon.clear()
+        ClientPokeRadar.reset()
     }
 
     fun initialize(implementation: CobblemonClientImplementation) {
@@ -391,7 +396,7 @@ object CobblemonClient {
             CobblemonBlocks.X_SP_ATK,
             CobblemonBlocks.X_SP_DEF,
             CobblemonBlocks.X_SPEED,
-            CobblemonBlocks.TM_MACHINE,   
+            CobblemonBlocks.TM_MACHINE,
 
             CobblemonBlocks.GALARICA_CUFF,
             CobblemonBlocks.GALARICA_WREATH,
@@ -599,6 +604,11 @@ object CobblemonClient {
         implementation.registerItemColors(PokeBaitItemColorProvider, CobblemonItems.POKE_BAIT)
         implementation.registerItemColors(PonigiriItemColorProvider, CobblemonItems.PONIGIRI)
         implementation.registerItemColors(SinisterTeaItemColorProvider, CobblemonItems.SINISTER_TEA)
+        // TODO: Placeholder atm
+        implementation.registerItemColors({ stack, layer ->
+            val chip = stack.get(CobblemonItemComponents.NAV_CHIP)
+            if (layer == 1 && chip != null) FastColor.ARGB32.opaque(DyeColor.byId(chip.color).textureDiffuseColor) else -1
+        }, CobblemonItems.NAV_CHIP, CobblemonItems.ENCRYPTED_NAV_CHIP)
     }
 
     fun reloadCodedAssets(resourceManager: ResourceManager) {

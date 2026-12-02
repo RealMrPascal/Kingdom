@@ -72,6 +72,17 @@ object CobblemonSounds : PlatformRegistry<Registry<SoundEvent>, ResourceKey<Regi
     val POKE_BALL_TRAIL = this.create("poke_ball.trail")
 
     @JvmField
+    val POKE_RADAR_SCAN = this.create("item.poke_radar.scan")
+    @JvmField
+    val POKE_RADAR_LOCK_ON = this.create("item.poke_radar.lock_on")
+    @JvmField
+    val POKE_RADAR_POWER_DOWN = this.create("item.poke_radar.power_down")
+    @JvmField
+    val POKE_RADAR_NOTIFICATION = this.create("item.poke_radar.notification")
+    @JvmField
+    val POKE_RADAR_MUTE_TOGGLE = this.create("item.poke_radar.mute_toggle")
+
+    @JvmField
     val POKEDEX_OPEN = this.create("item.pokedex.open")
     @JvmField
     val POKEDEX_CLOSE = this.create("item.pokedex.close")

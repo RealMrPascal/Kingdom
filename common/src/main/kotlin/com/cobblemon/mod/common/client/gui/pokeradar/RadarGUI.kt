@@ -1,136 +1,217 @@
+/*
+ * Copyright (C) 2023 Cobblemon Contributors
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ */
+
 package com.cobblemon.mod.common.client.gui.pokeradar
 
-import com.cobblemon.mod.common.client.pokeradar.PokeRadarScanResults
+import com.cobblemon.mod.common.api.pokedex.PokedexEntryProgress
+import com.cobblemon.mod.common.api.pokemon.PokemonProperties
+import com.cobblemon.mod.common.api.pokemon.PokemonSpecies
+import com.cobblemon.mod.common.api.text.gray
+import com.cobblemon.mod.common.client.pokeradar.ClientPokeRadar
 import com.cobblemon.mod.common.client.pokeradar.PokeRadarType
-import com.cobblemon.mod.common.entity.pokemon.PokemonEntity
 import com.cobblemon.mod.common.net.messages.server.pokeradar.PokeRadarScanPacket
-import com.cobblemon.mod.common.net.messages.server.pokeradar.PokeRadarTeleportPacket
-import net.minecraft.client.Minecraft
+import com.cobblemon.mod.common.pokemon.RenderablePokemon
+import com.cobblemon.mod.common.pokeradar.PokeRadarConstants
+import com.cobblemon.mod.common.pokeradar.PokeRadarPage
+import com.cobblemon.mod.common.pokeradar.RadarEntry
+import com.cobblemon.mod.common.util.lang
+import com.cobblemon.mod.common.util.weightedSelection
 import net.minecraft.client.gui.GuiGraphics
 import net.minecraft.client.gui.components.Button
-import net.minecraft.core.BlockPos
 import net.minecraft.network.chat.Component
 import net.minecraft.util.Mth
 
-class RadarGUI(
-	override val type: PokeRadarType,
-	private val initialPage: Int = 0
-) : PokeRadarGUI(type) {
-
-	private val rowsPerPage = 10
-	private val rowHeight = 18
-	private val listWidth = 300
-	private val tpButtonWidth = 28
-	private var page = initialPage
-
-	override fun init() {
-		PokeRadarScanPacket().sendToServer()
-		rebuild()
-		super.init()
+class RadarGUI(override val type: PokeRadarType) : PokeRadarGUI(type, PokeRadarPage.RADAR) {
+	companion object {
+		const val CELL_W = 46
+		const val CELL_H = 58
+		const val COLUMNS = 7
+		const val ROWS = 3
+		const val HERD_PICKS = 3
 	}
 
-	fun onResultsReceived() {
-		page = 0
-		rebuild()
-	}
+	private var scrollRow = 0
+	private lateinit var scanButton: Button
+	private var awaitingScan = false
 
-	private fun rebuild() {
-		clearWidgets()
+	private val herdPicks = mutableMapOf<String, List<RadarEntry.Member>>()
+	private val renderables = mutableMapOf<String, RenderablePokemon?>()
 
-		addRenderableWidget(
-			Button.builder(Component.literal("<")) { changePage(-1) }
-				.bounds(width / 2 - 60, height - 28, 40, 20)
-				.build()
-		)
-		addRenderableWidget(
-			Button.builder(Component.literal(">")) { changePage(1) }
-				.bounds(width / 2 + 20, height - 28, 40, 20)
-				.build()
-		)
+	private val gridX get() = left + (WIDTH - COLUMNS * CELL_W) / 2
+	private val gridY get() = top + 46
 
-		val entries = PokeRadarScanResults.entries
-		if (entries.isEmpty()) return
-
-		val totalPages = maxOf(1, (entries.size + rowsPerPage - 1) / rowsPerPage)
-		page = Mth.clamp(page, 0, totalPages - 1)
-
-		val listLeft = width / 2 - listWidth / 2
-		val listTop = 30
-		val start = page * rowsPerPage
-		val end = Mth.clamp(start + rowsPerPage, 0, entries.size)
-
-		for (i in start until end) {
-			val entry = entries[i]
-			val level = Minecraft.getInstance().level ?: return
-			val entity = entry.entityId?.let { level.getEntity(it) } as? PokemonEntity
-
-			val currentPos: BlockPos? = entity?.blockPosition()
-			val rowY = listTop + (i - start) * rowHeight
-			addRenderableWidget(
-				Button.builder(Component.literal("TP")) {
-					PokeRadarTeleportPacket(
-						currentPos ?: Minecraft.getInstance().player?.blockPosition()
-					).sendToServer()
-					Minecraft.getInstance().setScreen(null)
-				}
-					.bounds(listLeft + listWidth - tpButtonWidth - 2, rowY, tpButtonWidth, rowHeight - 2)
-					.build()
-			)
+	private val entries: List<RadarEntry>?
+		get() = ClientPokeRadar.results[ClientPokeRadar.fishing]?.let { list ->
+			if (ClientPokeRadar.sortAscending) list.sortedBy { it.percentage } else list.sortedByDescending { it.percentage }
 		}
+
+	override fun initPage() {
+		val fishing = ClientPokeRadar.fishing
+		button(
+			lang(if (fishing) "ui.poke_radar.mode.fishing" else "ui.poke_radar.mode.normal"), left + 4, top + 24, 72,
+			tooltip = lang("ui.poke_radar.mode.tooltip")
+		) {
+			ClientPokeRadar.fishing = !ClientPokeRadar.fishing
+			scrollRow = 0
+			rebuildWidgets()
+		}
+		button(
+			lang(if (ClientPokeRadar.sortAscending) "ui.poke_radar.sort.least" else "ui.poke_radar.sort.most"),
+			left + 80,
+			top + 24,
+			78,
+			tooltip = lang("ui.poke_radar.sort.tooltip")
+		) {
+			ClientPokeRadar.sortAscending = !ClientPokeRadar.sortAscending
+			rebuildWidgets()
+		}
+		if (fishing) {
+			(0..3).forEach { level ->
+				button(
+					Component.literal("$level"),
+					left + 164 + level * 20,
+					top + 24,
+					18,
+					tooltip = lang("ui.poke_radar.lure_level", level)
+				) {
+					ClientPokeRadar.lureLevel = level
+					rebuildWidgets()
+				}.active = ClientPokeRadar.lureLevel != level
+			}
+		}
+		awaitingScan = false
+		scanButton = button(
+			lang("ui.poke_radar.scan"),
+			left + WIDTH - 84,
+			top + 24,
+			80,
+			tooltip = lang("ui.poke_radar.scan.tooltip")
+		) {
+			PokeRadarScanPacket(ClientPokeRadar.fishing, ClientPokeRadar.lureLevel).sendToServer()
+			awaitingScan = true
+		}
+		updateScanButton()
 	}
 
-	private fun changePage(delta: Int) {
-		val totalPages = maxOf(1, (PokeRadarScanResults.entries.size + rowsPerPage - 1) / rowsPerPage)
-		page = Mth.clamp(page + delta, 0, totalPages - 1)
-		rebuild()
+	private fun updateScanButton() {
+		val seconds = ClientPokeRadar.cooldownSeconds
+		scanButton.message =
+			if (seconds > 0) lang("ui.poke_radar.scan.cooldown", seconds) else lang("ui.poke_radar.scan")
+		scanButton.active = seconds == 0 && !awaitingScan
 	}
 
-	override fun render(g: GuiGraphics, mouseX: Int, mouseY: Int, partialTick: Float) {
-		super.render(g, mouseX, mouseY, partialTick)
+	override fun tick() {
+		super.tick()
+		updateScanButton()
+	}
 
-		val entries = PokeRadarScanResults.entries
-		val listLeft = width / 2 - listWidth / 2
-		val listTop = 30
+	private fun pickModels(entry: RadarEntry): List<RadarEntry.Member> = if (!entry.isHerd) entry.members else
+		herdPicks.getOrPut(entry.id) {
+			List(HERD_PICKS) {
+				entry.members.weightedSelection { it.weight } ?: entry.members.first()
+			}
+		}
 
-		g.drawCenteredString(font, "PokeRadar Scan (${entries.size})", width / 2, 12, 0xFFFFFF)
+	private fun renderable(member: RadarEntry.Member) = renderables.getOrPut(member.properties) {
+		runCatching { PokemonProperties.parse(member.properties).asRenderablePokemon() }.getOrNull()
+	}
 
-		if (entries.isEmpty()) {
-			g.drawCenteredString(font, "No results", width / 2, height / 2, 0xAAAAAA)
+	private fun caught(entry: RadarEntry) =
+		entry.members.map { it.species }.distinct().all { knowledge(it) == PokedexEntryProgress.OWNED }
+
+	override fun renderPage(context: GuiGraphics, mouseX: Int, mouseY: Int, partialTick: Float) {
+		val list = entries
+		if (list.isNullOrEmpty()) {
+			val key = if (list == null) "ui.poke_radar.empty.not_scanned" else "ui.poke_radar.empty.nothing"
+			context.drawCenteredString(font, lang(key), left + WIDTH / 2, top + HEIGHT / 2, 0xAAAAAA)
 			return
 		}
 
-		val totalPages = maxOf(1, (entries.size + rowsPerPage - 1) / rowsPerPage)
-		val start = page * rowsPerPage
-		val end = Mth.clamp(start + rowsPerPage, 0, entries.size)
-		val textRight = listLeft + listWidth - tpButtonWidth - 6
-
-		for (i in start until end) {
-			val entry = entries[i]
-			val level = Minecraft.getInstance().level ?: return
-			val entity = entry.entityId?.let { level.getEntity(it) } as? PokemonEntity
-
-			val pos: BlockPos? = entity?.blockPosition()
-			val rowY = listTop + (i - start) * rowHeight
-			val hovered = mouseX in listLeft..textRight && mouseY in rowY..(rowY + rowHeight - 2)
-
-			g.fill(
-				listLeft, rowY, listLeft + listWidth, rowY + rowHeight - 2,
-				if (hovered) 0x80FFFFFF.toInt() else 0x40000000
-			)
-
-			val name = entry.pokemon?.species ?: "?"
-			val levelText = entry.pokemon?.level?.let { "$it" } ?: "?"
-			val text = "$name  $levelText  (${pos?.x}, ${pos?.y}, ${pos?.z})"
-
-			g.drawString(font, text, listLeft + 4, rowY + 4, 0xFFFFFF)
+		scrollRow = Mth.clamp(scrollRow, 0, maxScroll(list.size))
+		val first = scrollRow * COLUMNS
+		list.drop(first).take(COLUMNS * ROWS).forEachIndexed { i, entry ->
+			val x = gridX + (i % COLUMNS) * CELL_W
+			val y = gridY + (i / COLUMNS) * CELL_H
+			val hovered = isIn(mouseX, mouseY, x, y, CELL_W - 2, CELL_H - 2)
+			renderEntry(context, entry, x, y, hovered)
+			if (hovered) showTooltip(tooltipFor(entry))
 		}
 
-		g.drawCenteredString(
-			font,
-			"Page ${page + 1} / $totalPages",
-			width / 2,
-			height - 40,
-			0xFFFFFF
+		if (list.size > COLUMNS * ROWS) {
+			context.drawString(
+				font,
+				"${scrollRow + 1}/${maxScroll(list.size) + 1}",
+				left + WIDTH - 30,
+				top + HEIGHT - 10,
+				0x888888
+			)
+		}
+	}
+
+	private fun renderEntry(context: GuiGraphics, entry: RadarEntry, x: Int, y: Int, hovered: Boolean) {
+		val w = CELL_W - 2
+		val modelH = CELL_H - 14
+		context.fill(x, y, x + w, y + CELL_H - 2, if (hovered) CELL_HOVER else CELL)
+		if (ClientPokeRadar.fishing) {
+			// TODO: Fishing Background
+			context.fill(x + 2, y + modelH - 8, x + w - 2, y + modelH, 0x803366CC.toInt())
+		}
+
+		val picks = pickModels(entry)
+		val slotW = w / picks.size
+		picks.forEachIndexed { index, member ->
+			val pokemon = renderable(member)
+			val slotX = x + index * slotW
+			if (pokemon != null && seen(member.species)) {
+				drawPokemon(context, pokemon, slotX, y + 1, slotW, modelH, if (picks.size > 1) 7F else 11F)
+			} else {
+				drawUnknown(context, slotX, y, slotW, modelH)
+			}
+		}
+
+		context.pose().pushPose()
+		context.pose().translate(0.0, 0.0, 200.0)
+		context.drawCenteredString(font, formatPercent(entry.percentage), x + w / 2, y + CELL_H - 12, 0xFFFFFF)
+		context.pose().popPose()
+		if (caught(entry)) drawCaught(context, x + w - 1, y + 1)
+	}
+
+	private fun formatPercent(percent: Float) = if (percent < 0.01F) "<0.01%" else "%.2f%%".format(percent)
+
+	private fun tooltipFor(entry: RadarEntry): List<Component> {
+		val names = entry.members.map { it.species }.distinct().map { id ->
+			if (seen(id)) PokemonSpecies.getByIdentifier(id)?.translatedName
+				?: Component.literal(id.path) else Component.literal("???")
+		}
+		return names + listOf(
+			Component.literal(entry.id).gray(),
+			lang("ui.poke_radar.chance", formatPercent(entry.percentage)).gray()
 		)
+	}
+
+	private fun maxScroll(count: Int) = ((count + COLUMNS - 1) / COLUMNS - ROWS).coerceAtLeast(0)
+
+	override fun mouseScrolled(mouseX: Double, mouseY: Double, scrollX: Double, scrollY: Double): Boolean {
+		scrollRow = Mth.clamp(scrollRow - Mth.sign(scrollY), 0, maxScroll(entries?.size ?: 0))
+		return true
+	}
+
+	override fun mouseClicked(mouseX: Double, mouseY: Double, button: Int): Boolean {
+		if (super.mouseClicked(mouseX, mouseY, button)) return true
+		val list = entries ?: return false
+		val col = ((mouseX - gridX) / CELL_W).toInt()
+		val row = ((mouseY - gridY) / CELL_H).toInt()
+		if (mouseX < gridX || mouseY < gridY || col !in 0 until COLUMNS || row !in 0 until ROWS) return false
+		val entry = list.getOrNull((scrollRow + row) * COLUMNS + col) ?: return false
+		val species =
+			entry.members.map { it.species }.distinct().filter(::seen).take(PokeRadarConstants.MAX_TRACKED_SPECIES)
+		if (species.isEmpty()) return false
+		switchPage(PokeRadarPage.TRACKING, species)
+		return true
 	}
 }

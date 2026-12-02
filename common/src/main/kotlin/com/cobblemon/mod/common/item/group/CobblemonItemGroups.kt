@@ -946,6 +946,9 @@ object CobblemonItemGroups {
         CobblemonItems.pokeRods.forEach(entries::accept)
         CobblemonItems.pokedexes.forEach(entries::accept)
         CobblemonItems.pokeradars.forEach(entries::accept)
+        entries.accept(CobblemonItems.BLANK_NAV_CHIP)
+        entries.accept(CobblemonItems.NAV_CHIP)
+        entries.accept(CobblemonItems.ENCRYPTED_NAV_CHIP)
     }
 
     private fun blocksInjections(injector: Injector) {

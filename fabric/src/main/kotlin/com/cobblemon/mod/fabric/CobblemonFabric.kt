@@ -409,6 +409,12 @@ object CobblemonFabric : CobblemonImplementation {
         }
     }
 
+	override fun registerLootItemFunctions() {
+		CobblemonLootItemFunctions.register { identifier, type ->
+			Registry.register(CobblemonLootItemFunctions.registry, identifier, type)
+		}
+	}
+
     private class CobblemonReloadListener(private val identifier: ResourceLocation, private val reloader: PreparableReloadListener, private val dependencies: Collection<ResourceLocation>) : IdentifiableResourceReloadListener {
 
         override fun reload(synchronizer: PreparableReloadListener.PreparationBarrier, manager: ResourceManager, prepareProfiler: ProfilerFiller, applyProfiler: ProfilerFiller, prepareExecutor: Executor, applyExecutor: Executor): CompletableFuture<Void> = this.reloader.reload(synchronizer, manager, prepareProfiler, applyProfiler, prepareExecutor, applyExecutor)

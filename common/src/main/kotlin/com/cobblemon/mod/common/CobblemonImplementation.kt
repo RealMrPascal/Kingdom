@@ -124,6 +124,8 @@ interface CobblemonImplementation {
      */
     fun registerMobEffects()
 
+	fun registerLootItemFunctions()
+
 
     /**
      * Add a feature to the current platform implementation.

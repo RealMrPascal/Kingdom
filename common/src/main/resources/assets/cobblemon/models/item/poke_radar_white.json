@@ -1,0 +1,200 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "cobblemon:item/poke_radar/poke_radar_idle"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "cobblemon:poke_radar_state": 0.03125
+      },
+      "model": "cobblemon:item/poke_radar_active_0_0_0"
+    },
+    {
+      "predicate": {
+        "cobblemon:poke_radar_state": 0.0625
+      },
+      "model": "cobblemon:item/poke_radar_active_0_0_1"
+    },
+    {
+      "predicate": {
+        "cobblemon:poke_radar_state": 0.09375
+      },
+      "model": "cobblemon:item/poke_radar_active_0_0_2"
+    },
+    {
+      "predicate": {
+        "cobblemon:poke_radar_state": 0.125
+      },
+      "model": "cobblemon:item/poke_radar_active_0_0_3"
+    },
+    {
+      "predicate": {
+        "cobblemon:poke_radar_state": 0.15625
+      },
+      "model": "cobblemon:item/poke_radar_active_0_1_0"
+    },
+    {
+      "predicate": {
+        "cobblemon:poke_radar_state": 0.1875
+      },
+      "model": "cobblemon:item/poke_radar_active_0_1_1"
+    },
+    {
+      "predicate": {
+        "cobblemon:poke_radar_state": 0.21875
+      },
+      "model": "cobblemon:item/poke_radar_active_0_1_2"
+    },
+    {
+      "predicate": {
+        "cobblemon:poke_radar_state": 0.25
+      },
+      "model": "cobblemon:item/poke_radar_active_0_1_3"
+    },
+    {
+      "predicate": {
+        "cobblemon:poke_radar_state": 0.28125
+      },
+      "model": "cobblemon:item/poke_radar_active_0_2_0"
+    },
+    {
+      "predicate": {
+        "cobblemon:poke_radar_state": 0.3125
+      },
+      "model": "cobblemon:item/poke_radar_active_0_2_1"
+    },
+    {
+      "predicate": {
+        "cobblemon:poke_radar_state": 0.34375
+      },
+      "model": "cobblemon:item/poke_radar_active_0_2_2"
+    },
+    {
+      "predicate": {
+        "cobblemon:poke_radar_state": 0.375
+      },
+      "model": "cobblemon:item/poke_radar_active_0_2_3"
+    },
+    {
+      "predicate": {
+        "cobblemon:poke_radar_state": 0.40625
+      },
+      "model": "cobblemon:item/poke_radar_active_0_3_0"
+    },
+    {
+      "predicate": {
+        "cobblemon:poke_radar_state": 0.4375
+      },
+      "model": "cobblemon:item/poke_radar_active_0_3_1"
+    },
+    {
+      "predicate": {
+        "cobblemon:poke_radar_state": 0.46875
+      },
+      "model": "cobblemon:item/poke_radar_active_0_3_2"
+    },
+    {
+      "predicate": {
+        "cobblemon:poke_radar_state": 0.5
+      },
+      "model": "cobblemon:item/poke_radar_active_0_3_3"
+    },
+    {
+      "predicate": {
+        "cobblemon:poke_radar_state": 0.53125
+      },
+      "model": "cobblemon:item/poke_radar_active_1_0_0"
+    },
+    {
+      "predicate": {
+        "cobblemon:poke_radar_state": 0.5625
+      },
+      "model": "cobblemon:item/poke_radar_active_1_0_1"
+    },
+    {
+      "predicate": {
+        "cobblemon:poke_radar_state": 0.59375
+      },
+      "model": "cobblemon:item/poke_radar_active_1_0_2"
+    },
+    {
+      "predicate": {
+        "cobblemon:poke_radar_state": 0.625
+      },
+      "model": "cobblemon:item/poke_radar_active_1_0_3"
+    },
+    {
+      "predicate": {
+        "cobblemon:poke_radar_state": 0.65625
+      },
+      "model": "cobblemon:item/poke_radar_active_1_1_0"
+    },
+    {
+      "predicate": {
+        "cobblemon:poke_radar_state": 0.6875
+      },
+      "model": "cobblemon:item/poke_radar_active_1_1_1"
+    },
+    {
+      "predicate": {
+        "cobblemon:poke_radar_state": 0.71875
+      },
+      "model": "cobblemon:item/poke_radar_active_1_1_2"
+    },
+    {
+      "predicate": {
+        "cobblemon:poke_radar_state": 0.75
+      },
+      "model": "cobblemon:item/poke_radar_active_1_1_3"
+    },
+    {
+      "predicate": {
+        "cobblemon:poke_radar_state": 0.78125
+      },
+      "model": "cobblemon:item/poke_radar_active_1_2_0"
+    },
+    {
+      "predicate": {
+        "cobblemon:poke_radar_state": 0.8125
+      },
+      "model": "cobblemon:item/poke_radar_active_1_2_1"
+    },
+    {
+      "predicate": {
+        "cobblemon:poke_radar_state": 0.84375
+      },
+      "model": "cobblemon:item/poke_radar_active_1_2_2"
+    },
+    {
+      "predicate": {
+        "cobblemon:poke_radar_state": 0.875
+      },
+      "model": "cobblemon:item/poke_radar_active_1_2_3"
+    },
+    {
+      "predicate": {
+        "cobblemon:poke_radar_state": 0.90625
+      },
+      "model": "cobblemon:item/poke_radar_active_1_3_0"
+    },
+    {
+      "predicate": {
+        "cobblemon:poke_radar_state": 0.9375
+      },
+      "model": "cobblemon:item/poke_radar_active_1_3_1"
+    },
+    {
+      "predicate": {
+        "cobblemon:poke_radar_state": 0.96875
+      },
+      "model": "cobblemon:item/poke_radar_active_1_3_2"
+    },
+    {
+      "predicate": {
+        "cobblemon:poke_radar_state": 1.0
+      },
+      "model": "cobblemon:item/poke_radar_active_1_3_3"
+    }
+  ]
+}

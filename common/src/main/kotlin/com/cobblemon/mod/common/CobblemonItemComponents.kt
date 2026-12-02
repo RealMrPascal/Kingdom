@@ -99,6 +99,12 @@ object CobblemonItemComponents : PlatformRegistry<Registry<DataComponentType<*>>
             .networkSynchronized(ByteBufCodecs.BOOL)
             .build())
 
+    @JvmField
+    val NAV_CHIP: DataComponentType<NavChipComponent> = create("nav_chip", DataComponentType.builder<NavChipComponent>()
+            .persistent(NavChipComponent.CODEC)
+            .networkSynchronized(NavChipComponent.PACKET_CODEC)
+            .build())
+
     fun register() {
         Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, ResourceLocation.parse("cobblemon:pokemon_item"), POKEMON_ITEM)
         Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, ResourceLocation.parse("cobblemon:bait"), BAIT)

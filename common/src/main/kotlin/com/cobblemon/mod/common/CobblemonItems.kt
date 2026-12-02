@@ -206,6 +206,13 @@ object CobblemonItems : PlatformRegistry<Registry<Item>, ResourceKey<Registry<It
     @JvmField
     val POKERADAR_WHITE = pokeradarItem(PokeRadarType.WHITE)
 
+    @JvmField
+    val BLANK_NAV_CHIP = create("blank_nav_chip", NavChipItem(encrypted = false))
+    @JvmField
+    val NAV_CHIP = create("nav_chip", NavChipItem(encrypted = false))
+    @JvmField
+    val ENCRYPTED_NAV_CHIP = create("encrypted_nav_chip", NavChipItem(encrypted = true))
+
     val campfire_pots = mutableListOf<CampfirePotItem>()
     @JvmField
     val CAMPFIRE_POT_RED = campfirePotItem(CobblemonBlocks.RED_CAMPFIRE_POT, CampfirePotColor.RED)

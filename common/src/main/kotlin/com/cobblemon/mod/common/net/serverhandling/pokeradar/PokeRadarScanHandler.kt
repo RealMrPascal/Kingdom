@@ -1,19 +1,20 @@
+/*
+ * Copyright (C) 2023 Cobblemon Contributors
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ */
+
 package com.cobblemon.mod.common.net.serverhandling.pokeradar
 
 import com.cobblemon.mod.common.api.net.ServerNetworkPacketHandler
-import com.cobblemon.mod.common.net.messages.client.pokeradar.PokeRadarScanResultPacket
 import com.cobblemon.mod.common.net.messages.server.pokeradar.PokeRadarScanPacket
-import com.cobblemon.mod.common.pokeradar.SpawnCheckEntry
-import com.cobblemon.mod.common.pokeradar.SpawnExtensions
+import com.cobblemon.mod.common.pokeradar.PokeRadarManager
 import net.minecraft.server.MinecraftServer
 import net.minecraft.server.level.ServerPlayer
 
 object PokeRadarScanHandler : ServerNetworkPacketHandler<PokeRadarScanPacket> {
-	override fun handle(packet: PokeRadarScanPacket, server: MinecraftServer, player: ServerPlayer) {
-		val radius = 16
-
-		val entries = SpawnExtensions.scanPokemonInRadius(player = player, radius = radius, cube = false)
-
-		PokeRadarScanResultPacket(SpawnCheckEntry.toData(entries)).sendToPlayer(player)
-	}
+	override fun handle(packet: PokeRadarScanPacket, server: MinecraftServer, player: ServerPlayer) =
+		PokeRadarManager.scan(player, packet.fishing, packet.lureLevel)
 }
