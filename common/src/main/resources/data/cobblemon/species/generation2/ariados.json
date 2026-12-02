@@ -7,6 +7,7 @@
   "maleRatio": 0.5,
   "height": 11,
   "weight": 335,
+  "silenceStepSounds": true,
   "pokedex": [
     "cobblemon.species.ariados.desc"
   ],

@@ -6,6 +6,7 @@
   "maleRatio": 0.5,
   "height": 20,
   "weight": 1305,
+  "silenceStepSounds": true,
   "pokedex": [
     "cobblemon.species.slaking.desc"
   ],
