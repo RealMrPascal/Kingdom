@@ -38,8 +38,6 @@ public class MinecraftServerMixin implements MinecraftServerDuck {
 	public Optional<ResourceKey<Level>> cobblemon$getLevelKey(final Level level) {
 		return this.levels.entrySet()
 				.stream()
-				// Reference equality is intended here, the level we're handed is the same one as in the
-				// map so we don't need to check value semantics.
 				.filter(entry -> entry.getValue() == level)
 				.map(Map.Entry::getKey)
 				.findFirst();
