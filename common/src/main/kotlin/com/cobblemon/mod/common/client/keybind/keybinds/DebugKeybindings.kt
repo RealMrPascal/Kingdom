@@ -9,6 +9,7 @@
 package com.cobblemon.mod.common.client.keybind.keybinds
 
 import com.cobblemon.mod.common.Cobblemon
+import com.cobblemon.mod.common.api.pangaea.debug.BiomeBorderRenderer
 import com.cobblemon.mod.common.client.CobblemonClient
 import com.cobblemon.mod.common.client.keybind.CobblemonKeyBinding
 import com.cobblemon.mod.common.client.keybind.KeybindCategories
@@ -30,6 +31,7 @@ object DebugKeybindings {
         TranslateDownKeybinding(),
         PrintModelSettingsKeybinding(),
         ToggleRidingStatsDebugGUIKeybinding(),
+        ToggleBiomeBordersKeybinding(),
     )
 
     class ScaleUpKeybinding: CobblemonKeyBinding(
@@ -161,6 +163,19 @@ object DebugKeybindings {
             if (vehicle is PokemonEntity) {
                 RequestOpenRidingStatsDebugGUIPacket().sendToServer()
             }
+        }
+    }
+
+    class ToggleBiomeBordersKeybinding : CobblemonKeyBinding(
+        "key.cobblemon.biome_border_viewer",
+        InputConstants.Type.KEYSYM,
+        InputConstants.KEY_F7,
+        KeybindCategories.COBBLEMON_DEBUG_CATEGORY
+    ) {
+        override fun onPress() {
+            BiomeBorderRenderer.enabled = !BiomeBorderRenderer.enabled
+            val state = if (BiomeBorderRenderer.enabled) "on" else "off"
+            Minecraft.getInstance().player?.displayClientMessage(Component.translatable("cobblemon.pangaea.biome_border_viewer.$state"), true)
         }
     }
 }

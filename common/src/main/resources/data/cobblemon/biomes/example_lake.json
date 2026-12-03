@@ -16,8 +16,8 @@
       "tick_delay": 6000
     },
     "sky_color": 7907327,
-    "water_color": 4159204,
-    "water_fog_color": 329011
+    "water_color": 4037590,
+    "water_fog_color": 670549
   },
   "features": [
     [],
@@ -199,31 +199,25 @@
   },
   "temperature": 0.8,
   "parameters": {
-    "preset": "minecraft:overworld",
-    "temperature": {
-      "min": -0.15,
-      "max": 0.55
-    },
-    "humidity": {
-      "min": -0.35,
-      "max": 0.3
-    },
-    "continentalness": {
-      "min": -0.11,
-      "max": 1
-    },
-    "erosion": {
-      "min": -0.375,
-      "max": 0.55
-    },
-    "depth": {
-      "min": 0.0,
-      "max": 0.0
-    },
-    "weirdness": {
-      "min": -1,
-      "max": 1
-    },
-    "offset": 0.0
+    "temperature": [
+      -0.15,
+      0.55
+    ],
+    "humidity": [
+      -0.35,
+      0.1
+    ],
+    "continentalness": [
+      0.03,
+      0.3
+    ],
+    "erosion": [
+      0.05,
+      0.45
+    ],
+    "weirdness": [
+      0.1,
+      0.3
+    ]
   }
 }

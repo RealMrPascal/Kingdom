@@ -6,10 +6,9 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
-package com.cobblemon.mod.common.mixin.biome;
+package com.cobblemon.mod.common.mixin.pangaea;
 
-import com.cobblemon.mod.common.CobblemonBiomes;
-import com.cobblemon.mod.common.world.biome.CobblemonBiomeLoader;
+import com.cobblemon.mod.common.api.pangaea.Pangaea;
 import com.mojang.serialization.Decoder;
 import net.minecraft.core.WritableRegistry;
 import net.minecraft.core.registries.Registries;
@@ -34,7 +33,8 @@ import java.util.Map;
  * <p>At this point, vanilla biome JSON has already been decoded, but registries are not frozen
  * yet, making this the safest point to add biome entries.</p>
  *
- * <p>Only applies when the currently loaded registry is {@link Registries#BIOME}.</p>
+ * <p>On {@link Registries#BIOME} it registers Cobblemon biomes. On {@link Registries#DENSITY_FUNCTION}, the last
+ * worldgen registry the worldgen modifiers need (after noise settings and noises), it applies them.</p>
  *
  * @author MeAlam
  * @since April 9th 2026
@@ -50,13 +50,16 @@ public class RegistryDataLoaderMixin {
 			Map<ResourceKey<?>, Exception> loadingErrors,
 			CallbackInfo ci
 	) {
+		if (registry.key().equals(Registries.DENSITY_FUNCTION)) {
+			Pangaea.onWorldgenLoaded(resourceManager, registryInfoLookup);
+			return;
+		}
 		if (!registry.key().equals(Registries.BIOME)) {
 			return;
 		}
 
 		@SuppressWarnings("unchecked")
 		WritableRegistry<Biome> biomeRegistry = (WritableRegistry<Biome>) registry;
-
-		CobblemonBiomes.register(biomeRegistry, CobblemonBiomeLoader.load(resourceManager, registryInfoLookup));
+		Pangaea.onBiomesLoaded(resourceManager, registryInfoLookup, biomeRegistry);
 	}
 }

@@ -1,0 +1,121 @@
+/*
+ * Copyright (C) 2023 Cobblemon Contributors
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ */
+
+package com.cobblemon.mod.common.mixin.pangaea;
+
+import com.cobblemon.mod.common.Cobblemon;
+import com.cobblemon.mod.common.api.pangaea.Pangaea;
+import com.cobblemon.mod.common.api.pangaea.biome.BiomeSelector;
+import com.cobblemon.mod.common.util.biome.RegistryExtensions;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.mojang.datafixers.util.Either;
+import com.mojang.datafixers.util.Pair;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+import java.util.function.Function;
+import net.minecraft.core.Holder;
+import net.minecraft.core.HolderGetter;
+import net.minecraft.core.RegistryAccess;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.biome.BiomeSource;
+import net.minecraft.world.level.biome.Climate;
+import net.minecraft.world.level.biome.MultiNoiseBiomeSource;
+import net.minecraft.world.level.biome.MultiNoiseBiomeSourceParameterList;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+
+/**
+ * Adds Cobblemon biomes to multi-noise biome sources built from a preset: their climate entries join the preset's
+ * parameter list (so features and structures know them), and they win ties against vanilla biomes.
+ *
+ * <p>Priority {@code 850}, before Biolith ({@code 900}), so its biome removal and replacement still apply on top.</p>
+ *
+ * @author MeAlam
+ * @since April 9th 2026
+ */
+@Mixin(value = MultiNoiseBiomeSource.class, priority = 850)
+public abstract class MultiNoiseBiomeSourceMixin extends BiomeSource {
+	@Unique
+	private volatile Climate.ParameterList<Holder<Biome>> cobblemon$parameters;
+
+	@Unique
+	private volatile BiomeSelector<Holder<Biome>> cobblemon$selector;
+
+	@Shadow
+	private Climate.ParameterList<Holder<Biome>> parameters() {
+		throw new AssertionError();
+	}
+
+	@Unique
+	private static ResourceLocation cobblemon$presetId(Object source) {
+		if (source instanceof Holder<?> holder) return holder.unwrapKey().map(ResourceKey::location).orElse(null);
+		if (source instanceof RegistryAccess.RegistryEntry<?> entry) return entry.key().location();
+		return null;
+	}
+
+	@WrapOperation(
+			method = "parameters",
+			at = @At(
+					value = "INVOKE",
+					target = "Lcom/mojang/datafixers/util/Either;map(Ljava/util/function/Function;Ljava/util/function/Function;)Ljava/lang/Object;",
+					remap = false
+			),
+			require = 1
+	)
+	private Object cobblemon$addBiomes(
+			Either<Climate.ParameterList<Holder<Biome>>, Holder<MultiNoiseBiomeSourceParameterList>> instance,
+			Function<Climate.ParameterList<Holder<Biome>>, Climate.ParameterList<Holder<Biome>>> leftMap,
+			Function<Holder<MultiNoiseBiomeSourceParameterList>, Climate.ParameterList<Holder<Biome>>> rightMap,
+			Operation<Object> original) {
+		if (cobblemon$parameters != null) return cobblemon$parameters;
+		synchronized (this) {
+			if (cobblemon$parameters != null) return cobblemon$parameters;
+			// Minecraft does this exact cast on the return of this operation.
+			@SuppressWarnings("unchecked")
+			Climate.ParameterList<Holder<Biome>> vanilla = (Climate.ParameterList<Holder<Biome>>) original.call(instance, leftMap, rightMap);
+
+			ResourceLocation preset = cobblemon$presetId(instance.right().orElse(null));
+			List<Pair<Climate.ParameterPoint, ResourceLocation>> placements = preset == null ? List.of() : Pangaea.placements(preset);
+			if (placements.isEmpty()) return cobblemon$parameters = vanilla;
+
+			// Must be this world's registry: a biome from another registry gets id -1 when its chunk is sent.
+			Optional<? extends HolderGetter<Biome>> biomes = RegistryExtensions.getRegistryLookup(Registries.BIOME);
+			if (biomes.isEmpty()) return vanilla; // Server not created yet; try again next call.
+
+			List<Pair<Climate.ParameterPoint, Holder<Biome>>> added = new ArrayList<>();
+			for (Pair<Climate.ParameterPoint, ResourceLocation> placement : placements) {
+				Optional<? extends Holder<Biome>> biome = biomes.get().get(ResourceKey.create(Registries.BIOME, placement.getSecond()));
+				if (biome.isPresent()) added.add(Pair.of(placement.getFirst(), biome.get()));
+				else Cobblemon.LOGGER.warn("[biomes] {} is not registered, not adding it to {}", placement.getSecond(), preset);
+			}
+			if (added.isEmpty()) return cobblemon$parameters = vanilla;
+
+			List<Pair<Climate.ParameterPoint, Holder<Biome>>> all = new ArrayList<>(vanilla.values());
+			all.addAll(added);
+			cobblemon$selector = new BiomeSelector<>(vanilla.values(), added);
+			Cobblemon.LOGGER.info("[biomes] Added {} climate entries to {}", added.size(), preset);
+			return cobblemon$parameters = new Climate.ParameterList<>(all);
+		}
+	}
+
+	@Inject(method = "getNoiseBiome(Lnet/minecraft/world/level/biome/Climate$TargetPoint;)Lnet/minecraft/core/Holder;", at = @At("HEAD"), cancellable = true)
+	private void cobblemon$selectBiome(Climate.TargetPoint target, CallbackInfoReturnable<Holder<Biome>> cir) {
+		parameters(); // builds the selector on first use
+		BiomeSelector<Holder<Biome>> selector = cobblemon$selector;
+		if (selector != null) cir.setReturnValue(selector.select(target));
+	}
+}

@@ -8,8 +8,8 @@
 
 package com.cobblemon.mod.common
 
+import com.cobblemon.mod.common.api.pangaea.biome.CobblemonBiome
 import com.cobblemon.mod.common.platform.PlatformRegistry
-import com.cobblemon.mod.common.world.biome.CobblemonBiome
 import net.minecraft.core.RegistrationInfo
 import net.minecraft.core.Registry
 import net.minecraft.core.WritableRegistry
@@ -29,7 +29,10 @@ object CobblemonBiomes : PlatformRegistry<Registry<Biome>, ResourceKey<Registry<
 		data.forEach { (identifier, cobblemonBiome) ->
 			val key = ResourceKey.create(Registries.BIOME, identifier)
 			if (registry.containsKey(key)) {
-				Cobblemon.LOGGER.error("[BIOME] Skipping {}: a biome with that id is already registered (likely also defined under worldgen/biome)", identifier)
+				Cobblemon.LOGGER.error(
+					"[BIOME] Skipping {}: a biome with that id is already registered (likely also defined under worldgen/biome)",
+					identifier
+				)
 				return@forEach
 			}
 			create(identifier, cobblemonBiome.biome)
