@@ -16,6 +16,7 @@
 - Amethyst now grows from Typegem core blocks like typegems do
 - Pokémon that received footstep sounds this update no longer make the usual Minecraft footstep sounds. (Note, game event detection like with Sculk Sensors still functions as normal.)
   - Footstep sounds have also been removed for Gastly, Magnemite, Magneton, Magnezone, Crobat, Hydreigon, and Volcarona.
+- Skiddo no longer unintentionally plays its cry sound during its status animation.
 
 ### Fixes
 - Fixed Ponigiri food values for AppleSkin integration

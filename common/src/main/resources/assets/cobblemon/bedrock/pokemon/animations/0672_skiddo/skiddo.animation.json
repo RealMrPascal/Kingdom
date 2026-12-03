@@ -14618,11 +14618,6 @@
 					}
 				}
 			},
-			"sound_effects": {
-				"0.875": {
-					"effect": "pokemon.skiddo.cry"
-				}
-			},
 			"timeline": {
 				"0.2917": "q.run_molang('cobblemon:stepsound_minecraft');",
 				"0.5833": "q.run_molang('cobblemon:stepsound_hoof_medium');",
