@@ -9,7 +9,7 @@
 package com.cobblemon.mod.common.client.keybind.keybinds
 
 import com.cobblemon.mod.common.Cobblemon
-import com.cobblemon.mod.common.api.pangaea.debug.BiomeBorderRenderer
+import com.cobblemon.mod.common.client.render.debug.BiomeBorderRenderer
 import com.cobblemon.mod.common.client.CobblemonClient
 import com.cobblemon.mod.common.client.keybind.CobblemonKeyBinding
 import com.cobblemon.mod.common.client.keybind.KeybindCategories

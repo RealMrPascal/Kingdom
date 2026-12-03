@@ -9,8 +9,8 @@
 package com.cobblemon.mod.common.mixin.pangaea;
 
 import com.cobblemon.mod.common.Cobblemon;
-import com.cobblemon.mod.common.api.pangaea.Pangaea;
-import com.cobblemon.mod.common.api.pangaea.biome.BiomeSelector;
+import com.cobblemon.mod.common.CobblemonBiomes;
+import com.cobblemon.mod.common.world.pangaea.BiomeSelector;
 import com.cobblemon.mod.common.util.biome.RegistryExtensions;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
@@ -88,7 +88,7 @@ public abstract class MultiNoiseBiomeSourceMixin extends BiomeSource {
 			Climate.ParameterList<Holder<Biome>> vanilla = (Climate.ParameterList<Holder<Biome>>) original.call(instance, leftMap, rightMap);
 
 			ResourceLocation preset = cobblemon$presetId(instance.right().orElse(null));
-			List<Pair<Climate.ParameterPoint, ResourceLocation>> placements = preset == null ? List.of() : Pangaea.placements(preset);
+			List<Pair<Climate.ParameterPoint, ResourceLocation>> placements = preset == null ? List.of() : CobblemonBiomes.placements(preset);
 			if (placements.isEmpty()) return cobblemon$parameters = vanilla;
 
 			Optional<? extends HolderGetter<Biome>> biomes = RegistryExtensions.getRegistryLookup(Registries.BIOME);

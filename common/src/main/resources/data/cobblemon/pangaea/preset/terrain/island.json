@@ -1,0 +1,8 @@
+[
+  {
+    "type": "cobblemon:terrain",
+    "mode": "raise",
+    "height": 80,
+    "roughness": 4
+  }
+]

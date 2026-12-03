@@ -1,0 +1,22 @@
+{
+  "template": "cobblemon:temperate_overworld",
+  "temperature": 0.9,
+  "colors": "cobblemon:island_water",
+  "features": "cobblemon:plains_vegetation",
+  "spawners": "cobblemon:farm_animals",
+  "parameters": {
+    "continentalness": [
+      -0.455,
+      -0.19
+    ],
+    "humidity": [
+      0.1,
+      0.3
+    ],
+    "weirdness": [
+      0.0,
+      0.2
+    ]
+  },
+  "terrain": "cobblemon:island"
+}

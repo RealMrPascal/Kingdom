@@ -1,0 +1,6 @@
+{
+  "template": "showcase:base",
+  "features": "showcase:forest_floor",
+  "colors": "showcase:autumn",
+  "creature_spawn_probability": 0.07
+}

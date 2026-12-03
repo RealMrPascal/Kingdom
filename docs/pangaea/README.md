@@ -1,0 +1,83 @@
+# Pangaea
+
+Pangaea is Cobblemon's data-driven biome system. A datapack can add new biomes to existing dimensions,
+place them in the climate space next to vanilla biomes, and reshape the terrain inside them, without
+touching any vanilla `worldgen` file.
+
+Biomes are built from small reusable JSON pieces: **templates** (a whole base biome) and **presets**
+(one part of a biome, such as its features, colors or mob spawns).
+
+## Guides
+
+| Page | What it covers |
+|---|---|
+| [biomes.md](biomes.md) | The biome JSON, every key, and how values merge |
+| [presets.md](presets.md) | Templates and every preset type |
+| [terrain.md](terrain.md) | Terrain and fluid shaping, standalone worldgen modifier files |
+| [extending.md](extending.md) | For mod developers: adding preset types, modifier types and density functions |
+| [examples/](examples/) | `pangaea_showcase`, a datapack that uses every option |
+
+## Folder layout
+
+Everything lives under `data/<namespace>/pangaea/`:
+
+```
+data/<namespace>/pangaea/
+├── biome/                 biomes                       → biome id  <namespace>:<file name>
+├── template/              whole base biomes
+├── worldgen_modifier/     terrain changes applied to a biome from outside it
+└── preset/
+    ├── feature/           placed features per generation step
+    ├── carver/            carvers
+    ├── effect/            sky, fog, water, sounds, music, particles
+    ├── color/             colors only (merged into effects)
+    ├── creature/          mob spawners per category
+    ├── spawn_cost/        spawn costs
+    ├── climate/           temperature, downfall, precipitation
+    ├── parameters/        where the biome generates in the climate space
+    └── terrain/           terrain and fluid shaping
+```
+
+Sub-folders are allowed everywhere: `preset/feature/ores/deep.json` is the preset `<namespace>:ores/deep`.
+
+## Quick start
+
+`data/mypack/pangaea/biome/misty_meadow.json`:
+
+```json
+{
+  "template": "mypack:temperate",
+  "colors": { "fog_color": 13421772, "grass_color": 8379507 },
+  "features": "mypack:meadow_flowers",
+  "parameters": { "temperature": [0.2, 0.5], "humidity": [0.3, 1.0], "weirdness": [0.4, 0.6] },
+  "terrain": { "type": "cobblemon:terrain", "mode": "raise", "height": 90, "roughness": 3 }
+}
+```
+
+This creates the biome `mypack:misty_meadow`. It starts from the template `mypack:temperate`, recolors it,
+adds the flower preset, claims a climate box in the overworld and raises the ground there to about Y 90.
+
+## How it loads
+
+1. When the world's biome registry loads, every file in `pangaea/biome/` is resolved (template, then presets,
+   then the biome's own keys) into a vanilla biome and registered. Errors are logged per file; a broken biome
+   is skipped and the rest still load.
+2. Once noise settings exist, every biome's `terrain` and every `pangaea/worldgen_modifier/` file is applied.
+3. `/reload` re-reads biomes (for example their spawners), but new biomes, placements and terrain need a world restart,
+   just like vanilla worldgen.
+
+Biome ids must not clash with `worldgen/biome` files; a clash is logged and the Pangaea biome is skipped.
+
+## Best practices
+
+- **One template per family of biomes.** Put everything shared (carvers, underground features, monsters,
+  base effects, climate) in a template. Biomes then only say what makes them different.
+- **Small, single-purpose presets.** `ores`, `flowers`, `farm_animals` are easier to reuse than `forest_stuff`.
+  Presets may include other presets, so you can still build bigger bundles from small ones.
+- **Keep vanilla's feature order.** If two biomes contain the same two features, they must be in the same
+  relative order in both, or the game crashes with a "feature order cycle". Copy orders from vanilla biomes and
+  combine presets in a consistent order.
+- **Start parameters small.** Narrow climate boxes give small, rare biomes. Use the debug biome-border key
+  bind to check where your biome actually appears.
+- **Use `blend` for natural edges.** Terrain changes fade in over `blend` climate units (default `0.05`).
+  `0` gives cliffs at the biome border.

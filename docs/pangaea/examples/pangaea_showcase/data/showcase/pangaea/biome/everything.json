@@ -1,0 +1,82 @@
+{
+  "template": "showcase:forest_base",
+  "climate": [
+    "showcase:frozen",
+    {
+      "downfall": 0.6
+    }
+  ],
+  "temperature": -0.2,
+  "effects": [
+    "showcase:full",
+    {
+      "fog_color": 16777215
+    }
+  ],
+  "colors": [
+    "showcase:murky_water",
+    {
+      "water_color": 3750089
+    }
+  ],
+  "features": [
+    "showcase:flowers",
+    {
+      "top_layer_modification": [
+        "minecraft:freeze_top_layer"
+      ]
+    }
+  ],
+  "carvers": [
+    "showcase:canyons",
+    {
+      "liquid": [
+        "minecraft:canyon"
+      ]
+    }
+  ],
+  "spawners": [
+    "showcase:farm",
+    {
+      "monster": [
+        {
+          "type": "minecraft:stray",
+          "weight": 80,
+          "minCount": 4,
+          "maxCount": 4
+        }
+      ]
+    }
+  ],
+  "spawn_costs": [
+    "showcase:endermen",
+    {
+      "minecraft:stray": {
+        "energy_budget": 0.7,
+        "charge": 0.15
+      }
+    }
+  ],
+  "parameters": [
+    "showcase:cold_band",
+    {
+      "humidity": [
+        0.1,
+        0.3
+      ],
+      "continentalness": [
+        -0.455,
+        -0.19
+      ]
+    },
+    "showcase:two_islands"
+  ],
+  "terrain": [
+    "showcase:everything",
+    {
+      "type": "cobblemon:fluid",
+      "level": 62
+    }
+  ],
+  "creature_spawn_probability": 0.1
+}

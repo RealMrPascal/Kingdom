@@ -1,0 +1,7 @@
+{
+  "template": "cobblemon:temperate_overworld",
+  "colors": "cobblemon:lake_water",
+  "features": "cobblemon:plains_vegetation",
+  "spawners": "cobblemon:farm_animals",
+  "parameters": "cobblemon:lake"
+}

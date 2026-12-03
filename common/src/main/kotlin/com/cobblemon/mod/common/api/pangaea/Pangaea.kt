@@ -9,40 +9,34 @@
 package com.cobblemon.mod.common.api.pangaea
 
 import com.cobblemon.mod.common.Cobblemon
+import com.cobblemon.mod.common.CobblemonBiomePresets
 import com.cobblemon.mod.common.CobblemonBiomes
 import com.cobblemon.mod.common.api.data.DataRegistry
 import com.cobblemon.mod.common.api.pangaea.biome.CobblemonBiome
-import com.cobblemon.mod.common.api.pangaea.modifier.WorldgenModifier
+import com.cobblemon.mod.common.api.pangaea.modifier.BiomeModifiers
 import com.cobblemon.mod.common.api.reactive.SimpleObservable
 import com.cobblemon.mod.common.util.cobblemonResource
+import com.cobblemon.mod.common.world.pangaea.preset.BiomeJsonResolver
 import com.google.gson.JsonElement
 import com.google.gson.JsonParser
-import com.mojang.datafixers.util.Pair
 import com.mojang.serialization.Codec
 import com.mojang.serialization.JsonOps
 import net.minecraft.core.RegistryAccess
 import net.minecraft.core.WritableRegistry
-import net.minecraft.core.registries.Registries
 import net.minecraft.resources.RegistryOps
 import net.minecraft.resources.ResourceLocation
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.server.packs.PackType
 import net.minecraft.server.packs.resources.ResourceManager
 import net.minecraft.world.level.biome.Biome
-import net.minecraft.world.level.biome.Climate
 
 object Pangaea : DataRegistry {
 	override val id = cobblemonResource("biomes")
 	override val type = PackType.SERVER_DATA
 	override val observable = SimpleObservable<Pangaea>()
 
-	const val BIOMES = "biomes"
-	const val WORLDGEN_MODIFIERS = "worldgen_modifiers"
-
-	@JvmStatic
-	@Volatile
-	var biomes: Map<ResourceLocation, CobblemonBiome> = emptyMap()
-		internal set
+	const val BIOMES = "pangaea/biome"
+	const val WORLDGEN_MODIFIERS = "pangaea/worldgen_modifier"
 
 	@JvmStatic
 	fun onBiomesLoaded(
@@ -50,16 +44,14 @@ object Pangaea : DataRegistry {
 		lookup: RegistryOps.RegistryInfoLookup,
 		registry: WritableRegistry<Biome>
 	) {
-		biomes = load(manager, RegistryOps.create(JsonOps.INSTANCE, lookup), BIOMES, CobblemonBiome.CODEC)
-		CobblemonBiomes.register(registry, biomes)
+		CobblemonBiomes.register(registry, loadBiomes(manager, RegistryOps.create(JsonOps.INSTANCE, lookup)))
 		observable.emit(this)
 	}
 
 
 	override fun reload(manager: ResourceManager) {
 		if (Cobblemon.registryAccess == RegistryAccess.EMPTY) return
-		biomes =
-			load(manager, RegistryOps.create(JsonOps.INSTANCE, Cobblemon.registryAccess), BIOMES, CobblemonBiome.CODEC)
+		CobblemonBiomes.biomes = loadBiomes(manager, RegistryOps.create(JsonOps.INSTANCE, Cobblemon.registryAccess))
 		observable.emit(this)
 	}
 
@@ -67,22 +59,35 @@ object Pangaea : DataRegistry {
 
 	@JvmStatic
 	fun onWorldgenLoaded(manager: ResourceManager, lookup: RegistryOps.RegistryInfoLookup) {
-		val modifiers =
-			load(manager, RegistryOps.create(JsonOps.INSTANCE, lookup), WORLDGEN_MODIFIERS, WorldgenModifier.CODEC)
-		val settings = lookup.lookup(Registries.NOISE_SETTINGS).orElse(null)?.getter() ?: return
-		val noises = lookup.lookup(Registries.NOISE).orElse(null)?.getter() ?: return
-		modifiers.forEach { (id, modifier) -> modifier.apply(id, settings, noises) }
+		CobblemonBiomes.biomes.forEach { (id, biome) -> biome.terrain.forEach { it.apply(id, id, lookup) } }
+		val resolver = BiomeJsonResolver(manager)
+		load(manager, RegistryOps.create(JsonOps.INSTANCE, lookup), WORLDGEN_MODIFIERS, BiomeModifiers.CODEC) { json ->
+			json.asJsonObject.apply {
+				get("modifiers")?.let {
+					add(
+						"modifiers",
+						resolver.expand(CobblemonBiomePresets.TERRAIN, it)
+					)
+				}
+			}
+		}
+			.forEach { (id, file) -> file.modifiers.forEach { it.apply(id, file.biome, lookup) } }
 	}
 
-	@JvmStatic
-	fun placements(preset: ResourceLocation): List<Pair<Climate.ParameterPoint, ResourceLocation>> =
-		biomes.flatMap { (id, biome) -> biome.placements.filter { it.preset == preset }.map { Pair.of(it.point, id) } }
+	private fun loadBiomes(
+		manager: ResourceManager,
+		ops: RegistryOps<JsonElement>
+	): Map<ResourceLocation, CobblemonBiome> {
+		val resolver = BiomeJsonResolver(manager)
+		return load(manager, ops, BIOMES, CobblemonBiome.CODEC, resolver::resolve)
+	}
 
 	private fun <T> load(
 		manager: ResourceManager,
 		ops: RegistryOps<JsonElement>,
 		path: String,
-		codec: Codec<T>
+		codec: Codec<T>,
+		transform: (JsonElement) -> JsonElement = { it }
 	): Map<ResourceLocation, T> {
 		val result = sortedMapOf<ResourceLocation, T>()
 		for ((file, resource) in manager.listResources(path) { it.path.endsWith(".json") }) {
@@ -91,7 +96,7 @@ object Pangaea : DataRegistry {
 				file.path.removePrefix("$path/").removeSuffix(".json")
 			)
 			try {
-				val parsed = resource.openAsReader().use { codec.parse(ops, JsonParser.parseReader(it)) }
+				val parsed = resource.openAsReader().use { codec.parse(ops, transform(JsonParser.parseReader(it))) }
 				parsed.result().ifPresentOrElse({ result[id] = it }) {
 					Cobblemon.LOGGER.error(
 						"[{}] Invalid {}: {}",

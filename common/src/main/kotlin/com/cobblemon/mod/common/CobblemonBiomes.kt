@@ -10,6 +10,7 @@ package com.cobblemon.mod.common
 
 import com.cobblemon.mod.common.api.pangaea.biome.CobblemonBiome
 import com.cobblemon.mod.common.platform.PlatformRegistry
+import com.mojang.datafixers.util.Pair
 import net.minecraft.core.RegistrationInfo
 import net.minecraft.core.Registry
 import net.minecraft.core.WritableRegistry
@@ -17,20 +18,31 @@ import net.minecraft.core.registries.Registries
 import net.minecraft.resources.ResourceKey
 import net.minecraft.resources.ResourceLocation
 import net.minecraft.world.level.biome.Biome
+import net.minecraft.world.level.biome.Climate
 
 object CobblemonBiomes : PlatformRegistry<Registry<Biome>, ResourceKey<Registry<Biome>>, Biome>() {
 	override var registry: Registry<Biome>? = null
 	override val resourceKey: ResourceKey<Registry<Biome>> = Registries.BIOME
 
 	@JvmStatic
+	@Volatile
+	var biomes: Map<ResourceLocation, CobblemonBiome> = emptyMap()
+		internal set
+
+	@JvmStatic
+	fun placements(preset: ResourceLocation): List<Pair<Climate.ParameterPoint, ResourceLocation>> =
+		biomes.flatMap { (id, biome) -> biome.placements.filter { it.preset == preset }.map { Pair.of(it.point, id) } }
+
+	@JvmStatic
 	fun register(registry: WritableRegistry<Biome>, data: Map<ResourceLocation, CobblemonBiome>) {
 		this.registry = registry
+		biomes = data
 		queue.clear()
 		data.forEach { (identifier, cobblemonBiome) ->
 			val key = ResourceKey.create(Registries.BIOME, identifier)
 			if (registry.containsKey(key)) {
 				Cobblemon.LOGGER.error(
-					"[BIOME] Skipping {}: a biome with that id is already registered (likely also defined under worldgen/biome)",
+					"[BIOME] Skipping {}: a biome with that id is already registered.",
 					identifier
 				)
 				return@forEach

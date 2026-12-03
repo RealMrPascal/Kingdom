@@ -8,7 +8,7 @@
 
 package com.cobblemon.mod.common.mixin.pangaea;
 
-import com.cobblemon.mod.common.api.pangaea.modifier.PangaeaFluids;
+import com.cobblemon.mod.common.world.pangaea.modifier.PangaeaFluids;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.world.level.levelgen.Aquifer;
 import net.minecraft.world.level.levelgen.NoiseChunk;

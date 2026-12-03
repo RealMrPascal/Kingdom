@@ -1,0 +1,10 @@
+{
+  "underground_ores": [
+    "minecraft:ore_coal_upper",
+    "minecraft:ore_iron_middle",
+    "minecraft:ore_diamond"
+  ],
+  "underground_decoration": [
+    "minecraft:fossil_upper"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "climate": "showcase:temperate",
+  "effects": "showcase:full",
+  "carvers": "showcase:caves",
+  "features": [
+    "showcase:vanilla_style",
+    "showcase:ores"
+  ],
+  "spawners": "showcase:every_category",
+  "spawn_costs": {},
+  "parameters": {
+    "temperature": [
+      0.2,
+      1.0
+    ]
+  }
+}

@@ -1,7 +1,0 @@
-{
-  "biome": "cobblemon:example_lake",
-  "terrain": {
-    "mode": "lower",
-    "height": 54
-  }
-}
