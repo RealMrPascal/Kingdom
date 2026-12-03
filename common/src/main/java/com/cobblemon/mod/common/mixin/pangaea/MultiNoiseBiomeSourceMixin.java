@@ -84,7 +84,6 @@ public abstract class MultiNoiseBiomeSourceMixin extends BiomeSource {
 		if (cobblemon$parameters != null) return cobblemon$parameters;
 		synchronized (this) {
 			if (cobblemon$parameters != null) return cobblemon$parameters;
-			// Minecraft does this exact cast on the return of this operation.
 			@SuppressWarnings("unchecked")
 			Climate.ParameterList<Holder<Biome>> vanilla = (Climate.ParameterList<Holder<Biome>>) original.call(instance, leftMap, rightMap);
 
@@ -92,9 +91,8 @@ public abstract class MultiNoiseBiomeSourceMixin extends BiomeSource {
 			List<Pair<Climate.ParameterPoint, ResourceLocation>> placements = preset == null ? List.of() : Pangaea.placements(preset);
 			if (placements.isEmpty()) return cobblemon$parameters = vanilla;
 
-			// Must be this world's registry: a biome from another registry gets id -1 when its chunk is sent.
 			Optional<? extends HolderGetter<Biome>> biomes = RegistryExtensions.getRegistryLookup(Registries.BIOME);
-			if (biomes.isEmpty()) return vanilla; // Server not created yet; try again next call.
+			if (biomes.isEmpty()) return vanilla;
 
 			List<Pair<Climate.ParameterPoint, Holder<Biome>>> added = new ArrayList<>();
 			for (Pair<Climate.ParameterPoint, ResourceLocation> placement : placements) {
@@ -114,7 +112,7 @@ public abstract class MultiNoiseBiomeSourceMixin extends BiomeSource {
 
 	@Inject(method = "getNoiseBiome(Lnet/minecraft/world/level/biome/Climate$TargetPoint;)Lnet/minecraft/core/Holder;", at = @At("HEAD"), cancellable = true)
 	private void cobblemon$selectBiome(Climate.TargetPoint target, CallbackInfoReturnable<Holder<Biome>> cir) {
-		parameters(); // builds the selector on first use
+		parameters();
 		BiomeSelector<Holder<Biome>> selector = cobblemon$selector;
 		if (selector != null) cir.setReturnValue(selector.select(target));
 	}
