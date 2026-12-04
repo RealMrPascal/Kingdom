@@ -1,0 +1,150 @@
+[
+  {
+    "biomes": "#cobblemon:has_block/birch_log",
+    "features": {
+      "lakes": [
+        "cobblemon:fossils/prehistoric_birch_tree"
+      ]
+    }
+  },
+  {
+    "biomes": "#cobblemon:is_dripstone",
+    "features": {
+      "lakes": [
+        "cobblemon:fossils/prehistoric_dripstone_oasis"
+      ]
+    }
+  },
+  {
+    "biomes": "#cobblemon:is_lush",
+    "features": {
+      "lakes": [
+        "cobblemon:fossils/prehistoric_enhydro_agate"
+      ]
+    }
+  },
+  {
+    "biomes": "#cobblemon:has_block/red_sand",
+    "features": {
+      "lakes": [
+        "cobblemon:fossils/prehistoric_eroded_pillar"
+      ]
+    }
+  },
+  {
+    "biomes": "#cobblemon:is_glacial",
+    "features": "cobblemon:fossils/glacial"
+  },
+  {
+    "biomes": "#cobblemon:is_temperate_ocean",
+    "features": {
+      "lakes": [
+        "cobblemon:fossils/prehistoric_hydrothermal_vents"
+      ]
+    }
+  },
+  {
+    "biomes": "#cobblemon:is_jungle",
+    "features": {
+      "lakes": [
+        "cobblemon:fossils/prehistoric_lush_den"
+      ]
+    }
+  },
+  {
+    "biomes": "#cobblemon:is_lush",
+    "features": {
+      "lakes": [
+        "cobblemon:fossils/prehistoric_mossy_pond"
+      ]
+    }
+  },
+  {
+    "biomes": "#cobblemon:is_jungle",
+    "features": {
+      "lakes": [
+        "cobblemon:fossils/prehistoric_mud_pit"
+      ]
+    }
+  },
+  {
+    "biomes": "#cobblemon:has_block/oak_log",
+    "features": {
+      "lakes": [
+        "cobblemon:fossils/prehistoric_oak_tree"
+      ]
+    }
+  },
+  {
+    "biomes": "#cobblemon:is_snowy",
+    "features": {
+      "lakes": [
+        "cobblemon:fossils/prehistoric_powdered_deposit"
+      ]
+    }
+  },
+  {
+    "biomes": "#cobblemon:is_swamp",
+    "features": {
+      "lakes": [
+        "cobblemon:fossils/prehistoric_rooted_pits"
+      ]
+    }
+  },
+  {
+    "biomes": "#cobblemon:has_block/sand",
+    "features": {
+      "lakes": [
+        "cobblemon:fossils/prehistoric_sandy_den"
+      ]
+    }
+  },
+  {
+    "biomes": "#cobblemon:has_block/spruce_log",
+    "features": {
+      "lakes": [
+        "cobblemon:fossils/prehistoric_spruce_tree"
+      ]
+    }
+  },
+  {
+    "biomes": "#cobblemon:is_temperate_ocean",
+    "features": {
+      "lakes": [
+        "cobblemon:fossils/prehistoric_submerged_impact"
+      ]
+    }
+  },
+  {
+    "biomes": "#cobblemon:is_frozen_ocean",
+    "features": "cobblemon:fossils/frozen_ocean"
+  },
+  {
+    "biomes": "#cobblemon:has_block/red_sand",
+    "features": "cobblemon:fossils/sunscorched"
+  },
+  {
+    "biomes": "#cobblemon:is_plains",
+    "features": {
+      "lakes": [
+        "cobblemon:fossils/prehistoric_suspicious_mounds"
+      ]
+    }
+  },
+  {
+    "biomes": "#cobblemon:is_temperate_ocean",
+    "features": {
+      "lakes": [
+        "cobblemon:fossils/prehistoric_underwater_fissure"
+      ]
+    }
+  },
+  {
+    "biomes": "#cobblemon:is_warm_ocean",
+    "features": {
+      "lakes": [
+        "cobblemon:fossils/prehistoric_vibrant_hydrothermal_vents"
+      ]
+    }
+  }
+]

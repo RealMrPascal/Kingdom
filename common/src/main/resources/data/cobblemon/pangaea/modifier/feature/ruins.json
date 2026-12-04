@@ -1,0 +1,43 @@
+[
+  {
+    "biomes": "#minecraft:is_nether",
+    "features": {
+      "underground_decoration": [
+        "cobblemon:habitats/abandoned_fortress"
+      ]
+    }
+  },
+  {
+    "biomes": "#minecraft:is_overworld",
+    "features": {
+      "underground_decoration": [
+        "cobblemon:habitats/lost_ruins",
+        "cobblemon:ruins/crumbling_arch"
+      ]
+    }
+  },
+  {
+    "biomes": "#cobblemon:is_deep_dark",
+    "features": {
+      "underground_decoration": [
+        "cobblemon:ruins/deep_crypt"
+      ]
+    }
+  },
+  {
+    "biomes": "#cobblemon:is_lush",
+    "features": {
+      "underground_decoration": [
+        "cobblemon:ruins/rooted_arch"
+      ]
+    }
+  },
+  {
+    "biomes": "#cobblemon:is_mountain",
+    "features": {
+      "underground_decoration": [
+        "cobblemon:habitats/rocky_outcrops"
+      ]
+    }
+  }
+]

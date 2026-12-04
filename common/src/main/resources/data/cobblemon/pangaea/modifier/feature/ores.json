@@ -1,0 +1,206 @@
+[
+  {
+    "biomes": "#cobblemon:has_ore/ore_dawn_stone_normal",
+    "features": {
+      "underground_ores": [
+        "cobblemon:ore/dawn_stone_upper",
+        "cobblemon:ore/dawn_stone_lower"
+      ]
+    }
+  },
+  {
+    "biomes": "#cobblemon:has_ore/ore_dawn_stone_rare",
+    "features": {
+      "underground_ores": [
+        "cobblemon:ore/dawn_stone_upper_rare",
+        "cobblemon:ore/dawn_stone_lower_rare"
+      ]
+    }
+  },
+  {
+    "biomes": "#cobblemon:has_ore/ore_dusk_stone_normal",
+    "features": {
+      "underground_ores": [
+        "cobblemon:ore/dusk_stone_upper",
+        "cobblemon:ore/dusk_stone_lower"
+      ]
+    }
+  },
+  {
+    "biomes": "#cobblemon:has_ore/ore_dusk_stone_rare",
+    "features": {
+      "underground_ores": [
+        "cobblemon:ore/dusk_stone_upper_rare",
+        "cobblemon:ore/dusk_stone_lower_rare"
+      ]
+    }
+  },
+  {
+    "biomes": "#cobblemon:has_ore/ore_fire_stone_normal",
+    "features": {
+      "underground_ores": [
+        "cobblemon:ore/fire_stone_upper",
+        "cobblemon:ore/fire_stone_lower"
+      ]
+    }
+  },
+  {
+    "biomes": "#cobblemon:has_ore/ore_fire_stone_rare",
+    "features": {
+      "underground_ores": [
+        "cobblemon:ore/fire_stone_upper_rare",
+        "cobblemon:ore/fire_stone_lower_rare"
+      ]
+    }
+  },
+  {
+    "biomes": "#cobblemon:has_ore/ore_fire_stone_nether",
+    "features": {
+      "underground_ores": [
+        "cobblemon:ore/fire_stone_nether"
+      ]
+    }
+  },
+  {
+    "biomes": "#cobblemon:has_ore/ore_ice_stone_normal",
+    "features": {
+      "underground_ores": [
+        "cobblemon:ore/ice_stone_upper",
+        "cobblemon:ore/ice_stone_lower"
+      ]
+    }
+  },
+  {
+    "biomes": "#cobblemon:has_ore/ore_ice_stone_rare",
+    "features": {
+      "underground_ores": [
+        "cobblemon:ore/ice_stone_upper_rare",
+        "cobblemon:ore/ice_stone_lower_rare"
+      ]
+    }
+  },
+  {
+    "biomes": "#cobblemon:has_ore/ore_leaf_stone_normal",
+    "features": {
+      "underground_ores": [
+        "cobblemon:ore/leaf_stone_upper",
+        "cobblemon:ore/leaf_stone_lower"
+      ]
+    }
+  },
+  {
+    "biomes": "#cobblemon:has_ore/ore_leaf_stone_rare",
+    "features": {
+      "underground_ores": [
+        "cobblemon:ore/leaf_stone_upper_rare",
+        "cobblemon:ore/leaf_stone_lower_rare"
+      ]
+    }
+  },
+  {
+    "biomes": "#cobblemon:has_ore/ore_moon_stone_normal",
+    "features": {
+      "underground_ores": [
+        "cobblemon:ore/moon_stone_upper",
+        "cobblemon:ore/moon_stone_lower"
+      ]
+    }
+  },
+  {
+    "biomes": "#cobblemon:has_ore/ore_moon_stone_rare",
+    "features": {
+      "underground_ores": [
+        "cobblemon:ore/moon_stone_upper_rare",
+        "cobblemon:ore/moon_stone_lower_rare"
+      ]
+    }
+  },
+  {
+    "biomes": "#cobblemon:has_ore/ore_moon_stone_dripstone",
+    "features": {
+      "underground_ores": [
+        "cobblemon:ore/moon_stone_dripstone"
+      ]
+    }
+  },
+  {
+    "biomes": "#cobblemon:has_ore/ore_shiny_stone_normal",
+    "features": {
+      "underground_ores": [
+        "cobblemon:ore/shiny_stone_upper",
+        "cobblemon:ore/shiny_stone_lower"
+      ]
+    }
+  },
+  {
+    "biomes": "#cobblemon:has_ore/ore_shiny_stone_rare",
+    "features": {
+      "underground_ores": [
+        "cobblemon:ore/shiny_stone_upper_rare",
+        "cobblemon:ore/shiny_stone_lower_rare"
+      ]
+    }
+  },
+  {
+    "biomes": "#cobblemon:has_ore/ore_sun_stone_normal",
+    "features": {
+      "underground_ores": [
+        "cobblemon:ore/sun_stone_upper",
+        "cobblemon:ore/sun_stone_lower"
+      ]
+    }
+  },
+  {
+    "biomes": "#cobblemon:has_ore/ore_sun_stone_rare",
+    "features": {
+      "underground_ores": [
+        "cobblemon:ore/sun_stone_upper_rare",
+        "cobblemon:ore/sun_stone_lower_rare"
+      ]
+    }
+  },
+  {
+    "biomes": "#cobblemon:has_ore/ore_thunder_stone_normal",
+    "features": {
+      "underground_ores": [
+        "cobblemon:ore/thunder_stone_upper",
+        "cobblemon:ore/thunder_stone_lower"
+      ]
+    }
+  },
+  {
+    "biomes": "#cobblemon:has_ore/ore_thunder_stone_rare",
+    "features": {
+      "underground_ores": [
+        "cobblemon:ore/thunder_stone_upper_rare",
+        "cobblemon:ore/thunder_stone_lower_rare"
+      ]
+    }
+  },
+  {
+    "biomes": "#cobblemon:has_ore/ore_water_stone_normal",
+    "features": {
+      "underground_ores": [
+        "cobblemon:ore/water_stone_upper",
+        "cobblemon:ore/water_stone_lower"
+      ]
+    }
+  },
+  {
+    "biomes": "#cobblemon:has_ore/ore_water_stone_rare",
+    "features": {
+      "underground_ores": [
+        "cobblemon:ore/water_stone_upper_rare",
+        "cobblemon:ore/water_stone_lower_rare"
+      ]
+    }
+  },
+  {
+    "biomes": "#minecraft:is_overworld",
+    "features": {
+      "underground_ores": [
+        "cobblemon:type_gems"
+      ]
+    }
+  }
+]

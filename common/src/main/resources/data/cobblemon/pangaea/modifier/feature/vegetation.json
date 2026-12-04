@@ -1,0 +1,54 @@
+[
+  {
+    "biomes": "*",
+    "features": "cobblemon:wild_plants"
+  },
+  {
+    "biomes": "#minecraft:is_overworld",
+    "features": {
+      "vegetal_decoration": [
+        "cobblemon:big_root"
+      ]
+    }
+  },
+  {
+    "biomes": "#cobblemon:has_feature/revival_herbs",
+    "features": {
+      "vegetal_decoration": [
+        "cobblemon:revival_herb"
+      ]
+    }
+  },
+  {
+    "biomes": "#minecraft:is_overworld",
+    "features": {
+      "vegetal_decoration": [
+        "cobblemon:berry_groves"
+      ]
+    }
+  },
+  {
+    "biomes": "#cobblemon:is_swamp",
+    "features": {
+      "vegetal_decoration": [
+        "cobblemon:swamp_grains"
+      ]
+    }
+  },
+  {
+    "biomes": "#cobblemon:is_plains",
+    "features": {
+      "vegetal_decoration": [
+        "cobblemon:plains_grains"
+      ]
+    }
+  },
+  {
+    "biomes": "#cobblemon:is_beach",
+    "features": {
+      "vegetal_decoration": [
+        "cobblemon:galarica_nuts"
+      ]
+    }
+  }
+]
