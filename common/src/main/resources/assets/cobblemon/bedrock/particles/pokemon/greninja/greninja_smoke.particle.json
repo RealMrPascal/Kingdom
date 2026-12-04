@@ -5,7 +5,7 @@
 			"identifier": "cobblemon:greninja_smoke",
 			"basic_render_parameters": {
 				"material": "particles_alpha",
-				"texture": "textures/particle/vanilla/generic"
+				"texture": "textures/particles/vanilla/generic"
 			}
 		},
 		"curves": {

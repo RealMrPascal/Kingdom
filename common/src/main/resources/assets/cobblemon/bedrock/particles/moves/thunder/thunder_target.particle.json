@@ -5,7 +5,7 @@
 			"identifier": "cobblemon:thunder_target",
 			"basic_render_parameters": {
 				"material": "particles_alpha",
-				"texture": "textures/textures/moves/thunder_bigbolt"
+				"texture": "textures/particles/moves/thunder_bigbolt"
 			}
 		},
 		"events": {
