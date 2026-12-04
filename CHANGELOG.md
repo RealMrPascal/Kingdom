@@ -2,6 +2,7 @@
 ## [1.8.5 (MONTH xth, 2026)](#1-8-5)
 
 ### Additions
+- You can now view the biome, level, and date you caught a Pokémon.
 - Added the `healersSetSpawn` gamerule. When enabled, using a healing machine will set your spawnpoint.
 - A Pokémon holding a Power item now gains 1 point in the corresponding riding stat every two minutes while being ridden. The interval is configurable, and can be disabled with `-1`.
 - Added sounds to Play rough, Gigaton Hammer and Pyro Ball
