@@ -98,6 +98,7 @@
     "accessor.StatusEffectInstanceAccessor",
     "accessor.TrackedEntityAccessor",
     "pangaea.MultiNoiseBiomeSourceMixin",
+    "pangaea.MultiNoiseBiomeSourceParameterListMixin",
     "pangaea.NoiseChunkMixin",
     "pangaea.NoiseGeneratorSettingsAccessor",
     "pangaea.RegistryDataLoaderMixin",

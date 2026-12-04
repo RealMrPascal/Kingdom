@@ -12,7 +12,7 @@ import com.cobblemon.mod.common.Cobblemon;
 import com.cobblemon.mod.common.CobblemonBiomes;
 import com.cobblemon.mod.common.api.pangaea.biome.BiomePlacement;
 import com.cobblemon.mod.common.world.pangaea.BiomeSelector;
-import com.cobblemon.mod.common.util.biome.RegistryExtensions;
+import com.cobblemon.mod.common.duck.BiomeLookupDuck;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
@@ -90,16 +90,21 @@ public abstract class MultiNoiseBiomeSourceMixin extends BiomeSource {
 			@SuppressWarnings("unchecked")
 			Climate.ParameterList<Holder<Biome>> vanilla = (Climate.ParameterList<Holder<Biome>>) original.call(instance, leftMap, rightMap);
 
-			ResourceLocation preset = cobblemon$presetId(instance.right().orElse(null));
+			Holder<MultiNoiseBiomeSourceParameterList> list = instance.right().orElse(null);
+			ResourceLocation preset = cobblemon$presetId(list);
 			List<Pair<BiomePlacement, ResourceLocation>> placements = preset == null ? List.of() : CobblemonBiomes.placements(preset);
 			if (placements.isEmpty()) return cobblemon$parameters = vanilla;
 
-			Optional<? extends HolderGetter<Biome>> biomes = RegistryExtensions.getRegistryLookup(Registries.BIOME);
-			if (biomes.isEmpty()) return vanilla;
+			HolderGetter<Biome> biomes = ((BiomeLookupDuck) list.value()).cobblemon$getBiomes();
 
 			List<Pair<BiomePlacement, Holder<Biome>>> added = new ArrayList<>();
 			for (Pair<BiomePlacement, ResourceLocation> placement : placements) {
-				Optional<? extends Holder<Biome>> biome = biomes.get().get(ResourceKey.create(Registries.BIOME, placement.getSecond()));
+				Optional<? extends Holder<Biome>> biome;
+				try {
+					biome = biomes.get(ResourceKey.create(Registries.BIOME, placement.getSecond()));
+				} catch (IllegalStateException e) {
+					biome = Optional.empty();
+				}
 				if (biome.isPresent()) added.add(Pair.of(placement.getFirst(), biome.get()));
 				else Cobblemon.LOGGER.warn("[biomes] {} is not registered, not adding it to {}", placement.getSecond(), preset);
 			}
