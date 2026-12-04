@@ -2688,6 +2688,20 @@
 					"rotation": ["0+math.sin(q.anim_time*90*4/3-60)*2", 0, "0+math.sin(q.anim_time*90*4/3-150)*1"],
 					"position": [0, "0+math.sin(q.anim_time*90*4/3-30)*-0.8", "0+math.sin(q.anim_time*90*4/3-90)*0.2"]
 				}
+			},
+			"timeline": {
+				"0.0": "q.run_molang('cobblemon:stepsound_standard_medium');",
+				"0.25": "q.run_molang('cobblemon:stepsound_standard_medium');",
+				"0.5": "q.run_molang('cobblemon:stepsound_standard_medium');",
+				"0.75": "q.run_molang('cobblemon:stepsound_standard_medium');",
+				"1.0": "q.run_molang('cobblemon:stepsound_standard_medium');",
+				"1.25": "q.run_molang('cobblemon:stepsound_standard_medium');",
+				"1.5": "q.run_molang('cobblemon:stepsound_standard_medium');",
+				"1.75": "q.run_molang('cobblemon:stepsound_standard_medium');",
+				"2.0": "q.run_molang('cobblemon:stepsound_standard_medium');",
+				"2.25": "q.run_molang('cobblemon:stepsound_standard_medium');",
+				"2.5": "q.run_molang('cobblemon:stepsound_standard_medium');",
+				"2.75": "q.run_molang('cobblemon:stepsound_standard_medium');"
 			}
 		},
 		"animation.crustle.ground_run": {
@@ -3654,6 +3668,20 @@
 					"rotation": ["0+math.sin(q.anim_time*90*4/2-80)*1.5", 0, "0+math.sin(q.anim_time*90*4/2-150)*0.75"],
 					"position": [0, "0+math.sin(q.anim_time*90*4/2)*-0.3", "0+math.sin(q.anim_time*90*4/2-90)*0.4"]
 				}
+			},
+			"timeline": {
+				"0.0": "q.run_molang('cobblemon:stepsound_standard_medium');",
+				"0.1667": "q.run_molang('cobblemon:stepsound_standard_medium');",
+				"0.3333": "q.run_molang('cobblemon:stepsound_standard_medium');",
+				"0.5": "q.run_molang('cobblemon:stepsound_standard_medium');",
+				"0.6667": "q.run_molang('cobblemon:stepsound_standard_medium');",
+				"0.8333": "q.run_molang('cobblemon:stepsound_standard_medium');",
+				"1.0": "q.run_molang('cobblemon:stepsound_standard_medium');",
+				"1.1667": "q.run_molang('cobblemon:stepsound_standard_medium');",
+				"1.3333": "q.run_molang('cobblemon:stepsound_standard_medium');",
+				"1.5": "q.run_molang('cobblemon:stepsound_standard_medium');",
+				"1.6667": "q.run_molang('cobblemon:stepsound_standard_medium');",
+				"1.8333": "q.run_molang('cobblemon:stepsound_standard_medium');"
 			}
 		},
 		"animation.crustle.ride_ground_walk": {

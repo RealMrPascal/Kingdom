@@ -913,6 +913,10 @@
 				"locator_seat_1": {
 					"rotation": [2.5, 0, 0]
 				}
+			},
+			"timeline": {
+				"0.0": "q.run_molang('cobblemon:stepsound_claw_medium');",
+				"0.625": "q.run_molang('cobblemon:stepsound_claw_medium');"
 			}
 		},
 		"animation.staraptor.walkspeed": {

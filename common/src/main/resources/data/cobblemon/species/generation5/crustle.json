@@ -7,6 +7,7 @@
   "maleRatio": 0.5,
   "height": 14,
   "weight": 2000,
+  "silenceStepSounds": true,
   "pokedex": [
     "cobblemon.species.crustle.desc"
   ],

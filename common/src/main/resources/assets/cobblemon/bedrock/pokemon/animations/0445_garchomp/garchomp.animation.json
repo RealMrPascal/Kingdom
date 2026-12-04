@@ -736,6 +736,10 @@
 					"rotation": [-50, 0, 0],
 					"position": [0, -2, -1]
 				}
+			},
+			"timeline": {
+				"0.1667": "q.run_molang('cobblemon:stepsound_standard_large');",
+				"0.7917": "q.run_molang('cobblemon:stepsound_standard_large');"
 			}
 		},
 		"animation.garchomp.ride_ground_walk": {
@@ -1451,6 +1455,10 @@
 					"rotation": [-55, 0, 0],
 					"position": [0, -2, -1]
 				}
+			},
+			"timeline": {
+				"0.12": "q.run_molang('cobblemon:stepsound_standard_large');",
+				"0.4533": "q.run_molang('cobblemon:stepsound_standard_large');"
 			}
 		},
 		"animation.garchomp.ride_ground_run": {
@@ -2602,6 +2610,9 @@
 						}
 					}
 				}
+			},
+			"timeline": {
+				"0.4167": "q.run_molang('cobblemon:stepsound_standard_medium');"
 			}
 		},
 		"animation.garchomp.blink": {
@@ -4509,6 +4520,9 @@
 						"1.875": [0, 0, 0]
 					}
 				}
+			},
+			"timeline": {
+				"1.25": "q.run_molang('cobblemon:stepsound_standard_large');"
 			}
 		},
 		"animation.garchomp.physical_alt": {
@@ -5927,6 +5941,10 @@
 						}
 					}
 				}
+			},
+			"timeline": {
+				"1.375": "q.run_molang('cobblemon:stepsound_standard_medium');",
+				"2.4583": "q.run_molang('cobblemon:stepsound_standard_medium');"
 			}
 		},
 		"animation.garchomp.physical_blunt": {
@@ -8022,6 +8040,9 @@
 						}
 					}
 				}
+			},
+			"timeline": {
+				"2.5833": "q.run_molang('cobblemon:stepsound_standard_medium');"
 			}
 		},
 		"animation.garchomp.special": {
@@ -10925,6 +10946,10 @@
 						}
 					}
 				}
+			},
+			"timeline": {
+				"1.0417": "q.run_molang('cobblemon:stepsound_standard_medium');",
+				"2.5417": "q.run_molang('cobblemon:stepsound_standard_medium');"
 			}
 		},
 		"animation.garchomp.battle_cry": {

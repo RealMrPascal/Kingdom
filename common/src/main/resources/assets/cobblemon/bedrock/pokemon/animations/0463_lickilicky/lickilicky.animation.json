@@ -301,6 +301,10 @@
 				"locator_seat_2": {
 					"rotation": [0, 0, "0+math.sin(q.anim_time*90*3-75)*4"]
 				}
+			},
+			"timeline": {
+				"0.0": "q.run_molang('cobblemon:stepsound_standard_large');",
+				"0.6667": "q.run_molang('cobblemon:stepsound_standard_large');"
 			}
 		},
 		"animation.lickilicky.ground_run": {
@@ -390,6 +394,10 @@
 				"locator_seat_2": {
 					"rotation": [7.5, 0, "math.sin(q.anim_time*90*5-75)*4"]
 				}
+			},
+			"timeline": {
+				"0.0": "q.run_molang('cobblemon:stepsound_standard_large');",
+				"0.4167": "q.run_molang('cobblemon:stepsound_standard_large');"
 			}
 		},
 		"animation.lickilicky.sleep": {
@@ -522,6 +530,11 @@
 						"1.25": [0, -1.5, 0],
 						"1.5": [0, 0, 0]
 					}
+				}
+			},
+			"sound_effects": {
+				"0.0": {
+					"effect": "pokemon.lickilicky.cry"
 				}
 			}
 		},
