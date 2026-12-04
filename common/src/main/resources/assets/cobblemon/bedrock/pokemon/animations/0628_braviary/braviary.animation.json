@@ -1714,6 +1714,10 @@
 						}
 					}
 				}
+			},
+			"timeline": {
+				"0.0417": "q.run_molang('cobblemon:stepsound_claw_medium');",
+				"0.7917": "q.run_molang('cobblemon:stepsound_claw_medium');"
 			}
 		},
 		"animation.braviary.air_idle": {

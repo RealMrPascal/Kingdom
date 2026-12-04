@@ -421,6 +421,10 @@
 				"seat_1_locator": {
 					"rotation": ["-10-Math.cos((query.anim_time)*90*4-150)*1", "-0-Math.cos((query.anim_time)*90*2-30)*-3", "0+Math.cos((query.anim_time)*90*2-120)*4"]
 				}
+			},
+			"timeline": {
+				"0.0833": "q.run_molang('cobblemon:stepsound_standard_large');",
+				"1.0833": "q.run_molang('cobblemon:stepsound_standard_large');"
 			}
 		},
 		"animation.duraludon.ground_run": {
@@ -721,6 +725,10 @@
 					"rotation": ["-20-Math.cos((query.anim_time)*90*8-90)*-2", "-0-Math.cos((query.anim_time)*90*4-80)*-4", "0+Math.cos((query.anim_time)*90*4-40)*8"],
 					"position": [0, 0, -2]
 				}
+			},
+			"timeline": {
+				"0.0833": "q.run_molang('cobblemon:stepsound_standard_large');",
+				"0.5833": "q.run_molang('cobblemon:stepsound_standard_large');"
 			}
 		},
 		"animation.duraludon.ride_ground_run": {
@@ -2037,6 +2045,13 @@
 						}
 					}
 				}
+			},
+			"timeline": {
+				"0.3333": "q.run_molang('cobblemon:stepsound_standard_large');",
+				"0.625": "q.run_molang('cobblemon:stepsound_standard_large');",
+				"1.2917": "q.run_molang('cobblemon:stepsound_standard_large');",
+				"2.125": "q.run_molang('cobblemon:stepsound_standard_medium');",
+				"2.375": "q.run_molang('cobblemon:stepsound_standard_large');"
 			}
 		},
 		"animation.duraludon.special": {
@@ -2887,6 +2902,9 @@
 						"2.6667": {"pre": [0, 0, -0.1], "post": [0, 0, 0]}
 					}
 				}
+			},
+			"timeline": {
+				"0.7917": "q.run_molang('cobblemon:stepsound_standard_large');"
 			}
 		},
 		"animation.duraludon.status": {
@@ -5182,6 +5200,11 @@
 						}
 					}
 				}
+			},
+			"timeline": {
+				"0.1667": "q.run_molang('cobblemon:stepsound_standard_large');",
+				"0.4167": "q.run_molang('cobblemon:stepsound_standard_large');",
+				"2.0": "q.run_molang('cobblemon:stepsound_standard_large');"
 			}
 		},
 		"animation.duraludon.recoil": {

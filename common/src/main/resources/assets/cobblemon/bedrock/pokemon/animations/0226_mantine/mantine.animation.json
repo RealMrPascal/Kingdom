@@ -141,6 +141,10 @@
 				"tail4": {
 					"rotation": ["-math.sin(q.anim_time*90*8-285)*14", 0, 0]
 				}
+			},
+			"timeline": {
+				"0.0417": "q.run_molang('cobblemon:stepsound_standard_large');",
+				"0.5417": "q.run_molang('cobblemon:stepsound_standard_large');"
 			}
 		},
 		"animation.mantine.water_idle": {

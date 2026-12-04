@@ -6970,6 +6970,10 @@
 						"2.6667": [0, 0, 0]
 					}
 				}
+			},
+			"timeline": {
+				"0.0": "q.run_molang('cobblemon:stepsound_claw_large');",
+				"1.3333": "q.run_molang('cobblemon:stepsound_claw_large');"
 			}
 		},
 		"animation.aerodactyl.ground_run": {
@@ -8170,6 +8174,10 @@
 				"finger_air_outer_right2": {
 					"rotation": [72.5, 0, 0]
 				}
+			},
+			"timeline": {
+				"0.0": "q.run_molang('cobblemon:stepsound_claw_large');",
+				"0.6667": "q.run_molang('cobblemon:stepsound_claw_large');"
 			}
 		},
 		"animation.aerodactyl.battle_air_idle": {

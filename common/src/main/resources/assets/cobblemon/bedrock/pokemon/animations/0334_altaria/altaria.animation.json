@@ -607,6 +607,10 @@
 				"tail_middle_left3": {
 					"rotation": ["(8+math.sin(q.anim_time*90*6-170+29)*-13)", 0, 0]
 				}
+			},
+			"timeline": {
+				"0.3333": "q.run_molang('cobblemon:stepsound_claw_medium');",
+				"0.9583": "q.run_molang('cobblemon:stepsound_claw_medium');"
 			}
 		},
 		"animation.altaria.air_idle": {
