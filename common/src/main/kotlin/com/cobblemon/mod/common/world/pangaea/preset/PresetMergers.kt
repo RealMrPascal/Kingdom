@@ -15,13 +15,20 @@ import com.google.gson.JsonObject
 import com.google.gson.JsonParseException
 import net.minecraft.world.level.levelgen.GenerationStep
 
+/**
+ * The built-in merge rules of preset keys, following one rule set: objects merge key by key and recursively into
+ * nested objects (a `null` value deletes a key, a nested object with a different `type` replaces the old one),
+ * lists append, and `{ "remove": ... }` inside a list deletes earlier entries. Each rule is shaped by what the key
+ * holds, for example features merge per generation step and spawners per mob category.
+ *
+ * @author MeAlam
+ * @since December 4th, 2026
+ */
 object PresetMergers {
 	@JvmField
 	val OBJECT = PresetMerger { base, part ->
 		if (part !is JsonObject) throw JsonParseException("Expected an object, got $part")
-		val result = (base as? JsonObject)?.deepCopy() ?: JsonObject()
-		part.entrySet().forEach { (k, v) -> result.add(k, v.deepCopy()) }
-		result
+		deepMerge(base as? JsonObject ?: JsonObject(), part)
 	}
 
 	@JvmField
@@ -50,7 +57,12 @@ object PresetMergers {
 	val MAP_OF_LISTS = PresetMerger { base, part ->
 		if (part !is JsonObject) throw JsonParseException("Expected an object, got $part")
 		val result = (base as? JsonObject)?.deepCopy() ?: JsonObject()
-		part.entrySet().forEach { (k, v) -> result.add(k, union(result[k], v, distinct = true)) }
+		part.entrySet().forEach { (k, v) ->
+			if (v.isJsonNull) result.remove(k) else result.add(
+				k,
+				union(result[k], v, distinct = true)
+			)
+		}
 		result
 	}
 
@@ -61,7 +73,26 @@ object PresetMergers {
 		JsonArray().apply { a.indices.forEach { add(union(a[it], b[it], distinct = true)) } }
 	}
 
+	private const val REMOVE = "remove"
+	private const val TYPE = "type"
 	private val STEPS = GenerationStep.Decoration.entries
+
+	private fun deepMerge(base: JsonObject, part: JsonObject): JsonObject {
+		val result = base.deepCopy()
+		for ((key, value) in part.entrySet()) {
+			val old = result[key]
+			when {
+				value.isJsonNull -> result.remove(key)
+				value is JsonObject && old is JsonObject && (!value.has(TYPE) || value[TYPE] == old[TYPE]) -> result.add(
+					key,
+					deepMerge(old, value)
+				)
+
+				else -> result.add(key, value.deepCopy())
+			}
+		}
+		return result
+	}
 
 	private fun steps(element: JsonElement?): List<JsonElement> = when (element) {
 		null -> STEPS.map { JsonArray() }
@@ -81,17 +112,30 @@ object PresetMergers {
 
 	private fun isTag(element: JsonElement?) = element?.isJsonPrimitive == true && element.asString.startsWith("#")
 
+	private fun removal(element: JsonElement): List<String>? {
+		if (element !is JsonObject || element.size() != 1 || !element.has(REMOVE)) return null
+		val ids = element[REMOVE]
+		return if (ids is JsonArray) ids.map { it.asString } else listOf(ids.asString)
+	}
+
+	private fun matches(element: JsonElement, id: String) =
+		(element.isJsonPrimitive && element.asString == id) || (element is JsonObject && element[TYPE]?.takeIf { it.isJsonPrimitive }?.asString == id)
+
 	private fun union(base: JsonElement?, part: JsonElement, distinct: Boolean): JsonElement {
 		if (isTag(base) || isTag(part)) return part.deepCopy()
-		val result = JsonArray()
+		val result = mutableListOf<JsonElement>()
 		listOf(base, part).forEach { e ->
 			val items = when (e) {
 				null -> emptyList()
 				is JsonArray -> e.toList()
 				else -> listOf(e)
 			}
-			items.forEach { if (!distinct || !result.contains(it)) result.add(it.deepCopy()) }
+			items.forEach { item ->
+				val removed = removal(item)
+				if (removed != null) result.removeIf { existing -> removed.any { matches(existing, it) } }
+				else if (!distinct || item !in result) result.add(item.deepCopy())
+			}
 		}
-		return result
+		return JsonArray().apply { result.forEach(::add) }
 	}
 }

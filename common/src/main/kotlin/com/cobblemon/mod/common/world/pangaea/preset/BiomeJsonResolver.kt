@@ -10,11 +10,21 @@ package com.cobblemon.mod.common.world.pangaea.preset
 
 import com.cobblemon.mod.common.Cobblemon
 import com.cobblemon.mod.common.CobblemonBiomePresets
+import com.cobblemon.mod.common.api.pangaea.preset.PresetMerger
 import com.cobblemon.mod.common.api.pangaea.preset.PresetSection
 import com.google.gson.*
 import net.minecraft.resources.ResourceLocation
 import net.minecraft.server.packs.resources.ResourceManager
 
+/**
+ * Turns a Pangaea biome JSON into a plain vanilla biome JSON: it resolves the `template` chain first, then expands
+ * every preset key (ids, inline values and lists of both) and merges the parts in order onto the template's value
+ * with that key's [PresetMerger], and finally copies the remaining keys over as-is. A `null` part resets the value
+ * merged so far (except for keys that merge into the biome root, such as `climate`). Preset files are read once per resolver and cycles between them are reported as errors.
+ *
+ * @author MeAlam
+ * @since December 4th, 2026
+ */
 class BiomeJsonResolver(private val manager: ResourceManager) {
 	private val files = HashMap<String, Map<ResourceLocation, JsonElement>>()
 
@@ -27,8 +37,12 @@ class BiomeJsonResolver(private val manager: ResourceManager) {
 		for (section in CobblemonBiomePresets.all) {
 			val value = json[section.key] ?: continue
 			val base = if (section.target == null) out else out[section.target]
-			val merged = expand(section, value, base, stack) ?: continue
-			if (section.target == null) out = merged.asJsonObject else out.add(section.target, merged)
+			val merged = expand(section, value, base, stack)
+			when {
+				section.target == null -> out = merged?.asJsonObject ?: out
+				merged == null -> out.remove(section.target)
+				else -> out.add(section.target, merged)
+			}
 		}
 		for ((key, value) in json.entrySet()) {
 			if (key != TEMPLATE && CobblemonBiomePresets[key] == null) out.add(key, value.deepCopy())
@@ -45,11 +59,17 @@ class BiomeJsonResolver(private val manager: ResourceManager) {
 		base: JsonElement?,
 		stack: Set<String>
 	): JsonElement? =
-		parts(section, value, stack).fold(base) { acc, part -> section.merger.merge(acc, part) }
+		parts(section, value, stack).fold(base) { acc, part ->
+			when {
+				!part.isJsonNull -> section.merger.merge(acc, part)
+				section.target == null -> acc
+				else -> null
+			}
+		}
 
 	private fun parts(section: PresetSection, value: JsonElement, stack: Set<String>): List<JsonElement> {
-		val split =
-			value is JsonArray && (!section.listValued || value.any { it.isJsonPrimitive && it.asJsonPrimitive.isString })
+		val split = value is JsonArray &&
+				(!section.listValued || value.any { it.isJsonNull || (it.isJsonPrimitive && it.asJsonPrimitive.isString) })
 		val elements = if (split) value.asJsonArray.toList() else listOf(value)
 		return elements.flatMap {
 			if (it.isJsonPrimitive && it.asJsonPrimitive.isString) {

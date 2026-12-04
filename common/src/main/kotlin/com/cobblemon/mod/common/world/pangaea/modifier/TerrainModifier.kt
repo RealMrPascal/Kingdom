@@ -8,66 +8,40 @@
 
 package com.cobblemon.mod.common.world.pangaea.modifier
 
-import com.cobblemon.mod.common.world.pangaea.density.TerrainFunction
 import com.cobblemon.mod.common.api.pangaea.modifier.ModifierContext
 import com.cobblemon.mod.common.api.pangaea.modifier.WorldgenModifier
-import com.mojang.serialization.Codec
-import com.mojang.serialization.DataResult
+import com.cobblemon.mod.common.api.pangaea.modifier.component.ModifierArea
+import com.cobblemon.mod.common.api.pangaea.modifier.terrain.TerrainContext
+import com.cobblemon.mod.common.api.pangaea.modifier.terrain.TerrainStep
+import com.cobblemon.mod.common.world.pangaea.density.TerrainFunction
 import com.mojang.serialization.MapCodec
 import com.mojang.serialization.codecs.RecordCodecBuilder
-import java.util.Optional
-import net.minecraft.core.registries.Registries
-import net.minecraft.util.StringRepresentable
-import net.minecraft.world.level.levelgen.DensityFunction
-import net.minecraft.world.level.levelgen.DensityFunctions
-import net.minecraft.world.level.levelgen.Noises
 
-data class TerrainModifier(
-	val mode: Mode,
-	val height: Optional<Int>,
-	val roughness: Float,
-	val shape: Optional<DensityFunction>
-) : WorldgenModifier {
-	enum class Mode(private val serialized: String, val apply: (terrain: Double, target: Double) -> Double) : StringRepresentable {
-		RAISE("raise", ::maxOf),
-		LOWER("lower", ::minOf),
-		SET("set", { _, target -> target });
-
-		override fun getSerializedName() = serialized
-	}
-
+/**
+ * The `cobblemon:terrain` modifier: reshapes the ground of a biome with one terrain operation (which may be a
+ * sequence), limited and faded by the shared area settings. It wraps both terrain densities of the noise settings
+ * in a [TerrainFunction], so the change shows up in the generated blocks as well as in the game's surface height
+ * estimates used for structures and aquifers.
+ *
+ * @author MeAlam
+ * @since December 4th, 2026
+ */
+data class TerrainModifier(val step: TerrainStep, val area: ModifierArea) : WorldgenModifier {
 	override fun codec() = CODEC
 
 	override fun apply(context: ModifierContext) {
-		val target = shape.orElseGet { heightTarget(context) }
-		val weight = context.weight()
-		context.reshapeDensity { TerrainFunction(it, weight, target, mode) }
-	}
-
-	private fun heightTarget(context: ModifierContext): DensityFunction {
-		val h = height.get().toDouble()
-		val gradient = DensityFunctions.yClampedGradient(MIN_Y, MAX_Y, STEEPNESS * (h - MIN_Y), STEEPNESS * (h - MAX_Y))
-		if (roughness == 0F) return gradient
-		val noise = DensityFunctions.noise(context.getter(Registries.NOISE).getOrThrow(Noises.SURFACE), 2.0, 0.0)
-		return DensityFunctions.add(gradient, DensityFunctions.mul(DensityFunctions.constant(STEEPNESS * roughness), noise))
+		val layers = step.layers(TerrainContext(context, area.variation))
+		val weight = area.weight(context)
+		context.reshapeDensity { TerrainFunction(it, weight, layers) }
 	}
 
 	companion object {
-		private const val STEEPNESS = 0.05
-		private const val MIN_Y = -2048
-		private const val MAX_Y = 2048
-
 		@JvmField
-		val CODEC: MapCodec<TerrainModifier> = RecordCodecBuilder.mapCodec<TerrainModifier> { instance ->
+		val CODEC: MapCodec<TerrainModifier> = RecordCodecBuilder.mapCodec { instance ->
 			instance.group(
-				StringRepresentable.fromEnum(Mode::values).fieldOf("mode").forGetter { it.mode },
-				Codec.INT.optionalFieldOf("height").forGetter { it.height },
-				Codec.FLOAT.optionalFieldOf("roughness", 0F).forGetter { it.roughness },
-				DensityFunction.HOLDER_HELPER_CODEC.optionalFieldOf("shape").forGetter { it.shape }
+				TerrainStep.MAP_CODEC.forGetter { it.step },
+				ModifierArea.MAP_CODEC.forGetter { it.area }
 			).apply(instance, ::TerrainModifier)
-		}.validate {
-			if (it.height.isPresent == it.shape.isPresent) DataResult.error { "terrain modifier needs exactly one of 'height' or 'shape'" }
-			else DataResult.success(it)
 		}
 	}
 }

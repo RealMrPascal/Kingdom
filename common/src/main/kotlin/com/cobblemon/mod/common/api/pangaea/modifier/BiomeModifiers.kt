@@ -12,6 +12,13 @@ import com.mojang.serialization.Codec
 import com.mojang.serialization.codecs.RecordCodecBuilder
 import net.minecraft.resources.ResourceLocation
 
+/**
+ * A `pangaea/worldgen_modifier` file: modifiers applied to an existing Pangaea [biome] from outside its own
+ * file, for example to change another data pack's biome.
+ *
+ * @author MeAlam
+ * @since December 4th, 2026
+ */
 data class BiomeModifiers(val biome: ResourceLocation, val modifiers: List<ModifierEntry>) {
 	companion object {
 		@JvmField

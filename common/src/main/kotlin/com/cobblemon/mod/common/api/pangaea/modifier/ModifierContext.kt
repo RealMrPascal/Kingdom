@@ -17,16 +17,24 @@ import net.minecraft.resources.RegistryOps
 import net.minecraft.resources.ResourceKey
 import net.minecraft.resources.ResourceLocation
 import net.minecraft.world.level.levelgen.DensityFunction
-import net.minecraft.world.level.levelgen.DensityFunctions
 import net.minecraft.world.level.levelgen.NoiseGeneratorSettings
 import net.minecraft.world.level.levelgen.NoiseRouter
 
+/**
+ * Everything a [WorldgenModifier] needs while it is applied: which file and biome it came from, the biome's
+ * [ClimateMask], the noise settings it rewrites and registry lookups for noises and density functions. The [salt]
+ * is unique per modifier entry, so randomness of two modifiers never lines up, but stays the same between loads.
+ *
+ * @author MeAlam
+ * @since December 4th, 2026
+ */
 class ModifierContext(
 	val source: ResourceLocation,
 	val biome: ResourceLocation,
 	val mask: ClimateMask,
 	val settings: NoiseGeneratorSettings,
-	private val lookup: RegistryOps.RegistryInfoLookup
+	private val lookup: RegistryOps.RegistryInfoLookup,
+	val salt: Long = 0L
 ) {
 	fun <T> getter(key: ResourceKey<out Registry<out T>>): HolderGetter<T> = lookup.lookup(key).orElseThrow().getter()
 
@@ -35,7 +43,7 @@ class ModifierContext(
 		@Suppress("CAST_NEVER_SUCCEEDS")
 		set(value) = (settings as NoiseGeneratorSettingsAccessor).setNoiseRouter(value)
 
-	fun weight(): DensityFunction = DensityFunctions.interpolated(BiomeWeightFunction.of(mask, router))
+	fun climate(): DensityFunction = BiomeWeightFunction.of(mask, router)
 
 	fun reshapeDensity(transform: (DensityFunction) -> DensityFunction) {
 		val r = router

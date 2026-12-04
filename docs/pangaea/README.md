@@ -13,8 +13,7 @@ Biomes are built from small reusable JSON pieces: **templates** (a whole base bi
 |---|---|
 | [biomes.md](biomes.md) | The biome JSON, every key, and how values merge |
 | [presets.md](presets.md) | Templates and every preset type |
-| [terrain.md](terrain.md) | Terrain and fluid shaping, standalone worldgen modifier files |
-| [extending.md](extending.md) | For mod developers: adding preset types, modifier types and density functions |
+| [terrain.md](terrain.md) | Terrain and fluid shaping, natural-looking terrain, standalone worldgen modifier files |
 | [examples/](examples/) | `pangaea_showcase`, a datapack that uses every option |
 
 ## Folder layout
@@ -50,12 +49,13 @@ Sub-folders are allowed everywhere: `preset/feature/ores/deep.json` is the prese
   "colors": { "fog_color": 13421772, "grass_color": 8379507 },
   "features": "mypack:meadow_flowers",
   "parameters": { "temperature": [0.2, 0.5], "humidity": [0.3, 1.0], "weirdness": [0.4, 0.6] },
-  "terrain": { "type": "cobblemon:terrain", "mode": "raise", "height": 90, "roughness": 3 }
+  "terrain": { "type": "cobblemon:terrain", "operation": "raise", "height": 90 }
 }
 ```
 
 This creates the biome `mypack:misty_meadow`. It starts from the template `mypack:temperate`, recolors it,
-adds the flower preset, claims a climate box in the overworld and raises the ground there to about Y 90.
+adds the flower preset, claims a climate box in the overworld and raises the ground there to about Y 90, with a
+gently uneven top and soft, irregular edges.
 
 ## How it loads
 
@@ -63,8 +63,8 @@ adds the flower preset, claims a climate box in the overworld and raises the gro
    then the biome's own keys) into a vanilla biome and registered. Errors are logged per file; a broken biome
    is skipped and the rest still load.
 2. Once noise settings exist, every biome's `terrain` and every `pangaea/worldgen_modifier/` file is applied.
-3. `/reload` re-reads biomes (for example their spawners), but new biomes, placements and terrain need a world restart,
-   just like vanilla worldgen.
+3. `/reload` re-reads and checks all biome files and logs any errors, but changes to biomes, placements and terrain
+   only take effect after a world restart, just like vanilla worldgen.
 
 Biome ids must not clash with `worldgen/biome` files; a clash is logged and the Pangaea biome is skipped.
 
@@ -79,5 +79,9 @@ Biome ids must not clash with `worldgen/biome` files; a clash is logged and the 
   combine presets in a consistent order.
 - **Start parameters small.** Narrow climate boxes give small, rare biomes. Use the debug biome-border key
   bind to check where your biome actually appears.
-- **Use `blend` for natural edges.** Terrain changes fade in over `blend` climate units (default `0.05`).
-  `0` gives cliffs at the biome border.
+- **Use `blend` for natural edges.** Terrain changes fade in over `blend` climate units on each side of the biome
+  border (default `0.05`).
+  `0` gives cliffs at the biome border. See [Making terrain look natural](terrain.md#making-terrain-look-natural).
+- **Override, don't copy.** If a biome needs a slightly different value than its template, set only that field;
+  nested fields merge, `null` deletes a field and `{ "remove": "<id>" }` drops a list entry
+  (see [How merging works](biomes.md#how-merging-works)).

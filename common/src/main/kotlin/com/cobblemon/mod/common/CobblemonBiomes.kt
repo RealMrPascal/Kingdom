@@ -20,6 +20,13 @@ import net.minecraft.resources.ResourceLocation
 import net.minecraft.world.level.biome.Biome
 import net.minecraft.world.level.biome.Climate
 
+/**
+ * The Pangaea biomes of the current world and their registration into the biome registry. Biome sources ask it
+ * for the climate placements of their preset through [placements].
+ *
+ * @author MeAlam
+ * @since December 4th, 2026
+ */
 object CobblemonBiomes : PlatformRegistry<Registry<Biome>, ResourceKey<Registry<Biome>>, Biome>() {
 	override var registry: Registry<Biome>? = null
 	override val resourceKey: ResourceKey<Registry<Biome>> = Registries.BIOME

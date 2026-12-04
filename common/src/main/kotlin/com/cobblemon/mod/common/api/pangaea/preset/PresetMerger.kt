@@ -10,6 +10,13 @@ package com.cobblemon.mod.common.api.pangaea.preset
 
 import com.google.gson.JsonElement
 
+/**
+ * The rule that combines the parts of one preset key, such as a template's features and a biome's own, into
+ * the value that ends up in the biome. [base] is `null` for the first part.
+ *
+ * @author MeAlam
+ * @since December 4th, 2026
+ */
 fun interface PresetMerger {
 	fun merge(base: JsonElement?, part: JsonElement): JsonElement
 }

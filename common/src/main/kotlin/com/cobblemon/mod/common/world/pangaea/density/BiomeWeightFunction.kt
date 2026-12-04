@@ -13,6 +13,13 @@ import net.minecraft.world.level.biome.Climate
 import net.minecraft.world.level.levelgen.DensityFunction
 import net.minecraft.world.level.levelgen.NoiseRouter
 
+/**
+ * Evaluates a [ClimateMask] in the world: samples the router's climate noises at a position and returns how
+ * far inside the biome's climate area it is.
+ *
+ * @author MeAlam
+ * @since December 4th, 2026
+ */
 class BiomeWeightFunction(
 	private val mask: ClimateMask,
 	private val temperature: DensityFunction,
@@ -21,7 +28,7 @@ class BiomeWeightFunction(
 	private val erosion: DensityFunction,
 	private val weirdness: DensityFunction
 ) : PangaeaDensityFunction() {
-	override fun compute(context: DensityFunction.FunctionContext) = mask.weight(
+	override fun compute(context: DensityFunction.FunctionContext) = mask.ramp(
 		q(temperature, context),
 		q(humidity, context),
 		q(continentalness, context),
@@ -43,8 +50,8 @@ class BiomeWeightFunction(
 		)
 	)
 
-	override fun minValue() = 0.0
-	override fun maxValue() = 1.0
+	override fun minValue() = -ClimateMask.MAX_RAMP
+	override fun maxValue() = ClimateMask.MAX_RAMP
 
 	companion object {
 		fun of(mask: ClimateMask, router: NoiseRouter) =

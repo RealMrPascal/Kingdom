@@ -17,6 +17,13 @@ import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.Blocks
 
+/**
+ * The `cobblemon:fluid` modifier: fills air below [level] with [block] inside the biome's climate area, so
+ * lowered terrain turns into a lake or lava pool at a chosen level instead of the dimension's sea level.
+ *
+ * @author MeAlam
+ * @since December 4th, 2026
+ */
 data class FluidModifier(val block: Block, val level: Int) : WorldgenModifier {
 	override fun codec() = CODEC
 

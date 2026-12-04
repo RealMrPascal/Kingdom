@@ -1,7 +1,23 @@
 [
   {
     "type": "cobblemon:terrain",
-    "mode": "lower",
-    "height": 54
+    "operation": "lower",
+    "height": 56,
+    "blend": 0.03,
+    "falloff": "ease_in",
+    "strength": [
+      0.85,
+      1.0
+    ],
+    "variation": {
+      "edge": 0.35,
+      "depth": 3,
+      "scale": 24
+    }
+  },
+  {
+    "type": "cobblemon:fluid",
+    "level": 63,
+    "blend": 0.03
   }
 ]

@@ -12,6 +12,14 @@ import com.mojang.serialization.MapCodec
 import net.minecraft.util.KeyDispatchDataCodec
 import net.minecraft.world.level.levelgen.DensityFunction
 
+/**
+ * The base of density functions Pangaea builds in code while applying modifiers. They only exist at runtime
+ * inside rewritten noise settings, so they have no data pack codec; subclasses implement the value, the visitor
+ * wiring of their children and their bounds.
+ *
+ * @author MeAlam
+ * @since December 4th, 2026
+ */
 abstract class PangaeaDensityFunction : DensityFunction {
 	override fun fillArray(array: DoubleArray, provider: DensityFunction.ContextProvider) =
 		provider.fillAllDirectly(array, this)

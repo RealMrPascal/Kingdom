@@ -2,25 +2,81 @@
   "showcase:plateau",
   {
     "type": "cobblemon:terrain",
-    "mode": "raise",
+    "operation": "raise",
     "shape": "showcase:mesa_shape"
   },
   {
     "type": "cobblemon:terrain",
-    "mode": "lower",
+    "operation": "lower",
     "shape": {
       "type": "minecraft:y_clamped_gradient",
       "from_y": 0,
       "to_y": 128,
       "from_value": 1.5,
       "to_value": -1.5
+    },
+    "blend_mode": "lerp",
+    "strength": 0.5
+  },
+  {
+    "type": "cobblemon:terrain",
+    "operation": "set",
+    "height": 64,
+    "blend": 0.0,
+    "variation": false
+  },
+  {
+    "type": "cobblemon:terrain",
+    "operation": "lower",
+    "height": 48,
+    "mask": {
+      "type": "circle",
+      "x": 0,
+      "z": 0,
+      "radius": 40
+    },
+    "falloff": {
+      "type": "curve",
+      "points": [[0.0, 0.0], [0.3, 0.6], [1.0, 1.0]]
+    },
+    "strength": [0.7, 1.0],
+    "variation": {
+      "edge": 0.6,
+      "warp": 16,
+      "depth": 5,
+      "scale": 24,
+      "octaves": 4
     }
   },
   {
     "type": "cobblemon:terrain",
-    "mode": "set",
-    "height": 64,
-    "blend": 0.0
+    "operation": "sequence",
+    "steps": [
+      { "operation": "clamp", "min": 62, "max": 140 },
+      { "operation": "terrace", "step": 6, "sharpness": 0.7 },
+      { "operation": "roughness", "amount": 2, "scale": 12 }
+    ],
+    "mask": {
+      "type": "ellipse",
+      "x": 300,
+      "z": -120,
+      "radius_x": 120,
+      "radius_z": 60,
+      "rotation": 30
+    },
+    "min_y": 50,
+    "max_y": 160
+  },
+  {
+    "type": "cobblemon:terrain",
+    "operation": "flatten",
+    "height": 72,
+    "mask": {
+      "type": "noise",
+      "threshold": 0.4,
+      "scale": 96
+    },
+    "falloff": { "type": "exponential", "exponent": -3 }
   },
   {
     "type": "cobblemon:fluid",

@@ -13,6 +13,13 @@ import com.mojang.serialization.codecs.RecordCodecBuilder
 import net.minecraft.resources.ResourceLocation
 import net.minecraft.world.level.biome.Climate
 
+/**
+ * One climate box of a Pangaea biome: the multi-noise [preset] (dimension) it is added to and the climate
+ * range it claims there. Omitted axes cover the whole range, except depth, which defaults to the surface.
+ *
+ * @author MeAlam
+ * @since December 4th, 2026
+ */
 data class BiomePlacement(val preset: ResourceLocation, val point: Climate.ParameterPoint) {
 	companion object {
 		@JvmField

@@ -8,9 +8,19 @@
 
 package com.cobblemon.mod.common.api.pangaea.modifier
 
-import com.mojang.serialization.MapCodec
+import com.cobblemon.mod.common.api.pangaea.PangaeaRegistries
+import com.cobblemon.mod.common.api.pangaea.registry.PangaeaType
 
-interface WorldgenModifier {
-	fun codec(): MapCodec<out WorldgenModifier>
+/**
+ * One change to world generation inside a Pangaea biome, such as reshaping its terrain or filling it with a fluid.
+ * A modifier is decoded from a biome's `terrain` list or a `worldgen_modifier` file and applied once while the
+ * world's noise settings load, by rewriting them through its [ModifierContext].
+ *
+ * New kinds are added by registering their codec in [PangaeaRegistries.MODIFIERS].
+ *
+ * @author MeAlam
+ * @since December 4th, 2026
+ */
+interface WorldgenModifier : PangaeaType<WorldgenModifier> {
 	fun apply(context: ModifierContext)
 }

@@ -11,6 +11,13 @@ package com.cobblemon.mod.common
 import com.cobblemon.mod.common.api.pangaea.preset.PresetSection
 import com.cobblemon.mod.common.world.pangaea.preset.PresetMergers
 
+/**
+ * The registry of preset keys a Pangaea biome JSON understands, in the order they are merged. Mods can add
+ * keys of their own with [register] before worlds load.
+ *
+ * @author MeAlam
+ * @since December 4th, 2026
+ */
 object CobblemonBiomePresets {
 	private val SECTIONS = linkedMapOf<String, PresetSection>()
 

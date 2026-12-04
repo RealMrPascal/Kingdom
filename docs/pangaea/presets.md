@@ -6,12 +6,13 @@
 [biomes.md](biomes.md) work, including `template` to build on another template). A biome uses it with
 `"template": "<namespace>:<name>"`.
 
-The template is fully resolved first; the biome's keys are then merged on top using each key's merge rule.
-That means a biome *extends* its template's features, spawners and so on, and *overrides* its effects, colors,
-climate and plain keys.
+The template is fully resolved first; the biome's keys are then merged on top using each key's merge rule
+(see [How merging works](biomes.md#how-merging-works)). That means a biome *extends* its template's features,
+spawners and so on, *overrides* single fields of its effects, colors and climate, and replaces plain keys.
+
+`template/temperate.json`:
 
 ```json
-// template/temperate.json
 {
   "climate": "mypack:temperate",
   "effects": "mypack:overworld_sky",
@@ -23,12 +24,16 @@ climate and plain keys.
 }
 ```
 
+`template/temperate_forest.json`:
+
 ```json
-// template/temperate_forest.json
 { "template": "mypack:temperate", "features": "mypack:forest_trees", "colors": "mypack:autumn" }
 ```
 
 Templates that reference each other in a loop are reported as an error.
+
+If two data packs contain a template or preset with the same id, the one from the pack loaded last is used, like
+any other data pack file.
 
 ## Presets
 
@@ -36,8 +41,9 @@ A preset is a JSON file holding **one value** for one biome key, in the same for
 inline in the biome. Presets can also be a list mixing other preset ids and inline values, so you can
 bundle small presets into bigger ones:
 
+`preset/feature/forest_floor.json`:
+
 ```json
-// preset/feature/forest_floor.json
 [{ "vegetal_decoration": ["minecraft:trees_plains"] }, "mypack:flowers"]
 ```
 
@@ -130,5 +136,5 @@ One terrain entry or a list of them (see [terrain.md](terrain.md)). Usable both 
 and in the `modifiers` of a `worldgen_modifier` file.
 
 ```json
-{ "type": "cobblemon:terrain", "mode": "raise", "height": 110, "roughness": 6, "blend": 0.1 }
+{ "type": "cobblemon:terrain", "operation": "raise", "height": 110, "blend": 0.1, "variation": { "depth": 6 } }
 ```

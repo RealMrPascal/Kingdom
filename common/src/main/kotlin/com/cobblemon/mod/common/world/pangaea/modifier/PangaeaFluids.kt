@@ -17,7 +17,16 @@ import net.minecraft.world.level.levelgen.DensityFunction
 import net.minecraft.world.level.levelgen.NoiseGeneratorSettings
 import net.minecraft.world.level.levelgen.RandomState
 
+/**
+ * Holds the fluid layers of every noise settings object and wraps the aquifer's fluid picker of each chunk, so
+ * air below a layer's level inside its biome becomes that layer's fluid. Layers are seeded once per world.
+ *
+ * @author MeAlam
+ * @since December 4th, 2026
+ */
 object PangaeaFluids {
+	private const val FILL_THRESHOLD = 0.5
+
 	class Layer(val mask: ClimateMask, val level: Int, val state: BlockState)
 
 	private val layers: MutableMap<NoiseGeneratorSettings, List<Layer>> = MapMaker().weakKeys().makeMap()
@@ -43,7 +52,7 @@ object PangaeaFluids {
 						layer.level - 1,
 						z
 					)
-				) >= 0.5
+				) >= FILL_THRESHOLD
 			}
 				?.let { Aquifer.FluidStatus(it.first.level, it.first.state) } ?: original
 		}

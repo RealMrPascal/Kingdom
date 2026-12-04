@@ -30,6 +30,15 @@ import net.minecraft.server.packs.PackType
 import net.minecraft.server.packs.resources.ResourceManager
 import net.minecraft.world.level.biome.Biome
 
+/**
+ * The entry point of Pangaea, Cobblemon's data driven biome system. It loads the `pangaea/biome` files into
+ * registered biomes while the biome registry loads, and applies their `terrain` and every `pangaea/worldgen_modifier`
+ * file once the noise settings and density functions exist. Errors are logged per file, so one broken file never
+ * stops the others from loading.
+ *
+ * @author MeAlam
+ * @since December 4th, 2026
+ */
 object Pangaea : DataRegistry {
 	override val id = cobblemonResource("biomes")
 	override val type = PackType.SERVER_DATA
@@ -48,20 +57,32 @@ object Pangaea : DataRegistry {
 		observable.emit(this)
 	}
 
-
 	override fun reload(manager: ResourceManager) {
 		if (Cobblemon.registryAccess == RegistryAccess.EMPTY) return
-		CobblemonBiomes.biomes = loadBiomes(manager, RegistryOps.create(JsonOps.INSTANCE, Cobblemon.registryAccess))
-		observable.emit(this)
+		loadBiomes(manager, RegistryOps.create(JsonOps.INSTANCE, Cobblemon.registryAccess))
 	}
 
 	override fun sync(player: ServerPlayer) = Unit
 
 	@JvmStatic
 	fun onWorldgenLoaded(manager: ResourceManager, lookup: RegistryOps.RegistryInfoLookup) {
-		CobblemonBiomes.biomes.forEach { (id, biome) -> biome.terrain.forEach { it.apply(id, id, lookup) } }
+		CobblemonBiomes.biomes.forEach { (id, biome) ->
+			biome.terrain.forEachIndexed { i, entry ->
+				entry.apply(
+					id,
+					id,
+					i,
+					lookup
+				)
+			}
+		}
 		val resolver = BiomeJsonResolver(manager)
-		load(manager, RegistryOps.create(JsonOps.INSTANCE, lookup), WORLDGEN_MODIFIERS, BiomeModifiers.CODEC) { json ->
+		load(
+			manager,
+			RegistryOps.create(JsonOps.INSTANCE, lookup),
+			WORLDGEN_MODIFIERS,
+			BiomeModifiers.CODEC
+		) { _, json ->
 			json.asJsonObject.apply {
 				get("modifiers")?.let {
 					add(
@@ -71,7 +92,16 @@ object Pangaea : DataRegistry {
 				}
 			}
 		}
-			.forEach { (id, file) -> file.modifiers.forEach { it.apply(id, file.biome, lookup) } }
+			.forEach { (id, file) ->
+				file.modifiers.forEachIndexed { i, entry ->
+					entry.apply(
+						id,
+						file.biome,
+						i,
+						lookup
+					)
+				}
+			}
 	}
 
 	private fun loadBiomes(
@@ -79,7 +109,17 @@ object Pangaea : DataRegistry {
 		ops: RegistryOps<JsonElement>
 	): Map<ResourceLocation, CobblemonBiome> {
 		val resolver = BiomeJsonResolver(manager)
-		return load(manager, ops, BIOMES, CobblemonBiome.CODEC, resolver::resolve)
+		return load(manager, ops, BIOMES, CobblemonBiome.CODEC) { id, json ->
+			resolver.resolve(json).also { biome ->
+				val unknown = CobblemonBiome.unknownKeys(biome.keySet())
+				if (unknown.isNotEmpty()) Cobblemon.LOGGER.warn(
+					"[{}] {}: ignoring unknown key(s) {}",
+					BIOMES,
+					id,
+					unknown
+				)
+			}
+		}
 	}
 
 	private fun <T> load(
@@ -87,7 +127,7 @@ object Pangaea : DataRegistry {
 		ops: RegistryOps<JsonElement>,
 		path: String,
 		codec: Codec<T>,
-		transform: (JsonElement) -> JsonElement = { it }
+		transform: (ResourceLocation, JsonElement) -> JsonElement = { _, json -> json }
 	): Map<ResourceLocation, T> {
 		val result = sortedMapOf<ResourceLocation, T>()
 		for ((file, resource) in manager.listResources(path) { it.path.endsWith(".json") }) {
@@ -96,7 +136,7 @@ object Pangaea : DataRegistry {
 				file.path.removePrefix("$path/").removeSuffix(".json")
 			)
 			try {
-				val parsed = resource.openAsReader().use { codec.parse(ops, transform(JsonParser.parseReader(it))) }
+				val parsed = resource.openAsReader().use { codec.parse(ops, transform(id, JsonParser.parseReader(it))) }
 				parsed.result().ifPresentOrElse({ result[id] = it }) {
 					Cobblemon.LOGGER.error(
 						"[{}] Invalid {}: {}",
