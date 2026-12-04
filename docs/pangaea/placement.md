@@ -106,6 +106,16 @@ placement describes no area.
 | `underground` | caves, like lush caves and dripstone caves |
 | `deep_underground` | near the bottom of the world, like the deep dark |
 
+Good to know about cave biomes:
+
+- Like vanilla cave biomes, an underground biome also fills the caves *around* its area, wherever no other cave
+  biome is closer. Its terrain changes only apply to the area you described, so a carved cavern stays where
+  you put it.
+- `rarity` splits a biome into thin slices, which suits surface biomes but makes caverns narrow. For a big
+  cave, describe one compact area instead, for example only `"humidity": "arid"`.
+- Underground biomes never show up on the surface, so the coverage report leaves them out. Check them with
+  `/locate biome` and `/pangaea here` underground.
+
 ## Variants of other biomes
 
 `inside` limits your biome to where certain vanilla biomes generate. Together with `rarity` you get a variant:

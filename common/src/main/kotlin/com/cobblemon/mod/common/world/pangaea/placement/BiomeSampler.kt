@@ -84,8 +84,9 @@ object BiomeSampler {
 			}
 		pangaea.sorted().forEach { id ->
 			val share = (counts[id] ?: 0) / total
+			val placements = CobblemonBiomes.biomes[id]?.placements.orEmpty()
 			when {
-				CobblemonBiomes.biomes[id]?.placements.isNullOrEmpty() -> Unit
+				placements.none { 0L in it.point.depth().min()..it.point.depth().max() } -> Unit
 				share == 0.0 -> lines += "  WARNING: $id never generated in the sample area"
 				share < RARE -> lines += "  WARNING: $id is very rare here (%.3f%%)".format(100 * share)
 			}

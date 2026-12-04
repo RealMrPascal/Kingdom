@@ -7,6 +7,9 @@
     "cobblemon:warm_seagrass"
   ],
   "spawners": "cobblemon:tropical_shore",
-  "placement": "cobblemon:island",
+  "placement": [
+    null,
+    "cobblemon:island"
+  ],
   "terrain": "cobblemon:island"
 }

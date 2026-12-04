@@ -52,7 +52,21 @@ data class ClimatePlacement(
 	override fun codec() = MAP_CODEC
 
 	override fun compile(context: PlacementContext): List<Climate.ParameterPoint> =
-		area(context, depth ?: SURFACE).map { ClimateBoxes.withOffset(it, Climate.quantizeCoord(offset)) }
+		area(context, depth ?: SURFACE).mapNotNull(::clampUnderground)
+			.map { ClimateBoxes.withOffset(it, Climate.quantizeCoord(offset)) }
+
+	/**
+	 * Vanilla's surface boxes only reach -1 … 1, so beyond that an underground box would be the nearest match even at
+	 * the surface. Underground boxes stop at -1 … 1, where the surface is always closer to the surface biomes.
+	 */
+	private fun clampUnderground(box: Climate.ParameterPoint): Climate.ParameterPoint? {
+		if (box.depth().min() <= 0L) return box
+		val axes = ClimateBoxes.axes(box)
+		return ClimateBoxes.intersect(
+			box,
+			ClimateBoxes.of(Array(axes.size) { if (it == ClimateBoxes.DEPTH) axes[it] else UNIT }, 0L)
+		)
+	}
 
 	private fun area(context: PlacementContext, depth: PlacementField?): List<Climate.ParameterPoint> {
 		var boxes = if (inside.isEmpty()) listOf(ClimateBoxes.EVERYWHERE)
@@ -80,6 +94,7 @@ data class ClimatePlacement(
 
 	companion object {
 		private val SURFACE = PlacementField.Terms(listOf("surface"))
+		private val UNIT = ClimateBoxes.span(-1F, 1F)
 
 		@JvmField
 		val RARITIES = linkedMapOf("common" to 1F, "uncommon" to 0.5F, "rare" to 0.25F, "very_rare" to 0.125F)

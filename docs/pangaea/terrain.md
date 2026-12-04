@@ -346,3 +346,26 @@ biome's border, or up to the outline of a `mask`. Give the fluid the same `mask`
   slopes into the biome instead of forming a wall at its border. Keep `blend` small if neighbours shouldn't be
   pulled up or down much, and larger for wide, gentle transitions.
 - Use `min_y` and `max_y` to protect what lies above or below, for example to only flatten hilltops.
+- To hollow out a cavern that never breaks through to the surface, `lower` to a `shape` built on
+  `minecraft:overworld/depth` (about `0` at the surface, `+1` every 128 blocks down). This keeps the ground
+  within roughly 40 blocks of the surface solid, whatever the height of the land above:
+
+  ```json
+  {
+    "type": "cobblemon:terrain",
+    "operation": "lower",
+    "shape": {
+      "type": "minecraft:mul",
+      "argument1": 8,
+      "argument2": {
+        "type": "minecraft:add",
+        "argument1": 0.3,
+        "argument2": { "type": "minecraft:mul", "argument1": -1, "argument2": "minecraft:overworld/depth" }
+      }
+    },
+    "min_y": -50,
+    "max_y": 64
+  }
+  ```
+
+  Change `0.3` to make the roof thicker or thinner. The built-in `cobblemon:cave` terrain preset works like this.

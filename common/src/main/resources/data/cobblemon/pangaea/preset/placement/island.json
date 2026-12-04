@@ -1,7 +1,6 @@
 {
-  "temperature": "temperate..warm",
-  "humidity": "dry..humid",
-  "distance": "mid_inland",
-  "terrain": "plains",
-  "rarity": "rare"
+  "temperature": "temperate..hot",
+  "distance": "deep_ocean",
+  "continentalness": [-1.05, -0.5],
+  "exclude": { "weirdness": [-0.6, 0.6] }
 }

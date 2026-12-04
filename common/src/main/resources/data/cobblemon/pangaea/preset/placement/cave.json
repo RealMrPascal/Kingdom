@@ -1,0 +1,6 @@
+{
+  "humidity": "arid..dry",
+  "distance": "mid_inland..far_inland",
+  "terrain": ["hills", "mountains"],
+  "depth": "underground"
+}
