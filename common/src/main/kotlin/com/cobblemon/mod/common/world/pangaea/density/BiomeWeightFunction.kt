@@ -20,7 +20,7 @@ import net.minecraft.world.level.levelgen.NoiseRouter
  * @author MeAlam
  * @since December 4th, 2026
  */
-class BiomeWeightFunction(
+data class BiomeWeightFunction(
 	private val mask: ClimateMask,
 	private val temperature: DensityFunction,
 	private val humidity: DensityFunction,

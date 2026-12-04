@@ -23,7 +23,7 @@ import net.minecraft.world.level.levelgen.DensityFunctions
  * @author MeAlam
  * @since December 4th, 2026
  */
-class WarpFunction private constructor(
+data class WarpFunction private constructor(
 	private val input: DensityFunction,
 	private val offsetX: DensityFunction,
 	private val offsetZ: DensityFunction

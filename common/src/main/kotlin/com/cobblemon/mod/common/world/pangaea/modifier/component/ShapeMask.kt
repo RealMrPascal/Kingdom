@@ -35,9 +35,10 @@ abstract class ShapeMask : Mask {
 		val cos = cos(angle)
 		val sin = sin(angle)
 		val inputs = warp?.let { listOf(it.x, it.z) }.orEmpty()
+		val warped = warp != null
 		return CombineFunction(inputs, -MAX_DISTANCE, 1.0) { position, offsets ->
-			val dx = position.blockX() + (offsets.getOrNull(0) ?: 0.0) - x
-			val dz = position.blockZ() + (offsets.getOrNull(1) ?: 0.0) - z
+			val dx = position.blockX() + (if (warped) offsets[0] else 0.0) - x
+			val dz = position.blockZ() + (if (warped) offsets[1] else 0.0) - z
 			ramp(dx * cos + dz * sin, -dx * sin + dz * cos).coerceAtLeast(-MAX_DISTANCE)
 		}
 	}

@@ -34,6 +34,7 @@ object CobblemonBiomePresets {
 	val CARVERS = register(PresetSection("carvers", "carver", "carvers", PresetMergers.MAP_OF_LISTS))
 	val EFFECTS = register(PresetSection("effects", "effect", "effects", PresetMergers.OBJECT))
 	val COLORS = register(PresetSection("colors", "color", "effects", PresetMergers.OBJECT))
+	val AMBIENCE = register(PresetSection("ambience", "ambience", "effects", PresetMergers.OBJECT))
 	val SPAWNERS = register(PresetSection("spawners", "creature", "spawners", PresetMergers.MAP_OF_LISTS))
 	val SPAWN_COSTS = register(PresetSection("spawn_costs", "spawn_cost", "spawn_costs", PresetMergers.OBJECT))
 	val CLIMATE = register(PresetSection("climate", "climate", null, PresetMergers.OBJECT))

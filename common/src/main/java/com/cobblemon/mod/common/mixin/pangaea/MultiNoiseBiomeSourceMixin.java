@@ -15,6 +15,7 @@ import com.cobblemon.mod.common.world.pangaea.BiomeSelector;
 import com.cobblemon.mod.common.util.biome.RegistryExtensions;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.llamalad7.mixinextras.sugar.Local;
 import com.mojang.datafixers.util.Either;
 import com.mojang.datafixers.util.Pair;
 import java.util.ArrayList;
@@ -56,9 +57,6 @@ public abstract class MultiNoiseBiomeSourceMixin extends BiomeSource {
 
 	@Unique
 	private volatile BiomeSelector<Holder<Biome>> cobblemon$selector;
-
-	@Unique
-	private static final ThreadLocal<Integer> cobblemon$quartY = new ThreadLocal<>();
 
 	@Shadow
 	private Climate.ParameterList<Holder<Biome>> parameters() {
@@ -115,22 +113,34 @@ public abstract class MultiNoiseBiomeSourceMixin extends BiomeSource {
 		}
 	}
 
-	@Inject(method = "getNoiseBiome(IIILnet/minecraft/world/level/biome/Climate$Sampler;)Lnet/minecraft/core/Holder;", at = @At("HEAD"))
-	private void cobblemon$rememberY(int x, int y, int z, Climate.Sampler sampler, CallbackInfoReturnable<Holder<Biome>> cir) {
-		cobblemon$quartY.set(y);
-	}
-
-	@Inject(method = "getNoiseBiome(IIILnet/minecraft/world/level/biome/Climate$Sampler;)Lnet/minecraft/core/Holder;", at = @At("RETURN"))
-	private void cobblemon$forgetY(int x, int y, int z, Climate.Sampler sampler, CallbackInfoReturnable<Holder<Biome>> cir) {
-		cobblemon$quartY.remove();
+	/**
+	 * Vanilla's {@code getNoiseBiome(x, y, z, sampler)} samples the climate and calls the target point overload,
+	 * which doesn't know the height. Wrapping that call keeps the height without a thread local per sample, and the
+	 * method still returns normally, so injections at its return (Biolith) still apply.
+	 */
+	@WrapOperation(
+			method = "getNoiseBiome(IIILnet/minecraft/world/level/biome/Climate$Sampler;)Lnet/minecraft/core/Holder;",
+			at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/biome/MultiNoiseBiomeSource;getNoiseBiome(Lnet/minecraft/world/level/biome/Climate$TargetPoint;)Lnet/minecraft/core/Holder;")
+	)
+	private Holder<Biome> cobblemon$selectBiomeAt(
+			MultiNoiseBiomeSource instance,
+			Climate.TargetPoint target,
+			Operation<Holder<Biome>> original,
+			@Local(argsOnly = true, ordinal = 1) int quartY
+	) {
+		BiomeSelector<Holder<Biome>> selector = cobblemon$selector();
+		return selector == null ? original.call(instance, target) : selector.select(target, QuartPos.toBlock(quartY));
 	}
 
 	@Inject(method = "getNoiseBiome(Lnet/minecraft/world/level/biome/Climate$TargetPoint;)Lnet/minecraft/core/Holder;", at = @At("HEAD"), cancellable = true)
 	private void cobblemon$selectBiome(Climate.TargetPoint target, CallbackInfoReturnable<Holder<Biome>> cir) {
-		parameters();
-		BiomeSelector<Holder<Biome>> selector = cobblemon$selector;
-		if (selector == null) return;
-		Integer quartY = cobblemon$quartY.get();
-		cir.setReturnValue(selector.select(target, quartY == null ? null : QuartPos.toBlock(quartY)));
+		BiomeSelector<Holder<Biome>> selector = cobblemon$selector();
+		if (selector != null) cir.setReturnValue(selector.select(target, null));
+	}
+
+	@Unique
+	private BiomeSelector<Holder<Biome>> cobblemon$selector() {
+		if (cobblemon$parameters == null) parameters();
+		return cobblemon$selector;
 	}
 }

@@ -17,6 +17,10 @@ import net.minecraft.world.level.levelgen.DensityFunction
  * inside rewritten noise settings, so they have no data pack codec; subclasses implement the value, the visitor
  * wiring of their children and their bounds.
  *
+ * Subclasses should be data classes: vanilla wires caches (`interpolated`, `cache_2d`, ...) once per *equal*
+ * function, so with value equality a function used twice, like a modifier's weight in both the initial and the
+ * final density, is computed once per chunk instead of twice.
+ *
  * @author MeAlam
  * @since December 4th, 2026
  */

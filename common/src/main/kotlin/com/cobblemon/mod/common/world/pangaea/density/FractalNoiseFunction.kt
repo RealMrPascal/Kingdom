@@ -21,7 +21,7 @@ import net.minecraft.world.level.levelgen.DensityFunction
  * @author MeAlam
  * @since December 4th, 2026
  */
-class FractalNoiseFunction(
+data class FractalNoiseFunction(
 	private val noise: DensityFunction.NoiseHolder,
 	private val source: NoiseSource,
 	private val offsetX: Double,

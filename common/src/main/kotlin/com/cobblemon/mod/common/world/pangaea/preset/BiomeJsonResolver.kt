@@ -8,7 +8,6 @@
 
 package com.cobblemon.mod.common.world.pangaea.preset
 
-import com.cobblemon.mod.common.Cobblemon
 import com.cobblemon.mod.common.CobblemonBiomePresets
 import com.cobblemon.mod.common.api.pangaea.preset.PresetMerger
 import com.cobblemon.mod.common.api.pangaea.preset.PresetSection
@@ -20,20 +19,20 @@ import net.minecraft.server.packs.resources.ResourceManager
  * Turns a Pangaea biome JSON into a plain vanilla biome JSON: it resolves the `template` chain first, then expands
  * every preset key (ids, inline values and lists of both) and merges the parts in order onto the template's value
  * with that key's [PresetMerger], and finally copies the remaining keys over as-is. A `null` part resets the value
- * merged so far (except for keys that merge into the biome root, such as `climate`). Preset files are read once per resolver and cycles between them are reported as errors.
+ * merged so far (except for keys that merge into the biome root, such as `climate`). Only referenced preset and
+ * template files are read, each once per resolver, and templates are resolved once; cycles are reported as errors.
  *
  * @author MeAlam
  * @since December 4th, 2026
  */
 class BiomeJsonResolver(private val manager: ResourceManager) {
-	private val files = HashMap<String, Map<ResourceLocation, JsonElement>>()
+	private val files = HashMap<String, JsonElement>()
+	private val templates = HashMap<String, JsonObject>()
 
 	fun resolve(json: JsonElement): JsonObject = resolve(json.asJsonObject, emptySet())
 
 	private fun resolve(json: JsonObject, stack: Set<String>): JsonObject {
-		var out =
-			json[TEMPLATE]?.let { resolve(load(TEMPLATE_PATH, it, stack).asJsonObject, stack + key(TEMPLATE_PATH, it)) }
-				?: JsonObject()
+		var out = json[TEMPLATE]?.let { template(it, stack).deepCopy() } ?: JsonObject()
 		for (section in CobblemonBiomePresets.all) {
 			val value = json[section.key] ?: continue
 			val base = if (section.target == null) out else out[section.target]
@@ -48,6 +47,15 @@ class BiomeJsonResolver(private val manager: ResourceManager) {
 			if (key != TEMPLATE && CobblemonBiomePresets[key] == null) out.add(key, value.deepCopy())
 		}
 		return out
+	}
+
+	/** Templates are resolved once per resolver, however many biomes and templates build on them. */
+	private fun template(reference: JsonElement, stack: Set<String>): JsonObject {
+		val key = key(TEMPLATE_PATH, reference)
+		templates[key]?.let { return it }
+		val resolved = resolve(load(TEMPLATE_PATH, reference, stack).asJsonObject, stack + key)
+		templates[key] = resolved
+		return resolved
 	}
 
 	fun expand(section: PresetSection, value: JsonElement, base: JsonElement? = null): JsonElement? =
@@ -81,25 +89,23 @@ class BiomeJsonResolver(private val manager: ResourceManager) {
 
 	private fun load(path: String, reference: JsonElement, stack: Set<String>): JsonElement {
 		val id = ResourceLocation.parse(reference.asString)
-		if (key(path, reference) in stack) throw JsonParseException("Cycle through $path $id: $stack")
-		return files.getOrPut(path) { read(path) }[id] ?: throw JsonParseException("Unknown $path entry $id")
+		val key = key(path, reference)
+		if (key in stack) throw JsonParseException("Cycle through $path $id: $stack")
+		return files.getOrPut(key) { read(path, id) }
 	}
 
 	private fun key(path: String, reference: JsonElement) = "$path:${ResourceLocation.parse(reference.asString)}"
 
-	private fun read(path: String): Map<ResourceLocation, JsonElement> =
-		manager.listResources(path) { it.path.endsWith(".json") }.mapNotNull { (file, resource) ->
-			val id = ResourceLocation.fromNamespaceAndPath(
-				file.namespace,
-				file.path.removePrefix("$path/").removeSuffix(".json")
-			)
-			try {
-				id to resource.openAsReader().use(JsonParser::parseReader)
-			} catch (e: Exception) {
-				Cobblemon.LOGGER.error("[{}] Failed to read {}", path, id, e)
-				null
-			}
-		}.toMap()
+	/** Only referenced files are read, so unused templates and presets cost nothing. */
+	private fun read(path: String, id: ResourceLocation): JsonElement {
+		val file = ResourceLocation.fromNamespaceAndPath(id.namespace, "$path/${id.path}.json")
+		val resource = manager.getResource(file).orElseThrow { JsonParseException("Unknown $path entry $id") }
+		return try {
+			resource.openAsReader().use(JsonParser::parseReader)
+		} catch (e: Exception) {
+			throw JsonParseException("Could not read $path entry $id: ${e.message}", e)
+		}
+	}
 
 	companion object {
 		const val TEMPLATE = "template"

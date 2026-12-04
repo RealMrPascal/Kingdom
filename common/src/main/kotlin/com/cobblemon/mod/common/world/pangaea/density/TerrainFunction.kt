@@ -21,7 +21,7 @@ import net.minecraft.world.level.levelgen.DensityFunction
  * @author MeAlam
  * @since December 4th, 2026
  */
-class TerrainFunction(
+data class TerrainFunction(
 	private val base: DensityFunction,
 	private val weight: DensityFunction,
 	private val layers: List<TerrainLayer>
@@ -30,13 +30,15 @@ class TerrainFunction(
 		var density = base.compute(context)
 		val w = weight.compute(context)
 		if (w <= 0.0) return density
-		for ((target, blend, amount) in layers) {
-			val strength = w * amount
+		for (layer in array) {
+			val strength = w * layer.amount
 			if (strength <= 0.0) continue
-			density += (blend.blend(density, target.compute(context)) - density) * strength
+			density += (layer.blend.blend(density, layer.target.compute(context)) - density) * strength
 		}
 		return density
 	}
+
+	private val array = layers.toTypedArray()
 
 	override fun mapAll(visitor: DensityFunction.Visitor): DensityFunction = visitor.apply(
 		TerrainFunction(

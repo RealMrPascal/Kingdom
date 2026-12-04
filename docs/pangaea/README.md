@@ -15,6 +15,7 @@ Biomes are built from small reusable JSON pieces: **templates** (a whole base bi
 | [placement.md](placement.md) | Where a biome generates: placing biomes in plain words, rarity, variants, debugging commands |
 | [presets.md](presets.md) | Templates and every preset type |
 | [terrain.md](terrain.md) | Terrain and fluid shaping, natural-looking terrain, standalone worldgen modifier files |
+| [vanilla.md](vanilla.md) | Every vanilla biome as a template (`minecraft:<biome>`) and the presets they are built from |
 | [examples/](examples/) | `pangaea_showcase`, a datapack that uses every option |
 
 ## Folder layout
@@ -31,6 +32,7 @@ data/<namespace>/pangaea/
     ├── carver/            carvers
     ├── effect/            sky, fog, water, sounds, music, particles
     ├── color/             colors only (merged into effects)
+    ├── ambience/          sounds, music and particles only (merged into effects)
     ├── creature/          mob spawners per category
     ├── spawn_cost/        spawn costs
     ├── climate/           temperature, downfall, precipitation
@@ -69,6 +71,16 @@ gently uneven top and soft, irregular edges.
    only take effect after a world restart, just like vanilla worldgen.
 
 Biome ids must not clash with `worldgen/biome` files; a clash is logged and the Pangaea biome is skipped.
+
+## Vanilla templates
+
+Cobblemon ships every vanilla biome as a template, `minecraft:plains`, `minecraft:crimson_forest` and so on, built
+from shared presets such as `minecraft:overworld/ores`, `minecraft:water/cold` or `minecraft:music/forest`. Templates
+are never biomes themselves, they never generate and don't show up in `/locate`. Start a biome from one and change
+what you need; [vanilla.md](vanilla.md) lists all of them. Like your own files, they reuse each other: a preset
+can be another preset plus a few entries (`minecraft:jungle/farm_animals` is `minecraft:overworld/farm_animals`
+plus a second chicken), and a template can be another template plus a few changes (`minecraft:snowy_taiga` starts
+from `minecraft:taiga`).
 
 ## Best practices
 

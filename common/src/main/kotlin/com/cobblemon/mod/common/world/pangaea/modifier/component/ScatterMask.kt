@@ -51,7 +51,7 @@ data class ScatterMask(val spacing: Int, val minRadius: Float, val maxRadius: Fl
 	 * The scatter shape as a density function. Every region's circle is picked by hashing the region with the world
 	 * seed, so any position can be evaluated on its own and chunks always agree.
 	 */
-	private class ScatterFunction(
+	private data class ScatterFunction(
 		private val mask: ScatterMask,
 		private val salt: Long,
 		private val seedNoise: DensityFunction.NoiseHolder,

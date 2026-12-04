@@ -19,7 +19,9 @@ import net.minecraft.world.level.levelgen.GenerationStep
  * The built-in merge rules of preset keys, following one rule set: objects merge key by key and recursively into
  * nested objects (a `null` value deletes a key, a nested object with a different `type` replaces the old one),
  * lists append, and `{ "remove": ... }` inside a list deletes earlier entries. Each rule is shaped by what the key
- * holds, for example features merge per generation step and spawners per mob category.
+ * holds, for example features merge per generation step and spawners per mob category. `{ "add": ... }` inside a list
+ * appends its entries even when an earlier part already has them, so a preset can build on another and still list
+ * an entry twice.
  *
  * @author MeAlam
  * @since December 4th, 2026
@@ -70,10 +72,11 @@ object PresetMergers {
 	val FEATURES = PresetMerger { base, part ->
 		val a = steps(base)
 		val b = steps(part)
-		JsonArray().apply { a.indices.forEach { add(union(a[it], b[it], distinct = true)) } }
+		JsonArray().apply { (0 until maxOf(a.size, b.size)).forEach { add(union(a.getOrNull(it), b.getOrNull(it) ?: JsonArray(), distinct = true)) } }
 	}
 
 	private const val REMOVE = "remove"
+	private const val ADD = "add"
 	private const val TYPE = "type"
 	private val STEPS = GenerationStep.Decoration.entries
 
@@ -95,22 +98,26 @@ object PresetMergers {
 	}
 
 	private fun steps(element: JsonElement?): List<JsonElement> = when (element) {
-		null -> STEPS.map { JsonArray() }
+		null -> emptyList()
 		is JsonArray -> {
 			if (element.size() > STEPS.size) throw JsonParseException("At most ${STEPS.size} feature steps, got ${element.size()}")
-			STEPS.indices.map { if (it < element.size()) element[it] else JsonArray() }
+			element.toList()
 		}
 
 		is JsonObject -> {
 			element.keySet().firstOrNull { key -> STEPS.none { it.serializedName == key } }
 				?.let { throw JsonParseException("Unknown feature step '$it', expected one of ${STEPS.map { s -> s.serializedName }}") }
-			STEPS.map { element[it.serializedName] ?: JsonArray() }
+			val last = STEPS.indexOfLast { element.has(it.serializedName) }
+			(0..last).map { element[STEPS[it].serializedName] ?: JsonArray() }
 		}
 
 		else -> throw JsonParseException("Expected a list or object of features, got $element")
 	}
 
 	private fun isTag(element: JsonElement?) = element?.isJsonPrimitive == true && element.asString.startsWith("#")
+
+	private fun addition(element: JsonElement): JsonElement? =
+		if (element is JsonObject && element.size() == 1) element[ADD] else null
 
 	private fun removal(element: JsonElement): List<String>? {
 		if (element !is JsonObject || element.size() != 1 || !element.has(REMOVE)) return null
@@ -121,21 +128,30 @@ object PresetMergers {
 	private fun matches(element: JsonElement, id: String) =
 		(element.isJsonPrimitive && element.asString == id) || (element is JsonObject && element[TYPE]?.takeIf { it.isJsonPrimitive }?.asString == id)
 
+	/**
+	 * Appends [part] to [base]. With [distinct], entries that an earlier part already added are skipped, while
+	 * duplicates within [part] itself are kept (vanilla's jungle lists chickens twice to double their weight).
+	 */
 	private fun union(base: JsonElement?, part: JsonElement, distinct: Boolean): JsonElement {
 		if (isTag(base) || isTag(part)) return part.deepCopy()
-		val result = mutableListOf<JsonElement>()
-		listOf(base, part).forEach { e ->
-			val items = when (e) {
-				null -> emptyList()
-				is JsonArray -> e.toList()
-				else -> listOf(e)
-			}
-			items.forEach { item ->
-				val removed = removal(item)
-				if (removed != null) result.removeIf { existing -> removed.any { matches(existing, it) } }
-				else if (!distinct || item !in result) result.add(item.deepCopy())
+		if (base == null && part.isJsonPrimitive) return part.deepCopy()
+		val result = items(base).mapTo(mutableListOf()) { it.deepCopy() }
+		val earlier = if (distinct) HashSet(result) else emptySet()
+		items(part).forEach { item ->
+			val removed = removal(item)
+			val added = addition(item)
+			when {
+				removed != null -> result.removeIf { existing -> removed.any { matches(existing, it) } }
+				added != null -> items(added).forEach { result.add(it.deepCopy()) }
+				item !in earlier -> result.add(item.deepCopy())
 			}
 		}
 		return JsonArray().apply { result.forEach(::add) }
+	}
+
+	private fun items(element: JsonElement?): List<JsonElement> = when (element) {
+		null -> emptyList()
+		is JsonArray -> element.toList()
+		else -> listOf(element)
 	}
 }

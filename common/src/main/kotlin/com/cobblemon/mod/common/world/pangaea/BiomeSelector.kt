@@ -27,17 +27,20 @@ class BiomeSelector<T>(
 ) {
 	private val vanilla = Climate.ParameterList(vanilla.map { Pair.of(it.first, it) })
 
-	private val cobblemon = cobblemon.groupBy { it.first.y }.map { (y, entries) ->
-		y to Climate.ParameterList(entries.map { Pair.of(it.first.point, Pair.of(it.first.point, it.second)) })
-	}
+	private val groups = cobblemon.groupBy { it.first.y }
+	private val ranges = groups.keys.toTypedArray()
+	private val lists = groups.values.map { entries ->
+		Climate.ParameterList(entries.map { Pair.of(it.first.point, Pair.of(it.first.point, it.second)) })
+	}.toTypedArray()
 
 	fun select(target: Climate.TargetPoint, y: Int?): T {
 		val best = vanilla.findValue(target)
 		var result = best.second
 		var fitness = fitness(best.first, target)
-		for ((range, list) in cobblemon) {
+		for (i in ranges.indices) {
+			val range = ranges[i]
 			if (if (y == null) range != HeightRange.ANY else y !in range) continue
-			val ours = list.findValue(target)
+			val ours = lists[i].findValue(target)
 			val f = fitness(ours.first, target)
 			if (f <= fitness) {
 				result = ours.second

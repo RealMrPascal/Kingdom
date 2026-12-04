@@ -9,11 +9,14 @@
 package com.cobblemon.mod.common.world.pangaea.modifier
 
 import com.google.common.collect.MapMaker
+import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap
+import net.minecraft.world.level.ChunkPos
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.levelgen.Aquifer
 import net.minecraft.world.level.levelgen.DensityFunction
 import net.minecraft.world.level.levelgen.NoiseGeneratorSettings
 import net.minecraft.world.level.levelgen.RandomState
+import java.util.function.LongFunction
 
 /**
  * Holds the fluid layers of every noise settings object and wraps the aquifer's fluid picker of each chunk, so
@@ -29,7 +32,9 @@ object PangaeaFluids {
 	/**
 	 * @param weight The unseeded weight of the fluid's modifier area, `0..1`.
 	 */
-	class Layer(val weight: DensityFunction, val level: Int, val state: BlockState)
+	class Layer(val weight: DensityFunction, val level: Int, val state: BlockState) {
+		val status = Aquifer.FluidStatus(level, state)
+	}
 
 	private val layers: MutableMap<NoiseGeneratorSettings, List<Layer>> = MapMaker().weakKeys().makeMap()
 	private val seeded: MutableMap<RandomState, List<Pair<Layer, DensityFunction>>> =
@@ -43,20 +48,16 @@ object PangaeaFluids {
 	fun wrap(picker: Aquifer.FluidPicker, settings: NoiseGeneratorSettings, random: RandomState): Aquifer.FluidPicker {
 		val base = layers[settings] ?: return picker
 		val fluids = seeded.computeIfAbsent(random) { base.map { it to it.weight.mapAll(seeder(random)) } }
-		var lastX = Int.MIN_VALUE
-		var lastZ = Int.MIN_VALUE
-		var filled: List<Layer> = emptyList()
+		val columns = Long2ObjectOpenHashMap<List<Layer>>()
 		return Aquifer.FluidPicker { x, y, z ->
 			val original = picker.computeFluid(x, y, z)
 			if (!original.at(y).isAir) return@FluidPicker original
-			if (x != lastX || z != lastZ) {
-				lastX = x
-				lastZ = z
-				filled = fluids.filter { (layer, weight) ->
-					weight.compute(DensityFunction.SinglePointContext(x, layer.level - 1, z)) >= FILL_THRESHOLD
-				}.map { it.first }
-			}
-			filled.firstOrNull { y < it.level }?.let { Aquifer.FluidStatus(it.level, it.state) } ?: original
+			val filled = columns.computeIfAbsent(ChunkPos.asLong(x, z), LongFunction {
+				fluids.mapNotNull { (layer, weight) ->
+					layer.takeIf { weight.compute(DensityFunction.SinglePointContext(x, it.level - 1, z)) >= FILL_THRESHOLD }
+				}
+			})
+			filled.firstOrNull { y < it.level }?.status ?: original
 		}
 	}
 

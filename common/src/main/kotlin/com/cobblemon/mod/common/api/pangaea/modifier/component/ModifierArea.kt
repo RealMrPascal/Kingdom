@@ -13,6 +13,7 @@ import com.cobblemon.mod.common.api.pangaea.modifier.ModifierContext
 import com.cobblemon.mod.common.api.pangaea.modifier.ModifierEntry
 import com.cobblemon.mod.common.world.pangaea.density.ClimateMask
 import com.cobblemon.mod.common.world.pangaea.density.CombineFunction
+import com.cobblemon.mod.common.world.pangaea.density.VerticalFadeFunction
 import com.cobblemon.mod.common.world.pangaea.density.WarpFunction
 import com.cobblemon.mod.common.world.pangaea.modifier.component.SimpleFalloff
 import com.mojang.serialization.Codec
@@ -80,17 +81,7 @@ data class ModifierArea(
 			weight
 		}))
 		if (minY.isEmpty && maxY.isEmpty) return horizontal
-		return CombineFunction(
-			listOf(horizontal),
-			0.0,
-			1.0
-		) { context, values -> values[0] * vertical(context.blockY()) }
-	}
-
-	private fun vertical(y: Int): Double {
-		fun fade(distance: Int) =
-			if (yFade <= 0) (if (distance >= 0) 1.0 else 0.0) else (distance.toDouble() / yFade).coerceIn(0.0, 1.0)
-		return minY.map { fade(y - it) }.orElse(1.0) * maxY.map { fade(it - y) }.orElse(1.0)
+		return VerticalFadeFunction(horizontal, minY.orElse(Int.MIN_VALUE), maxY.orElse(Int.MAX_VALUE), yFade)
 	}
 
 	companion object {

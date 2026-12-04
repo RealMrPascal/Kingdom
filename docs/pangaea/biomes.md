@@ -27,6 +27,7 @@ Keys that neither vanilla nor Pangaea knows (usually typos such as `featurs`) ar
 | `carvers` | `preset/carver/` | `carvers` | appended per carving step (`air`, `liquid`), duplicates skipped |
 | `effects` | `preset/effect/` | `effects` | merged field by field |
 | `colors` | `preset/color/` | `effects` | merged field by field (applied after `effects`) |
+| `ambience` | `preset/ambience/` | `effects` | merged field by field (applied after `colors`) |
 | `spawners` | `preset/creature/` | `spawners` | appended per mob category, duplicates skipped |
 | `spawn_costs` | `preset/spawn_cost/` | `spawn_costs` | merged field by field |
 | `climate` | `preset/climate/` | biome root | merged field by field |
@@ -61,10 +62,14 @@ All keys follow the same rules:
 - **`null` deletes a field.** `"music": null` inside `effects` removes the template's music.
 - **A nested object with a different `type` replaces the old one** instead of merging, since its fields mean
   something else. For example a particle with another `options.type` does not keep the old particle's settings.
-- **Lists append.** Lists of ids and mob spawns skip exact duplicates; terrain lists keep them, since every
-  entry is a change that is applied.
+- **Lists append.** Lists of ids and mob spawns skip entries an earlier part already added; terrain lists keep them,
+  since every entry is a change that is applied. Duplicates *within* one part are kept, so a list can name a mob
+  twice to double its weight (vanilla's jungle does this with chickens).
 - **`{ "remove": "<id>" }` inside a list deletes earlier entries** whose id (or `type`, for mob spawns) matches.
   `"remove"` also accepts a list of ids.
+- **`{ "add": <entry> }` inside a list appends the entry even if an earlier part already has it.** Use it to build on
+  a preset and still list something twice, for example a second chicken on top of `minecraft:overworld/farm_animals`
+  (that is how vanilla's jungle doubles the chicken weight). `"add"` also accepts a list of entries.
 
 Example: the template has
 
@@ -114,6 +119,9 @@ Two formats, usable anywhere (biome, template, preset):
   }
 }
 ```
+
+The resolved biome has as many steps as the longest part, so a biome that only names `lakes` ends with an empty
+`raw_generation` and `lakes` step and nothing after it. Missing steps are simply empty.
 
 Step names: `raw_generation`, `lakes`, `local_modifications`, `underground_structures`, `surface_structures`,
 `strongholds`, `underground_ores`, `underground_decoration`, `fluid_springs`, `vegetal_decoration`,

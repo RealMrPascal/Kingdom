@@ -23,8 +23,10 @@ class ClimateMask(private val boxes: List<Climate.ParameterPoint>, val blend: Fl
 	 * [blend] inside, negative outside, limited to `±`[MAX_RAMP]. With a blend of `0` it is `1` inside and `-1`
 	 * outside.
 	 */
-	fun ramp(temperature: Long, humidity: Long, continentalness: Long, erosion: Long, weirdness: Long): Double =
-		boxes.maxOf { box ->
+	fun ramp(temperature: Long, humidity: Long, continentalness: Long, erosion: Long, weirdness: Long): Double {
+		if (array.isEmpty()) throw NoSuchElementException("A climate mask needs at least one box")
+		var best = Double.NEGATIVE_INFINITY
+		for (box in array) {
 			val inside = minOf(
 				inside(box.temperature(), temperature),
 				inside(box.humidity(), humidity),
@@ -32,9 +34,15 @@ class ClimateMask(private val boxes: List<Climate.ParameterPoint>, val blend: Fl
 				inside(box.erosion(), erosion),
 				inside(box.weirdness(), weirdness)
 			)
-			if (blend <= 0F) (if (inside < 0) -1.0 else 1.0)
-			else (inside.toDouble() / Climate.quantizeCoord(blend)).coerceIn(-MAX_RAMP, MAX_RAMP)
+			val ramp = if (blend <= 0F) (if (inside < 0) -1.0 else 1.0)
+			else (inside.toDouble() / quantizedBlend).coerceIn(-MAX_RAMP, MAX_RAMP)
+			if (ramp > best) best = ramp
 		}
+		return best
+	}
+
+	private val array = boxes.toTypedArray()
+	private val quantizedBlend = Climate.quantizeCoord(blend).toDouble()
 
 	private fun inside(parameter: Climate.Parameter, value: Long) =
 		minOf(value - parameter.min(), parameter.max() - value)

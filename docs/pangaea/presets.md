@@ -92,6 +92,18 @@ after the `effects` key, so a biome can use one shared effect preset and swap pa
 { "grass_color": 12235328, "foliage_color": 13923393, "grass_color_modifier": "dark_forest" }
 ```
 
+### `ambience/`
+
+The same format as `effect/`, intended for sounds, music and particles only (`ambient_sound`, `mood_sound`,
+`additions_sound`, `music`, `particle`). Ambience is merged into `effects` after `colors`, so a biome can keep its
+template's look and swap only how it sounds.
+
+```json
+{
+  "music": { "sound": "minecraft:music.overworld.forest", "min_delay": 12000, "max_delay": 24000, "replace_current_music": false }
+}
+```
+
 ### `creature/`
 
 Mob spawners per category: `monster`, `creature`, `ambient`, `axolotls`, `underground_water_creature`,

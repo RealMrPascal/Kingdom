@@ -19,7 +19,7 @@ import net.minecraft.world.level.levelgen.DensityFunction
  * @author MeAlam
  * @since December 4th, 2026
  */
-class CombineFunction(
+data class CombineFunction(
 	private val inputs: List<DensityFunction>,
 	private val min: Double,
 	private val max: Double,
