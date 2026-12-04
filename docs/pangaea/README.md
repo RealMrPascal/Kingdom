@@ -15,6 +15,7 @@ Biomes are built from small reusable JSON pieces: **templates** (a whole base bi
 | [placement.md](placement.md) | Where a biome generates: placing biomes in plain words, rarity, variants, debugging commands |
 | [presets.md](presets.md) | Templates and every preset type |
 | [terrain.md](terrain.md) | Terrain and fluid shaping, natural-looking terrain, standalone worldgen modifier files |
+| [modifiers.md](modifiers.md) | Changing anything in existing worldgen: biome features, carvers, mobs, effects and climate by id or tag, and any other worldgen file (structures, noise settings, placed features, ...); how Cobblemon adds its own features |
 | [vanilla.md](vanilla.md) | Every vanilla biome as a template (`minecraft:<biome>`) and the presets they are built from |
 | [examples/](examples/) | `pangaea_showcase`, a datapack that uses every option |
 
@@ -26,7 +27,12 @@ Everything lives under `data/<namespace>/pangaea/`:
 data/<namespace>/pangaea/
 ├── biome/                 biomes                       → biome id  <namespace>:<file name>
 ├── template/              whole base biomes
-├── worldgen_modifier/     terrain changes applied to a biome from outside it
+├── modifier/              changes to existing worldgen, see modifiers.md
+│   ├── worldgen/          terrain and fluid changes to a Pangaea biome
+│   ├── feature/ carver/ effect/ color/ ambience/ creature/ spawn_cost/ climate/
+│   │                      one biome key, changed in any biomes (ids, #tags or "*")
+│   └── structure/ noise_settings/ placed_feature/ ...
+│                          any other data pack registry, by its path without "worldgen/"
 └── preset/
     ├── feature/           placed features per generation step
     ├── carver/            carvers
@@ -66,9 +72,11 @@ gently uneven top and soft, irregular edges.
 1. When the world's biome registry loads, every file in `pangaea/biome/` is resolved (template, then presets,
    then the biome's own keys) into a vanilla biome and registered. Errors are logged per file; a broken biome
    is skipped and the rest still load.
-2. Once noise settings exist, every biome's `terrain` and every `pangaea/worldgen_modifier/` file is applied.
-3. `/reload` re-reads and checks all biome files and logs any errors, but changes to biomes, placements and terrain
-   only take effect after a world restart, just like vanilla worldgen.
+2. While each worldgen registry loads, the `pangaea/modifier/<kind>/` files change its entries before the game reads
+   them (Pangaea biomes from step 1 included).
+3. Once noise settings exist, every biome's `terrain` and every `pangaea/modifier/worldgen/` file is applied.
+4. `/reload` re-reads and checks all biome files and logs any errors, but changes to biomes, placements, terrain
+   and modifiers only take effect after a world restart, just like vanilla worldgen.
 
 Biome ids must not clash with `worldgen/biome` files; a clash is logged and the Pangaea biome is skipped.
 

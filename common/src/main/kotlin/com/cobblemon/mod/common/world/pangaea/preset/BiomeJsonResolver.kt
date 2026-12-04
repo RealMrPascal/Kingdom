@@ -31,8 +31,17 @@ class BiomeJsonResolver(private val manager: ResourceManager) {
 
 	fun resolve(json: JsonElement): JsonObject = resolve(json.asJsonObject, emptySet())
 
-	private fun resolve(json: JsonObject, stack: Set<String>): JsonObject {
-		var out = json[TEMPLATE]?.let { template(it, stack).deepCopy() } ?: JsonObject()
+	private fun resolve(json: JsonObject, stack: Set<String>): JsonObject =
+		apply(json[TEMPLATE]?.let { template(it, stack).deepCopy() } ?: JsonObject(), json, stack)
+
+	/**
+	 * Merges the keys of [json] onto a copy of [base] exactly like a biome's keys merge onto its template: preset keys
+	 * with their merge rule, every other key replaced. Used by biome modifiers to change already resolved biomes.
+	 */
+	fun apply(base: JsonObject, json: JsonObject): JsonObject = apply(base.deepCopy(), json, emptySet())
+
+	private fun apply(start: JsonObject, json: JsonObject, stack: Set<String>): JsonObject {
+		var out = start
 		for (section in CobblemonBiomePresets.all) {
 			val value = json[section.key] ?: continue
 			val base = if (section.target == null) out else out[section.target]
@@ -49,7 +58,6 @@ class BiomeJsonResolver(private val manager: ResourceManager) {
 		return out
 	}
 
-	/** Templates are resolved once per resolver, however many biomes and templates build on them. */
 	private fun template(reference: JsonElement, stack: Set<String>): JsonObject {
 		val key = key(TEMPLATE_PATH, reference)
 		templates[key]?.let { return it }
@@ -96,7 +104,6 @@ class BiomeJsonResolver(private val manager: ResourceManager) {
 
 	private fun key(path: String, reference: JsonElement) = "$path:${ResourceLocation.parse(reference.asString)}"
 
-	/** Only referenced files are read, so unused templates and presets cost nothing. */
 	private fun read(path: String, id: ResourceLocation): JsonElement {
 		val file = ResourceLocation.fromNamespaceAndPath(id.namespace, "$path/${id.path}.json")
 		val resource = manager.getResource(file).orElseThrow { JsonParseException("Unknown $path entry $id") }

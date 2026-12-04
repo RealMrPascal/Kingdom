@@ -12,7 +12,16 @@ It is meant to be read, not played: the biomes are valid, but deliberately overl
 | `pangaea/biome/vanilla_style.json` | a plain vanilla biome JSON with `parameters`, no Pangaea extras |
 | `pangaea/template/base.json` | a full template built only from presets, fixing `temperature` for every biome using it |
 | `pangaea/template/forest_base.json` | a template building on another template |
-| `pangaea/worldgen_modifier/minimal_lake.json` | a standalone terrain file using a preset, both modifier types and all common fields |
+| `pangaea/modifier/worldgen/minimal_lake.json` | a standalone terrain file using a preset, both modifier types and all common fields |
+| `pangaea/modifier/feature/plains_and_forests.json` | a feature preset added to plains (skipped, plains already has those features) and a feature removed from a biome tag |
+| `pangaea/modifier/carver/no_canyons.json` | a carver removed from every overworld biome |
+| `pangaea/modifier/creature/foxes_in_birch.json` | a mob spawn added to a list of biomes and one removed from a single biome |
+| `pangaea/modifier/spawn_cost/calm_desert.json` | spawn costs from a preset |
+| `pangaea/modifier/effect/quiet_ocean.json`, `color/*`, `ambience/*` | music removed with `null`, recolored grass, a particle added |
+| `pangaea/modifier/climate/snowy_taiga.json` | climate fields changed |
+| `pangaea/modifier/structure/village_everywhere.json` | a structure's `biomes` replaced |
+| `pangaea/modifier/noise_settings/low_sea.json` | the overworld sea level changed |
+| `pangaea/modifier/placed_feature/rare_diamonds.json` | the placement of two vanilla placed features replaced |
 | `pangaea/preset/feature/ores.json` | features keyed by step name |
 | `pangaea/preset/feature/vanilla_style.json` | features as a vanilla list of lists |
 | `pangaea/preset/feature/forest_floor.json` | a preset made from another preset plus an inline value |

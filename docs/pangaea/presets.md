@@ -145,7 +145,8 @@ An object sets axes on every box; a list adds boxes (see [biomes.md](biomes.md#p
 ### `terrain/`
 
 One terrain entry or a list of them (see [terrain.md](terrain.md)). Usable both in a biome's `terrain`
-and in the `modifiers` of a `worldgen_modifier` file.
+and in the `modifiers` of a `modifier/worldgen` file. The other preset kinds can be used in
+[modifiers](modifiers.md) to change existing biomes.
 
 ```json
 { "type": "cobblemon:terrain", "operation": "raise", "height": 110, "blend": 0.1, "variation": { "depth": 6 } }

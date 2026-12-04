@@ -1,0 +1,11 @@
+{
+  "biomes": "minecraft:basalt_deltas",
+  "ambience": {
+    "particle": {
+      "options": {
+        "type": "minecraft:white_ash"
+      },
+      "probability": 0.2
+    }
+  }
+}

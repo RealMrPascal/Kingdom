@@ -1,0 +1,6 @@
+{
+  "targets": "minecraft:overworld",
+  "patch": {
+    "sea_level": 48
+  }
+}

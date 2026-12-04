@@ -226,6 +226,7 @@ The debug tools are only available when **debug keys are enabled** in the Cobble
 | `/pangaea here` | the six climate values where you stand, the words that describe them, the biome there and which of its placements picked it, or the closest Pangaea biome if a vanilla biome won |
 | `/pangaea describe <biome>` | where a Pangaea biome generates, written in words where possible |
 | `/pangaea coverage [radius] [spacing]` | how common every biome is around you (default: 2048 blocks around you, one sample every 64 blocks) |
+| `/pangaea features [biome]` | the placed features of a biome per generation step, in order, after every worldgen modifier ran; without a biome, every biome sorted by id (the full list goes to the server log, so two logs can be diffed) |
 | `/pangaea map [radius] [spacing]` | saves a biome map around you as `pangaea/biome_map.png` in the world folder; Pangaea biomes are bright, others pale, and the colors are listed in chat |
 
 With debug keys enabled, the server also logs a coverage report for 4096 blocks around the world spawn when it

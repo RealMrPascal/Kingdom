@@ -25,17 +25,20 @@ import net.minecraft.commands.SharedSuggestionProvider
 import net.minecraft.commands.arguments.ResourceLocationArgument
 import net.minecraft.core.BlockPos
 import net.minecraft.core.QuartPos
+import net.minecraft.core.registries.Registries
 import net.minecraft.network.chat.Component
 import net.minecraft.resources.ResourceKey
 import net.minecraft.resources.ResourceLocation
 import net.minecraft.world.level.biome.Climate
+import net.minecraft.world.level.levelgen.GenerationStep
 import kotlin.math.sqrt
 
 /**
  * The `/pangaea` debug commands that show data pack developers what their biome placement does: the climate and
  * the words that describe it where they stand and which placement picked the biome (`here`), a biome's compiled
- * climate boxes in words (`describe`), how common each biome is around them (`coverage`) and a biome map image
- * (`map`). They only exist for operators while the debug keys are enabled in the Cobblemon config.
+ * climate boxes in words (`describe`), how common each biome is around them (`coverage`), the placed features each
+ * biome ends up with after worldgen modifiers (`features`) and a biome map image (`map`).
+ * They only exist for operators while the debug keys are enabled in the Cobblemon config.
  *
  * @author MeAlam
  * @since December 4th, 2026
@@ -61,6 +64,18 @@ object PangaeaCommand {
 					)
 				)
 				.then(sampled("coverage", 2048, 64) { source, radius, spacing -> coverage(source, radius, spacing) })
+				.then(
+					Commands.literal("features").executes { features(it.source, null) }.then(
+						Commands.argument("biome", ResourceLocationArgument.id())
+							.suggests { context, builder ->
+								SharedSuggestionProvider.suggestResource(
+									context.source.registryAccess().registryOrThrow(Registries.BIOME).keySet(),
+									builder
+								)
+							}
+							.executes { features(it.source, ResourceLocationArgument.getId(it, "biome")) }
+					)
+				)
 		)
 	}
 
@@ -86,6 +101,21 @@ object PangaeaCommand {
 		lines.take(MAX_CHAT_LINES).forEach { source.sendSystemMessage(Component.literal(it)) }
 		if (lines.size > MAX_CHAT_LINES) source.sendSystemMessage(Component.literal("… ${lines.size - MAX_CHAT_LINES} more lines in the server log"))
 		lines.forEach { Cobblemon.LOGGER.info("[{}] {}", Pangaea.PLACEMENT, it) }
+	}
+
+	/** Lists the placed features of one biome, or of every biome (sorted, for diffing logs), per step in order. */
+	private fun features(source: CommandSourceStack, biome: ResourceLocation?): Int {
+		val registry = source.registryAccess().registryOrThrow(Registries.BIOME)
+		val ids = biome?.let(::listOf) ?: registry.keySet().sorted()
+		val lines = ids.flatMap { id ->
+			val settings = registry.get(id)?.generationSettings ?: return@flatMap listOf("Unknown biome $id")
+			listOf("$id:") + settings.features().mapIndexedNotNull { step, features ->
+				features.map { it.unwrapKey().map { key -> key.location().toString() }.orElse("<inline>") }.takeIf { it.isNotEmpty() }
+					?.let { "  ${GenerationStep.Decoration.entries[step].serializedName}: ${it.joinToString(", ")}" }
+			}
+		}
+		send(source, lines)
+		return ids.size
 	}
 
 	private fun here(source: CommandSourceStack): Int {

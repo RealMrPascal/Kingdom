@@ -18,7 +18,7 @@ area looks natural without any extra settings.
 }
 ```
 
-**In a separate file** `data/<namespace>/pangaea/worldgen_modifier/<name>.json`, to change a biome you don't
+**In a separate file** `data/<namespace>/pangaea/modifier/worldgen/<name>.json`, to change a biome you don't
 own (for example another pack's) or to keep terrain apart from the biome:
 
 ```json
@@ -32,10 +32,11 @@ own (for example another pack's) or to keep terrain apart from the biome:
 ```
 
 `modifiers` accepts the same preset ids and inline entries as `terrain`. Both only affect biomes that have
-`parameters`.
+`parameters`. To change features, mobs, effects or anything else in existing biomes and worldgen files, see
+[modifiers.md](modifiers.md).
 
 Entries are applied in order: first every biome's own `terrain` (biomes sorted by id), then every
-`worldgen_modifier` file (sorted by file id). A later entry works on the terrain the earlier ones produced, so a
+`modifier/worldgen` file (sorted by file id). A later entry works on the terrain the earlier ones produced, so a
 `raise` followed by a `lower` carves a lake into a plateau.
 
 ## Fields every entry has

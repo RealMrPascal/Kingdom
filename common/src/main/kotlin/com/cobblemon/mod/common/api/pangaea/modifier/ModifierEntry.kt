@@ -22,7 +22,7 @@ import net.minecraft.resources.ResourceKey
 import net.minecraft.resources.ResourceLocation
 
 /**
- * One entry of a biome's `terrain` list or a `worldgen_modifier` file: a [WorldgenModifier] together with the
+ * One entry of a biome's `terrain` list or a `pangaea/modifier/worldgen` file: a [WorldgenModifier] together with the
  * fields every modifier shares, namely which noise settings (dimension) it changes and how wide its fade at the
  * biome's climate edge is. It resolves the target biome's climate boxes and noise settings and hands them to the
  * modifier, logging instead of failing the world load when something is missing.
