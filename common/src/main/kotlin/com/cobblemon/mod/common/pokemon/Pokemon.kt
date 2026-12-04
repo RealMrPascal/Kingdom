@@ -551,10 +551,6 @@ open class Pokemon : ShowdownIdentifiable {
         }
 
     var metData: PokemonMetData? = null
-        set(value) {
-            field = value
-            value?.let { onChange(MetDataUpdatePacket({ this }, it)) }
-        }
 
     /**
      * Cache friendship on trade for OT
