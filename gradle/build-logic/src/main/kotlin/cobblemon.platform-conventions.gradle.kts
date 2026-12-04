@@ -36,6 +36,7 @@ tasks {
 		from(commonMain.output)
 		duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 		configurations.set(listOf(bundle))
+		filesMatching("META-INF/services/**") { duplicatesStrategy = DuplicatesStrategy.INCLUDE }
 		mergeServiceFiles()
 
 		relocate("com.oracle", "com.cobblemon.mod.relocations.oracle")
