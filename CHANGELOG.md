@@ -27,6 +27,7 @@
 - Fixed errors emitted by typos in Parched Peat bog structure files
 - Fixed Unown punctuation forms (? and !) resolving to duplicate Showdown IDs and colliding in form displays.
 - Removed unimplemented Sweet Heart recipe 
+- Fixed a 1.5-second visual delay in damage and fainting animations when combining Pledge moves in double battles.
 
 ### Developer
 - Fixed JsonArray to MoValue conversion not working properly. 
