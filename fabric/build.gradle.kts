@@ -8,6 +8,7 @@
  *
  */
 
+import net.fabricmc.loom.task.RemapJarTask
 import utilities.ACCESS_WIDENER
 import utilities.DEV_CLIENT_ARGS
 import utilities.copyJarToRootLibs
@@ -174,6 +175,14 @@ tasks {
 		archiveBaseName.set("Cobblemon-${project.name}")
 		archiveVersion.set("${rootProject.version}")
 	}
+
+	register<RemapJarTask>("remapCommonJar") {
+		description = "Remaps the common jar to intermediary for Loom consumers"
+		inputFile.set(project(":common").tasks.named<Jar>("jar").flatMap { it.archiveFile })
+		manifest.attributes("Fabric-Loom-Remap" to "true")
+	}
+}
+
 }
 
 copyJarToRootLibs(tasks.remapJar)
