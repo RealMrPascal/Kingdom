@@ -34,6 +34,12 @@
 
 ### Developer
 - Fixed JsonArray to MoValue conversion not working properly. 
+- Removed Architectury from the build. `common` now compiles against vanilla Minecraft through NeoForge ModDevGradle, `fabric` uses Fabric Loom and `neoforge` uses ModDevGradle.
+- The `com.cobblemon:mod` (common) Maven artifact is now published in Mojang mappings instead of intermediary, and no longer contains `architectury.common.json`. The Fabric and NeoForge artifacts are unchanged.
+- The NeoForge access transformer is now generated from `cobblemon-common.accesswidener` at build time, so the access widener remains the single source for both loaders.
+- Updated the build to Gradle 9.9.3 and Fabric Loom 1.17.
+- Replaced the Shadow plugin with `com.gradleup.shadow` 9.6.1 and the license header plugin with `net.neoforged.licenser` 0.7.5 for Gradle 9 compatibility.
+- Parchment versions now live in `gradle/libs.versions.toml`.
 
 ### Molang & Datapacks
 - `q.is_standing_on_blocks` now properly checks for non-full blocks like slabs, Mud or Soul Sand.

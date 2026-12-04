@@ -8,111 +8,155 @@
  *
  */
 
+import utilities.ACCESS_WIDENER
+import utilities.AccessWidenerToTransformer
+import utilities.DEV_CLIENT_ARGS
+import utilities.copyJarToRootLibs
+
 plugins {
-    id("cobblemon.platform-conventions")
-    id("cobblemon.publish-conventions")
+	id("cobblemon.platform-conventions")
+	id("cobblemon.publish-conventions")
+	id("net.neoforged.moddev")
 }
 
-architectury {
-    platformSetupLoomIde()
-    neoForge()
+val generateAccessTransformer by tasks.registering(AccessWidenerToTransformer::class) {
+	description = "AW to AT"
+	accessWidener = project(":common").file(ACCESS_WIDENER)
+	accessTransformer = layout.buildDirectory.file("generated/accesstransformer/META-INF/accesstransformer.cfg")
 }
 
-loom {
-    neoForge {
+val localRuntime: Configuration by configurations.creating
+configurations.runtimeClasspath { extendsFrom(localRuntime) }
 
-    }
+neoForge {
+	enable {
+		version = libs.versions.neoforge.get()
+		isDisableRecompilation = true
+	}
+	parchment {
+		minecraftVersion = libs.versions.parchment.minecraft.get()
+		mappingsVersion = libs.versions.parchment.mappings.get()
+	}
+	accessTransformers.from(generateAccessTransformer.flatMap { it.accessTransformer })
+
+	runs {
+		create("client") {
+			client()
+			gameDirectory = file("runClient")
+//            jvmArgument("-Dmixin.debug=true")
+			programArguments.addAll(DEV_CLIENT_ARGS)
+		}
+		create("server") {
+			server()
+			gameDirectory = file("runServer")
+		}
+	}
+
+	mods {
+		create("cobblemon") {
+			sourceSet(sourceSets.main.get())
+			sourceSet(project(":common").sourceSets.main.get())
+		}
+	}
 }
 
 repositories {
-    maven(url = "${rootProject.projectDir}/deps")
-    maven(url = "https://thedarkcolour.github.io/KotlinForForge/")
-    maven(url = "https://api.modrinth.com/maven")
-    maven(url = "https://maven.neoforged.net/releases")
-    mavenLocal()
+	maven(url = "${rootProject.projectDir}/deps")
+	maven(url = "https://thedarkcolour.github.io/KotlinForForge/")
+	maven(url = "https://api.modrinth.com/maven")
+	maven(url = "https://maven.neoforged.net/releases")
+	mavenLocal()
 }
 
 dependencies {
-    neoForge(libs.neoforge.api)
-    //shadowCommon group: 'commons-io', name: 'commons-io', version: '2.6'
-    //modImplementation(libs.flywheelForge)
-    //include(libs.flywheelForge)
-    modLocalRuntime(libs.neoforge.debugutils)
-    modRuntimeOnly(libs.bundles.neoforge.integrations.runtimeOnly)
-    modRuntimeOnly(libs.bundles.mongo)
-    forgeRuntimeLibrary(libs.bundles.mongo)
+	//shadowCommon group: 'commons-io', name: 'commons-io', version: '2.6'
+	//modImplementation(libs.flywheelForge)
+	//include(libs.flywheelForge)
+	localRuntime(libs.neoforge.debugutils)
+	runtimeOnly(libs.bundles.neoforge.integrations.runtimeOnly)
+	runtimeOnly(libs.bundles.mongo)
+	"additionalRuntimeClasspath"(libs.bundles.mongo)
 
-    implementation(libs.neo.kotlin.forge)
+	implementation(libs.neo.kotlin.forge)
 
-    implementation(project(":common", configuration = "namedElements")) {
-        isTransitive = false
-    }
-    bundle(project(path = ":common", configuration = "transformProductionNeoForge")) {
-        isTransitive = false
-    }
-    testImplementation(project(":common", configuration = "namedElements"))
+	testImplementation(project(":common"))
 
-    listOf(
-        libs.bundles.mongo
-    ).forEach {
-        include(it)
-    }
-    modRuntimeOnly(libs.bundles.graal)
-    forgeRuntimeLibrary(libs.bundles.graal)
+	jarJar(libs.bundles.mongo)
+	runtimeOnly(libs.bundles.graal)
 
-    listOf(
-        libs.bundles.graal,
-        libs.molang
-    ).forEach {
-        forgeRuntimeLibrary(it)
-        bundle(it)
-    }
+	listOf(
+		libs.bundles.graal,
+		libs.molang
+	).forEach {
+		"additionalRuntimeClasspath"(it)
+		bundle(it)
+	}
 
-    // AppleSkin stores api under `api` classifier in their coordinates
-    // Because of that, we cannot just add it to integrations bundle
-    modCompileOnly(variantOf(libs.appleskin.api.neoforge) { classifier("api") })
+	// AppleSkin stores api under `api` classifier in their coordinates
+	// Because of that, we cannot just add it to integrations bundle
+	compileOnly(variantOf(libs.appleskin.api.neoforge) { classifier("api") })
 }
 
 tasks {
-    shadowJar {
-        exclude("architectury-common.accessWidener")
-        exclude("architectury.common.json")
+	jar {
+		destinationDirectory = layout.buildDirectory.dir("devlibs")
+	}
 
-        relocate ("org.graalvm", "com.cobblemon.mod.relocations.graalvm")
-        relocate ("com.ibm.icu", "com.cobblemon.mod.relocations.ibm.icu")
-    }
+	shadowJar {
+		from(generateAccessTransformer.flatMap { it.accessTransformer }) {
+			into("META-INF")
+		}
 
-    processResources {
-        inputs.property("version", rootProject.version)
-        inputs.property("minecraft_version", rootProject.property("mc_version").toString())
-        inputs.property("java_version", rootProject.property("java_version").toString())
+		relocate("org.graalvm", "com.cobblemon.mod.relocations.graalvm")
+		relocate("com.ibm.icu", "com.cobblemon.mod.relocations.ibm.icu")
+	}
 
-        filesMatching("META-INF/neoforge.mods.toml") {
-            expand(
-                "version" to rootProject.version,
-                "minecraft_version" to rootProject.property("mc_version").toString(),
-                "java_version" to rootProject.property("java_version").toString()
-            )
-        }
-    }
+	processResources {
+		inputs.property("version", rootProject.version)
+		inputs.property("minecraft_version", rootProject.property("mc_version").toString())
+		inputs.property("java_version", rootProject.property("java_version").toString())
+
+		filesMatching("META-INF/neoforge.mods.toml") {
+			expand(
+				"version" to rootProject.version,
+				"minecraft_version" to rootProject.property("mc_version").toString(),
+				"java_version" to rootProject.property("java_version").toString()
+			)
+		}
+	}
+
+	register<Jar>("productionJar") {
+		description = ""
+		archiveBaseName.set("Cobblemon-${project.name}")
+		archiveVersion.set("${rootProject.version}")
+		from(shadowJar.flatMap { it.archiveFile }.map { zipTree(it) })
+		from(jarJar)
+		manifest.from(shadowJar.get().manifest)
+		duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+		exclude("cobblemon-common.accesswidener", "**/module-info.class")
+		includeEmptyDirs = false
+	}
+
+	assemble {
+		dependsOn("productionJar")
+	}
+
+	sourcesJar {
+		val depSources = project(":common").tasks.sourcesJar
+		duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+		dependsOn(depSources)
+		from(depSources.get().archiveFile.map { zipTree(it) })
+	}
 }
 
-tasks {
-    sourcesJar {
-        val depSources = project(":common").tasks.sourcesJar
-        duplicatesStrategy = DuplicatesStrategy.EXCLUDE
-        dependsOn(depSources)
-        from(depSources.get().archiveFile.map { zipTree(it) }) {
-            exclude("architectury.accessWidener")
-        }
-    }
+publishing {
+	publications.named<MavenPublication>(project.name) {
+		artifact(tasks.named("productionJar"))
+		artifact(tasks.sourcesJar)
+	}
 }
 
-//Stole from architect discord, replaces loom.forge.convertAccessWideners
-tasks.remapJar {
-    atAccessWideners.add("cobblemon-common.accesswidener")
-}
-
+copyJarToRootLibs(tasks.named<Jar>("productionJar"))
 
 //jar {
 //    classifier("dev")

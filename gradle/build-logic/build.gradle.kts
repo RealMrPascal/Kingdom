@@ -4,9 +4,8 @@ plugins {
 
 repositories {
     gradlePluginPortal()
-    maven("https://maven.architectury.dev/")
     maven("https://maven.fabricmc.net/")
-    maven("https://maven.minecraftforge.net/")
+    maven("https://maven.neoforged.net/releases/")
     maven("https://maven.terraformersmc.com/releases/")
 }
 
@@ -16,7 +15,7 @@ dependencies {
     implementation(libs.licenser)
     implementation(libs.shadow)
     implementation(libs.loom)
-    implementation(libs.architectury)
+    implementation(libs.neoforge.moddev)
 
     implementation(libs.blossom)
     implementation(libs.ideaExt)

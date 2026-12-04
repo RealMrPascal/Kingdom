@@ -4,9 +4,9 @@ An open-source Pokémon mod for Minecraft Java Edition, written in Kotlin for Fa
 
 ## Getting started
 
-To set up the development workspace, first clone the project and open the build.gradle with Intellij. Make sure that you clone it to a folder that has no spaces in its path (for example, C:/Development/Cobblemon Stuff/cobblemon/ is bad) since Architectury Plugin seems to dislike it.
+To set up the development workspace, first clone the project and open the build.gradle.kts with Intellij. The project is a plain multi-loader Gradle build: `common` (vanilla Minecraft via NeoForge ModDevGradle), `fabric` (Fabric Loom) and `neoforge` (ModDevGradle).
 
-After it takes ages to load, you should hopefully have runnable configurations of the project in the top right, such as Minecraft Client (:fabric). If not, try running `./gradlew genEclipseRuns`.
+After it takes ages to load, you should hopefully have runnable configurations of the project in the top right, such as Minecraft Client (:fabric). You can also run `./gradlew :fabric:runClient` or `./gradlew :neoforge:runClient`.
 
 Troubleshooting:
 - Try running `./gradlew --refresh-dependencies`
