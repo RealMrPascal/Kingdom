@@ -10,7 +10,6 @@ package com.cobblemon.mod.fabric.client
 
 import com.cobblemon.mod.common.CobblemonClientImplementation
 import com.cobblemon.mod.common.CobblemonItems
-import com.cobblemon.mod.common.api.pokeball.PokeBalls
 import com.cobblemon.mod.common.client.CobblemonClient
 import com.cobblemon.mod.common.client.CobblemonClient.pokedexUsageContext
 import com.cobblemon.mod.common.client.CobblemonClient.reloadCodedAssets
@@ -27,6 +26,8 @@ import com.cobblemon.mod.common.platform.events.ClientTickEvent
 import com.cobblemon.mod.common.platform.events.ItemTooltipEvent
 import com.cobblemon.mod.common.platform.events.PlatformEvents
 import com.cobblemon.mod.common.platform.events.RenderEvent
+import com.cobblemon.mod.common.util.AssetLoading
+import com.cobblemon.mod.common.util.AssetLoading.toPath
 import com.cobblemon.mod.common.util.cobblemonResource
 import com.cobblemon.mod.common.util.isUsingPokedex
 import com.cobblemon.mod.fabric.CobblemonFabric
@@ -79,8 +80,16 @@ class CobblemonFabricClient: ClientModInitializer, CobblemonClientImplementation
     override fun onInitializeClient() {
         registerParticleFactory(CobblemonParticles.SNOWSTORM_PARTICLE_TYPE, SnowstormParticleType::Factory)
         CobblemonClient.initialize(this)
-        ModelLoadingPlugin.register {
-            PokeBalls.all().forEach { pokeBall -> it.addModels(pokeBall.model3d) }
+        ModelLoadingPlugin.register { it ->
+            // yikes in fabric
+            // we dont know which balls we have as of moment on client before world load
+            // but we need to bake them anyway :(
+            AssetLoading
+                .allAtPath(cobblemonResource("models/item/poke_ball").toPath()!!)
+                .forEach { path ->
+                    it.addModels(cobblemonResource(path), cobblemonResource("item/$path"))
+                }
+
             PokedexType.entries.toList().forEach { pokedex ->
                 it.addModels(
                     pokedex.getItemModelPath(),
@@ -92,6 +101,8 @@ class CobblemonFabricClient: ClientModInitializer, CobblemonClientImplementation
             }
             CobblemonItems.wearables.forEach { wearable -> it.addModels(wearable.getModel3d()) }
         }
+
+
 
         CobblemonFabric.networkManager.registerClientHandlers()
 

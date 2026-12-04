@@ -1,0 +1,11 @@
+{
+  "model_2d": "cobblemon:poke_ball/lure_ball",
+  "model_3d": "cobblemon:item/poke_ball/lure_ball_model",
+  "water_drag": 0.8,
+  "throw_power": 1.25,
+  "modifier": {
+    "variant": "expression",
+    "query": "q.pokemon.entity.has_aspect('fished') ? 4.0 : 1.0"
+  },
+  "effects": []
+}
