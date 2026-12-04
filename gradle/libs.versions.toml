@@ -3,17 +3,21 @@
 kotlin = "2.2.20"
 
 # Plugins
-licenser = "0.6.1"
-shadow = "8.1.1"
+licenser = "0.7.5"
+shadow = "9.6.1"
 blossom = "2.1.0"
 idea-ext = "1.1.7"
 
 # Minecraft Development
-loom = "1.11-SNAPSHOT"
-architectury-plugin = "3.4-SNAPSHOT"
-moddev = "1.0.11"
+loom = "1.17-SNAPSHOT"
+moddev = "2.0.149"
+neoform = "1.21.1-20240808.144430"
+parchment-minecraft = "1.21.1"
+parchment-mappings = "2024.11.17"
 
 # Common
+sponge-mixin = "0.16.3+mixin.0.8.7"
+mixinextras = "0.5.5"
 molang = "1.1.21"
 jei-api = "19.22.1.316"
 appleskin-api = "mc1.21-3.0.5"
@@ -52,13 +56,12 @@ classgraph = "4.8.179"
 [libraries]
 # General Buildscript Plugins
 kotlin = { group = "org.jetbrains.kotlin", name = "kotlin-gradle-plugin", version.ref = "kotlin" }
-loom = { group = "dev.architectury", name = "architectury-loom", version.ref = "loom" }
+loom = { group = "net.fabricmc", name = "fabric-loom", version.ref = "loom" }
 neoforge-moddev = { group = "net.neoforged", name = "moddev-gradle", version.ref = "moddev" }
-architectury = { group = "architectury-plugin", name = "architectury-plugin.gradle.plugin", version.ref = "architectury-plugin" }
-shadow = { group = "com.github.johnrengelman", name = "shadow", version.ref = "shadow" }
+shadow = { group = "com.gradleup.shadow", name = "shadow-gradle-plugin", version.ref = "shadow" }
 blossom = { group = "net.kyori", name = "blossom", version.ref = "blossom" }
 ideaExt = { group = "org.jetbrains.gradle.plugin.idea-ext", name = "org.jetbrains.gradle.plugin.idea-ext.gradle.plugin", version.ref = "idea-ext"}
-licenser = { group = "gradle.plugin.org.cadixdev.gradle", name = "licenser", version.ref = "licenser" }
+licenser = { group = "net.neoforged.licenser", name = "net.neoforged.licenser.gradle.plugin", version.ref = "licenser" }
 
 # Kotlin
 kotlin-stdlib = { group = "org.jetbrains.kotlin", name = "kotlin-stdlib-jdk8", version.ref = "kotlin" }
@@ -66,6 +69,8 @@ kotlin-reflect = { group = "org.jetbrains.kotlin", name = "kotlin-reflect", vers
 
 # Common
 jei-api = { group = "mezz.jei", name = "jei-1.21.1-common-api", version.ref = "jei-api"}
+sponge-mixin = { group = "net.fabricmc", name = "sponge-mixin", version.ref = "sponge-mixin" }
+mixinextras-common = { group = "io.github.llamalad7", name = "mixinextras-common", version.ref = "mixinextras" }
 molang = { group = "local.com.bedrockk", name = "molang", version.ref = "molang" }
 
 # Graal
@@ -101,13 +106,15 @@ mongo-driver-core = { group = "org.mongodb", name = "mongodb-driver-core", versi
 mongo-driver-sync = { group = "org.mongodb", name = "mongodb-driver-sync", version.ref = "mongo" }
 
 # Testing
-junit-fabric = { group = "net.fabricmc", name = "fabric-loader-junit", version.ref = "fabric-loader" }
+junit-jupiter = { group = "org.junit.jupiter", name = "junit-jupiter", version.ref = "junit" }
+junit-platform-launcher = { group = "org.junit.platform", name = "junit-platform-launcher" }
 junit-params = { group = "org.junit.jupiter", name = "junit-jupiter-params", version.ref = "junit" }
 mockito-core = { group = "org.mockito", name = "mockito-core", version.ref = "mockito" }
 mock-kotlin = { group = "io.mockk", name = "mockk", version.ref = "mockk" }
 classgraph = { group = "io.github.classgraph", name = "classgraph", version.ref = "classgraph" }
 
 [bundles]
+common-compileOnly = [ "sponge-mixin", "mixinextras-common" ]
 kotlin = [ "kotlin-stdlib", "kotlin-reflect" ]
 fabric = [ "fabric-kotlin", "fabric-permissions" ]
 common-integrations-compileOnly = [ "adorn-fabric", "jei-api" ]
@@ -115,6 +122,6 @@ fabric-integrations-implementation = [ "mod-menu" ]
 fabric-integrations-runtimeOnly = [ "jei-fabric", "c2me-fabric" ]
 neoforge-integrations-runtimeOnly = [ "jei-neoforge", "c2me-neoforge" ]
 mongo = [ "mongo-driver-core", "mongo-driver-sync" ]
-unitTesting = [ "junit-fabric", "junit-params", "mockito-core", "mock-kotlin", "classgraph" ]
+unitTesting = [ "junit-jupiter", "junit-params", "mockito-core", "mock-kotlin", "classgraph" ]
 
 graal = [ "graal-core", "graal-sdk", "graal-regex", "graal-truffle", "icu4j" ]

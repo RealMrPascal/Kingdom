@@ -1,8 +1,4 @@
-
-import utilities.isSnapshot
-import utilities.version
-import utilities.gitBranch
-import utilities.gitCommit
+import utilities.*
 
 /*
  *
@@ -15,103 +11,123 @@ import utilities.gitCommit
  */
 
 plugins {
-    id("cobblemon.base-conventions")
-    id("cobblemon.publish-conventions")
+	id("cobblemon.base-conventions")
+	id("cobblemon.publish-conventions")
+	id("net.neoforged.moddev")
 
-    id("net.kyori.blossom")
-    id("org.jetbrains.gradle.plugin.idea-ext")
+	id("net.kyori.blossom")
+	id("org.jetbrains.gradle.plugin.idea-ext")
 }
 
-architectury {
-    common("neoforge", "fabric")
+val generateAccessTransformer by tasks.registering(AccessWidenerToTransformer::class) {
+	description = "AW to AT"
+	accessWidener = file(ACCESS_WIDENER)
+	accessTransformer = layout.buildDirectory.file("generated/accesstransformer/accesstransformer.cfg")
+}
+
+neoForge {
+	enable {
+		neoFormVersion = libs.versions.neoform.get()
+		isDisableRecompilation = true
+	}
+	parchment {
+		minecraftVersion = libs.versions.parchment.minecraft.get()
+		mappingsVersion = libs.versions.parchment.mappings.get()
+	}
+	accessTransformers.from(generateAccessTransformer.flatMap { it.accessTransformer })
+	interfaceInjectionData.from(file("src/main/resources/interfaces.json"))
+	addModdingDependenciesTo(sourceSets.test.get())
 }
 
 repositories {
-    maven(url = "${rootProject.projectDir}/deps")
-    maven(url = "https://api.modrinth.com/maven")
-    maven(url = "https://maven.neoforged.net/releases")
-    maven(url = "https://maven.gegy.dev")
-    mavenLocal()
+	maven(url = "${rootProject.projectDir}/deps")
+	maven(url = "https://api.modrinth.com/maven")
+	maven(url = "https://maven.neoforged.net/releases")
+	maven(url = "https://maven.gegy.dev")
+	maven(url = "https://maven.fabricmc.net/")
+	mavenLocal()
 }
 
 dependencies {
-    implementation(libs.bundles.kotlin)
-    modImplementation(libs.fabric.loader)
-    modApi(libs.molang)
+	implementation(libs.bundles.kotlin)
+	compileOnly(libs.fabric.loader)
+	compileOnly(libs.bundles.common.compileOnly)
+	api(libs.molang)
 
-    // Integrations
-    compileOnlyApi(libs.jei.api)
-    modCompileOnly(libs.bundles.common.integrations.compileOnly) {
-        isTransitive = false
-    }
-    // LambDynamicLights is handled differently because we need the Mojang-mappings version of it.
-    modCompileOnly(libs.lambDynamicLights) {
-        capabilities {
-            requireCapability("dev.lambdaurora.lambdynamiclights:api-mojmap")
-        }
-    }
-    // Flywheel has no common dep so just pick one and don't use any platform specific code in common
-    // modCompileOnly(libs.flywheelFabric)
+	// Integrations
+	compileOnlyApi(libs.jei.api)
+	compileOnly(libs.bundles.common.integrations.compileOnly) {
+		isTransitive = false
+	}
+	// LambDynamicLights is handled differently because we need the Mojang-mappings version of it.
+	compileOnly(libs.lambDynamicLights) {
+		capabilities {
+			requireCapability("dev.lambdaurora.lambdynamiclights:api-mojmap")
+		}
+	}
+	// Flywheel has no common dep so just pick one and don't use any platform specific code in common
+	// modCompileOnly(libs.flywheelFabric)
 
-    // Showdown
-    modCompileOnly(libs.graal.core)
+	// Showdown
+	compileOnly(libs.graal.core)
 
-    // Data Storage
-    modCompileOnly(libs.bundles.mongo)
+	// Data Storage
+	compileOnly(libs.bundles.mongo)
 
-    // Unit Testing
-    testImplementation(libs.bundles.unitTesting)
+	// Unit Testing
+	testImplementation(libs.bundles.unitTesting)
+	testRuntimeOnly(libs.junit.platform.launcher)
 }
 
 tasks.withType<Test> {
-    useJUnitPlatform()
-    testLogging {
-        setEvents(listOf("failed"))
-        setExceptionFormat("full")
-    }
+	useJUnitPlatform()
+	testLogging {
+		setEvents(listOf("failed"))
+		setExceptionFormat("full")
+	}
 }
 
-// Git info lives in its own output dir (not processResources) so a new commit only rewrites this one file.
 val writeGitInfo by tasks.registering(WriteProperties::class) {
-    destinationFile = layout.buildDirectory.file("generated/gitInfo/cobblemon-git.properties")
-    property("commit", gitCommit())
-    property("branch", gitBranch())
+	description = ""
+	destinationFile = layout.buildDirectory.file("generated/gitInfo/cobblemon-git.properties")
+	property("commit", gitCommit())
+	property("branch", gitBranch())
 }
 sourceSets.main { output.dir(mapOf("builtBy" to writeGitInfo), layout.buildDirectory.dir("generated/gitInfo")) }
 
 tasks.processResources {
-    exclude("data/**/README.md")
+	exclude("data/**/README.md")
 }
 
 sourceSets {
-    main {
-        blossom {
-            kotlinSources {
-                fun generateLicenseHeader() : String {
-                    val builder = StringBuilder()
-                    builder.append("/*\n")
-                    rootProject.file("HEADER").forEachLine {
-                        if(it.isEmpty()) {
-                            builder.append(" *").append("\n")
-                        } else {
-                            builder.append(" * ").append(it).append("\n")
-                        }
-                    }
+	main {
+		blossom {
+			kotlinSources {
+				fun generateLicenseHeader(): String {
+					val builder = StringBuilder()
+					builder.append("/*\n")
+					rootProject.file("HEADER").forEachLine {
+						if (it.isEmpty()) {
+							builder.append(" *").append("\n")
+						} else {
+							builder.append(" * ").append(it).append("\n")
+						}
+					}
 
-                    return builder.append(" */").append("\n").toString()
-                }
+					return builder.append(" */").append("\n").toString()
+				}
 
-                property("license", generateLicenseHeader())
-                property("modid", "cobblemon")
-                property("version", project.version())
-                property("isSnapshot", if(rootProject.isSnapshot()) "true" else "false")
-                System.getProperty("buildNumber")?.let { property("buildNumber", it) }
-            }
-        }
-    }
+				property("license", generateLicenseHeader())
+				property("modid", "cobblemon")
+				property("version", project.version())
+				property("isSnapshot", if (rootProject.isSnapshot()) "true" else "false")
+				System.getProperty("buildNumber")?.let { property("buildNumber", it) }
+			}
+		}
+	}
 }
 
-// The platform jars are built from :common:jar, so the remapped common jars are only needed by `publish`
-tasks.assemble {
-    setDependsOn(dependsOn.filterNot { (it as? TaskProvider<*>)?.name in setOf("remapJar", "remapSourcesJar") })
+publishing.publications.named<MavenPublication>(project.name) {
+	artifact(tasks.jar)
+	artifact(tasks.named("sourcesJar"))
 }
