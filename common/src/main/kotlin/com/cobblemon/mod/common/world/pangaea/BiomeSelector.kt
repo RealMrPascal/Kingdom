@@ -8,28 +8,43 @@
 
 package com.cobblemon.mod.common.world.pangaea
 
+import com.cobblemon.mod.common.api.pangaea.biome.BiomePlacement
+import com.cobblemon.mod.common.api.pangaea.biome.placement.HeightRange
 import com.mojang.datafixers.util.Pair
 import net.minecraft.world.level.biome.Climate
 
 /**
  * Chooses the biome at a climate point between a dimension's own biomes and Pangaea's. A Pangaea biome only
  * wins where it fits the climate at least as well as the best vanilla biome, so it never takes over whole
- * regions by accident.
+ * regions by accident. Entries with a height limit only compete at block heights inside it.
  *
  * @author MeAlam
  * @since December 4th, 2026
  */
 class BiomeSelector<T>(
 	vanilla: List<Pair<Climate.ParameterPoint, T>>,
-	cobblemon: List<Pair<Climate.ParameterPoint, T>>
+	cobblemon: List<Pair<BiomePlacement, T>>
 ) {
 	private val vanilla = Climate.ParameterList(vanilla.map { Pair.of(it.first, it) })
-	private val cobblemon = Climate.ParameterList(cobblemon.map { Pair.of(it.first, it) })
 
-	fun select(target: Climate.TargetPoint): T {
+	private val cobblemon = cobblemon.groupBy { it.first.y }.map { (y, entries) ->
+		y to Climate.ParameterList(entries.map { Pair.of(it.first.point, Pair.of(it.first.point, it.second)) })
+	}
+
+	fun select(target: Climate.TargetPoint, y: Int?): T {
 		val best = vanilla.findValue(target)
-		val ours = cobblemon.findValue(target)
-		return if (fitness(ours.first, target) <= fitness(best.first, target)) ours.second else best.second
+		var result = best.second
+		var fitness = fitness(best.first, target)
+		for ((range, list) in cobblemon) {
+			if (if (y == null) range != HeightRange.ANY else y !in range) continue
+			val ours = list.findValue(target)
+			val f = fitness(ours.first, target)
+			if (f <= fitness) {
+				result = ours.second
+				fitness = f
+			}
+		}
+		return result
 	}
 
 	companion object {

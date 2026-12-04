@@ -8,6 +8,7 @@
 
 package com.cobblemon.mod.common.api.pangaea.biome
 
+import com.cobblemon.mod.common.api.pangaea.biome.placement.HeightRange
 import com.cobblemon.mod.common.api.pangaea.biome.placement.PlacementContext
 import com.cobblemon.mod.common.api.pangaea.biome.placement.PlacementRule
 import com.mojang.serialization.Codec
@@ -25,7 +26,11 @@ import net.minecraft.world.level.biome.Climate
  * @author MeAlam
  * @since December 4th, 2026
  */
-data class BiomePlacement(override val preset: ResourceLocation, val point: Climate.ParameterPoint) : PlacementRule {
+data class BiomePlacement(
+	override val preset: ResourceLocation,
+	val point: Climate.ParameterPoint,
+	override val y: HeightRange = HeightRange.ANY
+) : PlacementRule {
 	override val shared get() = false
 
 	override fun codec() = MAP_CODEC
@@ -56,8 +61,9 @@ data class BiomePlacement(override val preset: ResourceLocation, val point: Clim
 				parameter("depth", SURFACE) { it.depth() },
 				parameter("weirdness", ANY) { it.weirdness() },
 				Codec.floatRange(0F, 1F).optionalFieldOf("offset", 0F)
-					.forGetter { Climate.unquantizeCoord(it.point.offset()) }
-			).apply(instance) { preset, temperature, humidity, continentalness, erosion, depth, weirdness, offset ->
+					.forGetter { Climate.unquantizeCoord(it.point.offset()) },
+				HeightRange.CODEC.optionalFieldOf("y", HeightRange.ANY).forGetter { it.y }
+			).apply(instance) { preset, temperature, humidity, continentalness, erosion, depth, weirdness, offset, y ->
 				BiomePlacement(
 					preset,
 					Climate.ParameterPoint(
@@ -68,7 +74,8 @@ data class BiomePlacement(override val preset: ResourceLocation, val point: Clim
 						depth,
 						weirdness,
 						Climate.quantizeCoord(offset)
-					)
+					),
+					y
 				)
 			}
 		}

@@ -10,6 +10,7 @@ package com.cobblemon.mod.common.mixin.pangaea;
 
 import com.cobblemon.mod.common.Cobblemon;
 import com.cobblemon.mod.common.CobblemonBiomes;
+import com.cobblemon.mod.common.api.pangaea.biome.BiomePlacement;
 import com.cobblemon.mod.common.world.pangaea.BiomeSelector;
 import com.cobblemon.mod.common.util.biome.RegistryExtensions;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
@@ -22,6 +23,7 @@ import java.util.Optional;
 import java.util.function.Function;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
+import net.minecraft.core.QuartPos;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
@@ -54,6 +56,9 @@ public abstract class MultiNoiseBiomeSourceMixin extends BiomeSource {
 
 	@Unique
 	private volatile BiomeSelector<Holder<Biome>> cobblemon$selector;
+
+	@Unique
+	private static final ThreadLocal<Integer> cobblemon$quartY = new ThreadLocal<>();
 
 	@Shadow
 	private Climate.ParameterList<Holder<Biome>> parameters() {
@@ -88,14 +93,14 @@ public abstract class MultiNoiseBiomeSourceMixin extends BiomeSource {
 			Climate.ParameterList<Holder<Biome>> vanilla = (Climate.ParameterList<Holder<Biome>>) original.call(instance, leftMap, rightMap);
 
 			ResourceLocation preset = cobblemon$presetId(instance.right().orElse(null));
-			List<Pair<Climate.ParameterPoint, ResourceLocation>> placements = preset == null ? List.of() : CobblemonBiomes.placements(preset);
+			List<Pair<BiomePlacement, ResourceLocation>> placements = preset == null ? List.of() : CobblemonBiomes.placements(preset);
 			if (placements.isEmpty()) return cobblemon$parameters = vanilla;
 
 			Optional<? extends HolderGetter<Biome>> biomes = RegistryExtensions.getRegistryLookup(Registries.BIOME);
 			if (biomes.isEmpty()) return vanilla;
 
-			List<Pair<Climate.ParameterPoint, Holder<Biome>>> added = new ArrayList<>();
-			for (Pair<Climate.ParameterPoint, ResourceLocation> placement : placements) {
+			List<Pair<BiomePlacement, Holder<Biome>>> added = new ArrayList<>();
+			for (Pair<BiomePlacement, ResourceLocation> placement : placements) {
 				Optional<? extends Holder<Biome>> biome = biomes.get().get(ResourceKey.create(Registries.BIOME, placement.getSecond()));
 				if (biome.isPresent()) added.add(Pair.of(placement.getFirst(), biome.get()));
 				else Cobblemon.LOGGER.warn("[biomes] {} is not registered, not adding it to {}", placement.getSecond(), preset);
@@ -103,17 +108,29 @@ public abstract class MultiNoiseBiomeSourceMixin extends BiomeSource {
 			if (added.isEmpty()) return cobblemon$parameters = vanilla;
 
 			List<Pair<Climate.ParameterPoint, Holder<Biome>>> all = new ArrayList<>(vanilla.values());
-			all.addAll(added);
+			for (Pair<BiomePlacement, Holder<Biome>> entry : added) all.add(Pair.of(entry.getFirst().getPoint(), entry.getSecond()));
 			cobblemon$selector = new BiomeSelector<>(vanilla.values(), added);
 			Cobblemon.LOGGER.info("[biomes] Added {} climate entries to {}", added.size(), preset);
 			return cobblemon$parameters = new Climate.ParameterList<>(all);
 		}
 	}
 
+	@Inject(method = "getNoiseBiome(IIILnet/minecraft/world/level/biome/Climate$Sampler;)Lnet/minecraft/core/Holder;", at = @At("HEAD"))
+	private void cobblemon$rememberY(int x, int y, int z, Climate.Sampler sampler, CallbackInfoReturnable<Holder<Biome>> cir) {
+		cobblemon$quartY.set(y);
+	}
+
+	@Inject(method = "getNoiseBiome(IIILnet/minecraft/world/level/biome/Climate$Sampler;)Lnet/minecraft/core/Holder;", at = @At("RETURN"))
+	private void cobblemon$forgetY(int x, int y, int z, Climate.Sampler sampler, CallbackInfoReturnable<Holder<Biome>> cir) {
+		cobblemon$quartY.remove();
+	}
+
 	@Inject(method = "getNoiseBiome(Lnet/minecraft/world/level/biome/Climate$TargetPoint;)Lnet/minecraft/core/Holder;", at = @At("HEAD"), cancellable = true)
 	private void cobblemon$selectBiome(Climate.TargetPoint target, CallbackInfoReturnable<Holder<Biome>> cir) {
 		parameters();
 		BiomeSelector<Holder<Biome>> selector = cobblemon$selector;
-		if (selector != null) cir.setReturnValue(selector.select(target));
+		if (selector == null) return;
+		Integer quartY = cobblemon$quartY.get();
+		cir.setReturnValue(selector.select(target, quartY == null ? null : QuartPos.toBlock(quartY)));
 	}
 }

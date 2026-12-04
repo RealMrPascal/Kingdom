@@ -10,6 +10,7 @@ package com.cobblemon.mod.common.world.pangaea.placement
 
 import com.cobblemon.mod.common.api.pangaea.biome.BiomePlacement
 import com.cobblemon.mod.common.api.pangaea.biome.placement.ClimateBoxes
+import com.cobblemon.mod.common.api.pangaea.biome.placement.HeightRange
 import com.cobblemon.mod.common.api.pangaea.biome.placement.PlacementContext
 import com.cobblemon.mod.common.api.pangaea.biome.placement.PlacementField
 import com.cobblemon.mod.common.api.pangaea.biome.placement.PlacementRule
@@ -28,7 +29,8 @@ import java.util.Optional
  * ranges. Fields are combined with "and", the words inside a field with "or"; [exclude] cuts areas out and
  * [inside] limits the rule to where given vanilla biomes generate, which makes the biome a variant of them. It
  * compiles by intersecting the boxes of every field, so a description can become several vanilla boxes. A missing
- * [depth] means the surface (also continuing underground, like vanilla surface biomes), except inside [exclude].
+ * [depth] means the surface (also continuing underground, like vanilla surface biomes), except inside [exclude],
+ * and below the surface when [y] is given, since a height limit is meant for cave biomes.
  *
  * @author MeAlam
  * @since December 4th, 2026
@@ -45,6 +47,7 @@ data class ClimatePlacement(
 	val weirdness: PlacementField? = null,
 	val exclude: List<ClimatePlacement> = emptyList(),
 	val inside: List<ResourceLocation> = emptyList(),
+	override val y: HeightRange = HeightRange.ANY,
 	override val rarity: Float = 1F,
 	override val priority: Int = 0,
 	val offset: Float = 0F
@@ -52,7 +55,7 @@ data class ClimatePlacement(
 	override fun codec() = MAP_CODEC
 
 	override fun compile(context: PlacementContext): List<Climate.ParameterPoint> =
-		area(context, depth ?: SURFACE).mapNotNull(::clampUnderground)
+		area(context, depth ?: if (y == HeightRange.ANY) SURFACE else BELOW_SURFACE).mapNotNull(::clampUnderground)
 			.map { ClimateBoxes.withOffset(it, Climate.quantizeCoord(offset)) }
 
 	/**
@@ -89,11 +92,15 @@ data class ClimatePlacement(
 		(null to ClimateBoxes.WEIRDNESS) to weirdness
 	)
 
-	override fun validate(): String? =
-		if (rarity <= 0F || rarity > 1F) "rarity must be above 0 and at most 1, got $rarity" else null
+	override fun validate(): String? = when {
+		rarity <= 0F || rarity > 1F -> "rarity must be above 0 and at most 1, got $rarity"
+		exclude.any { it.y != HeightRange.ANY } -> "exclude can't use y, limit the height on the placement itself"
+		else -> null
+	}
 
 	companion object {
 		private val SURFACE = PlacementField.Terms(listOf("surface"))
+		private val BELOW_SURFACE = PlacementField.Terms(listOf("underground", "deep_underground"))
 		private val UNIT = ClimateBoxes.span(-1F, 1F)
 
 		@JvmField
@@ -133,13 +140,14 @@ data class ClimatePlacement(
 					.forGetter { it.exclude },
 				Codec.withAlternative(ResourceLocation.CODEC.listOf(), ResourceLocation.CODEC) { listOf(it) }
 					.optionalFieldOf("inside", emptyList()).forGetter { it.inside },
+				HeightRange.CODEC.optionalFieldOf("y", HeightRange.ANY).forGetter { it.y },
 				RARITY.optionalFieldOf("rarity", 1F).forGetter { it.rarity },
 				Codec.INT.optionalFieldOf("priority", 0).forGetter { it.priority },
 				Codec.floatRange(0F, 1F).optionalFieldOf("offset", 0F).forGetter { it.offset }
-			).apply(instance) { preset, t, h, dist, terrain, depth, c, e, w, exclude, inside, rarity, priority, offset ->
+			).apply(instance) { preset, t, h, dist, terrain, depth, c, e, w, exclude, inside, y, rarity, priority, offset ->
 				ClimatePlacement(
 					preset, t.orElse(null), h.orElse(null), dist.orElse(null), terrain.orElse(null), depth.orElse(null),
-					c.orElse(null), e.orElse(null), w.orElse(null), exclude, inside, rarity, priority, offset
+					c.orElse(null), e.orElse(null), w.orElse(null), exclude, inside, y, rarity, priority, offset
 				)
 			}
 		}

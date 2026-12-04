@@ -25,7 +25,8 @@ anything: this biome appears at any distance from the ocean, because `distance` 
   just behind it.
 - **A range** like `"cold..warm"` means everything from cold to warm (cold, temperate and warm). Ranges work for
   `temperature`, `humidity` and `distance`.
-- **A missing field** means "any", except `depth`, which means "on the surface".
+- **A missing field** means "any", except `depth`, which means "on the surface" (or "below the surface"
+  when `y` is given).
 
 ```json
 {
@@ -116,6 +117,20 @@ Good to know about cave biomes:
 - Underground biomes never show up on the surface, so the coverage report leaves them out. Check them with
   `/locate biome` and `/pangaea here` underground.
 
+### `y`
+
+`depth` is measured from the terrain surface, so the same depth is higher under mountains than under plains.
+To pin a biome to fixed block heights, for example the deepslate layer, use `y`:
+
+```json
+{ "placement": { "humidity": "arid", "y": { "max": 0 } } }
+```
+
+`min` and `max` are block heights, both included, and either can be left out. With `y` given, a missing `depth`
+means "below the surface" (`underground` and `deep_underground`) instead of "on the surface". Biomes are stored
+per 4 blocks, so the edge snaps to steps of 4. `y` can't be used inside `exclude`, and the coverage report leaves
+height-limited biomes out.
+
 ## Variants of other biomes
 
 `inside` limits your biome to where certain vanilla biomes generate. Together with `rarity` you get a variant:
@@ -185,6 +200,7 @@ mix them with words in one placement:
 | `erosion` | a number or `[min, max]` | how flat the land is: low values are mountains, high values are flat |
 | `weirdness` | a number or `[min, max]` | ridges and rivers, the raw value behind most `terrain` words |
 | `offset` | 0 … 1 | makes the biome lose ties against others; `0` by default |
+| `y` | `{ "min": …, "max": … }` | block heights, see [`y`](#y); also works in `parameters` |
 | `preset` | an id | the dimension, `minecraft:overworld` by default |
 
 ```json

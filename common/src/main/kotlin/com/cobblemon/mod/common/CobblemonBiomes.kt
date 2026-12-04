@@ -8,6 +8,7 @@
 
 package com.cobblemon.mod.common
 
+import com.cobblemon.mod.common.api.pangaea.biome.BiomePlacement
 import com.cobblemon.mod.common.api.pangaea.biome.CobblemonBiome
 import com.cobblemon.mod.common.platform.PlatformRegistry
 import com.mojang.datafixers.util.Pair
@@ -18,7 +19,6 @@ import net.minecraft.core.registries.Registries
 import net.minecraft.resources.ResourceKey
 import net.minecraft.resources.ResourceLocation
 import net.minecraft.world.level.biome.Biome
-import net.minecraft.world.level.biome.Climate
 
 /**
  * The Pangaea biomes of the current world and their registration into the biome registry. Biome sources ask it
@@ -37,8 +37,8 @@ object CobblemonBiomes : PlatformRegistry<Registry<Biome>, ResourceKey<Registry<
 		internal set
 
 	@JvmStatic
-	fun placements(preset: ResourceLocation): List<Pair<Climate.ParameterPoint, ResourceLocation>> =
-		biomes.flatMap { (id, biome) -> biome.placements.filter { it.preset == preset }.map { Pair.of(it.point, id) } }
+	fun placements(preset: ResourceLocation): List<Pair<BiomePlacement, ResourceLocation>> =
+		biomes.flatMap { (id, biome) -> biome.placements.filter { it.preset == preset }.map { Pair.of(it, id) } }
 
 	@JvmStatic
 	fun register(registry: WritableRegistry<Biome>, data: Map<ResourceLocation, CobblemonBiome>) {

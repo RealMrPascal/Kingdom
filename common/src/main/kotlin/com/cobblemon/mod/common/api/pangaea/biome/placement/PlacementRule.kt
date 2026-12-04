@@ -23,7 +23,7 @@ import net.minecraft.world.level.biome.Climate
  * that compiles into vanilla climate boxes. New ways to describe an area are added by registering a type in
  * [PangaeaRegistries.PLACEMENT_RULES]; an entry without a `type` is a `climate` rule. The [priority] and [rarity]
  * are read by the placement resolver, which shares the boxes of competing biomes after every rule is compiled;
- * rules that are not [shared] keep their boxes exactly as compiled.
+ * rules that are not [shared] keep their boxes exactly as compiled. [y] limits the block heights the boxes apply at.
  *
  * @author MeAlam
  * @since December 4th, 2026
@@ -33,6 +33,7 @@ interface PlacementRule : PangaeaType<PlacementRule> {
 	val priority: Int get() = 0
 	val rarity: Float get() = 1F
 	val shared: Boolean get() = true
+	val y: HeightRange get() = HeightRange.ANY
 
 	fun compile(context: PlacementContext): List<Climate.ParameterPoint>
 

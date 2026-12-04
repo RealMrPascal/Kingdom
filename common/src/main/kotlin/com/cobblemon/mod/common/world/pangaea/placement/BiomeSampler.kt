@@ -11,6 +11,7 @@ package com.cobblemon.mod.common.world.pangaea.placement
 import com.cobblemon.mod.common.Cobblemon
 import com.cobblemon.mod.common.CobblemonBiomes
 import com.cobblemon.mod.common.api.pangaea.Pangaea
+import com.cobblemon.mod.common.api.pangaea.biome.placement.HeightRange
 import net.minecraft.Util
 import net.minecraft.core.QuartPos
 import net.minecraft.resources.ResourceKey
@@ -86,7 +87,7 @@ object BiomeSampler {
 			val share = (counts[id] ?: 0) / total
 			val placements = CobblemonBiomes.biomes[id]?.placements.orEmpty()
 			when {
-				placements.none { 0L in it.point.depth().min()..it.point.depth().max() } -> Unit
+				placements.none { 0L in it.point.depth().min()..it.point.depth().max() && it.y == HeightRange.ANY } -> Unit
 				share == 0.0 -> lines += "  WARNING: $id never generated in the sample area"
 				share < RARE -> lines += "  WARNING: $id is very rare here (%.3f%%)".format(100 * share)
 			}

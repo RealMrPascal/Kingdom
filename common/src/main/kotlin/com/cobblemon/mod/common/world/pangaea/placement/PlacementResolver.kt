@@ -81,7 +81,8 @@ object PlacementResolver {
 			placements.getOrPut(claim.biome) { mutableListOf() } += split(claim).map {
 				BiomePlacement(
 					claim.rule.preset,
-					it
+					it,
+					claim.rule.y
 				)
 			}
 		}
@@ -91,7 +92,7 @@ object PlacementResolver {
 	}
 
 	private fun competes(a: Claim, b: Claim) =
-		a.biome != b.biome && a.boxes.any { x -> b.boxes.any { y -> ClimateBoxes.overlaps(x, y) } }
+		a.biome != b.biome && a.rule.y.overlaps(b.rule.y) && a.boxes.any { x -> b.boxes.any { y -> ClimateBoxes.overlaps(x, y) } }
 
 	private fun pack(claims: List<Claim>, warnings: MutableList<String>) {
 		val fixed = claims.filter { !it.rule.shared }

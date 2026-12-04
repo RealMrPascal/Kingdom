@@ -11,6 +11,7 @@ package com.cobblemon.mod.common.command
 import com.cobblemon.mod.common.Cobblemon
 import com.cobblemon.mod.common.CobblemonBiomes
 import com.cobblemon.mod.common.api.pangaea.Pangaea
+import com.cobblemon.mod.common.api.pangaea.biome.placement.HeightRange
 import com.cobblemon.mod.common.api.pangaea.biome.placement.PlacementVocabulary
 import com.cobblemon.mod.common.world.pangaea.BiomeSelector
 import com.cobblemon.mod.common.world.pangaea.placement.BiomeSampler
@@ -112,7 +113,8 @@ object PangaeaCommand {
 		val biome = level.getBiome(pos).unwrapKey().map(ResourceKey<*>::location).orElse(null)
 		val pangaea = biome?.let { CobblemonBiomes.biomes[it] }
 		if (pangaea != null) {
-			val best = pangaea.placements.withIndex().minBy { BiomeSelector.fitness(it.value.point, target) }
+			val best = pangaea.placements.withIndex().filter { pos.y in it.value.y }.ifEmpty { pangaea.placements.withIndex().toList() }
+				.minBy { BiomeSelector.fitness(it.value.point, target) }
 			lines += "Biome: $biome, a Pangaea biome, picked by its climate box #${best.index + 1}: ${
 				PlacementVocabulary.describe(
 					best.value.point
@@ -121,7 +123,7 @@ object PangaeaCommand {
 		} else {
 			lines += "Biome: $biome, not a Pangaea biome"
 			CobblemonBiomes.biomes.flatMap { (id, b) ->
-				b.placements.map {
+				b.placements.filter { pos.y in it.y }.map {
 					id to BiomeSelector.fitness(
 						it.point,
 						target
@@ -149,7 +151,8 @@ object PangaeaCommand {
 		val lines =
 			mutableListOf("$id: ${biome.rules.size} placement rule(s), ${biome.placements.size} climate box(es)")
 		biome.placements.forEachIndexed { i, placement ->
-			lines += "  #${i + 1} [${placement.preset}] ${PlacementVocabulary.describe(placement.point)}"
+			lines += "  #${i + 1} [${placement.preset}] ${PlacementVocabulary.describe(placement.point)}" +
+					if (placement.y == HeightRange.ANY) "" else ", y ${placement.y.min}..${placement.y.max}"
 		}
 		send(source, lines)
 		return 1
