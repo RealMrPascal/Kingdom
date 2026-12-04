@@ -1,0 +1,24 @@
+{
+  "textures": {
+    "rotom": "cobblemon:block/functional/monitor/monitor_rotom",
+    "particle": "cobblemon:block/functional/monitor/monitor_particle"
+  },
+  "elements": [
+    {
+      "name": "overlay",
+      "from": [3, 6, 1.99],
+      "to": [13, 14, 1.99],
+      "faces": {
+        "north": {"uv": [0, 0, 10, 8], "texture": "#rotom"}
+      }
+    },
+    {
+      "name": "inner_overlay",
+      "from": [3.5, 6.5, 1.985],
+      "to": [12.5, 13.5, 1.985],
+      "faces": {
+        "north": {"uv": [7, 9, 16, 16], "texture": "#rotom"}
+      }
+    }
+  ]
+}

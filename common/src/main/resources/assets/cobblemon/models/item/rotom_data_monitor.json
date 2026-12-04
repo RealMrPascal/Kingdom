@@ -1,3 +1,9 @@
 {
-  "parent": "cobblemon:block/monitor"
+  "parent": "cobblemon:block/rotom_data_monitor",
+  "textures": {
+    "8": "cobblemon:block/functional/monitor/monitor_screen_type_electric",
+    "texture": "cobblemon:block/functional/monitor/monitor",
+    "side": "cobblemon:block/functional/monitor/monitor_side",
+    "particle": "cobblemon:block/functional/monitor/monitor_particle"
+  }
 }

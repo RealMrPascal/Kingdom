@@ -27,6 +27,7 @@ import net.minecraft.world.level.block.HorizontalDirectionalBlock
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.block.state.StateDefinition
 import net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING
+import net.minecraft.world.level.block.state.properties.BooleanProperty
 import net.minecraft.world.phys.BlockHitResult
 import net.minecraft.world.phys.Vec3
 import net.minecraft.world.phys.shapes.CollisionContext
@@ -34,10 +35,15 @@ import net.minecraft.world.phys.shapes.VoxelShape
 
 class RotomMonitorBlock(settings: Properties) : Block(settings), PokemonDisguiseBlock {
 
+    companion object {
+        val OVERLAY: BooleanProperty = BooleanProperty.create("overlay")
+    }
+
     init {
         registerDefaultState(stateDefinition.any()
             .setValue(HorizontalDirectionalBlock.FACING, Direction.NORTH)
             .setValue(MonitorBlock.SCREEN, MonitorBlock.MonitorScreen.OFF)
+            .setValue(OVERLAY, true)
         )
     }
 
@@ -48,10 +54,11 @@ class RotomMonitorBlock(settings: Properties) : Block(settings), PokemonDisguise
     override fun createBlockStateDefinition(builder: StateDefinition.Builder<Block?, BlockState?>) {
         builder.add(HorizontalDirectionalBlock.FACING)
         builder.add(MonitorBlock.SCREEN)
+        builder.add(OVERLAY)
     }
 
     override fun attack(state: BlockState, level: Level, pos: BlockPos, player: Player) {
-        if (!level.isClientSide) {
+        if (!level.isClientSide && !player.isCreative) {
             spawnPokemon(level, pos, state, player as ServerPlayer)
         }
         return super.attack(state, level, pos, player)
@@ -86,12 +93,17 @@ class RotomMonitorBlock(settings: Properties) : Block(settings), PokemonDisguise
     }
 
     override val levelRange = 35..60
+
     override val pokemonArgs = "rotom"
+
     override val spawnSound = CobblemonSounds.MONITOR_BREAK
+
     override val offset = Vec3(0.0, 1.0, 0.0)
+
     override fun getReplacementBlock(originalState: BlockState): BlockState =
         CobblemonBlocks.MONITOR.defaultBlockState()
             .setValue(HorizontalDirectionalBlock.FACING, originalState.getValue(HorizontalDirectionalBlock.FACING))
             .setValue(MonitorBlock.NATURAL, true)
+
     override fun getPokemonFacing(state: BlockState): Direction = state.getValue(HORIZONTAL_FACING).opposite
 }

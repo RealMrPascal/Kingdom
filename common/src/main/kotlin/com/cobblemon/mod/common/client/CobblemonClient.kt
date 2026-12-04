@@ -527,7 +527,9 @@ object CobblemonClient {
             CobblemonBlocks.WAXED_COPPER_FAN,
             CobblemonBlocks.WAXED_EXPOSED_COPPER_FAN,
             CobblemonBlocks.WAXED_WEATHERED_COPPER_FAN,
-            CobblemonBlocks.WAXED_OXIDIZED_COPPER_FAN
+            CobblemonBlocks.WAXED_OXIDIZED_COPPER_FAN,
+
+            CobblemonBlocks.ROTOM_MONITOR
         )
 
         this.createBoatModelLayers()
