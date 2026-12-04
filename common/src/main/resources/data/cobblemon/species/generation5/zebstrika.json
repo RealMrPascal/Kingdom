@@ -6,6 +6,7 @@
   "maleRatio": 0.5,
   "height": 16,
   "weight": 795,
+  "silenceStepSounds": true,
   "pokedex": [
     "cobblemon.species.zebstrika.desc"
   ],

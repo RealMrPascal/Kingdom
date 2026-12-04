@@ -7,6 +7,7 @@
   "maleRatio": 0.5,
   "height": 20,
   "weight": 820,
+  "silenceStepSounds": true,
   "pokedex": [
     "cobblemon.species.flygon.desc"
   ],

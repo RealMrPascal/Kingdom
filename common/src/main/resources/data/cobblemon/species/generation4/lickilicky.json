@@ -6,6 +6,7 @@
   "maleRatio": 0.5,
   "height": 17,
   "weight": 1400,
+  "silenceStepSounds": true,
   "pokedex": [
     "cobblemon.species.lickilicky.desc"
   ],

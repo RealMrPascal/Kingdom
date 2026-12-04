@@ -1730,6 +1730,10 @@
 						"1.25": [0, 0, 0]
 					}
 				}
+			},
+			"timeline": {
+				"0.3333": "q.run_molang('cobblemon:stepsound_standard_medium');",
+				"0.9583": "q.run_molang('cobblemon:stepsound_standard_medium');"
 			}
 		},
 		"animation.sneasler.ground_walk_basket": {
@@ -2422,6 +2426,10 @@
 					"rotation": [-50, 0, 0],
 					"position": [0, -3.75, 0]
 				}
+			},
+			"timeline": {
+				"0.1667": "q.run_molang('cobblemon:stepsound_standard_medium');",
+				"0.4167": "q.run_molang('cobblemon:stepsound_standard_medium');"
 			}
 		},
 		"animation.sneasler.ground_run_basket": {

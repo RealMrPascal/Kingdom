@@ -6,6 +6,7 @@
   "maleRatio": 0.5,
   "height": 9,
   "weight": 310,
+  "silenceStepSounds": true,
   "pokedex": [
     "cobblemon.species.skiddo.desc"
   ],

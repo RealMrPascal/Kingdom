@@ -57,6 +57,9 @@
       "rouseChance": 0.0042
     },
     "moving": {
+      "walk": {
+        "walkSpeed": 0.3
+      },
       "fly": {
         "canFly": true
       },
