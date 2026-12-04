@@ -7,7 +7,7 @@
     "cobblemon:river_seagrass"
   ],
   "spawners": "cobblemon:freshwater",
-  "parameters": [
+  "placement": [
     null,
     "cobblemon:lake"
   ],

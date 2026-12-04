@@ -16,6 +16,7 @@ import com.cobblemon.mod.common.api.pangaea.biome.CobblemonBiome
 import com.cobblemon.mod.common.api.pangaea.modifier.BiomeModifiers
 import com.cobblemon.mod.common.api.reactive.SimpleObservable
 import com.cobblemon.mod.common.util.cobblemonResource
+import com.cobblemon.mod.common.world.pangaea.placement.PlacementResolver
 import com.cobblemon.mod.common.world.pangaea.preset.BiomeJsonResolver
 import com.google.gson.JsonElement
 import com.google.gson.JsonParser
@@ -46,6 +47,7 @@ object Pangaea : DataRegistry {
 
 	const val BIOMES = "pangaea/biome"
 	const val WORLDGEN_MODIFIERS = "pangaea/worldgen_modifier"
+	const val PLACEMENT = "pangaea/placement"
 
 	@JvmStatic
 	fun onBiomesLoaded(
@@ -119,7 +121,14 @@ object Pangaea : DataRegistry {
 					unknown
 				)
 			}
-		}
+		}.also(::place)
+	}
+
+	private fun place(biomes: Map<ResourceLocation, CobblemonBiome>) {
+		val result = PlacementResolver.resolve(biomes.mapValues { it.value.rules })
+		biomes.forEach { (id, biome) -> biome.placements = result.placements[id].orEmpty() }
+		result.warnings.forEach { Cobblemon.LOGGER.warn("[{}] {}", PLACEMENT, it) }
+		Cobblemon.LOGGER.info("[{}] Climate boxes per biome: {}", PLACEMENT, result.placements.mapValues { it.value.size })
 	}
 
 	private fun <T> load(

@@ -7,6 +7,8 @@ It is meant to be read, not played: the biomes are valid, but deliberately overl
 |---|---|
 | `pangaea/biome/everything.json` | every biome key, each as a list mixing preset ids and inline values |
 | `pangaea/biome/minimal.json` | the smallest useful biome: a template plus the climate axes the template leaves open |
+| `pangaea/biome/placed.json` | drops the template's `parameters` box with `null`, then `placement` in words: a preset, a range, an or-list, `exclude`, `rarity`, and a second rule mixing words with raw `weirdness`, `priority` and `offset` |
+| `pangaea/biome/plains_variant.json` | a rare variant of vanilla plains with `inside` |
 | `pangaea/biome/vanilla_style.json` | a plain vanilla biome JSON with `parameters`, no Pangaea extras |
 | `pangaea/template/base.json` | a full template built only from presets, fixing `temperature` for every biome using it |
 | `pangaea/template/forest_base.json` | a template building on another template |
@@ -20,6 +22,7 @@ It is meant to be read, not played: the biomes are valid, but deliberately overl
 | `pangaea/preset/creature/every_category.json` | every mob category |
 | `pangaea/preset/spawn_cost/endermen.json` | spawn costs |
 | `pangaea/preset/climate/*` | every climate field, including `temperature_modifier` |
+| `pangaea/preset/placement/coastal.json` | a placement preset: sets `distance` and `depth` on every placement |
 | `pangaea/preset/parameters/cold_band.json` | an object preset: sets one axis on every box |
 | `pangaea/preset/parameters/two_islands.json` | a list preset: adds boxes, using every box field |
 | `pangaea/preset/terrain/plateau.json` | a terrain entry with `height`, `noise_settings`, `blend`, `falloff` and `variation` |

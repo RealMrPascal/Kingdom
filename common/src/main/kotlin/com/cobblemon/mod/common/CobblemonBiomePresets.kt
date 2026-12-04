@@ -39,5 +39,7 @@ object CobblemonBiomePresets {
 	val CLIMATE = register(PresetSection("climate", "climate", null, PresetMergers.OBJECT))
 	val PARAMETERS =
 		register(PresetSection("parameters", "parameters", "parameters", PresetMergers.PLACEMENTS, listValued = true))
+	val PLACEMENT =
+		register(PresetSection("placement", "placement", "placement", PresetMergers.PLACEMENTS, listValued = true))
 	val TERRAIN = register(PresetSection("terrain", "terrain", "terrain", PresetMergers.LIST, listValued = true))
 }

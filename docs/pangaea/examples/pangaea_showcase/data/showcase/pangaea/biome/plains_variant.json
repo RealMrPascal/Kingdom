@@ -1,0 +1,5 @@
+{
+  "template": "showcase:base",
+  "parameters": null,
+  "placement": { "inside": "minecraft:plains", "distance": "inland", "rarity": "rare", "priority": 5 }
+}

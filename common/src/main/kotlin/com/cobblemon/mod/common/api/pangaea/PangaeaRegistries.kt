@@ -9,6 +9,7 @@
 package com.cobblemon.mod.common.api.pangaea
 
 import com.cobblemon.mod.common.CobblemonWorldgenModifiers
+import com.cobblemon.mod.common.api.pangaea.biome.placement.PlacementRule
 import com.cobblemon.mod.common.api.pangaea.modifier.WorldgenModifier
 import com.cobblemon.mod.common.api.pangaea.modifier.component.BlendMode
 import com.cobblemon.mod.common.api.pangaea.modifier.component.Falloff
@@ -17,8 +18,8 @@ import com.cobblemon.mod.common.api.pangaea.modifier.terrain.TerrainOperation
 import com.cobblemon.mod.common.api.pangaea.registry.PangaeaTypeRegistry
 
 /**
- * The type registries of Pangaea's modifier system, where mods add their own worldgen modifiers, terrain
- * operations, masks, falloff curves and blend modes. Cobblemon's own types are registered by
+ * The type registries of Pangaea, where mods add their own worldgen modifiers, terrain operations, masks, falloff
+ * curves, blend modes and biome placement rules. Cobblemon's own types are registered by
  * [CobblemonWorldgenModifiers] the first time any of these registries is used.
  *
  * @author MeAlam
@@ -41,4 +42,7 @@ object PangaeaRegistries {
 
 	@JvmField
 	val BLEND_MODES = PangaeaTypeRegistry<BlendMode>("blend mode", bootstrap)
+
+	@JvmField
+	val PLACEMENT_RULES = PangaeaTypeRegistry<PlacementRule>("placement rule", bootstrap)
 }

@@ -1,0 +1,16 @@
+{
+  "template": "showcase:base",
+  "parameters": null,
+  "placement": [
+    "showcase:coastal",
+    {
+      "temperature": "cold..temperate",
+      "humidity": ["humid", "wet"],
+      "exclude": { "terrain": "peaks" },
+      "rarity": "uncommon"
+    },
+    [
+      { "temperature": "frozen", "terrain": "mountains", "weirdness": [0.4, 0.5667], "priority": 1, "offset": 0.05 }
+    ]
+  ]
+}

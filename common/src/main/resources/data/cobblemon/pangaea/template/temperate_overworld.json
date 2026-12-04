@@ -11,10 +11,5 @@
     "cobblemon:overworld_monsters"
   ],
   "spawn_costs": {},
-  "parameters": {
-    "temperature": [
-      0.2,
-      1.0
-    ]
-  }
+  "placement": { "temperature": "warm..hot" }
 }

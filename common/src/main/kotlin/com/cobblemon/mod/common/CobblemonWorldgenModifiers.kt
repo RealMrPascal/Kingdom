@@ -8,6 +8,8 @@
 
 package com.cobblemon.mod.common
 
+import com.cobblemon.mod.common.api.pangaea.biome.BiomePlacement
+import com.cobblemon.mod.common.world.pangaea.placement.ClimatePlacement
 import com.cobblemon.mod.common.api.pangaea.PangaeaRegistries
 import com.cobblemon.mod.common.api.pangaea.modifier.WorldgenModifier
 import com.cobblemon.mod.common.util.cobblemonResource
@@ -59,6 +61,10 @@ object CobblemonWorldgenModifiers {
 			register(cobblemonResource("ease_out"), SimpleFalloff.EASE_OUT.codec())
 			register(cobblemonResource("exponential"), ExponentialFalloff.CODEC)
 			register(cobblemonResource("curve"), CurveFalloff.CODEC)
+		}
+		with(PangaeaRegistries.PLACEMENT_RULES) {
+			register(cobblemonResource("climate"), ClimatePlacement.MAP_CODEC)
+			register(cobblemonResource("raw"), BiomePlacement.MAP_CODEC)
 		}
 		with(PangaeaRegistries.BLEND_MODES) {
 			register(cobblemonResource("add"), SimpleBlendMode.ADD.codec())

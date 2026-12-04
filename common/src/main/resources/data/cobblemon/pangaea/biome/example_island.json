@@ -7,6 +7,6 @@
     "cobblemon:warm_seagrass"
   ],
   "spawners": "cobblemon:tropical_shore",
-  "parameters": "cobblemon:island",
+  "placement": "cobblemon:island",
   "terrain": "cobblemon:island"
 }

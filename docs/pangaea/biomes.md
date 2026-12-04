@@ -1,7 +1,7 @@
 # Biome JSON
 
 A file in `data/<namespace>/pangaea/biome/` is a vanilla biome JSON with a few extra keys.
-Any valid vanilla `worldgen/biome` JSON plus `parameters` is already a valid Pangaea biome.
+Any valid vanilla `worldgen/biome` JSON plus `placement` (or `parameters`) is already a valid Pangaea biome.
 
 ## Resolution order
 
@@ -31,6 +31,7 @@ Keys that neither vanilla nor Pangaea knows (usually typos such as `featurs`) ar
 | `spawn_costs` | `preset/spawn_cost/` | `spawn_costs` | merged field by field |
 | `climate` | `preset/climate/` | biome root | merged field by field |
 | `parameters` | `preset/parameters/` | `parameters` | see [Parameters](#parameters) |
+| `placement` | `preset/placement/` | `placement` | like `parameters`; see [placement.md](placement.md) |
 | `terrain` | `preset/terrain/` | `terrain` | appended, duplicates kept |
 
 Plain vanilla keys (`temperature`, `downfall`, `has_precipitation`, `temperature_modifier`,
@@ -47,7 +48,7 @@ Every preset key accepts:
   `"terrain": [null, "mypack:flat"]` replaces the template's terrain instead of adding to it, and `"terrain": null`
   removes it. (`climate` ignores `null`, since it merges into the whole biome.)
 
-For `features`, `parameters` and `terrain` (whose own format is a list), a list **without** any preset id or `null`
+For `features`, `parameters`, `placement` and `terrain` (whose own format is a list), a list **without** any preset id or `null`
 is one inline value. So a vanilla `features` list of lists, a list of several parameter boxes or several terrain
 entries all work as you'd expect. As soon as the list contains a preset id or `null`, each element is its own part.
 
@@ -122,7 +123,15 @@ features should run (see the feature-order note in the [README](README.md#best-p
 A step may be a placed-feature tag (`"#mypack:ores"`), but a tag can't be merged with a list: whichever comes later
 replaces the other. Use the step-keyed object form when you use tags.
 
+## Placement
+
+`placement` decides where the biome generates, described in words such as `"temperature": "cold"` or
+`"terrain": "hills"`. It has its own page: [placement.md](placement.md).
+
 ## Parameters
+
+> **Advanced.** `parameters` is the raw way to say where a biome generates, with Minecraft's climate numbers.
+> Most biomes are easier to write with [`placement`](placement.md). Both can be used in one biome.
 
 `parameters` decides where the biome generates. Each **box** is an object:
 
@@ -165,6 +174,9 @@ To both narrow the existing boxes and add a new one, mix in a preset id so each 
 
 A Pangaea biome only wins a spot when it fits the climate at least as well as the vanilla biome there,
 so it doesn't replace whole regions by accident.
+
+`placement` uses the same merge rules: an object sets its fields on every placement so far, a list adds
+placements.
 
 ## Terrain
 

@@ -12,6 +12,7 @@ Biomes are built from small reusable JSON pieces: **templates** (a whole base bi
 | Page | What it covers |
 |---|---|
 | [biomes.md](biomes.md) | The biome JSON, every key, and how values merge |
+| [placement.md](placement.md) | Where a biome generates: placing biomes in plain words, rarity, variants, debugging commands |
 | [presets.md](presets.md) | Templates and every preset type |
 | [terrain.md](terrain.md) | Terrain and fluid shaping, natural-looking terrain, standalone worldgen modifier files |
 | [examples/](examples/) | `pangaea_showcase`, a datapack that uses every option |
@@ -33,7 +34,8 @@ data/<namespace>/pangaea/
     ├── creature/          mob spawners per category
     ├── spawn_cost/        spawn costs
     ├── climate/           temperature, downfall, precipitation
-    ├── parameters/        where the biome generates in the climate space
+    ├── placement/         where the biome generates, in words
+    ├── parameters/        where the biome generates, as raw climate numbers
     └── terrain/           terrain and fluid shaping
 ```
 
@@ -48,13 +50,13 @@ Sub-folders are allowed everywhere: `preset/feature/ores/deep.json` is the prese
   "template": "mypack:temperate",
   "colors": { "fog_color": 13421772, "grass_color": 8379507 },
   "features": "mypack:meadow_flowers",
-  "parameters": { "temperature": [0.2, 0.5], "humidity": [0.3, 1.0], "weirdness": [0.4, 0.6] },
+  "placement": { "temperature": "warm", "humidity": "wet", "terrain": "hills", "rarity": "uncommon" },
   "terrain": { "type": "cobblemon:terrain", "operation": "raise", "height": 90 }
 }
 ```
 
 This creates the biome `mypack:misty_meadow`. It starts from the template `mypack:temperate`, recolors it,
-adds the flower preset, claims a climate box in the overworld and raises the ground there to about Y 90, with a
+adds the flower preset, places it on warm, wet hills in the overworld (half as often as it could) and raises the ground there to about Y 90, with a
 gently uneven top and soft, irregular edges.
 
 ## How it loads
@@ -77,8 +79,9 @@ Biome ids must not clash with `worldgen/biome` files; a clash is logged and the 
 - **Keep vanilla's feature order.** If two biomes contain the same two features, they must be in the same
   relative order in both, or the game crashes with a "feature order cycle". Copy orders from vanilla biomes and
   combine presets in a consistent order.
-- **Start parameters small.** Narrow climate boxes give small, rare biomes. Use the debug biome-border key
-  bind to check where your biome actually appears.
+- **Describe placements in words.** `placement` with words like `cold` and `hills` is easier to get right than
+  raw `parameters`. Use `rarity` to make a biome rarer and the `/pangaea` debug commands (see
+  [placement.md](placement.md#debugging)) or the debug biome-border key bind to check where it actually appears.
 - **Use `blend` for natural edges.** Terrain changes fade in over `blend` climate units on each side of the biome
   border (default `0.05`).
   `0` gives cliffs at the biome border. See [Making terrain look natural](terrain.md#making-terrain-look-natural).

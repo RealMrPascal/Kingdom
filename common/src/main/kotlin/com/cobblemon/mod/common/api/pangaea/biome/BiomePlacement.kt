@@ -8,19 +8,30 @@
 
 package com.cobblemon.mod.common.api.pangaea.biome
 
+import com.cobblemon.mod.common.api.pangaea.biome.placement.PlacementContext
+import com.cobblemon.mod.common.api.pangaea.biome.placement.PlacementRule
 import com.mojang.serialization.Codec
+import com.mojang.serialization.MapCodec
 import com.mojang.serialization.codecs.RecordCodecBuilder
 import net.minecraft.resources.ResourceLocation
 import net.minecraft.world.level.biome.Climate
 
 /**
  * One climate box of a Pangaea biome: the multi-noise [preset] (dimension) it is added to and the climate
- * range it claims there. Omitted axes cover the whole range, except depth, which defaults to the surface.
+ * range it claims there. Omitted axes cover the whole range, except depth, which defaults to the surface. It is
+ * both the `raw` placement rule (every `parameters` box) and the compiled result of every other rule, which is
+ * what the biome source finally receives.
  *
  * @author MeAlam
  * @since December 4th, 2026
  */
-data class BiomePlacement(val preset: ResourceLocation, val point: Climate.ParameterPoint) {
+data class BiomePlacement(override val preset: ResourceLocation, val point: Climate.ParameterPoint) : PlacementRule {
+	override val shared get() = false
+
+	override fun codec() = MAP_CODEC
+
+	override fun compile(context: PlacementContext) = listOf(point)
+
 	companion object {
 		@JvmField
 		val OVERWORLD: ResourceLocation = ResourceLocation.withDefaultNamespace("overworld")
@@ -35,7 +46,7 @@ data class BiomePlacement(val preset: ResourceLocation, val point: Climate.Param
 			Climate.Parameter.CODEC.optionalFieldOf(name, default).forGetter<BiomePlacement> { get(it.point) }
 
 		@JvmField
-		val CODEC: Codec<BiomePlacement> = RecordCodecBuilder.create { instance ->
+		val MAP_CODEC: MapCodec<BiomePlacement> = RecordCodecBuilder.mapCodec { instance ->
 			instance.group(
 				ResourceLocation.CODEC.optionalFieldOf("preset", OVERWORLD).forGetter { it.preset },
 				parameter("temperature", ANY) { it.temperature() },
@@ -61,5 +72,8 @@ data class BiomePlacement(val preset: ResourceLocation, val point: Climate.Param
 				)
 			}
 		}
+
+		@JvmField
+		val CODEC: Codec<BiomePlacement> = MAP_CODEC.codec()
 	}
 }
