@@ -1,0 +1,13 @@
+[
+  "minecraft:overworld/farm_animals",
+  {
+    "creature": [
+      {
+        "maxCount": 6,
+        "minCount": 4,
+        "type": "minecraft:llama",
+        "weight": 5
+      }
+    ]
+  }
+]

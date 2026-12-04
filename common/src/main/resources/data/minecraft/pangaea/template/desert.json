@@ -1,0 +1,88 @@
+{
+  "features": [
+    "minecraft:overworld/lakes_and_springs",
+    "minecraft:overworld/fossils",
+    "minecraft:overworld/base",
+    {
+      "surface_structures": [
+        "minecraft:desert_well"
+      ]
+    },
+    "minecraft:overworld/ores_and_ore_copper",
+    "minecraft:overworld/underwater_magma",
+    "minecraft:overworld/disk_sand",
+    "minecraft:overworld/disk_clay",
+    "minecraft:overworld/disk_gravel",
+    "minecraft:overworld/flower_default",
+    "minecraft:overworld/patch_grass_badlands",
+    {
+      "vegetal_decoration": [
+        "minecraft:patch_dead_bush_2"
+      ]
+    },
+    "minecraft:common/mushrooms",
+    {
+      "vegetal_decoration": [
+        "minecraft:patch_sugar_cane_desert"
+      ]
+    },
+    "minecraft:overworld/patch_pumpkin",
+    {
+      "vegetal_decoration": [
+        "minecraft:patch_cactus_desert"
+      ]
+    }
+  ],
+  "spawners": [
+    "minecraft:empty",
+    "minecraft:overworld/cave_creatures",
+    "minecraft:overworld/rabbit",
+    "minecraft:overworld/spider",
+    {
+      "monster": [
+        {
+          "maxCount": 4,
+          "minCount": 4,
+          "type": "minecraft:zombie",
+          "weight": 19
+        },
+        {
+          "maxCount": 1,
+          "minCount": 1,
+          "type": "minecraft:zombie_villager",
+          "weight": 1
+        }
+      ]
+    },
+    "minecraft:overworld/skeleton",
+    "minecraft:overworld/monsters",
+    {
+      "monster": [
+        {
+          "maxCount": 4,
+          "minCount": 4,
+          "type": "minecraft:husk",
+          "weight": 80
+        }
+      ]
+    }
+  ],
+  "ambience": [
+    "minecraft:mood/cave",
+    {
+      "music": {
+        "max_delay": 24000,
+        "min_delay": 12000,
+        "replace_current_music": false,
+        "sound": "minecraft:music.overworld.desert"
+      }
+    }
+  ],
+  "colors": [
+    "minecraft:sky/hot",
+    "minecraft:water/default"
+  ],
+  "carvers": "minecraft:overworld",
+  "spawn_costs": {},
+  "climate": "minecraft:hot_and_dry"
+}

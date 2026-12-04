@@ -1,0 +1,10 @@
+{
+  "lakes": [
+    "minecraft:lake_lava_underground",
+    "minecraft:lake_lava_surface"
+  ],
+  "fluid_springs": [
+    "minecraft:spring_water",
+    "minecraft:spring_lava"
+  ]
+}

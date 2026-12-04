@@ -1,0 +1,9 @@
+{
+  "template": "minecraft:snowy_plains",
+  "features": {
+    "surface_structures": [
+      "minecraft:ice_spike",
+      "minecraft:ice_patch"
+    ]
+  }
+}

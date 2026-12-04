@@ -1,0 +1,50 @@
+{
+  "features": [
+    "minecraft:overworld/lakes_and_springs",
+    "minecraft:overworld/base",
+    "minecraft:overworld/ores_and_ore_copper",
+    "minecraft:overworld/underwater_magma",
+    "minecraft:overworld/patch_tall_grass_2",
+    "minecraft:cave/lush_caves",
+    "minecraft:overworld/disk_sand",
+    "minecraft:overworld/disk_clay",
+    "minecraft:overworld/disk_gravel"
+  ],
+  "spawners": [
+    "minecraft:empty",
+    "minecraft:overworld/cave_creatures",
+    {
+      "axolotls": [
+        {
+          "maxCount": 6,
+          "minCount": 4,
+          "type": "minecraft:axolotl",
+          "weight": 10
+        }
+      ]
+    },
+    "minecraft:overworld/spider",
+    "minecraft:overworld/zombies",
+    "minecraft:overworld/skeleton",
+    "minecraft:overworld/monsters",
+    "minecraft:overworld/tropical_fish"
+  ],
+  "ambience": [
+    "minecraft:mood/cave",
+    {
+      "music": {
+        "max_delay": 24000,
+        "min_delay": 12000,
+        "replace_current_music": false,
+        "sound": "minecraft:music.overworld.lush_caves"
+      }
+    }
+  ],
+  "colors": [
+    "minecraft:sky/temperate",
+    "minecraft:water/default"
+  ],
+  "carvers": "minecraft:overworld",
+  "spawn_costs": {},
+  "climate": "minecraft:temperate"
+}

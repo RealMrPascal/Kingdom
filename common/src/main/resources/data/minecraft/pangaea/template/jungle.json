@@ -1,0 +1,69 @@
+{
+  "features": [
+    "minecraft:overworld/lakes_and_springs",
+    "minecraft:overworld/base",
+    "minecraft:overworld/ores_and_ore_copper",
+    "minecraft:overworld/underwater_magma",
+    "minecraft:overworld/disk_sand",
+    "minecraft:overworld/disk_clay",
+    "minecraft:overworld/disk_gravel",
+    {
+      "vegetal_decoration": [
+        "minecraft:bamboo_light",
+        "minecraft:trees_jungle"
+      ]
+    },
+    "minecraft:overworld/flower_warm",
+    "minecraft:jungle/patch_grass_jungle",
+    "minecraft:common/mushrooms",
+    "minecraft:overworld/patch_sugar_cane",
+    "minecraft:overworld/patch_pumpkin",
+    "minecraft:jungle/vines",
+    "minecraft:jungle/patch_melon"
+  ],
+  "spawners": [
+    "minecraft:empty",
+    "minecraft:overworld/cave_creatures",
+    "minecraft:jungle/farm_animals_and_parrot",
+    "minecraft:overworld/spider",
+    "minecraft:overworld/zombies",
+    "minecraft:overworld/skeleton",
+    "minecraft:overworld/monsters",
+    {
+      "creature": [
+        {
+          "maxCount": 2,
+          "minCount": 1,
+          "type": "minecraft:panda",
+          "weight": 1
+        }
+      ],
+      "monster": [
+        {
+          "maxCount": 3,
+          "minCount": 1,
+          "type": "minecraft:ocelot",
+          "weight": 2
+        }
+      ]
+    }
+  ],
+  "ambience": [
+    "minecraft:mood/cave",
+    {
+      "music": {
+        "max_delay": 24000,
+        "min_delay": 12000,
+        "replace_current_music": false,
+        "sound": "minecraft:music.overworld.jungle"
+      }
+    }
+  ],
+  "colors": [
+    "minecraft:sky/jungle",
+    "minecraft:water/default"
+  ],
+  "carvers": "minecraft:overworld",
+  "spawn_costs": {},
+  "climate": "minecraft:jungle"
+}

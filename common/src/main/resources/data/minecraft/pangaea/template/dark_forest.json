@@ -1,0 +1,45 @@
+{
+  "features": [
+    "minecraft:overworld/lakes_and_springs",
+    "minecraft:overworld/base",
+    "minecraft:overworld/ores_and_ore_copper",
+    "minecraft:overworld/underwater_magma",
+    "minecraft:overworld/disk_sand",
+    "minecraft:overworld/disk_clay",
+    "minecraft:overworld/disk_gravel",
+    {
+      "vegetal_decoration": [
+        "minecraft:dark_forest_vegetation"
+      ]
+    },
+    "minecraft:forest/forest_flowers",
+    "minecraft:overworld/flower_default",
+    "minecraft:forest/patch_grass_forest",
+    "minecraft:common/mushrooms",
+    "minecraft:overworld/patch_sugar_cane",
+    "minecraft:overworld/patch_pumpkin"
+  ],
+  "spawners": [
+    "minecraft:empty",
+    "minecraft:overworld/cave_creatures",
+    "minecraft:overworld/farm_animals",
+    "minecraft:overworld/spider",
+    "minecraft:overworld/zombies",
+    "minecraft:overworld/skeleton",
+    "minecraft:overworld/monsters"
+  ],
+  "ambience": [
+    "minecraft:mood/cave",
+    "minecraft:music/forest"
+  ],
+  "colors": [
+    "minecraft:sky/forest",
+    "minecraft:water/default",
+    {
+      "grass_color_modifier": "dark_forest"
+    }
+  ],
+  "carvers": "minecraft:overworld",
+  "spawn_costs": {},
+  "climate": "minecraft:forest"
+}

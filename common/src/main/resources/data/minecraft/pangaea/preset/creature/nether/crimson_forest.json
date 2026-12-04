@@ -1,0 +1,22 @@
+{
+  "monster": [
+    {
+      "maxCount": 4,
+      "minCount": 2,
+      "type": "minecraft:zombified_piglin",
+      "weight": 1
+    },
+    {
+      "maxCount": 4,
+      "minCount": 3,
+      "type": "minecraft:hoglin",
+      "weight": 9
+    },
+    {
+      "maxCount": 4,
+      "minCount": 3,
+      "type": "minecraft:piglin",
+      "weight": 5
+    }
+  ]
+}

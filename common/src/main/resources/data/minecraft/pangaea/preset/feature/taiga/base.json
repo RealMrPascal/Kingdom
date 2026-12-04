@@ -1,0 +1,8 @@
+[
+  "minecraft:overworld/base",
+  {
+    "local_modifications": [
+      "minecraft:forest_rock"
+    ]
+  }
+]

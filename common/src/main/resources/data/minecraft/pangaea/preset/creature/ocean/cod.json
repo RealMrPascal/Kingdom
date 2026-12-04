@@ -1,0 +1,10 @@
+{
+  "water_ambient": [
+    {
+      "maxCount": 6,
+      "minCount": 3,
+      "type": "minecraft:cod",
+      "weight": 15
+    }
+  ]
+}

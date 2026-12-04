@@ -1,0 +1,15 @@
+{
+  "features": [],
+  "spawners": [
+    "minecraft:empty",
+    "minecraft:end/enderman"
+  ],
+  "ambience": "minecraft:mood/cave",
+  "colors": [
+    "minecraft:sky/end",
+    "minecraft:water/default"
+  ],
+  "carvers": {},
+  "spawn_costs": {},
+  "climate": "minecraft:end"
+}

@@ -1,0 +1,62 @@
+{
+  "features": [
+    "minecraft:overworld/lakes_and_springs",
+    "minecraft:overworld/base",
+    "minecraft:overworld/ores_and_ore_copper",
+    "minecraft:overworld/underwater_magma",
+    "minecraft:overworld/disk_sand",
+    "minecraft:overworld/disk_clay",
+    "minecraft:overworld/disk_gravel",
+    "minecraft:overworld/mountain_ores",
+    "minecraft:overworld/patch_tall_grass_2",
+    "minecraft:overworld/patch_grass_plain",
+    {
+      "vegetal_decoration": [
+        "minecraft:flower_cherry",
+        "minecraft:trees_cherry"
+      ]
+    }
+  ],
+  "spawners": [
+    "minecraft:empty",
+    "minecraft:overworld/cave_creatures",
+    {
+      "creature": [
+        {
+          "maxCount": 2,
+          "minCount": 1,
+          "type": "minecraft:pig",
+          "weight": 1
+        }
+      ]
+    },
+    "minecraft:mountain/meadow_animals",
+    "minecraft:overworld/spider",
+    "minecraft:overworld/zombies",
+    "minecraft:overworld/skeleton",
+    "minecraft:overworld/monsters"
+  ],
+  "ambience": [
+    "minecraft:mood/cave",
+    {
+      "music": {
+        "max_delay": 24000,
+        "min_delay": 12000,
+        "replace_current_music": false,
+        "sound": "minecraft:music.overworld.cherry_grove"
+      }
+    }
+  ],
+  "colors": [
+    "minecraft:sky/temperate",
+    {
+      "water_color": 6141935,
+      "water_fog_color": 6141935,
+      "foliage_color": 11983713,
+      "grass_color": 11983713
+    }
+  ],
+  "carvers": "minecraft:overworld",
+  "spawn_costs": {},
+  "climate": "minecraft:meadow"
+}

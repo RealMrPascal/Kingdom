@@ -1,0 +1,72 @@
+{
+  "features": [
+    {
+      "local_modifications": [
+        "minecraft:basalt_pillar"
+      ]
+    },
+    "minecraft:nether/spring_open",
+    "minecraft:nether/patch_fire",
+    "minecraft:nether/patch_soul_fire",
+    "minecraft:nether/glowstone",
+    {
+      "underground_decoration": [
+        "minecraft:patch_crimson_roots"
+      ]
+    },
+    "minecraft:nether/ore_magma",
+    "minecraft:nether/spring_closed",
+    {
+      "underground_decoration": [
+        "minecraft:ore_soul_sand"
+      ]
+    },
+    "minecraft:nether/ores",
+    "minecraft:nether/ancient_debris",
+    "minecraft:nether/spring_lava"
+  ],
+  "spawners": [
+    "minecraft:empty",
+    "minecraft:nether/strider",
+    {
+      "monster": [
+        {
+          "maxCount": 5,
+          "minCount": 5,
+          "type": "minecraft:skeleton",
+          "weight": 20
+        }
+      ]
+    },
+    "minecraft:nether/ghast",
+    "minecraft:nether/enderman"
+  ],
+  "ambience": "minecraft:nether/soul_sand_valley",
+  "colors": [
+    {
+      "fog_color": 1787717,
+      "sky_color": 7254527
+    },
+    "minecraft:water/default"
+  ],
+  "carvers": "minecraft:nether",
+  "spawn_costs": {
+    "minecraft:enderman": {
+      "charge": 0.7,
+      "energy_budget": 0.15
+    },
+    "minecraft:ghast": {
+      "charge": 0.7,
+      "energy_budget": 0.15
+    },
+    "minecraft:skeleton": {
+      "charge": 0.7,
+      "energy_budget": 0.15
+    },
+    "minecraft:strider": {
+      "charge": 0.7,
+      "energy_budget": 0.15
+    }
+  },
+  "climate": "minecraft:hot_and_dry"
+}

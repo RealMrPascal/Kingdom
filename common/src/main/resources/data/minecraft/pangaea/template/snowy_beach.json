@@ -1,0 +1,10 @@
+{
+  "template": "minecraft:stony_shore",
+  "colors": {
+    "sky_color": 8364543,
+    "water_color": 4020182
+  },
+  "climate": {
+    "temperature": 0.05
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "features": [
+    "minecraft:overworld/lakes_and_springs",
+    "minecraft:taiga/base",
+    "minecraft:overworld/ores_and_ore_copper",
+    "minecraft:overworld/underwater_magma",
+    "minecraft:overworld/disk_sand",
+    "minecraft:overworld/disk_clay",
+    "minecraft:overworld/disk_gravel",
+    "minecraft:taiga/patch_large_fern",
+    {
+      "vegetal_decoration": [
+        "minecraft:trees_old_growth_spruce_taiga"
+      ]
+    },
+    "minecraft:overworld/flower_default",
+    "minecraft:taiga/patch_grass_taiga",
+    "minecraft:overworld/patch_dead_bush",
+    "minecraft:taiga/old_growth_mushrooms",
+    "minecraft:common/mushrooms",
+    "minecraft:overworld/patch_sugar_cane",
+    "minecraft:overworld/patch_pumpkin",
+    "minecraft:taiga/patch_berry_common"
+  ],
+  "spawners": [
+    "minecraft:empty",
+    "minecraft:overworld/cave_creatures",
+    "minecraft:taiga/farm_animals",
+    "minecraft:overworld/rabbit",
+    "minecraft:taiga/fox",
+    "minecraft:overworld/spider",
+    "minecraft:overworld/zombies",
+    "minecraft:overworld/skeleton",
+    "minecraft:overworld/monsters"
+  ],
+  "ambience": [
+    "minecraft:mood/cave",
+    "minecraft:music/old_growth_taiga"
+  ],
+  "colors": [
+    "minecraft:sky/taiga",
+    "minecraft:water/default"
+  ],
+  "carvers": "minecraft:overworld",
+  "spawn_costs": {},
+  "climate": "minecraft:taiga"
+}

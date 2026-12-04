@@ -1,0 +1,45 @@
+{
+  "features": [
+    "minecraft:overworld/lakes_and_springs",
+    "minecraft:overworld/base",
+    "minecraft:overworld/ores_and_ore_copper",
+    "minecraft:overworld/underwater_magma",
+    "minecraft:overworld/disk_sand",
+    "minecraft:overworld/disk_clay",
+    "minecraft:overworld/disk_gravel",
+    {
+      "vegetal_decoration": [
+        "minecraft:mushroom_island_vegetation"
+      ]
+    },
+    "minecraft:overworld/taiga_mushrooms",
+    "minecraft:overworld/patch_sugar_cane",
+    "minecraft:overworld/patch_pumpkin"
+  ],
+  "spawners": [
+    "minecraft:empty",
+    "minecraft:overworld/cave_creatures",
+    {
+      "creature": [
+        {
+          "maxCount": 8,
+          "minCount": 4,
+          "type": "minecraft:mooshroom",
+          "weight": 8
+        }
+      ]
+    }
+  ],
+  "ambience": "minecraft:mood/cave",
+  "colors": [
+    "minecraft:sky/jungle",
+    "minecraft:water/default"
+  ],
+  "carvers": "minecraft:overworld",
+  "spawn_costs": {},
+  "climate": {
+    "downfall": 1.0,
+    "has_precipitation": true,
+    "temperature": 0.9
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "creature": [
+    {
+      "maxCount": 4,
+      "minCount": 2,
+      "type": "minecraft:fox",
+      "weight": 8
+    }
+  ]
+}

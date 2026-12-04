@@ -1,0 +1,36 @@
+{
+  "features": [
+    "minecraft:nether/spring_open",
+    "minecraft:nether/patch_fire",
+    "minecraft:nether/patch_soul_fire",
+    "minecraft:nether/glowstone",
+    "minecraft:nether/ore_magma",
+    "minecraft:nether/spring_closed",
+    "minecraft:nether/ores",
+    "minecraft:nether/ancient_debris",
+    "minecraft:nether/spring_lava",
+    "minecraft:common/mushrooms",
+    "minecraft:nether/warped_forest"
+  ],
+  "spawners": [
+    "minecraft:empty",
+    "minecraft:nether/strider",
+    "minecraft:nether/enderman"
+  ],
+  "ambience": "minecraft:nether/warped_forest",
+  "colors": [
+    {
+      "fog_color": 1705242,
+      "sky_color": 7254527
+    },
+    "minecraft:water/default"
+  ],
+  "carvers": "minecraft:nether",
+  "spawn_costs": {
+    "minecraft:enderman": {
+      "charge": 1.0,
+      "energy_budget": 0.12
+    }
+  },
+  "climate": "minecraft:hot_and_dry"
+}

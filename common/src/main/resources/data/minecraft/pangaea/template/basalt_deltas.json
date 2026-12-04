@@ -1,0 +1,44 @@
+{
+  "features": [
+    "minecraft:nether/basalt_deltas",
+    "minecraft:nether/basalt_deltas_blobs",
+    "minecraft:nether/patch_fire",
+    "minecraft:nether/patch_soul_fire",
+    "minecraft:nether/glowstone",
+    "minecraft:nether/mushrooms",
+    "minecraft:nether/ore_magma",
+    "minecraft:nether/basalt_deltas_ores_and_springs",
+    "minecraft:nether/ancient_debris"
+  ],
+  "spawners": [
+    "minecraft:empty",
+    "minecraft:nether/strider",
+    {
+      "monster": [
+        {
+          "maxCount": 1,
+          "minCount": 1,
+          "type": "minecraft:ghast",
+          "weight": 40
+        },
+        {
+          "maxCount": 5,
+          "minCount": 2,
+          "type": "minecraft:magma_cube",
+          "weight": 100
+        }
+      ]
+    }
+  ],
+  "ambience": "minecraft:nether/basalt_deltas",
+  "colors": [
+    {
+      "fog_color": 6840176,
+      "sky_color": 7254527
+    },
+    "minecraft:water/default"
+  ],
+  "carvers": "minecraft:nether",
+  "spawn_costs": {},
+  "climate": "minecraft:hot_and_dry"
+}
