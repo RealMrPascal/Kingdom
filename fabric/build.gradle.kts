@@ -179,10 +179,21 @@ tasks {
 	register<RemapJarTask>("remapCommonJar") {
 		description = "Remaps the common jar to intermediary for Loom consumers"
 		inputFile.set(project(":common").tasks.named<Jar>("jar").flatMap { it.archiveFile })
+		archiveBaseName.set("Cobblemon-common-fabric")
+		archiveVersion.set("${rootProject.version}")
+		addNestedDependencies.set(false)
 		manifest.attributes("Fabric-Loom-Remap" to "true")
 	}
 }
 
+publishing {
+	publications.create<MavenPublication>("commonFabric") {
+		groupId = "com.cobblemon"
+		artifactId = "mod-fabric"
+		version = publishing.publications.getByName<MavenPublication>(project.name).version
+		artifact(tasks.named("remapCommonJar"))
+		artifact(project(":common").tasks.named("sourcesJar"))
+	}
 }
 
 copyJarToRootLibs(tasks.remapJar)
