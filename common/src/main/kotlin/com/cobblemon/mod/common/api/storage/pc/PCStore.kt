@@ -27,6 +27,7 @@ import com.cobblemon.mod.common.net.messages.client.storage.RemoveClientPokemonP
 import com.cobblemon.mod.common.net.messages.client.storage.SwapClientPokemonPacket
 import com.cobblemon.mod.common.net.messages.client.storage.pc.InitializePCPacket
 import com.cobblemon.mod.common.net.messages.client.storage.pc.MoveClientPCPokemonPacket
+import com.cobblemon.mod.common.net.messages.client.storage.pc.SetPCBoxPacket
 import com.cobblemon.mod.common.net.messages.client.storage.pc.SetPCPokemonPacket
 import com.cobblemon.mod.common.net.messages.client.storage.pc.wallpaper.UnlockPCBoxWallpaperPacket
 import com.cobblemon.mod.common.net.messages.server.storage.pc.MovePCPokemonBatchPacket
@@ -66,6 +67,12 @@ open class PCStore(
     val name: MutableComponent
 ) : PokemonStore<PCPosition>() {
     constructor(uuid: UUID): this(uuid, lang("your_pc"))
+
+    data class PCPokemonMove(
+        val pokemonID: UUID,
+        val oldPosition: PCPosition,
+        val newPosition: PCPosition
+    )
 
     val boxes = mutableListOf<PCBox>()
     protected var lockedSize = false
@@ -271,27 +278,39 @@ open class PCStore(
         }
     }
 
-    fun moveBatch(moves: List<Triple<UUID, PCPosition, PCPosition>>): Boolean {
+    fun validateMoves(moves: List<PCPokemonMove>): Boolean {
         if (moves.isEmpty() || moves.size > MovePCPokemonBatchPacket.MAX_MOVES) return false
-        if (moves.map { it.second }.toSet().size != moves.size ||
-            moves.map { it.third }.toSet().size != moves.size ||
-            moves.map { it.first }.toSet().size != moves.size
+        if (moves.map { it.oldPosition }.toSet().size != moves.size ||
+            moves.map { it.newPosition }.toSet().size != moves.size ||
+            moves.map { it.pokemonID }.toSet().size != moves.size
         ) return false
         if (moves.any { (_, source, target) -> !isValidPosition(source) || !isValidPosition(target) }) return false
 
-        val sourcePositions = moves.mapTo(mutableSetOf()) { it.second }
-        val pokemonMoves = moves.map { (pokemonID, source, target) ->
-            val pokemon = get(source)?.takeIf { it.uuid == pokemonID } ?: return false
-            Triple(source, target, pokemon)
+        val sourcePositions = moves.mapTo(mutableSetOf()) { it.oldPosition }
+        val pokemonMoves = moves.map { move ->
+            val pokemon = get(move.oldPosition)?.takeIf { it.uuid == move.pokemonID } ?: return false
+            move to pokemon
         }
-        if (pokemonMoves.any { (_, target, _) -> get(target) != null && target !in sourcePositions }) return false
 
-        pokemonMoves.forEach { (source, target, pokemon) ->
-            setAtPosition(source, null)
-            setAtPosition(target, pokemon)
-            sendPacketToObservers(RemoveClientPokemonPacket(this, pokemon.uuid))
-            sendPacketToObservers(SetPCPokemonPacket(uuid, target) { pokemon })
+        return !pokemonMoves.any { (move, _) -> get(move.newPosition) != null && move.newPosition !in sourcePositions }
+    }
+
+    fun moveBatch(moves: List<PCPokemonMove>): Boolean {
+        if (!validateMoves(moves)) return false
+
+        val pokemonMoves = moves.map { move ->
+            val pokemon = get(move.oldPosition)?.takeIf { it.uuid == move.pokemonID } ?: return false
+            move to pokemon
         }
+
+        pokemonMoves.forEach { (move, _) -> setAtPosition(move.oldPosition, null) }
+        pokemonMoves.forEach { (move, pokemon) -> setAtPosition(move.newPosition, pokemon) }
+        val affectedBoxes = pokemonMoves
+            .flatMap { (move, _) -> listOf(move.oldPosition.box, move.newPosition.box) }
+            .distinct()
+            .map { boxes[it] }
+        affectedBoxes.forEach { sendPacketToObservers(SetPCBoxPacket(it)) }
+
         pcChangeObservable.emit(Unit)
         return true
     }

@@ -13,6 +13,7 @@ import com.cobblemon.mod.common.CobblemonSounds
 import com.cobblemon.mod.common.api.gui.blitk
 import com.cobblemon.mod.common.api.storage.party.PartyPosition
 import com.cobblemon.mod.common.api.storage.pc.PCPosition
+import com.cobblemon.mod.common.api.storage.pc.PCStore
 import com.cobblemon.mod.common.api.text.bold
 import com.cobblemon.mod.common.client.CobblemonClient
 import com.cobblemon.mod.common.client.CobblemonResources
@@ -40,7 +41,6 @@ import net.minecraft.client.resources.sounds.SimpleSoundInstance
 import net.minecraft.network.chat.Component
 import net.minecraft.sounds.SoundEvent
 import java.util.UUID
-import com.cobblemon.mod.common.net.messages.server.storage.pc.MovePCPokemonBatchPacket.PCPokemonMove
 
 class StorageWidget(
     pX: Int, pY: Int,
@@ -84,6 +84,7 @@ class StorageWidget(
     private val multiGrabbedSlots = mutableMapOf<UUID, GrabbedStorageSlot>()
     private var pendingStorageSlotClick: Button? = null
     private var movePending = false
+    private var movePendingSince = 0L
 
     var box = 0
         set(value) {
@@ -136,7 +137,6 @@ class StorageWidget(
 
                     playSound(CobblemonSounds.PC_RELEASE)
                     resetSelected()
-                    displayConfirmRelease = false
                 }
             }
         )
@@ -289,7 +289,7 @@ class StorageWidget(
         val destinationRow = destination.slot / 6
         if (destinationColumn + width > 6 || destinationRow + height > 5) return false
 
-        val moves = mutableListOf<PCPokemonMove>()
+        val moves = mutableListOf<PCStore.PCPokemonMove>()
         val selectedSources = mutableSetOf<PCPosition>()
 
         repeat(height) { row ->
@@ -298,7 +298,7 @@ class StorageWidget(
                 val source = PCPosition(selection.sourceBox, (selection.sourceRow + row) * 6 + selection.sourceColumn + column)
                 val target = PCPosition(destination.box, (destinationRow + row) * 6 + destinationColumn + column)
                 selectedSources.add(source)
-                moves.add(PCPokemonMove(pokemon.uuid, source, target))
+                moves.add(PCStore.PCPokemonMove(pokemon.uuid, source, target))
             }
         }
 
@@ -316,7 +316,7 @@ class StorageWidget(
                     (selection.sourceRow + row) * 6 + selection.sourceColumn + column
                 )
                 if (pc.get(displacedSource) != null && displacedSource !in selectedSources) return false
-                moves.add(PCPokemonMove(displacedPokemon.uuid, target, displacedSource))
+                moves.add(PCStore.PCPokemonMove(displacedPokemon.uuid, target, displacedSource))
             }
         }
 
@@ -643,6 +643,7 @@ class StorageWidget(
         grabbedSlot = null
         multiSelection = null
         multiGrabbedSlots.clear()
+        displayConfirmRelease = false
         pcGui.setPreviewPokemon(null)
     }
 

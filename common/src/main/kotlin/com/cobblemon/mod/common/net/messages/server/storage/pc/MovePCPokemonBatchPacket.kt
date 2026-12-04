@@ -9,21 +9,14 @@
 package com.cobblemon.mod.common.net.messages.server.storage.pc
 
 import com.cobblemon.mod.common.api.net.NetworkPacket
-import com.cobblemon.mod.common.api.storage.pc.PCPosition
+import com.cobblemon.mod.common.api.storage.pc.PCStore
 import com.cobblemon.mod.common.util.cobblemonResource
 import com.cobblemon.mod.common.util.readPCPosition
 import com.cobblemon.mod.common.util.writePCPosition
-import java.util.UUID
 import net.minecraft.network.RegistryFriendlyByteBuf
 
-class MovePCPokemonBatchPacket(val moves: List<PCPokemonMove>) : NetworkPacket<MovePCPokemonBatchPacket> {
+class MovePCPokemonBatchPacket(val moves: List<PCStore.PCPokemonMove>) : NetworkPacket<MovePCPokemonBatchPacket> {
     override val id = ID
-
-    data class PCPokemonMove(
-        val pokemonID: UUID,
-        val oldPosition: PCPosition,
-        val newPosition: PCPosition
-    )
 
     override fun encode(buffer: RegistryFriendlyByteBuf) {
         buffer.writeVarInt(moves.size)
@@ -43,7 +36,7 @@ class MovePCPokemonBatchPacket(val moves: List<PCPokemonMove>) : NetworkPacket<M
             require(size in 1..MAX_MOVES) { "Invalid batch PC move size: $size" }
             return MovePCPokemonBatchPacket(
                 List(size) {
-                    PCPokemonMove(
+                    PCStore.PCPokemonMove(
                         pokemonID = buffer.readUUID(),
                         oldPosition = buffer.readPCPosition(),
                         newPosition = buffer.readPCPosition()
