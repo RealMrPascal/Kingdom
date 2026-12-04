@@ -18,7 +18,6 @@ parchment-mappings = "2024.11.17"
 # Common
 sponge-mixin = "0.16.3+mixin.0.8.7"
 mixinextras = "0.5.5"
-asm = "9.8"
 molang = "1.1.21"
 jei-api = "19.22.1.316"
 appleskin-api = "mc1.21-3.0.5"
@@ -72,7 +71,6 @@ kotlin-reflect = { group = "org.jetbrains.kotlin", name = "kotlin-reflect", vers
 jei-api = { group = "mezz.jei", name = "jei-1.21.1-common-api", version.ref = "jei-api"}
 sponge-mixin = { group = "net.fabricmc", name = "sponge-mixin", version.ref = "sponge-mixin" }
 mixinextras-common = { group = "io.github.llamalad7", name = "mixinextras-common", version.ref = "mixinextras" }
-asm-tree = { group = "org.ow2.asm", name = "asm-tree", version.ref = "asm" }
 molang = { group = "local.com.bedrockk", name = "molang", version.ref = "molang" }
 
 # Graal
@@ -116,7 +114,7 @@ mock-kotlin = { group = "io.mockk", name = "mockk", version.ref = "mockk" }
 classgraph = { group = "io.github.classgraph", name = "classgraph", version.ref = "classgraph" }
 
 [bundles]
-common-compileOnly = [ "sponge-mixin", "mixinextras-common", "asm-tree" ]
+common-compileOnly = [ "sponge-mixin", "mixinextras-common" ]
 kotlin = [ "kotlin-stdlib", "kotlin-reflect" ]
 fabric = [ "fabric-kotlin", "fabric-permissions" ]
 common-integrations-compileOnly = [ "adorn-fabric", "jei-api" ]
