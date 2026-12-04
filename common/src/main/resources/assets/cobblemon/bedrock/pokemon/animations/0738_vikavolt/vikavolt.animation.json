@@ -235,6 +235,10 @@
 				"wing_fold_right3": {
 					"rotation": [0, 27.5, 0]
 				}
+			},
+			"timeline": {
+				"0.0": "q.run_molang('cobblemon:stepsound_minecraft');",
+				"0.1667": "q.run_molang('cobblemon:stepsound_minecraft');"
 			}
 		},
 		"animation.vikavolt.ground_idle": {

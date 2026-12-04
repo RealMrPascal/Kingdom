@@ -2461,6 +2461,10 @@
 				"locator_seat_1": {
 					"rotation": [0, "-math.sin(q.anim_time*90*1.145)*12", "math.sin(q.anim_time*90*1.145)*12"]
 				}
+			},
+			"timeline": {
+				"0.75": "q.run_molang('cobblemon:stepsound_standard_large');",
+				"2.5": "q.run_molang('cobblemon:stepsound_standard_large');"
 			}
 		},
 		"animation.goodra.ground_run": {
@@ -3004,6 +3008,10 @@
 						}
 					}
 				}
+			},
+			"timeline": {
+				"0.1667": "q.run_molang('cobblemon:stepsound_standard_large');",
+				"0.5417": "q.run_molang('cobblemon:stepsound_standard_large');"
 			}
 		},
 		"animation.goodra.idle_quirk1": {
