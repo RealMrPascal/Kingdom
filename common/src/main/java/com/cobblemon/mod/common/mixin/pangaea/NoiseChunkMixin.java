@@ -18,6 +18,13 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
 
+/**
+ * Wraps the aquifer fluid picker of every noise chunk, including chunks with disabled aquifers, so fluid
+ * modifiers can fill air below their level inside their biome.
+ *
+ * @author MeAlam
+ * @since December 3th, 2026
+ */
 @Mixin(NoiseChunk.class)
 public class NoiseChunkMixin {
 	@ModifyArg(

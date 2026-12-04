@@ -14,6 +14,13 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Mutable;
 import org.spongepowered.asm.mixin.gen.Accessor;
 
+/**
+ * Lets worldgen modifiers replace the noise router of loaded noise settings, which is how terrain modifiers put
+ * their density functions into world generation.
+ *
+ * @author MeAlam
+ * @since December 3th, 2026
+ */
 @Mixin(NoiseGeneratorSettings.class)
 public interface NoiseGeneratorSettingsAccessor {
 	@Mutable
