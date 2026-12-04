@@ -35,7 +35,7 @@ neoForge {
 		mappingsVersion = libs.versions.parchment.mappings.get()
 	}
 	accessTransformers.from(generateAccessTransformer.flatMap { it.accessTransformer })
-	interfaceInjectionData.from(file("interfaces.json"))
+	interfaceInjectionData.from(file("src/main/resources/interfaces.json"))
 	addModdingDependenciesTo(sourceSets.test.get())
 }
 
