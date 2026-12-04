@@ -49,6 +49,7 @@ object CobblemonWorldgenModifiers {
 			register(cobblemonResource("rectangle"), RectangleMask.CODEC)
 			register(cobblemonResource("noise"), NoiseMask.CODEC)
 			register(cobblemonResource("density_function"), DensityFunctionMask.CODEC)
+			register(cobblemonResource("scatter"), ScatterMask.CODEC)
 		}
 		with(PangaeaRegistries.FALLOFFS) {
 			register(cobblemonResource("linear"), SimpleFalloff.LINEAR.codec())

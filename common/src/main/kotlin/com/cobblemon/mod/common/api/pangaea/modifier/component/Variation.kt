@@ -14,7 +14,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder
 
 /**
  * The natural-looking randomness of a modifier: how much noise roughens the edge of its area ([edge], in parts of
- * the fade width), how many blocks the edge of world-space masks is pushed around ([warp]), and how many blocks a
+ * the fade width), how many blocks the edges of the biome area and of masks are pushed around ([warp]), and how many blocks a
  * target height varies up and down inside the area ([depth]). It is on by default with values that hide the
  * perfect shapes of climate boxes and circles; `false` in JSON turns it off completely.
  *

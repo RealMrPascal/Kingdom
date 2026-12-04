@@ -13,6 +13,7 @@ import com.cobblemon.mod.common.api.pangaea.modifier.ModifierContext
 import com.cobblemon.mod.common.api.pangaea.modifier.ModifierEntry
 import com.cobblemon.mod.common.world.pangaea.density.ClimateMask
 import com.cobblemon.mod.common.world.pangaea.density.CombineFunction
+import com.cobblemon.mod.common.world.pangaea.density.WarpFunction
 import com.cobblemon.mod.common.world.pangaea.modifier.component.SimpleFalloff
 import com.mojang.serialization.Codec
 import com.mojang.serialization.DataResult
@@ -44,6 +45,7 @@ data class ModifierArea(
 	/**
 	 * Builds the weight of a modifier. The fade at the biome's climate edge is centred on the border, so terrain starts
 	 * changing [ModifierEntry.blend] climate units before the biome begins and reaches full strength as far inside it.
+	 * [Variation.warp] bends both the climate edge and the [mask].
 	 */
 	fun weight(context: ModifierContext): DensityFunction {
 		val salt = context.salt
@@ -57,8 +59,9 @@ data class ModifierArea(
 				variation.noise.create(context, salt + WARP_Z_SALT)
 			)
 		) else null
+		val biome = warp?.let { WarpFunction.of(context.climate(), it.x, it.z) } ?: context.climate()
 		val climate = CombineFunction(
-			listOf(context.climate()),
+			listOf(biome),
 			-ClimateMask.MAX_RAMP,
 			ClimateMask.MAX_RAMP
 		) { _, values -> (values[0] + 1) / 2 }
@@ -70,12 +73,12 @@ data class ModifierArea(
 			add(edge)
 			add(this@ModifierArea.strength.create(context, this@ModifierArea.variation.noise, salt + STRENGTH_SALT))
 		}
-		val horizontal = DensityFunctions.interpolated(CombineFunction(inputs, 0.0, 1.0) { _, values ->
+		val horizontal = DensityFunctions.interpolated(DensityFunctions.cache2d(CombineFunction(inputs, 0.0, 1.0) { _, values ->
 			val jitter = values[ramps.size] * variation.edge
 			var weight = values.last()
 			for (i in ramps.indices) weight *= falloff.apply((values[i] + jitter).coerceIn(0.0, 1.0))
 			weight
-		})
+		}))
 		if (minY.isEmpty && maxY.isEmpty) return horizontal
 		return CombineFunction(
 			listOf(horizontal),

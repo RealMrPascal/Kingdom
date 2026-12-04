@@ -79,10 +79,30 @@
     "falloff": { "type": "exponential", "exponent": -3 }
   },
   {
+    "type": "cobblemon:terrain",
+    "operation": "lower",
+    "height": 34,
+    "blend": 0.2,
+    "mask": {
+      "type": "scatter",
+      "spacing": 400,
+      "radius": [16, 32],
+      "chance": 0.3
+    },
+    "falloff": "ease_out"
+  },
+  {
     "type": "cobblemon:fluid",
     "block": "minecraft:lava",
     "level": 40,
     "noise_settings": "minecraft:overworld",
-    "blend": 0.2
+    "blend": 0.2,
+    "mask": {
+      "type": "scatter",
+      "spacing": 400,
+      "radius": [16, 32],
+      "chance": 0.3
+    },
+    "falloff": "ease_out"
   }
 ]

@@ -23,7 +23,7 @@ It is meant to be read, not played: the biomes are valid, but deliberately overl
 | `pangaea/preset/parameters/cold_band.json` | an object preset: sets one axis on every box |
 | `pangaea/preset/parameters/two_islands.json` | a list preset: adds boxes, using every box field |
 | `pangaea/preset/terrain/plateau.json` | a terrain entry with `height`, `noise_settings`, `blend`, `falloff` and `variation` |
-| `pangaea/preset/terrain/everything.json` | every operation, `shape` inline and by reference, `blend_mode`, every kind of area setting (masks, falloff curves, `strength` ranges, `min_y` / `max_y`, `variation` on and off), a natural-looking crater and `fluid` with a custom block |
+| `pangaea/preset/terrain/everything.json` | every operation, `shape` inline and by reference, `blend_mode`, every kind of area setting (masks, falloff curves, `strength` ranges, `min_y` / `max_y`, `variation` on and off), a natural-looking crater, scattered lava pits (`scatter` mask with a matching masked `fluid` of a custom block) |
 | `worldgen/density_function/mesa_shape.json` | the vanilla density function used as a `shape` |
 
 How `biome/everything.json` resolves:
@@ -34,4 +34,4 @@ How `biome/everything.json` resolves:
 4. `features`, `carvers`, `spawners` are appended to the template's (duplicates are skipped)
 5. `parameters`: the template's single box gets `cold_band`'s temperature and the inline humidity and
    continentalness, then `two_islands` adds two more boxes (three in total)
-6. `terrain`: the eight entries of `showcase:everything` (one of which is itself the `plateau` preset), plus a water fluid layer
+6. `terrain`: the nine entries of `showcase:everything` (one of which is itself the `plateau` preset), plus a water fluid layer

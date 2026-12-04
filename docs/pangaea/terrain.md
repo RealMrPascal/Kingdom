@@ -202,6 +202,7 @@ The change is always limited to the biome. A mask limits it further: both have t
 | `rectangle` | `x`, `z`, `width`, `length`, `rotation` (degrees, default `0`) | a rectangle centred on `x`, `z` |
 | `noise` | `threshold` (-1 … 1, default `0`), `fade` (0.01 … 2, default `0.2`), noise settings (`scale` default `64`) | scattered patches where the noise is above `threshold` |
 | `density_function` | `function` | any density function: `1` or more is fully inside, `0` or less outside |
+| `scatter` | `radius` (number or `[min, max]`), `spacing` (16 … 8192, default `256`), `chance` (0 … 1, default `1`) | repeated circles: the world is split into squares of `spacing` blocks and each square gets at most one circle, at a random spot with a random radius. `chance` is the share of squares that get one. `radius` may be at most `spacing` |
 
 `x`, `z`, the radii, `width` and `length` are in blocks. Shapes are strongest at their centre and fade to their
 edge following the `falloff`.
@@ -221,6 +222,18 @@ edge following the `falloff`.
   "operation": "raise",
   "height": 85,
   "mask": { "type": "noise", "threshold": 0.4, "scale": 96 }
+}
+```
+
+A crater in about every third 300-block square of the biome; where and how big differs per world:
+
+```json
+{
+  "type": "cobblemon:terrain",
+  "operation": "lower",
+  "height": 50,
+  "falloff": "ease_out",
+  "mask": { "type": "scatter", "spacing": 300, "radius": [20, 45], "chance": 0.35 }
 }
 ```
 
@@ -250,7 +263,7 @@ Every terrain entry has a `variation` block that is **on by default**:
 | Field | Type | Default | Meaning |
 |---|---|---|---|
 | `edge` | number, 0 … 1 | `0.35` | how much noise roughens the edge of the area; `0` gives smooth, regular borders |
-| `warp` | number, 0 … 256 | `12` | how many blocks noise pushes the outline of a `mask` shape around, so circles stop looking like circles |
+| `warp` | number, 0 … 256 | `12` | how many blocks noise pushes the outline of the area around: both the biome's edge and a `mask` shape, so borders stop following the climate exactly and circles stop looking like circles |
 | `depth` | number, 0 … 256 | `3` | how many blocks a target `height` varies up and down inside the area, so floors and plateaus are not perfectly flat |
 | `scale` | number, 1 … 4096 | `40` | size of the variation in blocks; smaller is busier |
 | `octaves`, `persistence`, `lacunarity`, `noise` | | | see [Noise settings](#noise-settings) |
@@ -310,14 +323,17 @@ Tips:
 ## `cobblemon:fluid`
 
 Fills air below `level` with a fluid, where generation would otherwise leave air. Combine it with a
-`lower` entry for lakes.
+`lower` entry for lakes. It takes every field from [Where and how strongly it applies](#where-and-how-strongly-it-applies)
+and `variation`, like terrain.
 
 | Field | Type | Default | Meaning |
 |---|---|---|---|
 | `block` | block id | `minecraft:water` | the fluid block |
 | `level` | whole number | required | fluid surface Y (the fluid fills up to `level - 1`) |
 
-The fluid fills inside the biome from `blend` / 2 past its border; `variation`, masks and falloff do not apply to it.
+The fluid fills wherever the area applies at least halfway: with the default `smoothstep` falloff that is up to the
+biome's border, or up to the outline of a `mask`. Give the fluid the same `mask`, `falloff` and `blend` as the
+`lower` entry it fills, so the water ends where the basin does. `strength` below `0.5` means no fluid at all.
 
 ```json
 { "type": "cobblemon:fluid", "block": "minecraft:lava", "level": 40 }
