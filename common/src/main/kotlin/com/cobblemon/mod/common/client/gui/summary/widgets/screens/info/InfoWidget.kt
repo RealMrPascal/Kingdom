@@ -53,7 +53,7 @@ class InfoWidget(
         pokemon.metData?.let { metData ->
             val biome = ResourceLocation.parse(metData.biome.registeredName)
             val biomeName = Component.translatable("biome.${biome.namespace}.${biome.path}")
-            metDataWidget.setText(lang("ui.info.met_data",
+            metDataWidget.setText(lang("ui.info.met_data.${metData.variant.serializedName}",
             biomeName,
                 metData.date.monthValue,
                 metData.date.dayOfMonth,
@@ -61,7 +61,7 @@ class InfoWidget(
                 metData.level
             ))
         } ?: run {
-            metDataWidget.setText(lang("ui.info.met_data_unavailable"))
+            metDataWidget.setText(lang("ui.info.met_data.unavailable"))
         }
         addWidget(metDataWidget)
     }

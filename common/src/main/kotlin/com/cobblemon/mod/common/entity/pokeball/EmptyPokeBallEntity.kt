@@ -75,9 +75,6 @@ import net.minecraft.world.phys.BlockHitResult
 import net.minecraft.world.phys.EntityHitResult
 import net.minecraft.world.phys.HitResult
 import net.minecraft.world.phys.Vec3
-import java.time.LocalDate
-import java.time.ZoneId
-import java.util.Date
 import java.util.concurrent.CompletableFuture
 
 class EmptyPokeBallEntity : ThrowableItemProjectile, PosableEntity, WaterDragModifier, Schedulable {
@@ -361,14 +358,9 @@ class EmptyPokeBallEntity : ThrowableItemProjectile, PosableEntity, WaterDragMod
                         val party = player.party()
                         pokemon.pokemon.caughtBall = pokeBall
                         pokeBall.effects.forEach { effect -> effect.apply(player, pokemon.pokemon) }
+                        pokemon.pokemon.metData = PokemonMetData.create(player, pokemon.pokemon)
                         party.add(pokemon.pokemon)
                         val leashHolder = pokemon.leashHolder
-
-                        pokemon.pokemon.metData = PokemonMetData(
-                            this.level().getBiome(this.blockPosition()),
-                            LocalDate.now(ZoneId.systemDefault()),
-                            pokemon.pokemon.level
-                        )
 
                         if (leashHolder != null) {
                             val blockPos = leashHolder.blockPosition()
