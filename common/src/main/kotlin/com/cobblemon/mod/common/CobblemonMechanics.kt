@@ -14,6 +14,7 @@ import com.cobblemon.mod.common.api.molang.ExpressionLike
 import com.cobblemon.mod.common.api.reactive.SimpleObservable
 import com.cobblemon.mod.common.mechanics.AprijuicesMechanic
 import com.cobblemon.mod.common.mechanics.BerriesMechanic
+import com.cobblemon.mod.common.mechanics.GoatHornsMechanic
 import com.cobblemon.mod.common.mechanics.PotionsMechanic
 import com.cobblemon.mod.common.mechanics.RemediesMechanic
 import com.cobblemon.mod.common.mechanics.SlowpokeTailsMechanic
@@ -42,6 +43,7 @@ object CobblemonMechanics : DataRegistry {
     var potions = PotionsMechanic()
     var aprijuices = AprijuicesMechanic()
     var slowpokeTails = SlowpokeTailsMechanic()
+    var goatHorns = GoatHornsMechanic()
 
     override fun sync(player: ServerPlayer) {
         CobblemonMechanicsSyncPacket(
@@ -49,7 +51,8 @@ object CobblemonMechanics : DataRegistry {
             this.berries,
             this.potions,
             this.aprijuices,
-            this.slowpokeTails
+            this.slowpokeTails,
+            this.goatHorns
         ).sendToPlayer(player)
     }
 
@@ -59,6 +62,7 @@ object CobblemonMechanics : DataRegistry {
         potions = loadMechanic(manager, "potions", PotionsMechanic::class.java)
         aprijuices = loadMechanic(manager, "aprijuices", AprijuicesMechanic::class.java)
         slowpokeTails = loadMechanic(manager, "slowpoke_tails", SlowpokeTailsMechanic::class.java)
+        goatHorns = loadMechanic(manager, "goat_horns", GoatHornsMechanic::class.java)
     }
 
     private fun <T> loadMechanic(manager: ResourceManager, name: String, clazz: Class<T>): T {

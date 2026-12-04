@@ -11,6 +11,7 @@ package com.cobblemon.mod.common.net.messages.client.data
 import com.cobblemon.mod.common.api.net.NetworkPacket
 import com.cobblemon.mod.common.mechanics.AprijuicesMechanic
 import com.cobblemon.mod.common.mechanics.BerriesMechanic
+import com.cobblemon.mod.common.mechanics.GoatHornsMechanic
 import com.cobblemon.mod.common.mechanics.PotionsMechanic
 import com.cobblemon.mod.common.mechanics.RemediesMechanic
 import com.cobblemon.mod.common.mechanics.SlowpokeTailsMechanic
@@ -22,7 +23,8 @@ class CobblemonMechanicsSyncPacket(
     val berries: BerriesMechanic,
     val potions: PotionsMechanic,
     val aprijuices: AprijuicesMechanic,
-    val slowpokeTails: SlowpokeTailsMechanic
+    val slowpokeTails: SlowpokeTailsMechanic,
+    val goatHorns: GoatHornsMechanic
 ) : NetworkPacket<CobblemonMechanicsSyncPacket> {
     override val id = ID
 
@@ -32,6 +34,7 @@ class CobblemonMechanicsSyncPacket(
         potions.encode(buffer)
         aprijuices.encode(buffer)
         slowpokeTails.encode(buffer)
+        goatHorns.encode(buffer)
     }
 
     companion object {
@@ -43,7 +46,8 @@ class CobblemonMechanicsSyncPacket(
                 BerriesMechanic.decode(buffer),
                 PotionsMechanic.decode(buffer),
                 AprijuicesMechanic.decode(buffer),
-                SlowpokeTailsMechanic.decode(buffer)
+                SlowpokeTailsMechanic.decode(buffer),
+                GoatHornsMechanic.decode(buffer)
             )
         }
     }

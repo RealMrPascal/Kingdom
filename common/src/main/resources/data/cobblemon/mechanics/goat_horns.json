@@ -1,0 +1,13 @@
+{
+  "includedPokemon": [
+    "cobblemon:skiddo",
+    "cobblemon:gogoat"
+  ],
+  "onlyRegrowWhenSentOut": false,
+  "regrowthSeconds": 1200,
+  "aspectThresholds": {
+    "1": "regrown-horn-3",
+    "200": "regrown-horn-2",
+    "700": "regrown-horn-1"
+  }
+}

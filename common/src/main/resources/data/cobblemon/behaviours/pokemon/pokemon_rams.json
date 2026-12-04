@@ -1,0 +1,27 @@
+{
+  "name": "cobblemon.behaviour.pokemon_rams.name",
+  "description": "cobblemon.behaviour.pokemon_rams.desc",
+  "entityType": "cobblemon:pokemon",
+  "configurations": [
+    {
+      "type": "cobblemon:add_objectives",
+      "objectivesByPriority": {
+        "0": [
+          "cobblemon:rams"
+        ]
+      }
+    },
+    {
+      "type": "add_memories_and_sensors",
+      "memories": [
+        "cobblemon:rammable_target"
+      ]
+    },
+    {
+      "type": "cobblemon:add_senses",
+      "senses": [
+        "cobblemon:rammable_target_sense"
+      ]
+    }
+  ]
+}

@@ -15,6 +15,16 @@ removed_behaviour_pokemon = []
 no_form_entry_files = []
 no_behaviour_forms = []
 
+ai_behaviour_mapping = {
+    'eats_grass': 'cobblemon:pokemon_eats_grass',
+    'faces_spawn': 'cobblemon:pokemon_points_to_spawn',
+    'avoids_rain': 'cobblemon:pokemon_avoids_rain',
+    'avoids_light': 'cobblemon:pokemon_avoids_light',
+    'avoids_sky_light': 'cobblemon:pokemon_avoids_sky_light',
+    'faces_sun': 'cobblemon:pokemon_faces_sun',
+    'rams': 'cobblemon:pokemon_rams'
+}
+
 form_entry_mapping = {
     "Alolan": "Alola",
     "Galarian": "Galar",
@@ -388,15 +398,6 @@ def build_herd(behaviour_row, herd):
         if leaders:
             herd['toleratedLeaders'] = leaders
     return herd
-
-ai_behaviour_mapping = {
-    'eats_grass': 'cobblemon:pokemon_eats_grass',
-    'faces_spawn': 'cobblemon:pokemon_points_to_spawn',
-    'avoids_rain': 'cobblemon:pokemon_avoids_rain',
-    'avoids_light': 'cobblemon:pokemon_avoids_light',
-    'avoids_sky_light': 'cobblemon:pokemon_avoids_sky_light',
-    'faces_sun': 'cobblemon:pokemon_faces_sun'
-}
 
 CRY_RANDOM = 'cobblemon:pokemon_cries_randomly'
 CRY_ENTITIES = 'cobblemon:pokemon_cries_at_entities'

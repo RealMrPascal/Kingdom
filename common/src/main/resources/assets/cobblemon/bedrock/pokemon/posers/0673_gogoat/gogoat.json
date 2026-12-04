@@ -4,6 +4,40 @@
   "profileScale": 0.55,
   "profileTranslation": [ 0, 0.96, 0],
   "rootBone": "gogoat",
+  "transformedParts": [
+    {
+      "part": "horn_left3",
+      "isVisible": "!q.has_aspect('lost-left-horn') || q.has_aspect('regrown-horn-1')"
+    },
+    {
+      "part": "horn_left4",
+      "isVisible": "!q.has_aspect('lost-left-horn') || q.has_aspect('regrown-horn-2')"
+    },
+    {
+      "part": "horn_left5",
+      "isVisible": "!q.has_aspect('lost-left-horn') || q.has_aspect('regrown-horn-2')"
+    },
+    {
+      "part": "horn_left6",
+      "isVisible": "!q.has_aspect('lost-left-horn') || q.has_aspect('regrown-horn-3')"
+    },
+    {
+      "part": "horn_right3",
+      "isVisible": "!q.has_aspect('lost-right-horn') || q.has_aspect('regrown-horn-1-right')"
+    },
+    {
+      "part": "horn_right4",
+      "isVisible": "!q.has_aspect('lost-right-horn') || q.has_aspect('regrown-horn-2-right')"
+    },
+    {
+      "part": "horn_right5",
+      "isVisible": "!q.has_aspect('lost-right-horn') || q.has_aspect('regrown-horn-2-right')"
+    },
+    {
+      "part": "horn_right6",
+      "isVisible": "!q.has_aspect('lost-right-horn') || q.has_aspect('regrown-horn-3-right')"
+    }
+  ],
   "firstPersonCameraOffset": {
     "seat_1": [0, 0.45, 0]
   },

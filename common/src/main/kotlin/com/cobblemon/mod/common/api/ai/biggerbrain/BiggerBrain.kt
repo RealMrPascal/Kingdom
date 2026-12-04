@@ -44,7 +44,7 @@ import java.util.UUID
  * A better* version of Minecraft's [net.minecraft.world.entity.ai.Brain] system that makes development more
  * straightforward and allows easier debugging.
  *
- * We could name this thing better.
+ * We could name this thing better. (No we couldn't - lily)
  *
  * There are three main principles inside this system:
  *
@@ -120,13 +120,6 @@ class BiggerBrain(val entity: LivingEntity) {
             if (it.ticksUntilNextExecution <= 0) {
                 it.tick(entity, this)
             }
-        }
-
-        getMemory(CobblemonMemories.NEARBY_PLAYERS)?.let { players ->
-            players.forEach {
-                sendDebugMessage(it.toString())
-            }
-            sendDebugMessage("----------------------")
         }
 
         val f = fixation

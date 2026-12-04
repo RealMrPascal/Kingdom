@@ -4,6 +4,32 @@
   "profileScale": 0.88,
   "profileTranslation": [ -0.02, 0.47, 0],
   "rootBone": "skiddo",
+  "transformedParts": [
+    {
+      "part": "horn_left",
+      "isVisible": "!q.has_aspect('lost-left-horn') || q.has_aspect('regrown-horn-1')"
+    },
+    {
+      "part": "horn_left2",
+      "isVisible": "!q.has_aspect('lost-left-horn') || q.has_aspect('regrown-horn-2')"
+    },
+    {
+      "part": "horn_left3",
+      "isVisible": "!q.has_aspect('lost-left-horn') || q.has_aspect('regrown-horn-3')"
+    },
+    {
+      "part": "horn_right",
+      "isVisible": "!q.has_aspect('lost-right-horn') || q.has_aspect('regrown-horn-1-right')"
+    },
+    {
+      "part": "horn_right2",
+      "isVisible": "!q.has_aspect('lost-right-horn') || q.has_aspect('regrown-horn-2-right')"
+    },
+    {
+      "part": "horn_right3",
+      "isVisible": "!q.has_aspect('lost-right-horn') || q.has_aspect('regrown-horn-3-right')"
+    }
+  ],
   "firstPersonCameraOffset": {
     "seat_1": [0, 0.45, 0]
   },

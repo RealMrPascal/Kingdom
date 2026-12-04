@@ -20,6 +20,7 @@ import java.util.Optional
 import java.util.UUID
 import net.minecraft.core.BlockPos
 import net.minecraft.core.UUIDUtil
+import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.ai.memory.MemoryModuleType
 import net.minecraft.world.entity.player.Player
@@ -115,7 +116,7 @@ object CobblemonMemories {
     @JvmField
     val TIME_TRYING_TO_REACH_WANTED_ITEM = register<Int>("time_trying_to_wanted_item")
     @JvmField
-    val NEARBY_PLAYERS = register<List<Player>>("nearby_players") // A more "ignorant" memory of nearby players. Use for more stealthy things, where NEAREST_VISIBLE_LIVING_ENTITIES is too lenient with the "visible" part.
+    val RAMMABLE_TARGET = register<Entity>("rammable_target")
 
     @JvmStatic
     fun <U> register(id: String, codec: Codec<U>): MemoryModuleType<U> {

@@ -277,5 +277,13 @@
   "nestTypes": [
     "rocky",
     "sandy"
+  ],
+  "ai": [
+    {
+      "type": "apply_behaviours",
+      "behaviours": [
+        "cobblemon:pokemon_rams"
+      ]
+    }
   ]
 }

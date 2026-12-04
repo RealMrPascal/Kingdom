@@ -32,6 +32,7 @@ import com.cobblemon.mod.common.api.pokemon.experience.ExperienceGroups
 import com.cobblemon.mod.common.api.pokemon.experience.StandardExperienceCalculator
 import com.cobblemon.mod.common.api.pokemon.feature.ChoiceSpeciesFeatureProvider
 import com.cobblemon.mod.common.api.pokemon.feature.FlagSpeciesFeatureProvider
+import com.cobblemon.mod.common.api.pokemon.feature.GlobalSpeciesFeatures
 import com.cobblemon.mod.common.api.pokemon.feature.IntSpeciesFeatureProvider
 import com.cobblemon.mod.common.api.pokemon.feature.SpeciesFeatures
 import com.cobblemon.mod.common.api.pokemon.feature.WeightedChoiceSpeciesFeatureProvider
@@ -105,6 +106,8 @@ import com.cobblemon.mod.common.pokemon.aspects.GENDER_ASPECT
 import com.cobblemon.mod.common.pokemon.aspects.MARK_ASPECT
 import com.cobblemon.mod.common.pokemon.aspects.SHINY_ASPECT
 import com.cobblemon.mod.common.pokemon.evolution.variants.BlockClickEvolution
+import com.cobblemon.mod.common.pokemon.feature.GoatHornRegrowthSpeciesFeature
+import com.cobblemon.mod.common.pokemon.feature.GoatHornRegrowthSpeciesFeatureProvider
 import com.cobblemon.mod.common.pokemon.feature.SlowpokeTailRegrowthSpeciesFeature
 import com.cobblemon.mod.common.pokemon.feature.SlowpokeTailRegrowthSpeciesFeatureProvider
 import com.cobblemon.mod.common.pokemon.feature.TagSeasonResolver
@@ -350,6 +353,11 @@ object Cobblemon {
         SpeciesFeatures.register(
             SlowpokeTailRegrowthSpeciesFeature.NAME,
             SlowpokeTailRegrowthSpeciesFeatureProvider
+        )
+
+        GlobalSpeciesFeatures.register(
+            GoatHornRegrowthSpeciesFeature.NAME,
+            GoatHornRegrowthSpeciesFeatureProvider
         )
 
         CustomPokemonProperty.register(UncatchableProperty)

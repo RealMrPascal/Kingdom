@@ -179,6 +179,9 @@ object DataKeys {
     const val HAS_BEEN_SHEARED = "sheared"
     const val CAN_BE_COLORED = "color"
     const val TAIL_REGROWTH_SECONDS = "TailRegrowthSeconds"
+    const val GOAT_HORN_REGROWTH_SECONDS = "GoatHornRegrowthSeconds"
+    const val GOAT_LEFT_HORN_REGROWTH_SECONDS = "GoatLeftHornRegrowthSeconds"
+    const val GOAT_RIGHT_HORN_REGROWTH_SECONDS = "GoatRightHornRegrowthSeconds"
 
     // Variants
     const val IS_MOOSHTANK = "mooshtank"
