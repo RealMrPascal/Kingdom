@@ -8,6 +8,9 @@
   "battle.pvw.default": {
     "sounds": []
   },
+  "music.cobblemon.plains": {
+    "sounds": [ { "name": "cobblemon:music/cobblemon_plains", "volume": 0.6, "stream": true } ]
+  },
   "entity.npc.gibber.generic": {
     "sounds": [ { "name":  "cobblemon:entity/npc/gibber/gibber_generic", "volume":  0.1 } ]
   },

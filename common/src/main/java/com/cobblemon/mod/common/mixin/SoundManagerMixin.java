@@ -10,7 +10,7 @@ package com.cobblemon.mod.common.mixin;
 
 import com.cobblemon.mod.common.client.sound.BattleMusicController;
 import com.cobblemon.mod.common.client.sound.SoundTracker;
-import com.cobblemon.mod.common.client.sound.situational.SituationalSoundsRegistry;
+import com.cobblemon.mod.common.client.sound.conditional.ConditionalSoundsRegistry;
 import com.cobblemon.mod.common.duck.SoundEngineDuck;
 import com.cobblemon.mod.common.duck.SoundManagerDuck;
 import net.minecraft.client.resources.sounds.BiomeAmbientSoundsHandler;
@@ -40,10 +40,10 @@ public abstract class SoundManagerMixin implements SoundManagerDuck {
     @Shadow @Final
     private SoundEngine soundEngine;
 
-    /** After sounds.json is applied, reload situational sounds so their entries join vanilla's weighted pick in the fresh sound registry. */
+    /** After sounds.json is applied, reload conditional sounds so their entries join vanilla's weighted pick in the fresh sound registry. */
     @Inject(method = "apply(Lnet/minecraft/client/sounds/SoundManager$Preparations;Lnet/minecraft/server/packs/resources/ResourceManager;Lnet/minecraft/util/profiling/ProfilerFiller;)V", at = @At("TAIL"), require = 1)
-    private void cobblemon$addSituationalSounds(@Coerce Object preparations, ResourceManager resourceManager, ProfilerFiller profiler, CallbackInfo ci) {
-        SituationalSoundsRegistry.INSTANCE.reload(resourceManager);
+    private void cobblemon$addConditionalSounds(@Coerce Object preparations, ResourceManager resourceManager, ProfilerFiller profiler, CallbackInfo ci) {
+        ConditionalSoundsRegistry.INSTANCE.reload(resourceManager);
     }
 
     // Never-ending ambient loops are a special exception (they are only initiated once) and should always be paused if filtered.

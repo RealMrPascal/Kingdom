@@ -1,0 +1,20 @@
+{
+  "targets": [
+    "cobblemon:battle.pvw.default"
+  ],
+  "sounds": [
+    {
+      "sound": "cobblemon:music.cobblemon.plains",
+      "conditions": [
+        {
+          "type": "biome",
+          "biomes": "#cobblemon:is_plains"
+        },
+        {
+          "type": "underground",
+          "value": false
+        }
+      ]
+    }
+  ]
+}
