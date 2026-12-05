@@ -45,6 +45,7 @@
 - Pokémon can now have their Minecraft footstep sounds silenced in their species file. This doesn't affect emitting game events.
 
 ### Particles
+- Fixes emitters being rotated by a model's locators when local rotation was off. This should fix some niche unexpected rotation issues from occurring.
 
 ### Localization
 - Updated translations for:
