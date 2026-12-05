@@ -6,9 +6,9 @@
   "animations": {
     "cry": "q.bedrock_stateful('togedemaru','cry')",
     "recoil": "q.bedrock_stateful('togedemaru','recoil')",
-    "physical": "q.bedrock_primary('togedemaru','physical')",
-    "special": "q.bedrock_primary('togedemaru','special')",
-    "status": "q.bedrock_primary('togedemaru','status')"
+    "physical": "q.bedrock_primary('togedemaru','physical',q.curve('symmetrical_wide'))",
+    "special": "q.bedrock_primary('togedemaru','special',q.curve('symmetrical_wide'))",
+    "status": "q.bedrock_primary('togedemaru','status',q.curve('symmetrical_wide'))"
   },
   "poses": {
     "battle-standing": {

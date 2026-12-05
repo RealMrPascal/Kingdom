@@ -7,9 +7,9 @@
   "animations": {
     "faint": "q.bedrock_primary('dreepy', 'faint', q.curve('one'))",
     "cry": "q.bedrock_stateful('dreepy', 'cry')",
-    "status": "q.bedrock_primary('dreepy','status')",
-    "physical": "q.bedrock_primary('dreepy','physical')",
-    "special": "q.bedrock_primary('dreepy','special')",
+    "status": "q.bedrock_primary('dreepy','status',q.curve('symmetrical_wide'))",
+    "physical": "q.bedrock_primary('dreepy','physical',q.curve('symmetrical_wide'))",
+    "special": "q.bedrock_primary('dreepy','special',q.curve('symmetrical_wide'))",
     "recoil": "q.bedrock_stateful('dreepy','recoil')"
   },
   "poses": {
@@ -63,7 +63,7 @@
       "transformedParts": [
         {
           "part": "body",
-          "position": [3, 0, 0]
+          "position": [0, 0, 0]
         }
       ]
     },
@@ -77,7 +77,7 @@
       "transformedParts": [
         {
           "part": "body",
-          "position": [-3, 0, 0]
+          "position": [0, 0, 0]
         }
       ]
     }

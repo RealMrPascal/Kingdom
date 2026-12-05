@@ -6,7 +6,7 @@
   "rootBone": "lycanroc_dusk",
   "animations": {
     "cry": "q.bedrock_stateful('lycanroc_dusk', 'cry')",
-    "physical": "q.bedrock_primary('lycanroc_dusk','physical')",
+    "physical": "q.bedrock_primary('lycanroc_dusk','physical',q.curve('symmetrical_wide'))",
     "recoil": "q.bedrock_stateful('lycanroc_dusk','recoil')"
   },
   "poses": {

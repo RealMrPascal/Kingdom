@@ -6,7 +6,7 @@
   "rootBone": "runerigus",
   "animations": {
     "cry": "q.bedrock_stateful('runerigus', 'cry')",
-    "physical": "q.bedrock_primary('runerigus','physical')"
+    "physical": "q.bedrock_primary('runerigus','physical',q.curve('symmetrical_wide'))"
   },
   "poses": {
 	"battle-standing": {

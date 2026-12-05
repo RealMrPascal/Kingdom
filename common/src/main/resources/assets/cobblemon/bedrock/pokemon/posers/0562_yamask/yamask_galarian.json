@@ -6,8 +6,8 @@
   "rootBone": "yamask_galarian",
   "animations": {
     "cry": "q.bedrock_stateful('yamask_galarian', 'cry')",
-    "physical": "q.bedrock_primary('yamask_galarian','physical')",
-    "faint": "q.bedrock_primary('yamask_galarian','faint')"
+    "physical": "q.bedrock_primary('yamask_galarian','physical',q.curve('symmetrical_wide'))",
+    "faint": "q.bedrock_primary('yamask_galarian','faint',q.curve('one'))"
   },
   "poses": {
 	"battle-standing": {
