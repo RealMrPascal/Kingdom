@@ -51,6 +51,9 @@
   },
   "behaviour": {
     "moving": {
+      "walk": {
+        "walkSpeed": 0.18
+      },
       "swim": {
         "swimSpeed": "0.2",
         "canWalkOnWater": true
