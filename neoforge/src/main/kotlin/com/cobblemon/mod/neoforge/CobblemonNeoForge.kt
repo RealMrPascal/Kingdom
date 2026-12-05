@@ -504,6 +504,14 @@ class CobblemonNeoForge : CobblemonImplementation {
         }
     }
 
+	override fun registerLootItemFunctions() {
+		MOD_BUS.addListener<RegisterEvent> { event ->
+			event.register(CobblemonLootItemFunctions.resourceKey) { helper ->
+				CobblemonLootItemFunctions.register { identifier, function -> helper.register(identifier, function) }
+			}
+		}
+	}
+
     private fun onVillagerTradesRegistry(e: VillagerTradesEvent) {
         CobblemonTradeOffers.tradeOffersFor(e.type).forEach { tradeOffer ->
             // Will never be null between 1 n 5

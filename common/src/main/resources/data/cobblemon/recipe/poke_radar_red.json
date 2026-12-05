@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "group": "poke_radar",
+  "pattern": [
+    " R ",
+    "ICI",
+    "IAI"
+  ],
+  "key": {
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "C": {
+      "item": "minecraft:compass"
+    },
+    "I": {
+      "tag": "c:ingots/iron"
+    },
+    "A": {
+      "item": "cobblemon:red_apricorn"
+    }
+  },
+  "result": {
+    "id": "cobblemon:poke_radar_red"
+  }
+}

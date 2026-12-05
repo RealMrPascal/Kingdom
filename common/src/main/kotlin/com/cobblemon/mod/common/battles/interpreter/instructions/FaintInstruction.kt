@@ -11,6 +11,7 @@ package com.cobblemon.mod.common.battles.interpreter.instructions
 import com.cobblemon.mod.common.api.battles.interpreter.BattleContext
 import com.cobblemon.mod.common.api.battles.interpreter.BattleMessage
 import com.cobblemon.mod.common.api.battles.model.PokemonBattle
+import com.cobblemon.mod.common.api.battles.model.actor.ActorType
 import com.cobblemon.mod.common.api.battles.model.actor.EntityBackedBattleActor
 import com.cobblemon.mod.common.api.entity.PokemonSender
 import com.cobblemon.mod.common.api.events.CobblemonEvents
@@ -20,7 +21,9 @@ import com.cobblemon.mod.common.api.text.red
 import com.cobblemon.mod.common.battles.ShowdownInterpreter
 import com.cobblemon.mod.common.battles.dispatch.InterpreterInstruction
 import com.cobblemon.mod.common.net.messages.client.battle.BattleFaintPacket
+import com.cobblemon.mod.common.pokeradar.PokeRadarManager.addToChain
 import com.cobblemon.mod.common.util.battleLang
+import com.cobblemon.mod.common.util.getPlayer
 import java.util.concurrent.CompletableFuture
 
 /**
@@ -54,6 +57,16 @@ class FaintInstruction(battle: PokemonBattle, val message: BattleMessage) : Inte
                 faintingPokemon.effectedPokemon.currentHealth = 0
                 faintingPokemon.faintedAt = battle.faintCounter++
                 faintingPokemon.sendUpdate()
+
+	            if (faintingPokemon.actor.type == ActorType.WILD) {
+		            val species = faintingPokemon.originalPokemon.species.resourceIdentifier.toString()
+		            battle.actors
+			            .filter { it.type == ActorType.PLAYER }
+			            .flatMap { it.getPlayerUUIDs() }
+			            .mapNotNull { it.getPlayer() }
+			            .forEach { addToChain(it, species) }
+	            }
+
                 CobblemonEvents.BATTLE_FAINTED.post(BattleFaintedEvent(battle, pokemon, context, pnx))
                 battle.getActorAndActiveSlotFromPNX(pnx).second.battlePokemon = null
                 faintingPokemon.contextManager.add(context)

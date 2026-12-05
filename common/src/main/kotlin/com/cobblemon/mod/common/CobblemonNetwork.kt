@@ -49,6 +49,9 @@ import com.cobblemon.mod.common.client.net.pokedex.ServerConfirmedRegisterHandle
 import com.cobblemon.mod.common.client.net.pokemon.update.ClientboundSeatAssignmentPacketHandler
 import com.cobblemon.mod.common.client.net.pokemon.update.ClientboundUpdateRidingStateHandler
 import com.cobblemon.mod.common.client.net.pokemon.update.PokemonUpdatePacketHandler
+import com.cobblemon.mod.common.client.net.pokeradar.PokeRadarScanResultHandler
+import com.cobblemon.mod.common.client.net.pokeradar.PokeRadarSyncHandler
+import com.cobblemon.mod.common.client.net.pokeradar.PokeRadarTrackingStateHandler
 import com.cobblemon.mod.common.client.net.riding.ClientboundUpdateDriverInputHandler
 import com.cobblemon.mod.common.client.net.settings.OpenCobblemonConfigEditorHandler
 import com.cobblemon.mod.common.client.net.settings.ServerSettingsPacketHandler
@@ -107,6 +110,9 @@ import com.cobblemon.mod.common.net.messages.client.pokemon.update.evolution.Add
 import com.cobblemon.mod.common.net.messages.client.pokemon.update.evolution.ClearEvolutionsPacket
 import com.cobblemon.mod.common.net.messages.client.pokemon.update.evolution.ClientboundSeatAssignmentPacket
 import com.cobblemon.mod.common.net.messages.client.pokemon.update.evolution.RemoveEvolutionPacket
+import com.cobblemon.mod.common.net.messages.client.pokeradar.PokeRadarScanResultPacket
+import com.cobblemon.mod.common.net.messages.client.pokeradar.PokeRadarSyncPacket
+import com.cobblemon.mod.common.net.messages.client.pokeradar.PokeRadarTrackingStatePacket
 import com.cobblemon.mod.common.net.messages.client.settings.OpenCobblemonConfigScreenPacket
 import com.cobblemon.mod.common.net.messages.client.settings.ServerSettingsPacket
 import com.cobblemon.mod.common.net.messages.client.sound.UnvalidatedPlaySoundS2CPacket
@@ -194,6 +200,10 @@ import com.cobblemon.mod.common.net.messages.server.pokemon.update.SetItemHidden
 import com.cobblemon.mod.common.net.messages.server.pokemon.update.SetMarkingsPacket
 import com.cobblemon.mod.common.net.messages.server.pokemon.update.SetNicknamePacket
 import com.cobblemon.mod.common.net.messages.server.pokemon.update.evolution.AcceptEvolutionPacket
+import com.cobblemon.mod.common.net.messages.server.pokeradar.PokeRadarScanPacket
+import com.cobblemon.mod.common.net.messages.server.pokeradar.PokeRadarNavpointPacket
+import com.cobblemon.mod.common.net.messages.server.pokeradar.PokeRadarSettingsPacket
+import com.cobblemon.mod.common.net.messages.server.pokeradar.PokeRadarTrackingPacket
 import com.cobblemon.mod.common.net.messages.server.riding.DismountPokemonPacket
 import com.cobblemon.mod.common.net.messages.server.riding.ServerboundUpdateDriverInputPacket
 import com.cobblemon.mod.common.net.messages.server.riding.ServerboundUpdatePassengerPositionPacket
@@ -252,6 +262,10 @@ import com.cobblemon.mod.common.net.serverhandling.pokemon.update.SetActiveMarkH
 import com.cobblemon.mod.common.net.serverhandling.pokemon.update.SetItemHiddenHandler
 import com.cobblemon.mod.common.net.serverhandling.pokemon.update.SetMarkingsHandler
 import com.cobblemon.mod.common.net.serverhandling.pokemon.update.SetNicknameHandler
+import com.cobblemon.mod.common.net.serverhandling.pokeradar.PokeRadarScanHandler
+import com.cobblemon.mod.common.net.serverhandling.pokeradar.PokeRadarNavpointHandler
+import com.cobblemon.mod.common.net.serverhandling.pokeradar.PokeRadarSettingsHandler
+import com.cobblemon.mod.common.net.serverhandling.pokeradar.PokeRadarTrackingHandler
 import com.cobblemon.mod.common.net.serverhandling.riding.DismountPokemonPacketHandler
 import com.cobblemon.mod.common.net.serverhandling.riding.DriverInputPacketHandler
 import com.cobblemon.mod.common.net.serverhandling.riding.ServerboundUpdatePassengerPositionHandler
@@ -512,6 +526,11 @@ object CobblemonNetwork {
         list.add(PacketRegisterInfo(ClientboundUpdateDriverInputPacket.ID, ClientboundUpdateDriverInputPacket::decode, ClientboundUpdateDriverInputHandler))
         list.add(PacketRegisterInfo(ClientboundSeatAssignmentPacket.ID, ClientboundSeatAssignmentPacket::decode, ClientboundSeatAssignmentPacketHandler))
 
+        // Poke Radar
+        list.add(PacketRegisterInfo(PokeRadarScanResultPacket.ID, PokeRadarScanResultPacket::decode, PokeRadarScanResultHandler))
+        list.add(PacketRegisterInfo(PokeRadarSyncPacket.ID, PokeRadarSyncPacket::decode, PokeRadarSyncHandler))
+        list.add(PacketRegisterInfo(PokeRadarTrackingStatePacket.ID, PokeRadarTrackingStatePacket::decode, PokeRadarTrackingStateHandler))
+
         // Habitat blocks
         list.add(PacketRegisterInfo(OpenHabitatBlockEditorPacket.ID, OpenHabitatBlockEditorPacket::decode, OpenHabitatBlockEditorHandler))
 
@@ -646,6 +665,12 @@ object CobblemonNetwork {
 
         // Habitat blocks
         list.add(PacketRegisterInfo(SaveHabitatBlockSettingsPacket.ID, SaveHabitatBlockSettingsPacket::decode, SaveHabitatBlockSettingsHandler))
+
+        // Poke Radar
+        list.add(PacketRegisterInfo(PokeRadarScanPacket.ID, PokeRadarScanPacket::decode, PokeRadarScanHandler))
+        list.add(PacketRegisterInfo(PokeRadarSettingsPacket.ID, PokeRadarSettingsPacket::decode, PokeRadarSettingsHandler))
+        list.add(PacketRegisterInfo(PokeRadarTrackingPacket.ID, PokeRadarTrackingPacket::decode, PokeRadarTrackingHandler))
+        list.add(PacketRegisterInfo(PokeRadarNavpointPacket.ID, PokeRadarNavpointPacket::decode, PokeRadarNavpointHandler))
 
         // Debug / cheats
         list.add(PacketRegisterInfo(RequestOpenRidingStatsDebugGUIPacket.ID, RequestOpenRidingStatsDebugGUIPacket::decode, RequestOpenRidingStatsDebugGUIHandler))

@@ -50,6 +50,7 @@ import com.cobblemon.mod.common.pokeball.PokeBall
 import com.cobblemon.mod.common.pokemon.PokemonMetData
 import com.cobblemon.mod.common.pokemon.ai.PokemonBrain
 import com.cobblemon.mod.common.pokemon.properties.UncatchableProperty
+import com.cobblemon.mod.common.pokeradar.PokeRadarManager
 import com.cobblemon.mod.common.util.*
 import com.mojang.blaze3d.vertex.PoseStack
 import net.minecraft.client.Minecraft
@@ -370,6 +371,11 @@ class EmptyPokeBallEntity : ThrowableItemProjectile, PosableEntity, WaterDragMod
                             pokemon.dropLeash(true, true)
                             level().sendBlockUpdated(blockPos, blockState, blockState, 3)
                         }
+
+	                    PokeRadarManager.addToChain(
+		                    player,
+		                    pokemon.pokemon.species.resourceIdentifier.toString()
+	                    )
 
                         CobblemonEvents.POKEMON_CAPTURED.post(PokemonCapturedEvent(pokemon.pokemon, player, this))
                     }

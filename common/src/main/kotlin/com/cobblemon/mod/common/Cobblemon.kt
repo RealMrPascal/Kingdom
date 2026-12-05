@@ -115,6 +115,10 @@ import com.cobblemon.mod.common.pokemon.properties.NoAIProperty
 import com.cobblemon.mod.common.pokemon.properties.UnaspectPropertyType
 import com.cobblemon.mod.common.pokemon.properties.UncatchableProperty
 import com.cobblemon.mod.common.pokemon.stat.CobblemonStatProvider
+import com.cobblemon.mod.common.pokeradar.PokeRadarManager
+import com.cobblemon.mod.common.pokeradar.PokeRadarManager.REVEAL_CHECK_INTERVAL
+import com.cobblemon.mod.common.pokeradar.PokeRadarManager.revealEncryptedNavpoints
+import com.cobblemon.mod.common.pokeradar.PokeRadarTracker
 import com.cobblemon.mod.common.starter.CobblemonStarterHandler
 import com.cobblemon.mod.common.util.*
 import com.cobblemon.mod.common.world.feature.CobblemonPlacedFeatures
@@ -252,8 +256,12 @@ object Cobblemon {
             it.requestWallpapers()
             sendServerSettingsPacketToPlayer(it)
         }
+	    PlatformEvents.SERVER_PLAYER_LOGIN.subscribe {
+		    PokeRadarManager.sync(it.player)
+	    }
         PlatformEvents.SERVER_PLAYER_LOGOUT.subscribe {
             PCLinkManager.removeLink(it.player.uuid)
+	        PokeRadarTracker.forget(it.player.uuid)
             BattleRegistry.onPlayerDisconnect(it.player)
             storage.onPlayerDisconnect(it.player)
             playerDataManager.onPlayerDisconnect(it.player)
@@ -265,6 +273,8 @@ object Cobblemon {
         }
         PlatformEvents.PLAYER_DEATH.subscribe {
             PCLinkManager.removeLink(it.player.uuid)
+	        PokeRadarManager.data(it.player).apply { chainSpecies = null; chainCount = 0 }
+	        PokeRadarManager.sync(it.player)
             battleRegistry.getBattleByParticipatingPlayer(it.player)?.stop()
         }
 
@@ -287,6 +297,7 @@ object Cobblemon {
 
         PlatformEvents.CHANGE_DIMENSION.subscribe {
             it.player.party().forEach { pokemon -> pokemon.entity?.recallWithAnimation() }
+	        PokeRadarTracker.stop(it.player)
         }
 
         // Lowest priority because this applies after luxury ball bonus as of gen 4
@@ -365,9 +376,13 @@ object Cobblemon {
             isDedicatedServer = true
         }
 
-        PlatformEvents.SERVER_TICK_POST.subscribe {
+        PlatformEvents.SERVER_TICK_POST.subscribe { event ->
             ServerTaskTracker.update(1/20F)
             ServerRealTimeTaskTracker.update()
+	        PokeRadarTracker.tick(event.server)
+	        if (event.server.tickCount % REVEAL_CHECK_INTERVAL == 0) {
+		        event.server.playerList.players.forEach(::revealEncryptedNavpoints)
+	        }
         }
         PlatformEvents.SERVER_TICK_PRE.subscribe {
             ServerRealTimeTaskTracker.update()
@@ -463,6 +478,7 @@ object Cobblemon {
             battleRegistry.onServerStarted()
         }
         PlatformEvents.SERVER_TICK_POST.subscribe { ServerTickHandler.onTick(it.server) }
+        PokeRadarManager.register()
 
         BagItems.observable.subscribe {
             LOGGER.info("Starting dummy Showdown battle to force it to pre-load data.")

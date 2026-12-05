@@ -133,6 +133,25 @@
   "item.pokedex.close": {
     "sounds": [ { "name": "cobblemon:item/pokedex/pokedex_close", "volume": 1.0 } ]
   },
+  "item.poke_radar.scan": {
+    "subtitle": "cobblemon.subtitle.item.poke_radar.scan",
+    "sounds": [ { "name": "minecraft:block/beacon/activate", "volume": 0.5, "pitch": 1.6 } ]
+  },
+  "item.poke_radar.lock_on": {
+    "subtitle": "cobblemon.subtitle.item.poke_radar.lock_on",
+    "sounds": [ { "name": "minecraft:random/orb", "volume": 0.3, "pitch": 1.4 } ]
+  },
+  "item.poke_radar.power_down": {
+    "subtitle": "cobblemon.subtitle.item.poke_radar.power_down",
+    "sounds": [ { "name": "minecraft:block/beacon/deactivate", "volume": 0.3, "pitch": 1.6 } ]
+  },
+  "item.poke_radar.notification": {
+    "subtitle": "cobblemon.subtitle.item.poke_radar.notification",
+    "sounds": [ { "name": "minecraft:note/pling", "volume": 0.4, "pitch": 1.5 } ]
+  },
+  "item.poke_radar.mute_toggle": {
+    "sounds": [ { "name": "minecraft:random/click", "volume": 0.4 } ]
+  },
   "item.pokedex.click": {
     "sounds": [ "cobblemon:item/pokedex/pokedex_click" ]
   },

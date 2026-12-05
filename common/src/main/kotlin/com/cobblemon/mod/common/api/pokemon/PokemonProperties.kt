@@ -35,6 +35,7 @@ import com.cobblemon.mod.common.pokemon.Pokemon
 import com.cobblemon.mod.common.pokemon.RenderablePokemon
 import com.cobblemon.mod.common.pokemon.stat.CobblemonStatProvider
 import com.cobblemon.mod.common.pokemon.status.PersistentStatus
+import com.cobblemon.mod.common.pokeradar.PokeRadarManager
 import com.cobblemon.mod.common.util.DataKeys
 import com.cobblemon.mod.common.util.asIdentifierDefaultingNamespace
 import com.cobblemon.mod.common.util.isDouble
@@ -650,11 +651,14 @@ open class PokemonProperties {
     // TEST YOUR LUCK!
     @JvmOverloads
     fun roll(pokemon: Pokemon, player: ServerPlayer? = null) {
-        val baseTypes = pokemon.form.types.toList()
-        var shinyRate = config.shinyRate
-        CobblemonEvents.SHINY_CHANCE_CALCULATION.post(ShinyChanceCalculationEvent(shinyRate, pokemon)) { event ->
-            shinyRate = event.calculate(player)
-        }
+	    val baseTypes = pokemon.form.types.toList()
+	    var shinyRate = config.shinyRate
+	    if (player != null) {
+		    shinyRate /= PokeRadarManager.shinyChainMultiplier(player, pokemon)
+	    }
+	    CobblemonEvents.SHINY_CHANCE_CALCULATION.post(ShinyChanceCalculationEvent(shinyRate, pokemon)) { event ->
+		    shinyRate = event.calculate(player)
+	    }
         if (this.shiny == null) pokemon.shiny = shinyRate.checkRate()
         if (this.teraType == null) pokemon.teraType =
             if (config.teraTypeRate.checkRate()) {

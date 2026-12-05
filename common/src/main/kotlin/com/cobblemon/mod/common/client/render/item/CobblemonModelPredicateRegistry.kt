@@ -11,6 +11,7 @@ package com.cobblemon.mod.common.client.render.item
 import com.cobblemon.mod.common.CobblemonItemComponents
 import com.cobblemon.mod.common.CobblemonItems
 import com.cobblemon.mod.common.api.cooking.Seasonings
+import com.cobblemon.mod.common.client.pokeradar.ClientPokeRadar
 import com.cobblemon.mod.common.client.pot.CookingQuality
 import com.cobblemon.mod.common.entity.fishing.PokeRodFishingBobberEntity
 import com.cobblemon.mod.common.item.interactive.PokerodItem
@@ -24,6 +25,12 @@ import net.minecraft.world.entity.player.Player
 object CobblemonModelPredicateRegistry {
 
     fun registerPredicates() {
+        // TODO: Placeholder Art
+        CobblemonItems.pokeradars.forEach { radar ->
+            ItemProperties.register(radar, cobblemonResource("poke_radar_state")) { _, _, _, _ ->
+                ClientPokeRadar.spriteState() / 32F
+            }
+        }
 
         val rods = listOf(
                 CobblemonItems.AZURE_ROD,
