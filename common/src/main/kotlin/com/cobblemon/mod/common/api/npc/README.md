@@ -416,3 +416,16 @@ the documentation for brain configurations at [Behaviour Configuration](../ai/co
 
 ### hideNameTag
 Whether the NPC's nametag should be hidden or not. Defaults to false.
+
+### hideCondition
+An expression evaluated server-side for each player the NPC could be
+shown to, with `q.player` available. If true, the NPC is hidden.
+Players with the `seehiddennpcs` permission always see the NPC.
+
+This is independent of the `hide` variable that can be set on
+the player's NPC data, which still applies.
+Defaults to never hiding.
+
+An example hide condition might be:
+
+    "hideCondition": "q.player.data.quest_done == 1"

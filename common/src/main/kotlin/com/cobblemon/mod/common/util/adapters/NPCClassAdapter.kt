@@ -10,6 +10,7 @@ package com.cobblemon.mod.common.util.adapters
 
 import com.cobblemon.mod.common.Cobblemon
 import com.cobblemon.mod.common.api.ai.config.BehaviourConfig
+import com.cobblemon.mod.common.api.molang.ExpressionLike
 import com.cobblemon.mod.common.api.npc.NPCClass
 import com.cobblemon.mod.common.api.npc.NPCPartyProvider
 import com.cobblemon.mod.common.api.npc.NPCPreset
@@ -83,6 +84,13 @@ object NPCClassAdapter : JsonDeserializer<NPCClass> {
         obj.get("isLeashable")?.let { npcClass.isLeashable = it.asBoolean }
         obj.get("allowProjectileHits")?.let { npcClass.allowProjectileHits = it.asBoolean }
         obj.get("hideNameTag")?.let { npcClass.hideNameTag = it.asBoolean }
+        obj.get("hideCondition")?.let {
+            try {
+                npcClass.hideCondition = ctx.deserialize(it, ExpressionLike::class.java)
+            } catch (e: Exception) {
+                Cobblemon.LOGGER.error("Ignoring malformed hideCondition $it in an NPC class", e)
+            }
+        }
         return npcClass
     }
 }

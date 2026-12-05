@@ -12,6 +12,7 @@ import com.bedrockk.molang.runtime.value.DoubleValue
 import com.bedrockk.molang.runtime.value.MoValue
 import com.bedrockk.molang.runtime.value.StringValue
 import com.cobblemon.mod.common.api.ai.config.BehaviourConfig
+import com.cobblemon.mod.common.api.molang.ExpressionLike
 import com.cobblemon.mod.common.api.npc.configuration.NPCBattleConfiguration
 import com.cobblemon.mod.common.api.npc.configuration.MoLangConfigVariable
 import com.cobblemon.mod.common.api.npc.configuration.NPCInteractConfiguration
@@ -59,6 +60,7 @@ class NPCClass {
     var isLeashable = true
     var allowProjectileHits = true
     var hideNameTag = false
+    var hideCondition: ExpressionLike? = null
 
     // If you're adding stuff here, add it to NPCPreset and NPCClassAdapter too
 
