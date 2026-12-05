@@ -44,6 +44,7 @@
   "catchRate": 190,
   "eggCycles": 20,
   "baseFriendship": 50,
+  "shoulderMountable": true,
   "baseScale": 0.6,
   "hitbox": {
     "width": 0.8,

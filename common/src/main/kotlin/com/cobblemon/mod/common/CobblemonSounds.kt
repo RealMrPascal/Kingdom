@@ -750,5 +750,20 @@ object CobblemonSounds : PlatformRegistry<Registry<SoundEvent>, ResourceKey<Regi
         ITEM_BLOCK_JAR_GLASS_LIQUID_STEP
     )
 
+    @JvmField
+    val ITEM_BLOCK_TEACUP_PLACE = this.create("block.item_block.teacup.place")
+    @JvmField
+    val ITEM_BLOCK_TEACUP_BREAK = this.create("block.item_block.teacup.break")
+    @JvmField
+    val ITEM_BLOCK_TEACUP_STEP = this.create("block.item_block.teacup.step")
+    @JvmField
+    val ITEM_BLOCK_TEACUP_SOUNDS = SoundType(1f, 1.1f,
+        ITEM_BLOCK_TEACUP_BREAK,
+        ITEM_BLOCK_TEACUP_STEP,
+        ITEM_BLOCK_TEACUP_PLACE,
+        ITEM_BLOCK_TEACUP_STEP,
+        ITEM_BLOCK_TEACUP_STEP
+    )
+
     private fun create(name: String): SoundEvent = this.create(name, SoundEvent.createVariableRangeEvent(cobblemonResource(name)))
 }
