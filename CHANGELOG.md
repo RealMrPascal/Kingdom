@@ -11,7 +11,17 @@
 - Unremarkable and Masterpiece Teacups now have new sounds
 
 ### Model updates for the following Pokémon
--Cramorant
+- Cramorant
+- Surskit
+- Masquerain
+- Vaporeon(bone adjustment)
+- Galarian Yamask(small change in stone height)
+- Runerigus(eye adjustment)
+- Togedemaru (eye locators)
+- Minior(eye locators)
+- Foongus(bone rearrangement)
+- Marill(toe adjustment)
+
 
 ### Animation updates for the following Pokémon
 - Trapinch
@@ -25,6 +35,11 @@
 - Galarian Yamask
 - Runerigus
 - Noibat
+- Lycanroc Dusk form
+- Caterpie
+- Amoonguss
+- Azumarill
+- Electrode
 
 ### Changes
 - Amethyst now grows from Typegem core blocks like typegems do
