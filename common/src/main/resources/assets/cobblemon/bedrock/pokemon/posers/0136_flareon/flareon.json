@@ -5,7 +5,9 @@
   "profileTranslation": [0, 0.55, 0],
   "rootBone": "flareon",
   "animations": {
-    "cry": "q.bedrock_stateful('flareon', 'cry')"
+    "cry": "q.bedrock_stateful('flareon', 'cry')",
+    "recoil": "q.bedrock_stateful('vaporeon','recoil')"
+
   },
   "poses": {
     "standing": {
@@ -25,6 +27,16 @@
         "q.bedrock_quirk('flareon', 'blink')"
       ]
     },
+    "battle-standing": {
+      "poseTypes":[
+        "STAND"
+      ],
+      "isBattle": true,
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('flareon', 'battle_idle')"
+      ]
+    },
     "walking": {
       "poseTypes": [
         "WALK",
@@ -32,11 +44,18 @@
       ],
       "animations": [
         "q.look('head', 1, 1, 70, -45, 45, -45)",
-        "q.bedrock('flareon', 'ground_idle')",
-        "q.quadruped_walk(0.66, 1.4, 'front_leg_left', 'front_leg_right', 'back_leg_left', 'back_leg_right')"
+        "q.bedrock('flareon', 'ground_walk')"
       ],
       "quirks": [
         "q.bedrock_quirk('flareon', 'blink')"
+      ]
+    },
+    "sleep": {
+      "poseTypes": [
+        "SLEEP"
+      ],
+      "animations": [
+        "q.bedrock('flareon', 'sleep')"
       ]
     }
   }
