@@ -54,7 +54,7 @@
     "moving": {
       "swim": {
         "swimSpeed": "0.2",
-        "canWalkOnWater": true
+        "canBreatheUnderwater": true
       }
     },
     "resting": {
