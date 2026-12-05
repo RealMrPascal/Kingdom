@@ -40,6 +40,7 @@
 - Amoonguss
 - Azumarill
 - Electrode
+- Wurmple
 
 ### Changes
 - Amethyst now grows from Typegem core blocks like typegems do
