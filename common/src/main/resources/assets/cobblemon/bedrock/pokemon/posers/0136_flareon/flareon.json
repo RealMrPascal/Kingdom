@@ -5,8 +5,7 @@
   "profileTranslation": [0, 0.55, 0],
   "rootBone": "flareon",
   "animations": {
-    "cry": "q.bedrock_stateful('flareon', 'cry')",
-    "recoil": "q.bedrock_stateful('vaporeon','recoil')"
+    "cry": "q.bedrock_stateful('flareon', 'cry')"
 
   },
   "poses": {
