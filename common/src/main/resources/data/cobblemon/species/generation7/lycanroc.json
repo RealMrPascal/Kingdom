@@ -623,6 +623,7 @@
           "willFlee": false
         },
         "resting": {
+          "canSleep": true,
           "times": [
             "167-11833,13702-22299"
           ],
