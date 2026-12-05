@@ -25,6 +25,7 @@
 - Galarian Yamask
 - Runerigus
 - Noibat
+- Wurmple
 
 ### Changes
 - Amethyst now grows from Typegem core blocks like typegems do
