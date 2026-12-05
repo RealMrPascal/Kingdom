@@ -15,13 +15,19 @@ import com.cobblemon.mod.common.api.berry.GrowthPoint
 import com.cobblemon.mod.common.api.events.CobblemonEvents
 import com.cobblemon.mod.common.api.events.berry.BerryHarvestEvent
 import com.cobblemon.mod.common.api.mulch.MulchVariant
+import com.cobblemon.mod.common.api.text.text
 import com.cobblemon.mod.common.block.BerryBlock
+import com.cobblemon.mod.common.pokedex.scanner.BlockScanData
+import com.cobblemon.mod.common.pokedex.scanner.Frame
+import com.cobblemon.mod.common.pokedex.scanner.ScannableBlockEntity
+import com.cobblemon.mod.common.util.lang
 import net.minecraft.ResourceLocationException
 import net.minecraft.core.BlockPos
 import net.minecraft.core.HolderLookup
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.nbt.ListTag
 import net.minecraft.nbt.StringTag
+import net.minecraft.network.chat.Component
 import net.minecraft.network.protocol.Packet
 import net.minecraft.network.protocol.game.ClientGamePacketListener
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket
@@ -35,11 +41,10 @@ import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.CropBlock.UPDATE_CLIENTS
 import net.minecraft.world.level.block.entity.BlockEntity
-import net.minecraft.world.level.block.entity.BlockEntityTicker
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.gameevent.GameEvent
 
-class BerryBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(CobblemonBlockEntities.BERRY, pos, state) {
+class BerryBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(CobblemonBlockEntities.BERRY, pos, state), ScannableBlockEntity {
     lateinit var berryIdentifier: ResourceLocation
     private val ticksPerMinute = 1200
     var renderState: RenderState? = null
@@ -373,6 +378,22 @@ class BerryBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(Cobblemon
         
         // Return whether growth is needed
         return stageTimer <= 0
+    }
+
+    override fun resolveBlockScan(): BlockScanData {
+        val berryName = berry()?.item()?.let { ItemStack(it).hoverName.copy() }
+            ?: berryIdentifier.toString().text()
+
+        val frames = mutableSetOf<Frame>(
+            Frame(1, lang("ui.pokedex.scan.berry.stage", blockState.getValue(BerryBlock.AGE))),
+            Frame(2, berryName)
+        )
+
+        if (mulchVariant != MulchVariant.NONE) {
+            frames.add(Frame(3, Component.translatable("item.cobblemon.${mulchVariant.serializedName}_mulch")))
+        }
+
+        return BlockScanData(frames)
     }
 
     //Using a similar approach to ComputerCraft, implement this client side
