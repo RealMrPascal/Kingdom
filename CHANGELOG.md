@@ -10,9 +10,21 @@
   - Added footstep sounds to Charizard, Venusaur, Blastoise, Parasect, Arcanine, Dewgong, Rhydon, Rhyhorn, Parasect, Mr. Mime, Lapras, Aerodactyl, Dragonite, Ariados, Girafarig, Heracross, Ursaring, Mantine, Skarmory, Slaking, Camerupt, Flygon, Altaria, Tropius, Salamence, Metagross, Staraptor, Bastiodon, Honchkrow, Garchomp, Lickilicky, Mamoswine, Zebstrika, Darmanitan, Crustle, Archeops, Golurk, Bouffalant, Braviary, Hisuian Braviary, Skiddo, Gogoat, Tyrantrum, Goodra, Hisuian Goodra, Noivern, Vikavolt, Mudsdale, Corviknight, Duraludon, Wyrdeer, Ursaluna, Sneasler, Kilowattrel, Espathra, Cyclizar, Farigiraf and Archaludon.
 - Unremarkable and Masterpiece Teacups now have new sounds
 
+### Model updates for the following Pokémon
+-Cramorant
+
 ### Animation updates for the following Pokémon
 - Trapinch
 - Vibrava
+- Eevee
+- Vaporeon
+- Flareon
+- Cramorant
+- Dreepy
+- Drakloak
+- Galarian Yamask
+- Runerigus
+- Noibat
 
 ### Changes
 - Amethyst now grows from Typegem core blocks like typegems do
