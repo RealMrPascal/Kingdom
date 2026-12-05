@@ -45,6 +45,7 @@ import com.cobblemon.mod.common.api.ai.biggerbrain.objective.JumpOutOfWater
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.NeutralBehaviour
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.PointToSpawn
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.RamTarget
+import com.cobblemon.mod.common.api.ai.biggerbrain.objective.RandomFollowPlayer
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.SeekShelter
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.SkittishBehaviour
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.SleepOnTrainerBed
@@ -101,7 +102,8 @@ interface ObjectiveConfig {
             cobblemonResource("avoid_light") to AvoidLight.Config::class.java,
             cobblemonResource("face_sun") to FaceSun.Config::class.java,
             cobblemonResource("cry") to Cry.Config::class.java,
-            cobblemonResource("rams") to RamTarget.Config::class.java
+            cobblemonResource("rams") to RamTarget.Config::class.java,
+            cobblemonResource("randomly_follow_players") to RandomFollowPlayer.Config::class.java
             )
     }
 

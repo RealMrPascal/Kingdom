@@ -1,0 +1,16 @@
+{
+  "name": "cobblemon.behaviour.pokemon_randomly_follows_players.name",
+  "description": "cobblemon.behaviour.pokemon_randomly_follows_players.desc",
+  "entityType": "cobblemon:pokemon",
+  "configurations": [
+    {
+      "type": "cobblemon:add_objectives",
+      "condition": "q.entity.is_wild",
+      "objectivesByPriority": {
+        "0": [
+          "cobblemon:randomly_follow_players"
+        ]
+      }
+    }
+  ]
+}

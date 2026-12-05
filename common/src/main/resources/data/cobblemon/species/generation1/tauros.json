@@ -865,6 +865,7 @@
     {
       "type": "apply_behaviours",
       "behaviours": [
+        "cobblemon:pokemon_rams",
         "cobblemon:pokemon_cries_at_entities"
       ]
     }

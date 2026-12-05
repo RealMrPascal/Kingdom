@@ -33,7 +33,7 @@ import net.minecraft.world.phys.Vec3
  */
 class RegularMovementTracker(
     val entity: PathfinderMob,
-    override val walkTarget: WalkTarget,
+    override var walkTarget: WalkTarget,
     /**
      * The traversal rules for this movement. They stay attached to the path, including when it's recomputed or
      * re-planned because the target moved. Null uses the legacy rules. Only honoured by [OmniPathNavigation].

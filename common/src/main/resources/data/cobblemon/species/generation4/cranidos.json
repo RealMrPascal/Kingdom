@@ -235,5 +235,13 @@
   "nestTypes": [
     "grassy",
     "rocky"
+  ],
+  "ai": [
+    {
+      "type": "apply_behaviours",
+      "behaviours": [
+        "cobblemon:pokemon_rams"
+      ]
+    }
   ]
 }

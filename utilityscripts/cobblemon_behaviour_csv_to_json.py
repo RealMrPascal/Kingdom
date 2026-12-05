@@ -22,7 +22,8 @@ ai_behaviour_mapping = {
     'avoids_light': 'cobblemon:pokemon_avoids_light',
     'avoids_sky_light': 'cobblemon:pokemon_avoids_sky_light',
     'faces_sun': 'cobblemon:pokemon_faces_sun',
-    'rams': 'cobblemon:pokemon_rams'
+    'rams': 'cobblemon:pokemon_rams',
+    "follows_players": "cobblemon:pokemon_randomly_follows_players"
 }
 
 form_entry_mapping = {
