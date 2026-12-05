@@ -91,24 +91,8 @@
 					}
 				},
 				{
-					"name": "mouth",
-					"parent": "torso",
-					"pivot": [0, 3.25, -3.005],
-					"cubes": [
-						{"origin": [-1, 2.25, -4], "size": [2, 2, 3], "uv": [0, 18]}
-					]
-				},
-				{
-					"name": "mouth_hole",
-					"parent": "mouth",
-					"pivot": [0, 3.25, -4.01],
-					"cubes": [
-						{"origin": [-0.5, 2.75, -4.01], "size": [1, 1, 0], "uv": [0, 18]}
-					]
-				},
-				{
 					"name": "eyes",
-					"parent": "torso",
+					"parent": "torso_squish",
 					"pivot": [0, 4.25, -3.01]
 				},
 				{
@@ -243,6 +227,22 @@
 					"cubes": [
 						{"origin": [-2, 4.25, -2.92], "size": [1, 1, 0], "uv": [1, 10]},
 						{"origin": [-3, 3.5, -2.92], "size": [1, 1, 0], "uv": [3, 10]}
+					]
+				},
+				{
+					"name": "mouth",
+					"parent": "torso",
+					"pivot": [0, 3.25, -3.005],
+					"cubes": [
+						{"origin": [-1, 2.25, -4], "size": [2, 2, 3], "uv": [0, 18]}
+					]
+				},
+				{
+					"name": "mouth_hole",
+					"parent": "mouth",
+					"pivot": [0, 3.25, -4.01],
+					"cubes": [
+						{"origin": [-0.5, 2.75, -4.01], "size": [1, 1, 0], "uv": [0, 18]}
 					]
 				},
 				{
