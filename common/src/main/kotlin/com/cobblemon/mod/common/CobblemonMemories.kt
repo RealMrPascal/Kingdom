@@ -117,6 +117,8 @@ object CobblemonMemories {
     val TIME_TRYING_TO_REACH_WANTED_ITEM = register<Int>("time_trying_to_wanted_item")
     @JvmField
     val RAMMABLE_TARGET = register<Entity>("rammable_target")
+    @JvmField
+    val KIDNAP_TARGET = register<LivingEntity>("kidnap_target")
 
     @JvmStatic
     fun <U> register(id: String, codec: Codec<U>): MemoryModuleType<U> {

@@ -1,0 +1,26 @@
+{
+  "name": "cobblemon.behaviour.pokemon_kidnaps_children.name",
+  "description": "cobblemon.behaviour.pokemon_kidnaps_children.desc",
+  "entityType": "cobblemon:pokemon",
+  "configurations": [
+    {
+      "type": "cobblemon:add_objectives",
+      "condition": "q.entity.is_wild",
+      "objectivesByPriority": {
+        "0": [
+          {
+            "type": "cobblemon:kidnap_entity"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cobblemon:add_senses",
+      "senses": [
+        {
+          "type": "cobblemon:kidnappable_entities_sense"
+        }
+      ]
+    }
+  ]
+}

@@ -19,6 +19,7 @@ import com.cobblemon.mod.common.api.ai.biggerbrain.sense.HurtBySense
 import com.cobblemon.mod.common.api.ai.biggerbrain.sense.IdealNestPlacementSense
 import com.cobblemon.mod.common.api.ai.biggerbrain.sense.MateSense
 import com.cobblemon.mod.common.api.ai.biggerbrain.sense.JukeboxSense
+import com.cobblemon.mod.common.api.ai.biggerbrain.sense.KidnappableEntitiesSense
 import com.cobblemon.mod.common.api.ai.biggerbrain.sense.NPCBattlingSense
 import com.cobblemon.mod.common.api.ai.biggerbrain.sense.NestSense
 import com.cobblemon.mod.common.api.ai.biggerbrain.sense.NearbyEntitiesSense
@@ -58,7 +59,8 @@ interface SenseConfig {
             cobblemonResource("flower_sense") to FlowerSense.Config::class.java,
             cobblemonResource("beehive_sense") to BeeHiveSense.Config::class.java,
             cobblemonResource("sacc_leaf_sense") to SaccLeafSense.Config::class.java,
-            cobblemonResource("rammable_target_sense") to RammableTargetSense.Config::class.java
+            cobblemonResource("rammable_target_sense") to RammableTargetSense.Config::class.java,
+            cobblemonResource("kidnappable_entities_sense") to KidnappableEntitiesSense.Config::class.java
         )
     }
 

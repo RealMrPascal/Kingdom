@@ -11,6 +11,7 @@ package com.cobblemon.mod.common
 import com.cobblemon.mod.common.CobblemonBuildDetails.smallCommitHash
 import com.cobblemon.mod.common.api.Priority
 import com.cobblemon.mod.common.api.SeasonResolver
+import com.cobblemon.mod.common.api.ai.biggerbrain.fixation.DisconnectAwareFixation
 import com.cobblemon.mod.common.api.data.DataProvider
 import com.cobblemon.mod.common.api.drop.CommandDropEntry
 import com.cobblemon.mod.common.api.drop.DropEntry
@@ -95,6 +96,7 @@ import com.cobblemon.mod.common.events.EntityCallbackHandler
 import com.cobblemon.mod.common.events.PokedexHandler
 import com.cobblemon.mod.common.events.ServerTickHandler
 import com.cobblemon.mod.common.events.StatHandler
+import com.cobblemon.mod.common.entity.pokemon.PokemonEntity
 import com.cobblemon.mod.common.net.messages.client.settings.ServerSettingsPacket
 import com.cobblemon.mod.common.permission.LaxPermissionValidator
 import com.cobblemon.mod.common.platform.events.PlatformEvents
@@ -146,7 +148,9 @@ import net.minecraft.client.Minecraft
 import net.minecraft.commands.synchronization.SingletonArgumentInfo
 import net.minecraft.resources.ResourceKey
 import net.minecraft.resources.ResourceLocation
+import net.minecraft.server.level.ServerLevel
 import net.minecraft.server.level.ServerPlayer
+import net.minecraft.world.phys.AABB
 import net.minecraft.server.packs.PackType
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.NameTagItem
@@ -264,6 +268,15 @@ object Cobblemon {
             sendServerSettingsPacketToPlayer(it)
         }
         PlatformEvents.SERVER_PLAYER_LOGOUT.subscribe {
+            val player = it.player
+            val level = player.level() as? ServerLevel
+            if (level != null) {
+                val radius = (player.server.playerList.simulationDistance + 1) * 16.0
+                level.getEntitiesOfClass(PokemonEntity::class.java, player.boundingBox.inflate(radius))
+                    .forEach { pokemon ->
+                        (pokemon.biggerBrain.fixation as? DisconnectAwareFixation)?.onPlayerDisconnect(player)
+                    }
+            }
             PCLinkManager.removeLink(it.player.uuid)
             BattleRegistry.onPlayerDisconnect(it.player)
             storage.onPlayerDisconnect(it.player)
