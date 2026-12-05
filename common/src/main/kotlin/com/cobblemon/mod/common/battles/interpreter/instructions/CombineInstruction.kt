@@ -23,7 +23,7 @@ import com.cobblemon.mod.common.util.battleLang
  */
 class CombineInstruction(val message: BattleMessage) : InterpreterInstruction {
     override fun invoke(battle: PokemonBattle) {
-        battle.dispatchWaiting(1.5F) {
+        battle.dispatchGo() {
             battle.broadcastChatMessage(battleLang("combine").yellow())
         }
     }
