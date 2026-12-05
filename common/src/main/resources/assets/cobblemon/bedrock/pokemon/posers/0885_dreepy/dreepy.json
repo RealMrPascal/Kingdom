@@ -33,7 +33,17 @@
     },
     "walking": {
       "poseTypes": ["WALK","FLY"],
+      "condition": "!q.is_sprinting",
       "animations": ["q.look('head')", "q.bedrock('dreepy', 'ground_walk')"],
+      "quirks": [
+        "q.bedrock_quirk('dreepy', 'blink')",
+        "q.bedrock_quirk('dreepy','quirk')"
+      ]
+    },
+    "running": {
+      "poseTypes": ["WALK","FLY"],
+      "condition": "q.is_sprinting",
+      "animations": ["q.bedrock('dreepy','ground_run')"],
       "quirks": [
         "q.bedrock_quirk('dreepy', 'blink')",
         "q.bedrock_quirk('dreepy','quirk')"
