@@ -41,10 +41,26 @@
         "WALK",
         "SWIM"
       ],
+      "condition": "!q.is_sprinting",
       "isTouchingWater":false,
       "animations": [
         "q.look('head', 1, 1, 70, -45, 45, -45)",
         "q.bedrock('vaporeon', 'ground_walk')"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('vaporeon', 'blink')"
+      ]
+    },
+    "running": {
+      "poseTypes": [
+        "WALK",
+        "SWIM"
+      ],
+      "condition": "q.is_sprinting",
+      "isTouchingWater":false,
+      "animations": [
+        "q.look('head', 1, 1, 70, -45, 45, -45)",
+        "q.bedrock('vaporeon', 'ground_run')"
       ],
       "quirks": [
         "q.bedrock_quirk('vaporeon', 'blink')"
