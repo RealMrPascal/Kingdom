@@ -8,6 +8,7 @@
 
 package com.cobblemon.mod.common.client.render.entity
 
+import com.cobblemon.mod.common.client.CobblemonClient
 import com.mojang.blaze3d.vertex.PoseStack
 import com.mojang.blaze3d.vertex.VertexConsumer
 import net.minecraft.client.renderer.MultiBufferSource
@@ -35,7 +36,7 @@ class RealtimeAoeEntityRenderer(
     ) {
 
         val consumer = buffer.getBuffer(RenderType.lines())
-        if (entity.shape != null) {
+        if (CobblemonClient.renderRealTimeMoveCollisions && entity.shape != null) {
             // TODO: client must track if it's rendering the collisionShapes.
             // This means that the server should send back a packet on successfully executing the
             // debugcobblemonCollisionShapes to set the render flag on the client

@@ -137,6 +137,7 @@ class RealtimeMoveAreaEffect(
         return entities
     }
 
+    // TODO: Move into dedicated CollisionCylinder class
     fun intersectsCylinder(entity: Entity): Boolean {
         val moveData = areaOfEffectMoveInstance!!.areaOfEffectMove
 

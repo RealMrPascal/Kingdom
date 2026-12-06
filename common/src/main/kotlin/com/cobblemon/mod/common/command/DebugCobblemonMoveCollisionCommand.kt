@@ -9,7 +9,9 @@
 package com.cobblemon.mod.common.command
 
 import com.cobblemon.mod.common.Cobblemon
+import com.cobblemon.mod.common.CobblemonNetwork.sendPacket
 import com.cobblemon.mod.common.api.permission.CobblemonPermissions
+import com.cobblemon.mod.common.net.messages.client.debug.UpdateCollisionShapeRendererPacket
 import com.cobblemon.mod.common.util.requiresWithPermission
 import com.mojang.brigadier.Command
 import com.mojang.brigadier.CommandDispatcher
@@ -36,8 +38,10 @@ object DebugCobblemonMoveCollisionCommand {
         val isActive = BoolArgumentType.getBool(context, "active")
         if (isActive) {
             Cobblemon.serverPlayerDebuggingMoveCollisions.add(player.uuid)
+            player.sendPacket(UpdateCollisionShapeRendererPacket(true))
         } else {
             Cobblemon.serverPlayerDebuggingMoveCollisions.remove(player.uuid)
+            player.sendPacket(UpdateCollisionShapeRendererPacket(false))
         }
         return Command.SINGLE_SUCCESS
     }
