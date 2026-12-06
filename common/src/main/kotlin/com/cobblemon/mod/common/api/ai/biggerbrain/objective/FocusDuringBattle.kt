@@ -18,7 +18,10 @@ import com.cobblemon.mod.common.api.ai.biggerbrain.distraction.Distraction
 import com.cobblemon.mod.common.api.ai.biggerbrain.distraction.HurtDistraction
 import com.cobblemon.mod.common.api.ai.biggerbrain.fixation.LockFixation
 import com.cobblemon.mod.common.api.ai.biggerbrain.fixation.LookingTrackerFixation
+import com.cobblemon.mod.common.api.ai.biggerbrain.sense.HurtBySense
+import com.cobblemon.mod.common.api.ai.booleanVariable
 import com.cobblemon.mod.common.api.ai.config.objective.ObjectiveConfig
+import com.cobblemon.mod.common.api.ai.config.task.SharedEntityVariables
 import com.cobblemon.mod.common.api.ai.resolveBoolean
 import com.cobblemon.mod.common.api.ai.resolveInt
 import com.cobblemon.mod.common.api.scheduling.afterOnServer
@@ -44,8 +47,9 @@ import net.minecraft.world.entity.ai.memory.MemoryModuleType
  */
 class FocusDuringBattle(
     var stopBattleIfHurt: Boolean = true,
-    var minDurationTicks: Int = 40,
-    var maxDurationTicks: Int = 80
+    var includePassiveDamage: Boolean = true,
+    var minDurationTicks: Int = 90,
+    var maxDurationTicks: Int = 120
 ) : Objective {
     var fixation: EntityFixation? = null
 
@@ -55,13 +59,14 @@ class FocusDuringBattle(
             return ObjectiveStatus.INVALID
         }
 
-        if (stopBattleIfHurt && brain.hasMemoryValue(MemoryModuleType.HURT_BY)) {
+        if (stopBattleIfHurt &&
+            (brain.hasMemoryValue(MemoryModuleType.HURT_BY_ENTITY) || (brain.hasMemoryValue(MemoryModuleType.HURT_BY) && includePassiveDamage))) {
+            if (entity is PokemonEntity) {
+                entity.battle?.stop()
+            } else if (entity is NPCEntity) {
+                entity.battleIds.mapNotNull { BattleRegistry.getBattle(it) }.forEach { it.stop() }
+            }
             if (brain.isFixation(fixation)) {
-                if (entity is PokemonEntity) {
-                    entity.battle?.stop()
-                } else if (entity is NPCEntity) {
-                    entity.battleIds.mapNotNull { BattleRegistry.getBattle(it) }.forEach { it.stop() }
-                }
                 brain.distract(Distraction.FORCE)
             }
             return ObjectiveStatus.INACTIVE
@@ -154,7 +159,8 @@ class FocusDuringBattle(
             val battlingPokemon = brain.getMemory(CobblemonMemories.BATTLING_POKEMON) ?: return false
 
             val lookingTracker = lookingTracker
-            if (lookingTracker != null && lookingTracker.entity.uuid !in battlingPokemon) {
+            val targetEntity = (lookingTracker?.lookTarget as? EntityTracker)?.entity
+            if (targetEntity != null && targetEntity.uuid !in battlingPokemon) {
                 this.lookingTracker = null
                 ticksUntilReacquireTarget = 0
             }
@@ -218,25 +224,33 @@ class FocusDuringBattle(
     }
 
     class Config : ObjectiveConfig {
-        var stopBattleIfHurt = createVariable("true")
-        var minDurationTicks = createVariable("40")
-        var maxDurationTicks = createVariable("80")
+        var stopBattleIfHurt = booleanVariable(SharedEntityVariables.BATTLING_CATEGORY, "exit_battle_when_hurt", true).asExpressible()
+        var includePassiveDamage = booleanVariable(SharedEntityVariables.BATTLING_CATEGORY, "exit_battle_from_passive_damage", true).asExpressible()
+        var minDurationTicks = createVariable("90")
+        var maxDurationTicks = createVariable("120")
+
 
         override fun getVariables(
             entity: LivingEntity,
             ctx: BehaviourConfigurationContext
         ) = variables(
             stopBattleIfHurt,
+            includePassiveDamage,
             minDurationTicks,
-            maxDurationTicks
+            maxDurationTicks,
         )
 
         override fun create(entity: LivingEntity, ctx: BehaviourConfigurationContext): Objective {
             val stopBattleIfHurt = stopBattleIfHurt.resolveBoolean(ctx.runtime)
+            val includePassiveDamage = includePassiveDamage.resolveBoolean(ctx.runtime)
             val minDurationTicks = minDurationTicks.resolveInt(ctx.runtime)
             val maxDurationTicks = maxDurationTicks.resolveInt(ctx.runtime)
+
+            ctx.addSenses(HurtBySense())
+
             return FocusDuringBattle(
                 stopBattleIfHurt = stopBattleIfHurt,
+                includePassiveDamage = includePassiveDamage,
                 minDurationTicks = minDurationTicks,
                 maxDurationTicks = maxDurationTicks
             )
