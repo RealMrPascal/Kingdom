@@ -42,6 +42,7 @@ import com.cobblemon.mod.common.api.ai.biggerbrain.objective.MoveToRestingPlace
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.PickupItem
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.WanderAround
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.JumpOutOfWater
+import com.cobblemon.mod.common.api.ai.biggerbrain.objective.LookAtSpeaker
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.LookInDirection
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.NeutralBehaviour
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.PointToSpawn
@@ -105,7 +106,8 @@ interface ObjectiveConfig {
             cobblemonResource("cry") to Cry.Config::class.java,
             cobblemonResource("rams") to RamTarget.Config::class.java,
             cobblemonResource("randomly_follow_players") to RandomFollowPlayer.Config::class.java,
-            cobblemonResource("look_in_direction") to LookInDirection.Config::class.java
+            cobblemonResource("look_in_direction") to LookInDirection.Config::class.java,
+            cobblemonResource("look_at_speaker") to LookAtSpeaker.Config::class.java
             )
     }
 

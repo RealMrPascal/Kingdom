@@ -21,12 +21,14 @@ import com.cobblemon.mod.common.util.resolveBoolean
 import com.cobblemon.mod.common.util.resolveFloat
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.PathfinderMob
+import kotlin.math.cos
+import kotlin.math.sin
 
 /**
  * Makes the entity just look in a particular yaw and pitch
  *
  * @author Hiroku
- * @since December 6, 2026
+ * @since December 6th, 2026
  */
 class LookInDirection(
     val shouldLock: Expression,
@@ -52,9 +54,9 @@ class LookInDirection(
         val yaw = (molang.resolveFloat(this.yaw) + 90) * Math.PI / 180.0
         val pitch = molang.resolveFloat(this.pitch) * Math.PI / 180.0 * -1
 
-        val xDisp = Math.cos(yaw)
-        val zDisp = Math.sin(yaw)
-        val yDisp = Math.sin(pitch)
+        val xDisp = cos(yaw)
+        val yDisp = sin(pitch)
+        val zDisp = sin(yaw)
 
         entity.lookControl.setLookAt(entity.x + xDisp, entity.y + entity.eyeHeight + yDisp, entity.z + zDisp)
         return ObjectiveStatus.ACTIVE
