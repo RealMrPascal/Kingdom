@@ -71,8 +71,7 @@ interface MoLangScriptingEntity {
 
     fun registerVariables(brainVariables: Collection<MoLangConfigVariable>) {
         registeredVariables.clear()
-        registeredVariables.addAll(brainVariables)
-        registeredVariables.addAll(getExtraVariables())
+        registeredVariables.addAll((brainVariables + getExtraVariables()).distinctBy { it.variableName })
     }
 
     fun initializeScripting() {
