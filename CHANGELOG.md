@@ -32,6 +32,13 @@
 - Fixed a 1.5-second visual delay in damage and fainting animations when combining Pledge moves in double battles.
 - Fixed flying mounts taking off after a single jump press on NeoForge instead of a double press
 - Avoid updating helditem representations if nothing has actually changed
+- Fixed datapacks with item interaction evolutions that don't specify an item crashing the world on load.
+- Fixed the Pokédex evolution tree crashing when a datapack's dex entry is missing an evolution's form.
+- Fixed the Pokédex evolution tree crashing with a stack overflow on evolutions that loop back on themselves.
+- Fixed form-changing evolutions sometimes resolving to the source form in the Pokédex evolution tree.
+- Broken datapack evolutions are now logged and skipped in the Pokédex evolution tree instead of crashing.
+- Fixed `/spectatebattle` not starting the battle theme music, unlike spectating through the interaction wheel 
+- Fixed spectating not being cancelled when a battle starts for the spectator, which merged the two battles into an unplayable state, and fixed spectating a second battle leaving the first one still sending updates
 
 ### Developer
 - Fixed JsonArray to MoValue conversion not working properly. 
