@@ -193,7 +193,8 @@ object Cobblemon {
     val serverPlayerStructs = mutableMapOf<UUID, ObjectValue<Player>>()
     /** Player UUID to entity UUID that they're brain debuggin' */
     val serverPlayerDebuggingBrainEntities = mutableMapOf<UUID, UUID>()
-
+    /** Player UUIDs of players receiving realtimemove collision shape data**/
+    val serverPlayerDebuggingMoveCollisions = mutableSetOf<UUID>()
     val statistics: CobblemonStats = CobblemonStats
 
     @JvmStatic

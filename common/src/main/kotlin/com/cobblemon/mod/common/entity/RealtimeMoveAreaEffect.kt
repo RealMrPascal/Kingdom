@@ -49,8 +49,7 @@ class RealtimeMoveAreaEffect(
         if (shape == null) return
         var packet: CollisionShapeDataPacket? = null
         for (player in level().server?.playerList?.players ?: emptyList<ServerPlayer>()) {
-            if (true) { //TODO:  check if player has the debug setting
-
+            if (Cobblemon.serverPlayerDebuggingMoveCollisions.contains(player.uuid)) {
                 if (player.distanceToSqr(this.position()) < maxSyncDistance) {
                     if (packet == null) {
                         packet = CollisionShapeDataPacket(id, shape!!)
