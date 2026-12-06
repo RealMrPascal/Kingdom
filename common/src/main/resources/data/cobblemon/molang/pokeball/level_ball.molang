@@ -1,9 +1,9 @@
 (!q.pokemon.entity.in_battle && !q.thrower.is_player)
-  ? 1.0
+  ? return 1.0
   : q.thrower.party.max_level > q.pokemon.level
     ? q.thrower.party.max_level > (q.pokemon.level * 2.0)
       ? q.thrower.party.max_level > (q.pokemon.level * 4.0)
-        ? 4.0
-        : 3.0
-      : 2.0
-    : 1.0
+        ? return 4.0
+        : return 3.0
+      : return 2.0
+    : return 1.0

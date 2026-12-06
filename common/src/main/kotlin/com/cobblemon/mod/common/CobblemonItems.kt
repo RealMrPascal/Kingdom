@@ -1598,7 +1598,7 @@ object CobblemonItems : PlatformRegistry<Registry<Item>, ResourceKey<Registry<It
         val ball = PokeBalls.STRANGE_BALL
         val item = create(name, PokeBallItem(ball))
         ball.stack = item.defaultInstance
-        pokeBalls.put(cobblemonResource(name), item)
+        pokeBalls[cobblemonResource(name)] = item
         return item
     }
 

@@ -324,10 +324,6 @@ object PokeBalls : ServerJsonDataRegistry<PokeBall> {
     // </editor-fold>
 
     init {
-        // we need at least one default ball in case of shenanigans
-        create("strange_ball")
-
-        create("heavy_ball", CatchRateModifiers.WEIGHT_BASED)
         create("love_ball", CatchRateModifiers.LOVE)
         create("friend_ball", effects = listOf("q.pokemon.set_friendship(150.0)".asExpressionLike()))
         create("moon_ball", CatchRateModifiers.MOON_PHASES)
