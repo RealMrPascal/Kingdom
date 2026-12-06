@@ -14,6 +14,7 @@
 - Cramorant
 - Surskit
 - Masquerain
+- Karrablast(texture update)
 - Vaporeon(bone adjustment)
 - Galarian Yamask(small change in stone height)
 - Runerigus(eye adjustment)
@@ -41,6 +42,9 @@
 - Azumarill
 - Electrode
 - Wurmple
+- Karrablast
+- Zorua
+- Zoroark
 
 ### Changes
 - Amethyst now grows from Typegem core blocks like typegems do
