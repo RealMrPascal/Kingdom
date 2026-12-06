@@ -1,0 +1,41 @@
+{
+  "features": [
+    "minecraft:overworld/base",
+    "minecraft:overworld/ores_and_ore_copper",
+    "minecraft:overworld/underwater_magma",
+    "minecraft:overworld/disk_sand",
+    "minecraft:overworld/disk_clay",
+    "minecraft:overworld/disk_gravel",
+    {
+      "underground_decoration": [
+        "minecraft:sculk_vein",
+        "minecraft:sculk_patch_deep_dark"
+      ]
+    },
+    "minecraft:overworld/patch_tall_grass_2",
+    "minecraft:overworld/plains_trees_and_flowers",
+    "minecraft:overworld/patch_grass_plain",
+    "minecraft:common/mushrooms",
+    "minecraft:overworld/patch_sugar_cane",
+    "minecraft:overworld/patch_pumpkin"
+  ],
+  "spawners": "minecraft:empty",
+  "ambience": [
+    "minecraft:mood/cave",
+    {
+      "music": {
+        "max_delay": 24000,
+        "min_delay": 12000,
+        "replace_current_music": false,
+        "sound": "minecraft:music.overworld.deep_dark"
+      }
+    }
+  ],
+  "colors": [
+    "minecraft:sky/warm",
+    "minecraft:water/default"
+  ],
+  "carvers": "minecraft:overworld",
+  "spawn_costs": {},
+  "climate": "minecraft:plains"
+}

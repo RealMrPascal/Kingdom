@@ -1,0 +1,43 @@
+[
+  {
+    "type": "cobblemon:terrain",
+    "operation": "raise",
+    "height": 72,
+    "blend": 0.07,
+    "falloff": {
+      "type": "curve",
+      "points": [
+        [0.0, 0.0],
+        [0.45, 0.22],
+        [0.7, 0.3],
+        [1.0, 1.0]
+      ]
+    },
+    "variation": {
+      "edge": 0.45,
+      "depth": 4,
+      "scale": 48
+    }
+  },
+  {
+    "type": "cobblemon:terrain",
+    "operation": "raise",
+    "height": 90,
+    "blend": 0.09,
+    "mask": {
+      "type": "noise",
+      "threshold": 0.15,
+      "fade": 0.35,
+      "scale": 80
+    },
+    "falloff": "smootherstep",
+    "strength": [
+      0.5,
+      1.0
+    ],
+    "variation": {
+      "depth": 6,
+      "scale": 40
+    }
+  }
+]

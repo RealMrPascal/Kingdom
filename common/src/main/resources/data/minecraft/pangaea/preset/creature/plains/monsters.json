@@ -1,0 +1,13 @@
+[
+  "minecraft:overworld/monsters",
+  {
+    "monster": [
+      {
+        "maxCount": 4,
+        "minCount": 4,
+        "type": "minecraft:stray",
+        "weight": 80
+      }
+    ]
+  }
+]

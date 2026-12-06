@@ -1,0 +1,10 @@
+{
+  "biomes": "#minecraft:is_overworld",
+  "carvers": {
+    "air": [
+      {
+        "remove": "minecraft:canyon"
+      }
+    ]
+  }
+}

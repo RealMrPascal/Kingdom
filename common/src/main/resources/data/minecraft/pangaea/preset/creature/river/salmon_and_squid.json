@@ -1,0 +1,18 @@
+{
+  "water_ambient": [
+    {
+      "maxCount": 5,
+      "minCount": 1,
+      "type": "minecraft:salmon",
+      "weight": 5
+    }
+  ],
+  "water_creature": [
+    {
+      "maxCount": 4,
+      "minCount": 1,
+      "type": "minecraft:squid",
+      "weight": 2
+    }
+  ]
+}

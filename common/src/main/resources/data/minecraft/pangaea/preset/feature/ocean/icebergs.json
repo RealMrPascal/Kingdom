@@ -1,0 +1,9 @@
+{
+  "local_modifications": [
+    "minecraft:iceberg_packed",
+    "minecraft:iceberg_blue"
+  ],
+  "surface_structures": [
+    "minecraft:blue_ice"
+  ]
+}

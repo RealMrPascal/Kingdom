@@ -1,0 +1,22 @@
+{
+  "creature": [
+    {
+      "maxCount": 1,
+      "minCount": 1,
+      "type": "minecraft:wolf",
+      "weight": 1
+    },
+    {
+      "maxCount": 3,
+      "minCount": 2,
+      "type": "minecraft:rabbit",
+      "weight": 8
+    },
+    {
+      "maxCount": 4,
+      "minCount": 2,
+      "type": "minecraft:fox",
+      "weight": 4
+    }
+  ]
+}

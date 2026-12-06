@@ -1,0 +1,54 @@
+{
+  "features": [
+    "minecraft:overworld/lakes_and_springs",
+    "minecraft:overworld/base",
+    "minecraft:overworld/ores",
+    "minecraft:cave/dripstone_caves",
+    "minecraft:overworld/underwater_magma",
+    "minecraft:overworld/disk_sand",
+    "minecraft:overworld/disk_clay",
+    "minecraft:overworld/disk_gravel",
+    "minecraft:overworld/patch_tall_grass_2",
+    "minecraft:overworld/plains_trees_and_flowers",
+    "minecraft:overworld/patch_grass_plain",
+    "minecraft:common/mushrooms",
+    "minecraft:overworld/patch_sugar_cane",
+    "minecraft:overworld/patch_pumpkin"
+  ],
+  "spawners": [
+    "minecraft:empty",
+    "minecraft:overworld/cave_creatures",
+    "minecraft:overworld/spider",
+    "minecraft:overworld/zombies",
+    "minecraft:overworld/skeleton",
+    "minecraft:overworld/monsters",
+    {
+      "monster": [
+        {
+          "maxCount": 4,
+          "minCount": 4,
+          "type": "minecraft:drowned",
+          "weight": 95
+        }
+      ]
+    }
+  ],
+  "ambience": [
+    "minecraft:mood/cave",
+    {
+      "music": {
+        "max_delay": 24000,
+        "min_delay": 12000,
+        "replace_current_music": false,
+        "sound": "minecraft:music.overworld.dripstone_caves"
+      }
+    }
+  ],
+  "colors": [
+    "minecraft:sky/warm",
+    "minecraft:water/default"
+  ],
+  "carvers": "minecraft:overworld",
+  "spawn_costs": {},
+  "climate": "minecraft:plains"
+}

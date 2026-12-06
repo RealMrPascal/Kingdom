@@ -1,0 +1,11 @@
+{
+  "template": "minecraft:end_barrens",
+  "features": {
+    "surface_structures": [
+      "minecraft:end_gateway_return"
+    ],
+    "vegetal_decoration": [
+      "minecraft:chorus_plant"
+    ]
+  }
+}

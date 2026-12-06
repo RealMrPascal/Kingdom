@@ -1,0 +1,11 @@
+{
+  "template": "minecraft:jagged_peaks",
+  "ambience": {
+    "music": {
+      "max_delay": 24000,
+      "min_delay": 12000,
+      "replace_current_music": false,
+      "sound": "minecraft:music.overworld.frozen_peaks"
+    }
+  }
+}

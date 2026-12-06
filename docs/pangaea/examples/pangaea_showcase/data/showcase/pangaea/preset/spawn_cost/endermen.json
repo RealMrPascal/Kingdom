@@ -1,0 +1,6 @@
+{
+  "minecraft:enderman": {
+    "energy_budget": 1.0,
+    "charge": 0.12
+  }
+}

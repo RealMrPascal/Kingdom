@@ -1,0 +1,15 @@
+{
+  "template": "cobblemon:temperate_plains",
+  "colors": "cobblemon:lake_water",
+  "features": [
+    "cobblemon:lily_pads",
+    "cobblemon:undergrowth",
+    "cobblemon:river_seagrass"
+  ],
+  "spawners": "cobblemon:freshwater",
+  "placement": [
+    null,
+    "cobblemon:lake"
+  ],
+  "terrain": "cobblemon:lake"
+}

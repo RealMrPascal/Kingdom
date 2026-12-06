@@ -1,0 +1,13 @@
+[
+  "minecraft:overworld/farm_animals",
+  {
+    "creature": [
+      {
+        "maxCount": 4,
+        "minCount": 4,
+        "type": "minecraft:wolf",
+        "weight": 8
+      }
+    ]
+  }
+]

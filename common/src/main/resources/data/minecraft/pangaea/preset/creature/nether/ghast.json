@@ -1,0 +1,10 @@
+{
+  "monster": [
+    {
+      "maxCount": 4,
+      "minCount": 4,
+      "type": "minecraft:ghast",
+      "weight": 50
+    }
+  ]
+}

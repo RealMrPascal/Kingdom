@@ -1,0 +1,16 @@
+{
+  "features": {
+    "top_layer_modification": [
+      "minecraft:void_start_platform"
+    ]
+  },
+  "spawners": "minecraft:empty",
+  "ambience": "minecraft:mood/cave",
+  "colors": [
+    "minecraft:sky/temperate",
+    "minecraft:water/default"
+  ],
+  "carvers": {},
+  "spawn_costs": {},
+  "climate": "minecraft:end"
+}

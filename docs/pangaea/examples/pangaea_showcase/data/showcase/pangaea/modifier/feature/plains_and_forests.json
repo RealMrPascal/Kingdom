@@ -1,0 +1,16 @@
+[
+  {
+    "biomes": "minecraft:plains",
+    "features": "showcase:forest_floor"
+  },
+  {
+    "biomes": "#minecraft:is_forest",
+    "features": {
+      "vegetal_decoration": [
+        {
+          "remove": "minecraft:flower_default"
+        }
+      ]
+    }
+  }
+]

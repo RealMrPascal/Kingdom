@@ -1,0 +1,12 @@
+{
+  "local_modifications": [
+    "minecraft:large_dripstone"
+  ],
+  "underground_ores": [
+    "minecraft:ore_copper_large"
+  ],
+  "underground_decoration": [
+    "minecraft:dripstone_cluster",
+    "minecraft:pointed_dripstone"
+  ]
+}

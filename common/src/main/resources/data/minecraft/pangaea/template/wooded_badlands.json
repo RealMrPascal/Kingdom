@@ -1,0 +1,55 @@
+{
+  "features": [
+    "minecraft:overworld/lakes_and_springs",
+    "minecraft:overworld/base",
+    "minecraft:overworld/ores_and_ore_copper",
+    "minecraft:overworld/underwater_magma",
+    "minecraft:badlands/ore_gold_extra",
+    "minecraft:overworld/disk_sand",
+    "minecraft:overworld/disk_clay",
+    "minecraft:overworld/disk_gravel",
+    {
+      "vegetal_decoration": [
+        "minecraft:trees_badlands"
+      ]
+    },
+    "minecraft:overworld/patch_grass_badlands",
+    "minecraft:badlands/patch_dead_bush_badlands",
+    "minecraft:common/mushrooms",
+    "minecraft:badlands/patch_sugar_cane_badlands",
+    "minecraft:overworld/patch_pumpkin",
+    "minecraft:badlands/patch_cactus_decorated"
+  ],
+  "spawners": [
+    "minecraft:empty",
+    "minecraft:overworld/cave_creatures",
+    "minecraft:badlands/armadillo",
+    {
+      "creature": [
+        {
+          "maxCount": 8,
+          "minCount": 4,
+          "type": "minecraft:wolf",
+          "weight": 2
+        }
+      ]
+    },
+    "minecraft:overworld/spider",
+    "minecraft:overworld/zombies",
+    "minecraft:overworld/skeleton",
+    "minecraft:overworld/monsters"
+  ],
+  "ambience": [
+    "minecraft:mood/cave",
+    "minecraft:music/badlands"
+  ],
+  "colors": [
+    "minecraft:sky/hot",
+    "minecraft:water/default",
+    "minecraft:foliage/badlands"
+  ],
+  "carvers": "minecraft:overworld",
+  "spawn_costs": {},
+  "climate": "minecraft:hot_and_dry",
+  "creature_spawn_probability": 0.04
+}

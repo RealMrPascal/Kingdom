@@ -1,0 +1,68 @@
+{
+  "features": [
+    "minecraft:overworld/lakes_and_springs",
+    "minecraft:overworld/base",
+    "minecraft:overworld/ores_and_ore_copper",
+    "minecraft:overworld/underwater_magma",
+    "minecraft:overworld/disk_sand",
+    "minecraft:overworld/disk_clay",
+    "minecraft:overworld/disk_gravel",
+    {
+      "vegetal_decoration": [
+        "minecraft:trees_sparse_jungle"
+      ]
+    },
+    "minecraft:overworld/flower_warm",
+    "minecraft:jungle/patch_grass_jungle",
+    "minecraft:common/mushrooms",
+    "minecraft:overworld/patch_sugar_cane",
+    "minecraft:overworld/patch_pumpkin",
+    "minecraft:jungle/vines",
+    {
+      "vegetal_decoration": [
+        "minecraft:patch_melon_sparse"
+      ]
+    }
+  ],
+  "spawners": [
+    "minecraft:empty",
+    "minecraft:overworld/cave_creatures",
+    "minecraft:jungle/farm_animals",
+    {
+      "creature": [
+        {
+          "maxCount": 4,
+          "minCount": 2,
+          "type": "minecraft:wolf",
+          "weight": 8
+        }
+      ]
+    },
+    "minecraft:overworld/spider",
+    "minecraft:overworld/zombies",
+    "minecraft:overworld/skeleton",
+    "minecraft:overworld/monsters"
+  ],
+  "ambience": [
+    "minecraft:mood/cave",
+    {
+      "music": {
+        "max_delay": 24000,
+        "min_delay": 12000,
+        "replace_current_music": false,
+        "sound": "minecraft:music.overworld.sparse_jungle"
+      }
+    }
+  ],
+  "colors": [
+    "minecraft:sky/jungle",
+    "minecraft:water/default"
+  ],
+  "carvers": "minecraft:overworld",
+  "spawn_costs": {},
+  "climate": {
+    "downfall": 0.8,
+    "has_precipitation": true,
+    "temperature": 0.95
+  }
+}

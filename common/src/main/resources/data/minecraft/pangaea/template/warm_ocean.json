@@ -1,0 +1,68 @@
+{
+  "features": [
+    "minecraft:overworld/lakes_and_springs",
+    "minecraft:overworld/base",
+    "minecraft:overworld/ores_and_ore_copper",
+    "minecraft:overworld/underwater_magma",
+    "minecraft:overworld/disk_sand",
+    "minecraft:overworld/disk_clay",
+    "minecraft:overworld/disk_gravel",
+    "minecraft:overworld/trees_water",
+    "minecraft:overworld/flower_default",
+    "minecraft:overworld/patch_grass_badlands",
+    "minecraft:common/mushrooms",
+    "minecraft:overworld/patch_sugar_cane",
+    "minecraft:overworld/patch_pumpkin",
+    {
+      "vegetal_decoration": [
+        "minecraft:warm_ocean_vegetation"
+      ]
+    },
+    "minecraft:ocean/seagrass_warm",
+    {
+      "vegetal_decoration": [
+        "minecraft:sea_pickle"
+      ]
+    }
+  ],
+  "spawners": [
+    "minecraft:empty",
+    "minecraft:overworld/cave_creatures",
+    "minecraft:ocean/drowned",
+    "minecraft:overworld/spider",
+    "minecraft:overworld/zombies",
+    "minecraft:overworld/skeleton",
+    "minecraft:overworld/monsters",
+    {
+      "water_ambient": [
+        {
+          "maxCount": 3,
+          "minCount": 1,
+          "type": "minecraft:pufferfish",
+          "weight": 15
+        }
+      ],
+      "water_creature": [
+        {
+          "maxCount": 4,
+          "minCount": 4,
+          "type": "minecraft:squid",
+          "weight": 10
+        }
+      ]
+    },
+    "minecraft:overworld/tropical_fish",
+    "minecraft:ocean/dolphin"
+  ],
+  "ambience": "minecraft:mood/cave",
+  "colors": [
+    "minecraft:sky/temperate",
+    {
+      "water_color": 4445678,
+      "water_fog_color": 270131
+    }
+  ],
+  "carvers": "minecraft:overworld",
+  "spawn_costs": {},
+  "climate": "minecraft:temperate"
+}

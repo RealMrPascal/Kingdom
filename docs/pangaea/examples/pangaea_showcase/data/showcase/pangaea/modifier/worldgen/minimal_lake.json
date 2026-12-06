@@ -1,0 +1,18 @@
+{
+  "biome": "showcase:minimal",
+  "modifiers": [
+    "showcase:plateau",
+    {
+      "type": "cobblemon:terrain",
+      "operation": "lower",
+      "height": 54
+    },
+    {
+      "type": "cobblemon:fluid",
+      "block": "minecraft:water",
+      "level": 63,
+      "blend": 0.05,
+      "noise_settings": "minecraft:overworld"
+    }
+  ]
+}

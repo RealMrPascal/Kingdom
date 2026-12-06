@@ -1,0 +1,17 @@
+{
+  "template": "minecraft:beach",
+  "spawners": {
+    "creature": [
+      {
+        "remove": "minecraft:turtle"
+      }
+    ]
+  },
+  "colors": {
+    "sky_color": 8233727
+  },
+  "climate": {
+    "downfall": 0.3,
+    "temperature": 0.2
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "targets": "minecraft:village_plains",
+  "patch": {
+    "biomes": "#minecraft:is_overworld"
+  }
+}

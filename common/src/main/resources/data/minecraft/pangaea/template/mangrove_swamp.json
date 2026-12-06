@@ -1,0 +1,49 @@
+{
+  "features": [
+    "minecraft:overworld/lakes_and_springs",
+    "minecraft:overworld/fossils",
+    "minecraft:overworld/base",
+    "minecraft:overworld/ores_and_ore_copper",
+    "minecraft:overworld/underwater_magma",
+    {
+      "underground_ores": [
+        "minecraft:disk_grass"
+      ],
+      "vegetal_decoration": [
+        "minecraft:trees_mangrove"
+      ]
+    },
+    "minecraft:overworld/disk_clay",
+    "minecraft:overworld/patch_grass_normal",
+    "minecraft:overworld/patch_dead_bush",
+    "minecraft:swamp/patch_waterlily",
+    "minecraft:swamp/seagrass_swamp"
+  ],
+  "spawners": [
+    "minecraft:empty",
+    "minecraft:overworld/cave_creatures",
+    "minecraft:swamp/frog",
+    "minecraft:overworld/spider",
+    "minecraft:overworld/zombies",
+    "minecraft:swamp/skeleton",
+    "minecraft:overworld/monsters",
+    "minecraft:swamp/slime_and_bogged",
+    "minecraft:overworld/tropical_fish"
+  ],
+  "ambience": [
+    "minecraft:mood/cave",
+    "minecraft:music/swamp"
+  ],
+  "colors": [
+    "minecraft:sky/warm",
+    {
+      "water_color": 3832426,
+      "water_fog_color": 5077600,
+      "foliage_color": 9285927,
+      "grass_color_modifier": "swamp"
+    }
+  ],
+  "carvers": "minecraft:overworld",
+  "spawn_costs": {},
+  "climate": "minecraft:swamp"
+}

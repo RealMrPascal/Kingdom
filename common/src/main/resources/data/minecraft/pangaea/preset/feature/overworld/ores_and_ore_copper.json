@@ -1,0 +1,8 @@
+[
+  "minecraft:overworld/ores",
+  {
+    "underground_ores": [
+      "minecraft:ore_copper"
+    ]
+  }
+]

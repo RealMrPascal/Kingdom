@@ -1,0 +1,15 @@
+{
+  "climate": "cobblemon:temperate",
+  "effects": "cobblemon:overworld",
+  "carvers": "cobblemon:overworld",
+  "features": [
+    "cobblemon:overworld_underground",
+    "cobblemon:overworld_top_layer"
+  ],
+  "spawners": [
+    "cobblemon:cave_ambient",
+    "cobblemon:overworld_monsters"
+  ],
+  "spawn_costs": {},
+  "placement": { "temperature": "warm..hot" }
+}

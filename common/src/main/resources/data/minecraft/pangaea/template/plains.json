@@ -1,0 +1,10 @@
+{
+  "template": "minecraft:sunflower_plains",
+  "features": {
+    "vegetal_decoration": [
+      {
+        "remove": "minecraft:patch_sunflower"
+      }
+    ]
+  }
+}

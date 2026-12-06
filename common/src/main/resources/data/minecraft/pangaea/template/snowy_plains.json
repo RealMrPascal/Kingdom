@@ -1,0 +1,36 @@
+{
+  "features": [
+    "minecraft:overworld/lakes_and_springs",
+    "minecraft:overworld/base",
+    "minecraft:overworld/ores_and_ore_copper",
+    "minecraft:overworld/underwater_magma",
+    "minecraft:overworld/disk_sand",
+    "minecraft:overworld/disk_clay",
+    "minecraft:overworld/disk_gravel",
+    "minecraft:plains/trees_snowy",
+    "minecraft:overworld/flower_default",
+    "minecraft:overworld/patch_grass_badlands",
+    "minecraft:common/mushrooms",
+    "minecraft:overworld/patch_sugar_cane",
+    "minecraft:overworld/patch_pumpkin"
+  ],
+  "spawners": [
+    "minecraft:empty",
+    "minecraft:overworld/cave_creatures",
+    "minecraft:plains/rabbit",
+    "minecraft:overworld/polar_bear",
+    "minecraft:overworld/spider",
+    "minecraft:overworld/zombies",
+    "minecraft:plains/skeleton",
+    "minecraft:plains/monsters"
+  ],
+  "ambience": "minecraft:mood/cave",
+  "colors": [
+    "minecraft:sky/snowy",
+    "minecraft:water/default"
+  ],
+  "carvers": "minecraft:overworld",
+  "spawn_costs": {},
+  "climate": "minecraft:snowy",
+  "creature_spawn_probability": 0.07
+}

@@ -1,0 +1,60 @@
+{
+  "has_precipitation": true,
+  "temperature": 0.8,
+  "downfall": 0.4,
+  "effects": {
+    "fog_color": 12638463,
+    "sky_color": 7907327,
+    "water_color": 4159204,
+    "water_fog_color": 329011
+  },
+  "carvers": {
+    "air": [
+      "minecraft:cave"
+    ]
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "minecraft:ore_coal_upper"
+    ],
+    [],
+    [],
+    [
+      "minecraft:trees_plains"
+    ],
+    []
+  ],
+  "spawners": {
+    "creature": [
+      {
+        "type": "minecraft:sheep",
+        "weight": 12,
+        "minCount": 4,
+        "maxCount": 4
+      }
+    ]
+  },
+  "spawn_costs": {},
+  "parameters": [
+    {
+      "temperature": [
+        0.2,
+        0.5
+      ],
+      "humidity": [
+        -0.1,
+        0.1
+      ],
+      "weirdness": [
+        0.4,
+        0.6
+      ]
+    }
+  ]
+}

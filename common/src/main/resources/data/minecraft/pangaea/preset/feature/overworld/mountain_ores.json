@@ -1,0 +1,8 @@
+{
+  "underground_ores": [
+    "minecraft:ore_emerald"
+  ],
+  "underground_decoration": [
+    "minecraft:ore_infested"
+  ]
+}

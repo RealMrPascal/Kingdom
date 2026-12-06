@@ -1,0 +1,8 @@
+{
+  "template": "minecraft:end_barrens",
+  "features": {
+    "raw_generation": [
+      "minecraft:end_island_decorated"
+    ]
+  }
+}

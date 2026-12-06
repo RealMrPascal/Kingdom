@@ -1,0 +1,6 @@
+{
+  "temperature": "temperate..hot",
+  "distance": "deep_ocean",
+  "continentalness": [-1.05, -0.5],
+  "exclude": { "weirdness": [-0.6, 0.6] }
+}

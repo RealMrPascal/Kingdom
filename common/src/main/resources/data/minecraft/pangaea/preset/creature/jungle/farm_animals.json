@@ -1,0 +1,15 @@
+[
+  "minecraft:overworld/farm_animals",
+  {
+    "creature": [
+      {
+        "add": {
+          "maxCount": 4,
+          "minCount": 4,
+          "type": "minecraft:chicken",
+          "weight": 10
+        }
+      }
+    ]
+  }
+]

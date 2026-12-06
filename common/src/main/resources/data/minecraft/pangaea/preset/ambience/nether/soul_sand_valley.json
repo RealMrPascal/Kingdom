@@ -1,0 +1,25 @@
+{
+  "particle": {
+    "options": {
+      "type": "minecraft:ash"
+    },
+    "probability": 0.00625
+  },
+  "ambient_sound": "minecraft:ambient.soul_sand_valley.loop",
+  "mood_sound": {
+    "block_search_extent": 8,
+    "offset": 2.0,
+    "sound": "minecraft:ambient.soul_sand_valley.mood",
+    "tick_delay": 6000
+  },
+  "additions_sound": {
+    "sound": "minecraft:ambient.soul_sand_valley.additions",
+    "tick_chance": 0.0111
+  },
+  "music": {
+    "max_delay": 24000,
+    "min_delay": 12000,
+    "replace_current_music": false,
+    "sound": "minecraft:music.nether.soul_sand_valley"
+  }
+}

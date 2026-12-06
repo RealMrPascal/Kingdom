@@ -1,0 +1,102 @@
+[
+  {
+    "biomes": "#minecraft:is_overworld",
+    "features": {
+      "local_modifications": [
+        "cobblemon:habitats/treasure_hoard"
+      ]
+    }
+  },
+  {
+    "biomes": "#cobblemon:is_lush",
+    "features": {
+      "local_modifications": [
+        "cobblemon:habitats/ancient_wellsprings"
+      ]
+    }
+  },
+  {
+    "biomes": "#cobblemon:is_end",
+    "features": {
+      "local_modifications": [
+        "cobblemon:habitats/chorus_briars"
+      ]
+    }
+  },
+  {
+    "biomes": "#cobblemon:is_lush",
+    "features": {
+      "local_modifications": [
+        "cobblemon:habitats/deep_roots"
+      ]
+    }
+  },
+  {
+    "biomes": "#cobblemon:is_dripstone",
+    "features": {
+      "local_modifications": [
+        "cobblemon:habitats/earthen_hives"
+      ]
+    }
+  },
+  {
+    "biomes": "#minecraft:is_overworld",
+    "features": {
+      "local_modifications": [
+        "cobblemon:habitats/exposed_geodes"
+      ]
+    }
+  },
+  {
+    "biomes": "#cobblemon:nether/is_wasteland",
+    "features": {
+      "local_modifications": [
+        "cobblemon:habitats/quartz_spikes"
+      ]
+    }
+  },
+  {
+    "biomes": "#cobblemon:is_stony_beach",
+    "features": {
+      "local_modifications": [
+        "cobblemon:habitats/rocky_tidepools"
+      ]
+    }
+  },
+  {
+    "biomes": "#cobblemon:is_swamp",
+    "features": {
+      "local_modifications": [
+        "cobblemon:habitats/root_nurseries"
+      ]
+    }
+  },
+  {
+    "biomes": "#cobblemon:is_beach",
+    "features": {
+      "local_modifications": [
+        "cobblemon:habitats/sandy_tidepools"
+      ]
+    }
+  },
+  {
+    "biomes": "#cobblemon:nether/is_soul_sand",
+    "features": {
+      "local_modifications": [
+        "cobblemon:habitats/skeletal_fall"
+      ]
+    }
+  },
+  {
+    "biomes": "#cobblemon:nether/is_wasteland",
+    "features": "cobblemon:habitats/strange_fungal_dwellings"
+  },
+  {
+    "biomes": "#minecraft:is_nether",
+    "features": {
+      "local_modifications": [
+        "cobblemon:habitats/volcanic_plumes"
+      ]
+    }
+  }
+]

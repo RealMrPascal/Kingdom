@@ -1,0 +1,5 @@
+{
+  "template": "cobblemon:temperate_overworld",
+  "features": "cobblemon:plains_grass",
+  "spawners": "cobblemon:farm_animals"
+}

@@ -1,0 +1,18 @@
+{
+  "ambient": [
+    {
+      "maxCount": 8,
+      "minCount": 8,
+      "type": "minecraft:bat",
+      "weight": 10
+    }
+  ],
+  "underground_water_creature": [
+    {
+      "maxCount": 6,
+      "minCount": 4,
+      "type": "minecraft:glow_squid",
+      "weight": 10
+    }
+  ]
+}

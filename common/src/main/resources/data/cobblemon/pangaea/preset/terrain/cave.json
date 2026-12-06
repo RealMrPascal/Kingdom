@@ -1,0 +1,34 @@
+[
+  {
+    "type": "cobblemon:terrain",
+    "operation": "lower",
+    "shape": {
+      "type": "minecraft:mul",
+      "argument1": 8,
+      "argument2": {
+        "type": "minecraft:add",
+        "argument1": 0.3,
+        "argument2": { "type": "minecraft:mul", "argument1": -1, "argument2": "minecraft:overworld/depth" }
+      }
+    },
+    "min_y": -50,
+    "max_y": 64,
+    "y_fade": 16,
+    "blend": 0.12,
+    "falloff": "ease_out",
+    "variation": {
+      "edge": 0.5,
+      "warp": 32,
+      "scale": 48
+    }
+  },
+  {
+    "type": "cobblemon:terrain",
+    "operation": "roughness",
+    "amount": 8,
+    "scale": 16,
+    "min_y": -56,
+    "max_y": -36,
+    "y_fade": 4
+  }
+]

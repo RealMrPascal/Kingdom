@@ -1,0 +1,9 @@
+{
+  "template": "minecraft:frozen_ocean",
+  "colors": {
+    "sky_color": 8103167
+  },
+  "climate": {
+    "temperature": 0.5
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "template": "cobblemon:temperate_plains",
+  "temperature": 0.9,
+  "colors": "cobblemon:island_water",
+  "features": [
+    "cobblemon:undergrowth",
+    "cobblemon:warm_seagrass"
+  ],
+  "spawners": "cobblemon:tropical_shore",
+  "placement": [
+    null,
+    "cobblemon:island"
+  ],
+  "terrain": "cobblemon:island"
+}

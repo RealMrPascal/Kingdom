@@ -1,0 +1,13 @@
+{
+  "template": "minecraft:savanna_plateau",
+  "spawners": {
+    "creature": [
+      {
+        "remove": [
+          "minecraft:llama",
+          "minecraft:wolf"
+        ]
+      }
+    ]
+  }
+}

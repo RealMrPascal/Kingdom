@@ -1,0 +1,18 @@
+{
+  "template": "cobblemon:temperate_overworld",
+  "features": {
+    "vegetal_decoration": [
+      "minecraft:glow_lichen",
+      "minecraft:lush_caves_ceiling_vegetation",
+      "minecraft:cave_vines",
+      "minecraft:spore_blossom"
+    ]
+  },
+  "colors": "cobblemon:lake_water",
+  "spawners": "cobblemon:cave_ambient",
+  "placement": [
+    null,
+    "cobblemon:cave"
+  ],
+  "terrain": "cobblemon:cave"
+}

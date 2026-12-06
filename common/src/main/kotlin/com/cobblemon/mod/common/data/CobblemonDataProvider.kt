@@ -53,6 +53,7 @@ import com.cobblemon.mod.common.util.cobblemonResource
 import com.cobblemon.mod.common.util.ifClient
 import com.cobblemon.mod.common.util.server
 import net.minecraft.core.HolderLookup
+import com.cobblemon.mod.common.api.pangaea.Pangaea
 import java.util.UUID
 import net.minecraft.resources.ResourceLocation
 import net.minecraft.server.level.ServerPlayer
@@ -91,6 +92,7 @@ object CobblemonDataProvider : DataProvider {
         this.register(PokeBalls, reloadable = false)
         this.register(PropertiesCompletionProvider, reloadable = false)
         this.register(CobblemonPartyPools, reloadable = false)
+		this.register(Pangaea, reloadable = true)
         this.register(CobblemonPartyCompositions, reloadable = false)
         this.register(SpawnDetailPresets, reloadable = true)
         this.register(CobblemonSpawnRules, reloadable = true)

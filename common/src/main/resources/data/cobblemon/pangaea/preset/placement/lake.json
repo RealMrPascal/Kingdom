@@ -1,0 +1,7 @@
+{
+  "temperature": "cold..warm",
+  "humidity": "neutral..wet",
+  "distance": "mid_inland..far_inland",
+  "terrain": "plains",
+  "exclude": { "weirdness": [-0.7, 0.7] }
+}

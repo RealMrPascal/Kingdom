@@ -1,0 +1,58 @@
+{
+  "features": [
+    "minecraft:nether/spring_open",
+    "minecraft:nether/patch_fire",
+    "minecraft:nether/patch_soul_fire",
+    "minecraft:nether/glowstone",
+    "minecraft:nether/mushrooms",
+    "minecraft:nether/ore_magma",
+    "minecraft:nether/spring_closed",
+    "minecraft:nether/ores",
+    "minecraft:nether/ancient_debris",
+    "minecraft:nether/spring_lava",
+    "minecraft:common/mushrooms"
+  ],
+  "spawners": [
+    "minecraft:empty",
+    "minecraft:nether/strider",
+    "minecraft:nether/ghast",
+    {
+      "monster": [
+        {
+          "maxCount": 4,
+          "minCount": 4,
+          "type": "minecraft:zombified_piglin",
+          "weight": 100
+        },
+        {
+          "maxCount": 4,
+          "minCount": 4,
+          "type": "minecraft:magma_cube",
+          "weight": 2
+        }
+      ]
+    },
+    "minecraft:nether/enderman",
+    {
+      "monster": [
+        {
+          "maxCount": 4,
+          "minCount": 4,
+          "type": "minecraft:piglin",
+          "weight": 15
+        }
+      ]
+    }
+  ],
+  "ambience": "minecraft:nether/nether_wastes",
+  "colors": [
+    {
+      "fog_color": 3344392,
+      "sky_color": 7254527
+    },
+    "minecraft:water/default"
+  ],
+  "carvers": "minecraft:nether",
+  "spawn_costs": {},
+  "climate": "minecraft:hot_and_dry"
+}

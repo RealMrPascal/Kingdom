@@ -1,0 +1,30 @@
+{
+  "features": [
+    "minecraft:nether/spring_open",
+    "minecraft:nether/patch_fire",
+    "minecraft:nether/glowstone",
+    "minecraft:nether/ore_magma",
+    "minecraft:nether/spring_closed",
+    "minecraft:nether/ores",
+    "minecraft:nether/ancient_debris",
+    "minecraft:nether/spring_lava",
+    "minecraft:common/mushrooms",
+    "minecraft:nether/crimson_forest"
+  ],
+  "spawners": [
+    "minecraft:empty",
+    "minecraft:nether/strider",
+    "minecraft:nether/crimson_forest"
+  ],
+  "ambience": "minecraft:nether/crimson_forest",
+  "colors": [
+    {
+      "fog_color": 3343107,
+      "sky_color": 7254527
+    },
+    "minecraft:water/default"
+  ],
+  "carvers": "minecraft:nether",
+  "spawn_costs": {},
+  "climate": "minecraft:hot_and_dry"
+}
