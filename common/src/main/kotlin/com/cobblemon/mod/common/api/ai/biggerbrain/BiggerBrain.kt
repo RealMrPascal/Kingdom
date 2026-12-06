@@ -11,7 +11,6 @@ package com.cobblemon.mod.common.api.ai.biggerbrain
 import com.bedrockk.molang.Expression
 import com.bedrockk.molang.runtime.MoLangRuntime
 import com.cobblemon.mod.common.Cobblemon
-import com.cobblemon.mod.common.CobblemonMemories
 import com.cobblemon.mod.common.CobblemonNetwork.sendPacket
 import com.cobblemon.mod.common.api.PrioritizedList
 import com.cobblemon.mod.common.api.Priority
@@ -140,7 +139,7 @@ class BiggerBrain(val entity: LivingEntity) {
             val packet = UpdateTrackedBrainDataPacket(entity.id, state)
             debuggingPlayers.removeIf { uuid ->
                 val player = uuid.getPlayer()
-                if (player != null && Cobblemon.serverPlayerDebuggingPokemonBrainEntities[player.uuid] != entity.uuid) {
+                if (player != null && Cobblemon.serverPlayerDebuggingBrainEntities[player.uuid] != entity.uuid) {
                     return@removeIf true
                 } else {
                     player?.sendPacket(packet)

@@ -14,6 +14,7 @@ import com.cobblemon.mod.common.api.permission.CobblemonPermissions
 import com.cobblemon.mod.common.api.text.gray
 import com.cobblemon.mod.common.api.text.red
 import com.cobblemon.mod.common.api.text.white
+import com.cobblemon.mod.common.entity.MoLangScriptingEntity
 import com.cobblemon.mod.common.entity.pokemon.PokemonEntity
 import com.cobblemon.mod.common.net.messages.client.debug.UpdateTrackedBrainDataPacket
 import com.cobblemon.mod.common.util.commandLang
@@ -25,6 +26,7 @@ import com.mojang.brigadier.context.CommandContext
 import net.minecraft.commands.CommandSourceStack
 import net.minecraft.commands.Commands
 import net.minecraft.server.level.ServerPlayer
+import net.minecraft.world.entity.LivingEntity
 
 object DebugCobblemonAICommand {
     fun register(dispatcher : CommandDispatcher<CommandSourceStack>) {
@@ -35,21 +37,24 @@ object DebugCobblemonAICommand {
     }
 
     private fun execute(context: CommandContext<CommandSourceStack>, player: ServerPlayer) : Int {
-        val targetEntity = player.traceFirstEntityCollision(entityClass = PokemonEntity::class.java)
+        val targetEntity = player.traceFirstEntityCollision(entityClass = LivingEntity::class.java, ignoreEntity = player)
         if (targetEntity == null) {
-            if (Cobblemon.serverPlayerDebuggingPokemonBrainEntities.containsKey(player.uuid)) {
-                Cobblemon.serverPlayerDebuggingPokemonBrainEntities.remove(player.uuid)
+            if (Cobblemon.serverPlayerDebuggingBrainEntities.containsKey(player.uuid)) {
+                Cobblemon.serverPlayerDebuggingBrainEntities.remove(player.uuid)
                 player.sendPacket(UpdateTrackedBrainDataPacket(-1, null))
                 player.sendSystemMessage("Turned off debugging".gray())
             } else {
-                player.sendSystemMessage(commandLang("freezepokemon.non_pokemon").red())
+                player.sendSystemMessage("You aren't looking at anything".gray())
             }
+            return Command.SINGLE_SUCCESS
+        } else if (targetEntity !is MoLangScriptingEntity) {
+            player.sendSystemMessage("You aren't looking at a Pokemon or NPC".red())
             return 0
         }
 
-        Cobblemon.serverPlayerDebuggingPokemonBrainEntities[player.uuid] = targetEntity.uuid
-        targetEntity.biggerBrain.debuggingPlayers?.add(player.uuid)
-        player.sendSystemMessage("Debugging ${targetEntity.pokemon.species.name}".white())
+        Cobblemon.serverPlayerDebuggingBrainEntities[player.uuid] = targetEntity.uuid
+        targetEntity.biggerBrain.debuggingPlayers.add(player.uuid)
+        player.sendSystemMessage("Debugging ${targetEntity.name}".white())
         return Command.SINGLE_SUCCESS
     }
 }
