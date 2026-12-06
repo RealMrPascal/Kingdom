@@ -3,23 +3,6 @@
 
 ### Additions
 - You can now drag to select multiple Pokémon inside the PC menu.
-
-### Pokémon Added
-#### Generation 4
-
-#### Generation 5
-
-#### Generation 6
-
-#### Generation 7
-
-#### Generation 8
-
-#### Generation 9
-
-### Model updates for the following Pokémon
-
-### Animation updates for the following Pokémon
 - Added the `healersSetSpawn` gamerule. When enabled, using a healing machine will set your spawnpoint.
 - A Pokémon holding a Power item now gains 1 point in the corresponding riding stat every two minutes while being ridden. The interval is configurable, and can be disabled with `-1`.
 - Added sounds to Play rough, Gigaton Hammer and Pyro Ball
