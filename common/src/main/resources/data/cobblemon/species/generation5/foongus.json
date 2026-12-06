@@ -102,6 +102,9 @@
       ]
     },
     "moving": {
+      "walk": {
+        "walkSpeed": "0.14"
+      },
       "swim": {
         "avoidsWater": true
       }

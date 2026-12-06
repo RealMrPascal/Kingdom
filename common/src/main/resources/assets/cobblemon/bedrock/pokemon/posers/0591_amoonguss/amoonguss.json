@@ -45,7 +45,8 @@
     },
     "sleep": {
       "poseTypes": ["SLEEP"],
-      "animations": ["q.bedrock('amoonguss', 'sleep')"]
+      "animations": ["q.bedrock('amoonguss', 'sleep')"],
+      "namedAnimations": {"cry": "q.bedrock_stateful('dummy', 'cry')"}
     }
   }
  }
