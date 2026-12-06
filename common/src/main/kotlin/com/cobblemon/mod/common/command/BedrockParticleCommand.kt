@@ -12,8 +12,8 @@ import com.cobblemon.mod.common.CobblemonNetwork.sendPacket
 import com.cobblemon.mod.common.api.permission.CobblemonPermissions
 import com.cobblemon.mod.common.net.messages.client.effect.SpawnSnowstormEntityParticlePacket
 import com.cobblemon.mod.common.net.messages.client.effect.SpawnSnowstormParticlePacket
-import com.cobblemon.mod.common.util.alias
 import com.cobblemon.mod.common.util.distanceTo
+import com.cobblemon.mod.common.util.mergeInto
 import com.cobblemon.mod.common.util.permission
 import com.cobblemon.mod.common.util.toBlockPos
 import com.mojang.brigadier.Command
@@ -32,44 +32,42 @@ import net.minecraft.world.phys.Vec3
 
 object BedrockParticleCommand {
     fun register(dispatcher : CommandDispatcher<CommandSourceStack>) {
-        val command = dispatcher.register(Commands.literal("bedrockparticle")
-            .permission(CobblemonPermissions.BEDROCK_PARTICLE)
-            .then(
-                Commands.argument("effect", ResourceLocationArgument.id())
-                    .then(
-                        Commands.argument("target", EntityArgument.entities())
-                            .executes {
-                                val effectId = ResourceLocationArgument.getId(it, "effect")
-                                val entities = EntityArgument.getEntities(it, "target")
-                                return@executes entities.sumOf { entity -> execute(it.source, effectId, entity.level() as ServerLevel, entity.position()) }
-                            }
-                            .then(
-                                Commands.argument("locator", StringArgumentType.word())
-                                    .executes {
-                                        val effectId = ResourceLocationArgument.getId(it, "effect")
-                                        val entities = EntityArgument.getEntities(it, "target")
-                                        val locator = StringArgumentType.getString(it, "locator")
-
-                                        return@executes entities.sumOf { entity -> execute(it.source, effectId, entity.level() as ServerLevel, entity, listOf(locator)) }
-                                    }
-                            )
-                    )
-                    .then(
-                        Commands.argument("world", DimensionArgument.dimension())
-                            .then(
-                                Commands.argument("pos", Vec3Argument.vec3())
-                                    .executes {
-                                        val effectId = ResourceLocationArgument.getId(it, "effect")
-                                        val world = DimensionArgument.getDimension(it, "world")
-                                        val pos = Vec3Argument.getVec3(it, "pos")
-                                        return@executes execute(it.source, effectId, world as ServerLevel, pos)
-                                    }
-                            )
-                    )
-                )
-            )
-        dispatcher.register(command.alias("bedrockparticle"))
+        dispatcher.mergeInto(Commands.literal("particle")
+            .then(effectArgument().permission(CobblemonPermissions.BEDROCK_PARTICLE))
+        )
     }
+
+    private fun effectArgument() = Commands.argument("effect", ResourceLocationArgument.id())
+        .then(
+            Commands.argument("target", EntityArgument.entities())
+                .executes {
+                    val effectId = ResourceLocationArgument.getId(it, "effect")
+                    val entities = EntityArgument.getEntities(it, "target")
+                    return@executes entities.sumOf { entity -> execute(it.source, effectId, entity.level() as ServerLevel, entity.position()) }
+                }
+                .then(
+                    Commands.argument("locator", StringArgumentType.word())
+                        .executes {
+                            val effectId = ResourceLocationArgument.getId(it, "effect")
+                            val entities = EntityArgument.getEntities(it, "target")
+                            val locator = StringArgumentType.getString(it, "locator")
+
+                            return@executes entities.sumOf { entity -> execute(it.source, effectId, entity.level() as ServerLevel, entity, listOf(locator)) }
+                        }
+                )
+        )
+        .then(
+            Commands.argument("world", DimensionArgument.dimension())
+                .then(
+                    Commands.argument("pos", Vec3Argument.vec3())
+                        .executes {
+                            val effectId = ResourceLocationArgument.getId(it, "effect")
+                            val world = DimensionArgument.getDimension(it, "world")
+                            val pos = Vec3Argument.getVec3(it, "pos")
+                            return@executes execute(it.source, effectId, world as ServerLevel, pos)
+                        }
+                )
+        )
 
     private fun execute(source: CommandSourceStack, effectId: ResourceLocation, world: ServerLevel, target: Vec3): Int {
         val pos = target.toBlockPos()

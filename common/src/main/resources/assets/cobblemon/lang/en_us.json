@@ -2380,6 +2380,8 @@
   "item.cobblemon.yache_berry": "Yache Berry",
   "item.cobblemon.yache_berry.tooltip": "Halves damage taken from a supereffective Ice-type attack",
   "cobblemon.command.general.invalid-party-slot": "There is no Pokémon in slot %1$s!",
+  "cobblemon.command.nopermission.self": "You do not have permission to use this command on yourself.",
+  "cobblemon.command.nopermission.other": "You do not have permission to use this command on other players.",
   "cobblemon.command.givepokemon.give": "Gave %1$s to %2$s.",
   "cobblemon.command.pokemonedit": "Edited %2$s's %1$s.",
   "cobblemon.command.teach": "%2$s's %1$s learnt %3$s.",

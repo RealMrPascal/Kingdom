@@ -12,22 +12,29 @@ import com.cobblemon.mod.common.Cobblemon
 import com.cobblemon.mod.common.api.pokemon.PokemonProperties
 import com.cobblemon.mod.common.api.pokemon.PokemonSpecies
 import com.cobblemon.mod.common.api.properties.CustomPokemonPropertyType
+import com.cobblemon.mod.common.api.text.red
 import com.cobblemon.mod.common.pokemon.properties.PropertiesCompletionProvider
+import com.cobblemon.mod.common.util.commandLang
 import com.mojang.brigadier.StringReader
 import com.mojang.brigadier.arguments.ArgumentType
 import com.mojang.brigadier.context.CommandContext
+import com.mojang.brigadier.exceptions.SimpleCommandExceptionType
 import com.mojang.brigadier.suggestion.Suggestions
 import com.mojang.brigadier.suggestion.SuggestionsBuilder
 import net.minecraft.commands.SharedSuggestionProvider
 import java.util.concurrent.CompletableFuture
 
-class PokemonPropertiesArgumentType: ArgumentType<PokemonProperties> {
+class PokemonPropertiesArgumentType(private val requireSpecies: Boolean = false): ArgumentType<PokemonProperties> {
 
     companion object {
         val EXAMPLES: List<String> = listOf("eevee")
         private val ASSIGNER = "="
 
+        private val NO_SPECIES = SimpleCommandExceptionType(commandLang("givepokemon.nospecies").red())
+
         fun properties() = PokemonPropertiesArgumentType()
+
+        fun propertiesWithSpecies() = PokemonPropertiesArgumentType(requireSpecies = true)
 
         fun <S> getPokemonProperties(context: CommandContext<S>, name: String): PokemonProperties {
             return context.getArgument(name, PokemonProperties::class.java)
@@ -35,9 +42,12 @@ class PokemonPropertiesArgumentType: ArgumentType<PokemonProperties> {
     }
 
     override fun parse(reader: StringReader): PokemonProperties {
-        val properties = reader.remaining
+        val properties = PokemonProperties.parse(reader.remaining)
+        if (requireSpecies && properties.species == null) {
+            throw NO_SPECIES.createWithContext(reader)
+        }
         reader.cursor = reader.totalLength
-        return PokemonProperties.parse(properties)
+        return properties
     }
 
     override fun <S : Any?> listSuggestions(

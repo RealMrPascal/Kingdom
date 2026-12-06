@@ -31,6 +31,8 @@ object CobblemonPermissions {
     val GIVE_POKEMON_SELF = this.create("${GIVE_POKEMON_BASE}.self", PermissionLevel.CHEAT_COMMANDS_AND_COMMAND_BLOCKS)
     @JvmStatic
     val GIVE_POKEMON_OTHER = this.create("${GIVE_POKEMON_BASE}.other", PermissionLevel.CHEAT_COMMANDS_AND_COMMAND_BLOCKS)
+    @JvmStatic
+    val GIVE_POKEMON = TargetedPermission(GIVE_POKEMON_SELF, GIVE_POKEMON_OTHER)
     private const val HEAL_POKEMON_BASE = "${COMMAND_PREFIX}healpokemon"
     @JvmStatic
     val HEAL_POKEMON_SELF = this.create("$HEAL_POKEMON_BASE.self", PermissionLevel.CHEAT_COMMANDS_AND_COMMAND_BLOCKS)

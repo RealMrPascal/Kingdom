@@ -12,13 +12,10 @@ import com.cobblemon.mod.common.Cobblemon
 import com.cobblemon.mod.common.api.permission.CobblemonPermissions
 import com.cobblemon.mod.common.api.text.red
 import com.cobblemon.mod.common.command.argument.PokemonPropertiesArgumentType
-import com.cobblemon.mod.common.util.alias
-import com.cobblemon.mod.common.util.commandLang
-import com.cobblemon.mod.common.util.permission
-import com.cobblemon.mod.common.util.player
-import com.mojang.brigadier.Command
+import com.cobblemon.mod.common.util.*
 import com.mojang.brigadier.CommandDispatcher
 import com.mojang.brigadier.context.CommandContext
+import com.mojang.brigadier.exceptions.SimpleCommandExceptionType
 import net.minecraft.commands.CommandSourceStack
 import net.minecraft.commands.Commands.argument
 import net.minecraft.commands.Commands.literal
@@ -27,42 +24,47 @@ import net.minecraft.server.level.ServerPlayer
 
 object GivePokemon {
 
-    private const val NAME = "givepokemon"
-    private const val ALIAS = "pokegive"
-    private const val NAME_OTHER = "${NAME}other"
-    private const val ALIAS_OTHER = "${ALIAS}other"
-    private const val PLAYER = "player"
-    private const val PROPERTIES = "properties"
+	private const val NAME = "givepokemon"
+	private const val TARGETS = "targets"
+	private const val PROPERTIES = "properties"
+	private val NO_SPECIES_EXCEPTION = SimpleCommandExceptionType(commandLang("${NAME}.nospecies").red())
 
-    fun register(dispatcher : CommandDispatcher<CommandSourceStack>) {
-        val selfCommand = dispatcher.register(literal(NAME)
-            .permission(CobblemonPermissions.GIVE_POKEMON_SELF)
-            .then(argument(PROPERTIES, PokemonPropertiesArgumentType.properties())
-                .executes { execute(it, it.source.playerOrException) }))
-        dispatcher.register(selfCommand.alias(ALIAS))
+	fun register(dispatcher: CommandDispatcher<CommandSourceStack>) {
+		dispatcher.mergeInto(
+			literal("pokemon").then(
+				literal("give")
+					.permission(CobblemonPermissions.GIVE_POKEMON)
+					.then(argument(TARGETS, EntityArgument.players())
+						.then(
+							argument(PROPERTIES, PokemonPropertiesArgumentType.propertiesWithSpecies())
+								.executes { context ->
+									val targets = EntityArgument.getPlayers(context, TARGETS)
+									CobblemonPermissions.GIVE_POKEMON.check(context.source, targets)
+									give(context, targets)
+								}
+						)
+				)
+			)
+		)
+	}
 
-        val otherCommand = dispatcher.register(literal(NAME_OTHER)
-            .permission(CobblemonPermissions.GIVE_POKEMON_OTHER)
-            .then(argument(PLAYER, EntityArgument.player())
-                .then(argument(PROPERTIES, PokemonPropertiesArgumentType.properties())
-                    .executes { execute(it, it.player()) })))
-        dispatcher.register(otherCommand.alias(ALIAS_OTHER))
-    }
-
-    private fun execute(context: CommandContext<CommandSourceStack>, player: ServerPlayer): Int {
-        try {
-            val pokemonProperties = PokemonPropertiesArgumentType.getPokemonProperties(context, PROPERTIES)
-            if (pokemonProperties.species == null) {
-                player.sendSystemMessage(commandLang("${NAME}.nospecies").red())
-                return Command.SINGLE_SUCCESS
-            }
-            val pokemon = pokemonProperties.create()
-            val party = Cobblemon.storage.getParty(player)
-            party.add(pokemon)
-            context.source.sendSuccess({ commandLang("${NAME}.give", pokemon.species.translatedName, player.name) }, true)
-        } catch (e: Exception) {
-            e.printStackTrace()
-        }
-        return Command.SINGLE_SUCCESS
-    }
+	private fun give(context: CommandContext<CommandSourceStack>, targets: Collection<ServerPlayer>): Int {
+		val properties = PokemonPropertiesArgumentType.getPokemonProperties(context, PROPERTIES)
+		if (properties.species == null) {
+			throw NO_SPECIES_EXCEPTION.create()
+		}
+		for (player in targets) {
+			try {
+				val pokemon = properties.create()
+				Cobblemon.storage.getParty(player).add(pokemon)
+				context.source.sendSuccess(
+					{ commandLang("${NAME}.give", pokemon.species.translatedName, player.name) },
+					true
+				)
+			} catch (e: Exception) {
+				e.printStackTrace()
+			}
+		}
+		return targets.size
+	}
 }
