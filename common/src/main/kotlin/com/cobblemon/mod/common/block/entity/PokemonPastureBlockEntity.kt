@@ -14,15 +14,19 @@ import com.cobblemon.mod.common.CobblemonBlocks
 import com.cobblemon.mod.common.CobblemonNetwork.sendPacket
 import com.cobblemon.mod.common.advancement.CobblemonCriteria
 import com.cobblemon.mod.common.api.pasture.PastureLinkManager
+import com.cobblemon.mod.common.api.pasture.PastureRange
 import com.cobblemon.mod.common.api.scheduling.afterOnServer
 import com.cobblemon.mod.common.api.text.italicise
 import com.cobblemon.mod.common.api.text.red
 import com.cobblemon.mod.common.block.PastureBlock
 import com.cobblemon.mod.common.entity.pokemon.PokemonEntity
+import com.cobblemon.mod.common.entity.pokemon.PokemonBehaviourFlag
 import com.cobblemon.mod.common.net.messages.client.effect.SpawnSnowstormEntityParticlePacket
 import com.cobblemon.mod.common.net.messages.client.pasture.ClosePasturePacket
 import com.cobblemon.mod.common.net.messages.client.pasture.OpenPasturePacket
 import com.cobblemon.mod.common.net.messages.client.pasture.PokemonPasturedPacket
+import com.cobblemon.mod.common.net.messages.client.pasture.UpdatePastureRecoveryPacket
+import com.cobblemon.mod.common.net.messages.client.pasture.UpdatePastureConflictFlagPacket
 import com.cobblemon.mod.common.net.serverhandling.storage.SendOutPokemonHandler
 import com.cobblemon.mod.common.pokemon.Pokemon
 import com.cobblemon.mod.common.util.DataKeys
@@ -39,7 +43,6 @@ import net.minecraft.core.Vec3i
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.nbt.ListTag
 import net.minecraft.nbt.NbtUtils
-import net.minecraft.resources.ResourceLocation
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.tags.FluidTags
@@ -48,38 +51,61 @@ import net.minecraft.world.entity.item.ItemEntity
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.Blocks
+import net.minecraft.world.level.block.HorizontalDirectionalBlock
+import net.minecraft.world.entity.ai.memory.MemoryModuleType
 import net.minecraft.world.level.block.entity.BlockEntity
 import net.minecraft.world.level.block.entity.BlockEntityTicker
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.entity.EntityTypeTest
 import net.minecraft.world.phys.AABB
+import net.minecraft.world.phys.Vec3
 
 class PokemonPastureBlockEntity(pos: BlockPos, state: BlockState) :
     BlockEntity(CobblemonBlockEntities.PASTURE, pos, state) {
     open class Tethering(
-        val minRoamPos: BlockPos,
-        val maxRoamPos: BlockPos,
+        var minRoamPos: BlockPos,
+        var maxRoamPos: BlockPos,
         val playerId: UUID,
         val playerName: String,
         val tetheringId: UUID,
         val pokemonId: UUID,
         val pcId: UUID,
-        val entityId: Int,
-        val pasturePos: BlockPos
+        var entityId: Int,
+        val pasturePos: BlockPos,
+        var entityUuid: UUID? = null,
+        var lastEntityPos: BlockPos? = null,
+        var respawnAt: Long = 0L,
+        var healingAfterFaint: Boolean = false,
+        var conflictEnabled: Boolean? = null
     ) {
         fun getPokemon(): Pokemon? {
             val srv = server() ?: return null
             val pc = Cobblemon.storage.getPC(pcId, srv.registryAccess())
             return pc[pokemonId]
         }
-        val box = AABB(minRoamPos.toVec3d(), maxRoamPos.toVec3d())
-        open fun canRoamTo(pos: BlockPos) = box.contains(pos.center)
+        val box get() = AABB(minRoamPos.toVec3d(), maxRoamPos.toVec3d())
+        fun canRoamTo(x: Double, z: Double) = x >= minRoamPos.x && x < maxRoamPos.x && z >= minRoamPos.z && z < maxRoamPos.z
+        open fun canRoamTo(pos: BlockPos) = canRoamTo(pos.x + 0.5, pos.z + 0.5)
+
+        internal fun beginRecovery(now: Long, fainted: Boolean) {
+            if (fainted && !healingAfterFaint) {
+                healingAfterFaint = true
+                respawnAt = now + FAINT_COOLDOWN
+            } else if (respawnAt == 0L) {
+                respawnAt = now + MISSING_ENTITY_COOLDOWN
+            }
+        }
 
         fun toDTO(player: ServerPlayer): OpenPasturePacket.PasturePokemonDataDTO? {
             val pokemon = getPokemon() ?: return null
             val entity = pokemon.entity
 
-            val behaviourFlags = entity?.getActiveBehaviourFlags() ?: emptySet()
+            val behaviourFlags = (entity?.getActiveBehaviourFlags() ?: emptySet()).toMutableSet()
+            when (conflictEnabled) {
+                true -> behaviourFlags.add(PokemonBehaviourFlag.PASTURE_CONFLICT)
+                false -> behaviourFlags.remove(PokemonBehaviourFlag.PASTURE_CONFLICT)
+                null -> Unit
+            }
 
             return OpenPasturePacket.PasturePokemonDataDTO(
                 pokemonId = pokemonId,
@@ -91,12 +117,16 @@ class PokemonPastureBlockEntity(pos: BlockPos, state: BlockState) :
                 heldItem = pokemon.heldItem(),
                 level = pokemon.level,
                 entityKnown = (entity?.tethering?.tetheringId == tetheringId),
-                behaviourFlags = behaviourFlags
+                behaviourFlags = behaviourFlags,
+                healingAfterFaint = healingAfterFaint,
+                respawnAt = respawnAt
             )
         }
     }
 
     companion object {
+        private const val FAINT_COOLDOWN = 24000L
+        private const val MISSING_ENTITY_COOLDOWN = 200L
         internal val TICKER = BlockEntityTicker<PokemonPastureBlockEntity> { world, _, _, blockEntity ->
             if (world.isClientSide) return@BlockEntityTicker
             blockEntity.ticksUntilCheck--
@@ -134,6 +164,26 @@ class PokemonPastureBlockEntity(pos: BlockPos, state: BlockState) :
 
     fun getMaxTethered() = Cobblemon.config.defaultPasturedPokemonLimit
 
+    fun getRange() = PastureRange.fromBounds(blockPos, minRoamPos, maxRoamPos)
+
+    fun setRange(range: PastureRange) {
+        minRoamPos = range.minPos(blockPos).atY(minRoamPos.y)
+        maxRoamPos = range.maxPos(blockPos).atY(maxRoamPos.y)
+        tetheredPokemon.forEach { tethering ->
+            tethering.minRoamPos = minRoamPos
+            tethering.maxRoamPos = maxRoamPos
+            tethering.getPokemon()?.entity?.let { entity ->
+                if (entity.tethering?.tetheringId == tethering.tetheringId) {
+                    entity.tethering = tethering
+                    entity.navigation.stop()
+                    entity.brain.eraseMemory(MemoryModuleType.WALK_TARGET)
+                    entity.checkPastureTether()
+                }
+            }
+        }
+        setChanged()
+    }
+
     fun canAddPokemon(player: ServerPlayer, pokemon: Pokemon, maxPerPlayer: Int): Boolean {
         val forThisPlayer = tetheredPokemon.count { it.playerId == player.uuid }
         // Shouldn't be possible, client should've prevented it
@@ -158,57 +208,64 @@ class PokemonPastureBlockEntity(pos: BlockPos, state: BlockState) :
 
 
     fun tether(player: ServerPlayer, pokemon: Pokemon, directionToBehind: Direction): Boolean {
+        val tethering = Tethering(
+            minRoamPos, maxRoamPos, player.uuid, player.gameProfile.name, UUID.randomUUID(),
+            pokemon.uuid, Cobblemon.storage.getPC(player).uuid, -1, blockPos
+        )
+        if (!spawnPokemon(pokemon, tethering, directionToBehind)) return false
+        pokemon.tetheringId = tethering.tetheringId
+        pokemon.onChange()
+        tetheredPokemon.add(tethering)
+        tethering.toDTO(player)?.let { player.sendPacket(PokemonPasturedPacket(it)) }
+        setChanged()
+        CobblemonCriteria.PASTURE_USE.trigger(player, pokemon)
+        return true
+    }
+
+    private fun spawnPokemon(pokemon: Pokemon, tethering: Tethering, directionToBehind: Direction): Boolean {
         val world = level ?: return false
         val entity = PokemonEntity(world, pokemon = pokemon)
         entity.refreshDimensions()
-        val width = entity.boundingBox.xsize
-
-        val idealPlace = blockPos.offset(directionToBehind.normal.multiply(ceil(width).toInt() + 1))
-        var box = entity.getDimensions(Pose.STANDING).makeBoundingBox(idealPlace.center.subtract(0.0, 0.5, 0.0))
-
-        for (i in 0..5) {
-            box = box.move(directionToBehind.normal.x.toDouble(), 0.0, directionToBehind.normal.z.toDouble())
-            val fixedPosition = makeSuitableY(world, idealPlace.offset(directionToBehind.normal.multiply(i + 1)), entity, box)
-            if (fixedPosition != null) {
-                entity.setPos(fixedPosition.center.subtract(0.0, 0.5, 0.0))
-                val pc = Cobblemon.storage.getPC(player)
-                entity.beamMode = 2
-                afterOnServer(seconds = 0.5F) {
-                    if(entity.pokemon.shiny) {
-                        SpawnSnowstormEntityParticlePacket(cobblemonResource("shiny_ring"), entity.id, listOf("shiny_particles", "middle"))
-                            .sendToPlayersAround(entity.x, entity.y, entity.z, 64.0, entity.level().dimension())
-                    }
-                    entity.after(seconds = SendOutPokemonHandler.SEND_OUT_DURATION) {
-                        entity.beamMode = 0
-                    }
-                }
-                if (world.addFreshEntity(entity)) {
-                    val tethering = Tethering(
-                        minRoamPos = minRoamPos,
-                        maxRoamPos = maxRoamPos,
-                        playerId = player.uuid,
-                        playerName = player.gameProfile.name,
-                        tetheringId = UUID.randomUUID(),
-                        pokemonId = pokemon.uuid,
-                        pcId = pc.uuid,
-                        entityId = entity.id,
-                        pasturePos = blockPos
-                    )
-                    pokemon.tetheringId = tethering.tetheringId
-                    tetheredPokemon.add(tethering)
-                    entity.tethering = tethering
-                    tethering.toDTO(player)?.let { player.sendPacket(PokemonPasturedPacket(it)) }
-                    setChanged()
-                    CobblemonCriteria.PASTURE_USE.trigger(player, pokemon)
-                    return true
-                } else {
-                    Cobblemon.LOGGER.warn("Couldn't spawn pastured Pokémon for some reason")
-                }
-                break
+        val position = findSpawnPosition(entity, tethering.lastEntityPos, directionToBehind) ?: return false
+        entity.setPos(position)
+        entity.beamMode = 2
+        entity.tethering = tethering
+        entity.setBehaviourFlag(PokemonBehaviourFlag.PASTURE_CONFLICT, tethering.conflictEnabled == true)
+        if (!world.addFreshEntity(entity)) return false
+        if (tethering.conflictEnabled == true) entity.remakeBrain()
+        tethering.entityId = entity.id
+        tethering.entityUuid = entity.uuid
+        tethering.lastEntityPos = entity.blockPosition()
+        tethering.respawnAt = 0L
+        syncRecovery(tethering)
+        afterOnServer(seconds = 0.5F) {
+            if (!entity.isRemoved && entity.pokemon.shiny) {
+                SpawnSnowstormEntityParticlePacket(cobblemonResource("shiny_ring"), entity.id, listOf("shiny_particles", "middle"))
+                    .sendToPlayersAround(entity.x, entity.y, entity.z, 64.0, entity.level().dimension())
+            }
+            entity.after(seconds = SendOutPokemonHandler.SEND_OUT_DURATION) {
+                entity.beamMode = 0
             }
         }
+        return true
+    }
 
-        return false
+    fun findSpawnPosition(entity: PokemonEntity, preferred: BlockPos? = null, direction: Direction = blockState.getValue(HorizontalDirectionalBlock.FACING)): Vec3? {
+        val world = level ?: return null
+        val dimensions = entity.getDimensions(Pose.STANDING)
+        val idealPlace = preferred ?: blockPos.offset(direction.normal.multiply(ceil(dimensions.width / 2.0).toInt() + 1))
+        for (candidate in getRange().nearbyBlocks(blockPos, idealPlace, dimensions.width.toDouble())) {
+            if (!world.hasChunkAt(candidate)) continue
+            val box = dimensions.makeBoundingBox(candidate.center.subtract(0.0, 0.5, 0.0))
+            val fixedPosition = makeSuitableY(world, candidate, entity, box) ?: continue
+            val position = fixedPosition.center.subtract(0.0, 0.5, 0.0)
+            val spawnBox = dimensions.makeBoundingBox(position)
+            if (world.noCollision(entity, spawnBox) &&
+                world.getEntitiesOfClass(PokemonEntity::class.java, spawnBox) { it != entity }.isEmpty()) {
+                return position
+            }
+        }
+        return null
     }
 
     private fun togglePastureOn(on: Boolean) {
@@ -289,6 +346,7 @@ class PokemonPastureBlockEntity(pos: BlockPos, state: BlockState) :
     }
 
     fun checkPokemon() {
+        val world = level as? ServerLevel ?: return
         val deadLinks = mutableListOf<UUID>()
         tetheredPokemon.forEach {
             val pokemon = it.getPokemon()
@@ -296,11 +354,92 @@ class PokemonPastureBlockEntity(pos: BlockPos, state: BlockState) :
                 deadLinks.add(it.pokemonId)
             } else if (pokemon.tetheringId == null || pokemon.tetheringId != it.tetheringId) {
                 deadLinks.add(it.pokemonId)
+            } else {
+                checkDeployment(world, it, pokemon)
             }
         }
         deadLinks.forEach(::releasePokemon)
         ticksUntilCheck = Cobblemon.config.pastureBlockUpdateTicks
         setChanged()
+    }
+
+    private fun checkDeployment(world: ServerLevel, tethering: Tethering, pokemon: Pokemon) {
+        val now = world.gameTime
+        if (pokemon.isFainted() && !tethering.healingAfterFaint) {
+            tethering.beginRecovery(now, fainted = true)
+            syncRecovery(tethering)
+        }
+        val entity = (pokemon.entity ?: tethering.entityUuid?.let(world::getEntity) as? PokemonEntity)
+            ?.takeIf { !it.isRemoved && it.tethering?.tetheringId == tethering.tetheringId }
+        if (tethering.conflictEnabled == null && entity != null) {
+            tethering.conflictEnabled = entity.getBehaviourFlag(PokemonBehaviourFlag.PASTURE_CONFLICT)
+        }
+        if (entity != null && pokemon.isFainted()) entity.discard()
+        if (entity != null && !entity.isRemoved) {
+            if (tethering.conflictEnabled != null && entity.getBehaviourFlag(PokemonBehaviourFlag.PASTURE_CONFLICT) != tethering.conflictEnabled) {
+                entity.setBehaviourFlag(PokemonBehaviourFlag.PASTURE_CONFLICT, tethering.conflictEnabled == true)
+                entity.remakeBrain()
+            }
+            tethering.entityUuid = entity.uuid
+            tethering.lastEntityPos = entity.blockPosition()
+            entity.tethering = tethering
+            if (tethering.respawnAt != 0L || tethering.healingAfterFaint) {
+                tethering.respawnAt = 0L
+                tethering.healingAfterFaint = false
+                syncRecovery(tethering)
+            }
+            return
+        }
+        // A Pokémon in an unloaded chunk is still deployed. Never create its replacement.
+        val lastPosition = tethering.lastEntityPos
+        if (lastPosition != null) {
+            if (!world.hasChunkAt(lastPosition)) return
+        }
+        // The last saved position may predate a chunk crossing. Require the entire range
+        // to be entity-ticking before deciding that its missing Pokémon has disappeared.
+        for (chunkX in (minRoamPos.x shr 4)..(maxRoamPos.x shr 4)) {
+            for (chunkZ in (minRoamPos.z shr 4)..(maxRoamPos.z shr 4)) {
+                if (!world.isPositionEntityTicking(BlockPos(chunkX shl 4, blockPos.y, chunkZ shl 4))) return
+            }
+        }
+        if (tethering.respawnAt == 0L) {
+            tethering.beginRecovery(now, fainted = false)
+            syncRecovery(tethering)
+            return
+        }
+        if (now < tethering.respawnAt) return
+        if (tethering.healingAfterFaint) {
+            pokemon.heal()
+            if (pokemon.isFainted()) return
+            tethering.healingAfterFaint = false
+            syncRecovery(tethering)
+        }
+        val radius = Cobblemon.config.pastureMaxWanderDistance.toDouble()
+        val nearby = world.getEntitiesOfClass(PokemonEntity::class.java, AABB.ofSize(blockPos.toVec3d(), radius * 2, world.height.toDouble(), radius * 2)).size
+        val chunkDiameter = (radius / 16) * 2
+        if (nearby >= Cobblemon.config.pastureMaxPerChunk * chunkDiameter * chunkDiameter ||
+            !spawnPokemon(pokemon, tethering, blockState.getValue(HorizontalDirectionalBlock.FACING))) {
+            tethering.respawnAt = now + MISSING_ENTITY_COOLDOWN
+            syncRecovery(tethering)
+        }
+    }
+
+    private fun syncRecovery(tethering: Tethering) {
+        val world = level as? ServerLevel ?: return
+        val packet = UpdatePastureRecoveryPacket(tethering.pokemonId, tethering.healingAfterFaint, tethering.respawnAt)
+        world.server.playerList.players.filter(::isPlayerViewing).forEach { it.sendPacket(packet) }
+    }
+
+    fun setConflict(tethering: Tethering, enabled: Boolean) {
+        tethering.conflictEnabled = enabled
+        tethering.getPokemon()?.entity?.takeIf { it.tethering?.tetheringId == tethering.tetheringId }?.let {
+            it.setBehaviourFlag(PokemonBehaviourFlag.PASTURE_CONFLICT, enabled)
+            it.remakeBrain()
+        }
+        setChanged()
+        val world = level as? ServerLevel ?: return
+        val packet = UpdatePastureConflictFlagPacket(tethering.pokemonId, enabled)
+        world.server.playerList.players.filter(::isPlayerViewing).forEach { it.sendPacket(packet) }
     }
 
     fun onBroken() {
@@ -312,7 +451,10 @@ class PokemonPastureBlockEntity(pos: BlockPos, state: BlockState) :
 
     fun releasePokemon(pokemonId: UUID) {
         val tethering = tetheredPokemon.find { it.pokemonId == pokemonId } ?: return
-        tethering.getPokemon()?.tetheringId = null
+        tethering.getPokemon()?.let { pokemon ->
+            pokemon.tetheringId = null
+            pokemon.onChange()
+        }
         tetheredPokemon.remove(tethering)
         setChanged()
     }
@@ -320,7 +462,10 @@ class PokemonPastureBlockEntity(pos: BlockPos, state: BlockState) :
     fun releaseAllPokemon(playerId: UUID): List<UUID> {
         val unpastured = mutableListOf<UUID>()
         tetheredPokemon.filter { it.playerId == playerId }.forEach {
-            it.getPokemon()?.tetheringId = null
+            it.getPokemon()?.let { pokemon ->
+                pokemon.tetheringId = null
+                pokemon.onChange()
+            }
             tetheredPokemon.remove(it)
             unpastured.add(it.pokemonId)
         }
@@ -343,9 +488,7 @@ class PokemonPastureBlockEntity(pos: BlockPos, state: BlockState) :
 
     private fun isPlayerViewing(player: ServerPlayer): Boolean {
         val pastureLink = PastureLinkManager.getLinkByPlayer(player)
-        return pastureLink != null && pastureLink.pos == blockPos && pastureLink.dimension == ResourceLocation.tryParse(
-            player.level().dimensionTypeRegistration().registeredName // todo (techdaan): confirm this is good
-        )
+        return pastureLink != null && pastureLink.pos == blockPos && pastureLink.dimension == player.level().dimension().location()
     }
 
     override fun loadAdditional(nbt: CompoundTag, registryLookup: HolderLookup.Provider) {
@@ -353,6 +496,9 @@ class PokemonPastureBlockEntity(pos: BlockPos, state: BlockState) :
         val list = nbt.getList(DataKeys.TETHER_POKEMON, CompoundTag.TAG_COMPOUND.toInt())
         this.ownerId = if (nbt.hasUUID(DataKeys.TETHER_OWNER_ID)) nbt.getUUID(DataKeys.TETHER_OWNER_ID) else null
         this.ownerName = nbt.getString(DataKeys.TETHER_OWNER_NAME).takeIf { it.isNotEmpty() } ?: ""
+        this.minRoamPos = NbtUtils.readBlockPos(nbt, DataKeys.TETHER_MIN_ROAM_POS).orElse(minRoamPos)
+        this.maxRoamPos = NbtUtils.readBlockPos(nbt, DataKeys.TETHER_MAX_ROAM_POS).orElse(maxRoamPos)
+        tetheredPokemon.clear()
         for (tetheringNBT in list) {
             tetheringNBT as CompoundTag
             val tetheringId = tetheringNBT.getUUID(DataKeys.TETHERING_ID)
@@ -365,17 +511,20 @@ class PokemonPastureBlockEntity(pos: BlockPos, state: BlockState) :
                     minRoamPos = minRoamPos,
                     maxRoamPos = maxRoamPos,
                     playerId = playerId,
-                    playerName = ownerName,
+                    playerName = tetheringNBT.getString("PlayerName").ifEmpty { ownerName },
                     tetheringId = tetheringId,
                     pokemonId = pokemonId,
                     pcId = pcId,
                     entityId = entityId,
-                    pasturePos = blockPos
+                    pasturePos = blockPos,
+                    entityUuid = if (tetheringNBT.hasUUID("EntityUUID")) tetheringNBT.getUUID("EntityUUID") else null,
+                    lastEntityPos = NbtUtils.readBlockPos(tetheringNBT, "LastEntityPos").orElse(null),
+                    respawnAt = tetheringNBT.getLong("RespawnAt"),
+                    healingAfterFaint = tetheringNBT.getBoolean("HealingAfterFaint"),
+                    conflictEnabled = if (tetheringNBT.contains("PastureConflict")) tetheringNBT.getBoolean("PastureConflict") else null
                 )
             )
         }
-        this.minRoamPos = NbtUtils.readBlockPos(nbt, DataKeys.TETHER_MIN_ROAM_POS).get()
-        this.maxRoamPos = NbtUtils.readBlockPos(nbt, DataKeys.TETHER_MAX_ROAM_POS).get()
     }
 
     override fun saveAdditional(nbt: CompoundTag, registryLookup: HolderLookup.Provider) {
@@ -388,6 +537,12 @@ class PokemonPastureBlockEntity(pos: BlockPos, state: BlockState) :
             tetheringNBT.putUUID(DataKeys.POKEMON_UUID, tethering.pokemonId)
             tetheringNBT.putUUID(DataKeys.PC_ID, tethering.pcId)
             tetheringNBT.putInt(DataKeys.TETHERING_ENTITY_ID, tethering.entityId)
+            tetheringNBT.putString("PlayerName", tethering.playerName)
+            tethering.entityUuid?.let { tetheringNBT.putUUID("EntityUUID", it) }
+            tethering.lastEntityPos?.let { tetheringNBT.put("LastEntityPos", NbtUtils.writeBlockPos(it)) }
+            tetheringNBT.putLong("RespawnAt", tethering.respawnAt)
+            tetheringNBT.putBoolean("HealingAfterFaint", tethering.healingAfterFaint)
+            tethering.conflictEnabled?.let { tetheringNBT.putBoolean("PastureConflict", it) }
             list.add(tetheringNBT)
         }
         nbt.put(DataKeys.TETHER_POKEMON, list)

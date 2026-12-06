@@ -58,6 +58,7 @@ class PasturePokemonScrollList(
         private val scrollOverlayResource = cobblemonResource("textures/gui/pasture/pasture_scroll_overlay.png")
         private val slotResource = cobblemonResource("textures/gui/pasture/pasture_slot.png")
         private val slotOwnerResource = cobblemonResource("textures/gui/pasture/pasture_slot_owner.png")
+        private val slotFaintedResource = cobblemonResource("textures/gui/pasture/pasture_slot_fainted.png")
     }
 
     private var scrolling = false
@@ -194,7 +195,7 @@ class PasturePokemonScrollList(
             }
         )
 
-        override fun getNarration() = pokemon.displayName
+        override fun getNarration() = if (pokemon.healingAfterFaint) lang("ui.pasture.fainted").append(" ").append(pokemon.displayName) else pokemon.displayName
 
         override fun render(
             context: GuiGraphics,
@@ -214,7 +215,7 @@ class PasturePokemonScrollList(
             val matrixStack = context.pose()
             blitk(
                 matrixStack = matrixStack,
-                texture = if (isOwned()) slotOwnerResource else slotResource,
+                texture = if (pokemon.healingAfterFaint) slotFaintedResource else if (isOwned()) slotOwnerResource else slotResource,
                 x = x,
                 y = y,
                 height = SLOT_HEIGHT,
@@ -234,7 +235,8 @@ class PasturePokemonScrollList(
                 rotation = Quaternionf().fromEulerXYZDegrees(Vector3f(13F, 35F, 0F)),
                 state = state,
                 partialTicks = partialTicks,
-                scale = 4.5F
+                scale = 4.5F,
+                a = if (pokemon.healingAfterFaint) 0.7F else 1F
             )
             matrixStack.popPose()
 
@@ -249,14 +251,21 @@ class PasturePokemonScrollList(
                 )
             }
 
-            drawScaledTextJustifiedRight(
-                context = context,
-                text = lang("ui.lv.number", pokemon.level),
-                x = x + 59,
-                y = y + 17,
-                shadow = true,
-                scale = SCALE
-            )
+            val recovering = pokemon.healingAfterFaint || pokemon.respawnAt > 0L
+            if (recovering) {
+                if (!pokemon.healingAfterFaint) {
+                    drawScaledText(context, text = lang("ui.pasture.returning"),
+                        x = x + 18, y = y + 7, scale = SCALE, colour = 0xFFFF8585.toInt(), shadow = true)
+                }
+                val remainingTicks = (pokemon.respawnAt - (client.level?.gameTime ?: 0L)).coerceAtLeast(0L)
+                val seconds = (remainingTicks + 19L) / 20L
+                val timer = if (remainingTicks == 0L) lang("ui.pasture.ready") else "%d:%02d".format(seconds / 60L, seconds % 60L).text()
+                drawScaledTextJustifiedRight(context = context, text = timer, x = x + 59, y = y + 17,
+                    shadow = true, scale = SCALE)
+            } else {
+                drawScaledTextJustifiedRight(context = context, text = lang("ui.lv.number", pokemon.level),
+                    x = x + 59, y = y + 17, shadow = true, scale = SCALE)
+            }
 
             drawScaledText(
                 context = context,
@@ -279,7 +288,7 @@ class PasturePokemonScrollList(
             }
 
             if (canUnpasture()) {
-                if (canDefend() == true) {
+                if (isOwned() && canDefend() == true) {
                     conflictButton.setPos(x + 44, y + 3)
                     conflictButton.render(context, mouseX, mouseY, partialTicks)
                 }
@@ -291,7 +300,7 @@ class PasturePokemonScrollList(
 
         override fun mouseClicked(mouseX: Double, mouseY: Double, delta: Int): Boolean {
             if (canUnpasture()) {
-                if (canDefend() == true && conflictButton.isHovered(mouseX, mouseY)) {
+                if (isOwned() && canDefend() == true && conflictButton.isHovered(mouseX, mouseY)) {
                     conflictButton.onPress()
                     return true
                 }

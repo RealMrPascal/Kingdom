@@ -23,6 +23,8 @@ object OpenPastureHandler : ClientNetworkPacketHandler<OpenPasturePacket> {
             pastureId = packet.pastureId,
             limit = packet.limit,
             permissions = packet.permissions,
+            range = packet.range,
+            facing = packet.facing,
             pasturedPokemon = SettableObservable(packet.tetheredPokemon)
         )
 
