@@ -7,13 +7,28 @@
       "poser": "cobblemon:blaziken",
       "model": "cobblemon:blaziken_male.geo",
       "texture": "cobblemon:textures/pokemon/0257_blaziken/blaziken.png",
-      "layers": []
+      "layers": [
+        {
+          "name": "emissive",
+          "emissive": true,
+          "texture": "cobblemon:textures/pokemon/0257_blaziken/blaziken_emissive.png",
+          "translucent": true
+        }
+      ]
     },
     {
       "aspects": [
         "shiny"
       ],
-      "texture": "cobblemon:textures/pokemon/0257_blaziken/blaziken_shiny.png"
+      "texture": "cobblemon:textures/pokemon/0257_blaziken/blaziken_shiny.png",
+      "layers": [
+        {
+          "name": "emissive",
+          "emissive": true,
+          "texture": "cobblemon:textures/pokemon/0257_blaziken/blaziken_emissive.png",
+          "translucent": true
+        }
+      ]
     },
     {
       "aspects": [
