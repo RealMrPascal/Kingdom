@@ -1,0 +1,7 @@
+q.pokemon.gender == 'N' ? return 1.0
+
+!q.same_gender_in_party
+  ? return 1.0
+  : q.same_species_in_party
+    ? return 8.0
+    : return 2.5

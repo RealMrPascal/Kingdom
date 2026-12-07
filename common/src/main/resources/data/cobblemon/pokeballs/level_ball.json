@@ -5,7 +5,7 @@
   "throw_power": 1.25,
   "modifier": {
     "variant": "expression",
-    "__comment": "located in data/cobblemon/molang/pokeball/level_ball. resolver eats pokeball part",
+    "__comment": "located in data/cobblemon/molang/pokeball/level_ball. query resolver eats pokeball part",
     "query": "cobblemon:level_ball"
   },
   "effects": []

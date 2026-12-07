@@ -5,6 +5,7 @@
   "throw_power": 1.25,
   "modifier": {
     "variant": "expression",
+    "__comment": "located in data/cobblemon/molang/pokeball/heavY_ball. query resolver eats pokeball part",
     "query": "cobblemon:heavy_ball"
   },
   "effects": []

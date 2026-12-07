@@ -1,0 +1,12 @@
+{
+  "model_2d": "cobblemon:poke_ball/love_ball",
+  "model_3d": "cobblemon:item/poke_ball/love_ball_model",
+  "water_drag": 0.8,
+  "throw_power": 1.25,
+  "modifier": {
+    "variant": "expression",
+    "__comment": "located in data/cobblemon/molang/pokeball/love_ball. query resolver eats pokeball part",
+    "query": "cobblemon:love_ball"
+  },
+  "effects": []
+}

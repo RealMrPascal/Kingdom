@@ -39,25 +39,6 @@ object CatchRateModifiers {
     val NEST: CatchRateModifier = DynamicMultiplierModifier({ _, pokemon -> (41 - pokemon.level) / 10F }) { _, pokemon -> pokemon.level < 30 }
 
     /**
-     * Used by [PokeBalls.LOVE_BALL].
-     * Boosts the catch rate 2.5× if any of the player's active Pokémon is of the opposite gender,
-     * or 8× if that Pokémon is also of the same species.
-     */
-    val LOVE = BattleModifier { _, playerPokemon, pokemon ->
-        if (pokemon.gender == Gender.GENDERLESS) {
-            return@BattleModifier 1F
-        }
-        val oppositeGender = playerPokemon
-            .mapNotNull { it.battlePokemon?.originalPokemon }
-            .filter { it.gender != Gender.GENDERLESS && it.gender != pokemon.gender }
-        when {
-            oppositeGender.any { it.species.resourceIdentifier == pokemon.species.resourceIdentifier } -> 8F
-            oppositeGender.isNotEmpty() -> 2.5F
-            else -> 1F
-        }
-    }
-
-    /**
      * Used by [PokeBalls.MOON_BALL].
      * Boosts the catch rate 1.5× during Moon Phases 2 and 6 between the times of 12000 – 24000.
      * 2.5× during Moon Phases 1 and 7 between the times of 12000 – 24000.

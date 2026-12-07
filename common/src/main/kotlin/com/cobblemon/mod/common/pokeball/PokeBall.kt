@@ -14,10 +14,9 @@ import com.cobblemon.mod.common.api.molang.MoLangFunctions.addPokeBallFunctions
 import com.cobblemon.mod.common.api.molang.MoLangFunctions.asMoLangValue
 import com.cobblemon.mod.common.api.molang.ObjectValue
 import com.cobblemon.mod.common.api.pokeball.PokeBalls
-import com.cobblemon.mod.common.api.pokeball.catching.CaptureEffect
+import com.cobblemon.mod.common.api.pokeball.catching.effects.CaptureEffect
 import com.cobblemon.mod.common.api.pokeball.catching.CatchRateModifier
 import com.cobblemon.mod.common.item.PokeBallItem
-import com.cobblemon.mod.common.pokemon.Pokemon
 import com.cobblemon.mod.common.util.adapters.RegistryAccessResolver
 import com.cobblemon.mod.common.util.cobblemonResource
 import com.cobblemon.mod.common.util.codec.CodecUtils
@@ -47,7 +46,7 @@ class PokeBall @JvmOverloads constructor(
     var name: ResourceLocation = cobblemonResource("strange_ball"),
     @SerializedName("modifier")
     val catchRateModifier: CatchRateModifier = CatchRateModifier.DUMMY,
-    val effects: List<ExpressionLike> = listOf(),
+    val effects: List<CaptureEffect> = listOf(),
     @SerializedName("item_properties")
     val itemProperties: PokeBallProperties = PokeBallProperties(),
     @SerializedName("water_drag")

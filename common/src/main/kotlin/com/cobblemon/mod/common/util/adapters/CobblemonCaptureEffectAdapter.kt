@@ -8,7 +8,7 @@
 
 package com.cobblemon.mod.common.util.adapters
 
-import com.cobblemon.mod.common.api.pokeball.catching.CaptureEffect
+import com.cobblemon.mod.common.api.pokeball.catching.effects.CaptureEffect
 import com.cobblemon.mod.common.util.readString
 import com.cobblemon.mod.common.util.writeString
 import com.google.common.collect.HashBiMap

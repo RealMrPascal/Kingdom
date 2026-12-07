@@ -6,7 +6,7 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
-package com.cobblemon.mod.common.api.pokeball.catching
+package com.cobblemon.mod.common.api.pokeball.catching.effects
 
 
 import com.cobblemon.mod.common.pokemon.Pokemon
@@ -16,10 +16,11 @@ import net.minecraft.world.entity.LivingEntity
  * Represents an effect triggered by a Pokeball after a successful capture.
  * These effects are triggered immediately after the capture was successful but before the Pokémon is added to a store.
  *
- * @author Licious
+ * @author Licious, Gito
  * @since May 7th, 2022
  */
-fun interface CaptureEffect {
+interface CaptureEffect {
+    val lingering: Boolean
 
     /**
      * Apply this capture effect.
@@ -28,5 +29,4 @@ fun interface CaptureEffect {
      * @param pokemon The [Pokemon] being affected.
      */
     fun apply(thrower: LivingEntity, pokemon: Pokemon)
-
 }

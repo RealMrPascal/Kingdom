@@ -15,15 +15,13 @@ import com.cobblemon.mod.common.api.Priority
 import com.cobblemon.mod.common.api.data.ServerJsonDataRegistry
 import com.cobblemon.mod.common.api.events.CobblemonEvents
 import com.cobblemon.mod.common.api.molang.ExpressionLike
-import com.cobblemon.mod.common.api.pokeball.catching.CaptureEffect
+import com.cobblemon.mod.common.api.pokeball.catching.effects.CaptureEffect
 import com.cobblemon.mod.common.api.pokeball.catching.CatchRateModifier
 import com.cobblemon.mod.common.api.pokeball.catching.effects.FriendshipEarningBoostEffect
-import com.cobblemon.mod.common.api.pokeball.catching.modifiers.BaseStatModifier
 import com.cobblemon.mod.common.api.pokeball.catching.modifiers.CatchRateModifiers
 import com.cobblemon.mod.common.api.pokeball.catching.modifiers.DynamicMultiplierModifier
 import com.cobblemon.mod.common.api.pokeball.catching.modifiers.ExpressionModifier
 import com.cobblemon.mod.common.api.pokemon.labels.CobblemonPokemonLabels
-import com.cobblemon.mod.common.api.pokemon.stats.Stats
 import com.cobblemon.mod.common.api.pokemon.status.Statuses
 import com.cobblemon.mod.common.api.reactive.SimpleObservable
 import com.cobblemon.mod.common.api.types.ElementalTypes
@@ -324,7 +322,6 @@ object PokeBalls : ServerJsonDataRegistry<PokeBall> {
     // </editor-fold>
 
     init {
-        create("love_ball", CatchRateModifiers.LOVE)
         create("friend_ball", effects = listOf("q.pokemon.set_friendship(150.0)".asExpressionLike()))
         create("moon_ball", CatchRateModifiers.MOON_PHASES)
         create("net_ball", CatchRateModifiers.typeBoosting(3F, ElementalTypes.BUG, ElementalTypes.WATER))
@@ -344,13 +341,11 @@ object PokeBalls : ServerJsonDataRegistry<PokeBall> {
 
         // Luxury ball effect, low priority as it must be triggered before soothe bell as of gen 4
         CobblemonEvents.FRIENDSHIP_UPDATED.subscribe(priority = Priority.LOW) { event ->
-            if (!event.earned) {
-                return@subscribe
-            }
+            if (!event.earned) return@subscribe
+
             var increment = (event.newFriendship - event.pokemon.friendship).toFloat()
-            if (increment <= 0) {
-                return@subscribe
-            }
+            if (increment <= 0) return@subscribe
+
             event.pokemon.caughtBall.effects.filterIsInstance<FriendshipEarningBoostEffect>()
                 .forEach { increment *= it.multiplier }
             event.newFriendship = event.pokemon.friendship + increment.roundToInt()
@@ -404,7 +399,7 @@ object PokeBalls : ServerJsonDataRegistry<PokeBall> {
     fun create(
         name: String,
         modifier: CatchRateModifier = ExpressionModifier(),
-        effects: List<ExpressionLike> = emptyList(),
+        effects: List<CaptureEffect> = emptyList(),
         waterDragValue: Float = 0.8F,
         model2d: ResourceLocation = cobblemonResource(name),
         model3d: ResourceLocation = cobblemonResource("item/${name}_model"),

@@ -2258,7 +2258,7 @@ open class Pokemon : ShowdownIdentifiable {
         storeCoordinates.get()?.run { sendPacketToPlayers(store.getObservingPlayers(), packet) }
     }
 
-    val struct = ObjectValue<Pokemon>(this)
+    val struct = ObjectValue(this)
         .addPokemonFunctions(this)
 
     fun markFeatureDirty(feature: SpeciesFeature) {

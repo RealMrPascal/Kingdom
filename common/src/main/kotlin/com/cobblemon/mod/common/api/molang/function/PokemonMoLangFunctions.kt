@@ -64,7 +64,7 @@ object PokemonMoLangFunctions : AbstractMoLangFunctionHolder<Pokemon>() {
         }
         functions["behaviour"] = { pokemon.form.behaviour.struct }
         functions["behavior"] = { pokemon.form.behaviour.struct } // Inferior
-        functions["pokeball"] = { StringValue(pokemon.caughtBall.toString()) }
+        functions["pokeball"] = { pokemon.caughtBall.struct }
         functions["ability"] = { StringValue(pokemon.ability.name) }
         functions["has_learned"] = hasLearned@{ params ->
             val moveName = params.getString(0)
