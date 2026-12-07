@@ -615,8 +615,6 @@ class StorageWidget(
         pcGui.setPreviewPokemon(null)
     }
 
-    // annoyingly complex solution, but server/client desync causes flashing when moving pokemon. this should fix it
-    // if you can think of a simpler solution, feel free to implement it
     private fun updatePendingMove() {
         if (!movePending) return
         val selection = multiSelection
