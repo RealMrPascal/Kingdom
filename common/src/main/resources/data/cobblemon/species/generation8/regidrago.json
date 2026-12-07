@@ -82,6 +82,7 @@
   "moves": [
     "1:twister",
     "1:visegrip",
+    "1:laserfocus",
     "6:bite",
     "12:ancientpower",
     "18:dragonbreath",
@@ -129,6 +130,8 @@
     "tm:terablast",
     "tm:thunderfang",
     "tm:twister",
+    "tm:round",
+    "tm:snore",
     "tutor:ancientpower",
     "tutor:dracometeor",
     "tutor:dragonpulse",
@@ -146,8 +149,7 @@
     "tutor:swift",
     "tutor:thunderfang",
     "tutor:twister",
-    "legacy:round",
-    "legacy:snore"
+    "tutor:snore"
   ],
   "evolutions": []
 }

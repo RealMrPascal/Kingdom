@@ -158,6 +158,11 @@
     "tm:toxic",
     "tm:venoshock",
     "tm:worryseed",
+    "tm:firstimpression",
+    "tm:healblock",
+    "tm:mimic",
+    "tm:skullbash",
+    "tm:torment",
     "tutor:afteryou",
     "tutor:energyball",
     "tutor:foulplay",
@@ -183,7 +188,10 @@
     "legacy:round",
     "legacy:secretpower",
     "legacy:snore",
-    "legacy:swagger"
+    "legacy:swagger",
+    "legacy:dazzlinggleam",
+    "legacy:mudshot",
+    "legacy:toxicspikes"
   ],
   "preEvolution": "foongus",
   "evolutions": []

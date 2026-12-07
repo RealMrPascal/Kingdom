@@ -192,9 +192,8 @@
     "60:doubleedge",
     "65:wavecrash",
     "egg:curse",
-    "egg:fissure",
     "egg:thrash",
-    "egg:yawn",
+    "egg:lick",
     "tm:aquatail",
     "tm:avalanche",
     "tm:bodypress",
@@ -229,6 +228,7 @@
     "tm:waterfall",
     "tm:waterpulse",
     "tm:zenheadbutt",
+    "tm:irontail",
     "tutor:aquatail",
     "tutor:bulldoze",
     "tutor:dive",
@@ -242,7 +242,13 @@
     "tutor:sleeptalk",
     "tutor:stompingtantrum",
     "tutor:waterpulse",
-    "tutor:zenheadbutt"
+    "tutor:zenheadbutt",
+    "tutor:irontail",
+    "legacy:fissure",
+    "legacy:muddywater",
+    "legacy:mudshot",
+    "legacy:whirlpool",
+    "legacy:yawn"
   ],
   "evolutions": []
 }

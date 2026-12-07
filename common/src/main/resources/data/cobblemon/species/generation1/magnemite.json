@@ -209,7 +209,6 @@
   "moves": [
     "1:tackle",
     "1:thundershock",
-    "1:magnetbomb",
     "4:supersonic",
     "8:thunderwave",
     "12:electroball",
@@ -272,6 +271,8 @@
     "tm:thunderwave",
     "tm:voltswitch",
     "tm:wildcharge",
+    "tm:discharge",
+    "tm:magnetbomb",
     "tutor:chargebeam",
     "tutor:electroweb",
     "tutor:flashcannon",

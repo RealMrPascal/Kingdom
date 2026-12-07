@@ -102,6 +102,8 @@
     "tm:thunderwave",
     "tm:voltswitch",
     "tm:wildcharge",
+    "tm:round",
+    "tm:snore",
     "tutor:ancientpower",
     "tutor:bounce",
     "tutor:chargebeam",
@@ -116,8 +118,7 @@
     "tutor:swift",
     "tutor:thunderbolt",
     "tutor:wildcharge",
-    "legacy:round",
-    "legacy:snore"
+    "tutor:snore"
   ],
   "evolutions": [],
   "behaviour": {

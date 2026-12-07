@@ -148,6 +148,9 @@
     "tm:terablast",
     "tm:waterpulse",
     "tm:whirlpool",
+    "tm:mimic",
+    "tm:razorwind",
+    "tm:tripleaxel",
     "tutor:dracometeor",
     "tutor:dragonpulse",
     "tutor:gigaimpact",
@@ -157,7 +160,17 @@
     "tutor:outrage",
     "tutor:rest",
     "tutor:sleeptalk",
-    "tutor:waterpulse"
+    "tutor:waterpulse",
+    "tutor:tripleaxel",
+    "legacy:ancientpower",
+    "legacy:calmmind",
+    "legacy:darkpulse",
+    "legacy:dragonrush",
+    "legacy:flipturn",
+    "legacy:icebeam",
+    "legacy:mudshot",
+    "legacy:scald",
+    "legacy:waterfall"
   ],
   "evolutions": [],
   "forms": [
