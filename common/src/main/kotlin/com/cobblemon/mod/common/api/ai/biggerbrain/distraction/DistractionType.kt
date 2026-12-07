@@ -25,4 +25,11 @@ enum class DistractionType {
     DAMAGE,
     /** A forceful distraction. Just about everything should respect this but it's conceivable that something not. */
     FORCE,
+
+    ;
+
+    companion object {
+        fun above(distractionType: DistractionType): Set<DistractionType> = entries.filter { it.ordinal > distractionType.ordinal }.toSet()
+        fun below(distractionType: DistractionType): Set<DistractionType> = entries.filter { it.ordinal < distractionType.ordinal }.toSet()
+    }
 }

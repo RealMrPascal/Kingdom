@@ -1,3 +1,11 @@
+/*
+ * Copyright (C) 2023 Cobblemon Contributors
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ */
+
 package com.cobblemon.mod.common.pokemon.ai.moves.collisionShapes
 
 import com.cobblemon.mod.common.util.cobblemonResource
@@ -16,8 +24,8 @@ class CollisionSphere(
 
     override val typeId = cobblemonResource("collision_sphere")
 
-    var renderSegments = 20
-    var drawColour = floatArrayOf(1.0f, 0.0f, 0.0f) // default red
+    val renderSegments = 20
+    val drawColour = floatArrayOf(1.0f, 0.0f, 0.0f) // default red
 
     override fun intersect(
         position: Vec3,

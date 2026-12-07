@@ -21,6 +21,12 @@
           "look_at_target"
         ]
       }
+    },
+    {
+      "type": "cobblemon:add_objectives",
+      "objectivesByPriority": {
+        "8": ["cobblemon:look_at_speaker"]
+      }
     }
   ]
 }

@@ -427,7 +427,8 @@ class NPCEntity(world: Level) : AgeableMob(CobblemonEntities.NPC, world), Posabl
 
     override fun customServerAiStep() {
         super.customServerAiStep()
-        getBrain().tick(level() as ServerLevel, this)
+//        getBrain().tick(level() as ServerLevel, this)
+        biggerBrain.tick()
     }
 
     override fun sendDebugPackets() {

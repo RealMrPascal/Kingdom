@@ -19,14 +19,10 @@ class LookAndLockFixation(
     override val lookingTracker: LookingTracker?,
     /** Distraction types that will be respected. */
     val distractionTypes: Set<DistractionType>,
+    val description: String = "Looking at a nearby entity (Locked)",
     val condition: () -> Boolean
 ) : EntityFixation, LookingTrackerFixation {
-
-
-    override fun getDescription(entity: LivingEntity): String {
-        return "Looking at a nearby entity (Locked)"
-    }
-
+    override fun getDescription(entity: LivingEntity) = description
     override fun canDistract(distraction: Distraction, entity: LivingEntity): Boolean {
         return distraction.types.any(distractionTypes::contains)
     }
