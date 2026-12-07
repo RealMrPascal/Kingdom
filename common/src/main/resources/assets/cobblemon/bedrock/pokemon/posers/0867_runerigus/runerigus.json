@@ -5,7 +5,8 @@
   "profileTranslation": [-0.04, 1.24, 0],
   "rootBone": "runerigus",
   "animations": {
-    "cry": "q.bedrock_stateful('runerigus', 'cry')"
+    "cry": "q.bedrock_stateful('runerigus', 'cry')",
+    "physical": "q.bedrock_primary('runerigus','physical',q.curve('symmetrical_wide'))"
   },
   "poses": {
 	"battle-standing": {
@@ -13,7 +14,7 @@
      "isBattle": true,
      "animations": [
 		"q.look('head_ai')",
-        "q.bedrock('runerigus', 'ground_idle')"
+        "q.bedrock('runerigus', 'battle_idle')"
       ],
       "quirks": [
         "q.bedrock_quirk('runerigus', 'blink')"
@@ -32,8 +33,16 @@
     },
     "walking": {
       "poseTypes": ["WALK"],
+      "condition": "!q.is_sprinting",
       "animations": [
-        "q.bedrock('runerigus', 'ground_idle')"
+        "q.bedrock('runerigus', 'ground_walk')"
+      ]
+    },
+    "running": {
+      "poseTypes": ["WALK"],
+      "condition": "q.is_sprinting",
+      "animations": [
+        "q.bedrock('runerigus','ground_run')"
       ]
     },
     "hover": {
@@ -41,7 +50,7 @@
       "poseTypes": ["FLOAT", "HOVER", "NONE"],
       "animations": [
 		"q.look('head_ai')",
-        "q.bedrock('runerigus', 'ground_idle')"
+        "q.bedrock('runerigus', 'air_idle')"
       ],
       "quirks": [
         "q.bedrock_quirk('runerigus', 'blink')"
@@ -51,10 +60,16 @@
       "poseName": "fly",
       "poseTypes": ["FLY"],
       "animations": [
-        "q.bedrock('runerigus', 'ground_idle')"
+        "q.bedrock('runerigus', 'air_fly')"
       ],
       "quirks": [
         "q.bedrock_quirk('runerigus', 'blink')"
+      ]
+    },
+    "sleep": {
+      "poseTypes": ["SLEEP"],
+      "animations": [
+        "q.bedrock('runerigus','sleep')"
       ]
     }
   }

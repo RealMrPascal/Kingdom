@@ -4,26 +4,79 @@
   "profileScale": 0.58,
   "profileTranslation": [0.01, 0.94, 0],
   "rootBone": "foongus",
+  "animations": {
+    "cry": "q.bedrock_stateful('foongus', 'cry')",
+    "status": "q.bedrock_primary('foongus','status', q.curve('symmetrical_wide'))"
+  },
   "poses": {
     "standing": {
       "poseTypes": ["STAND", "NONE", "PORTRAIT", "PROFILE"],
+      "isBattle": false,
       "animations": [
         "q.bedrock('foongus', 'ground_idle')"
       ],
       "quirks": [
         "q.bedrock_quirk('foongus', 'blink')"
       ]
+    },"battle-standing": {
+      "poseTypes": ["STAND", "NONE", "PORTRAIT", "PROFILE"],
+      "isBattle": true,
+      "animations": [
+        "q.bedrock('foongus', 'battle_idle')"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('foongus', 'blink')"
+      ],
+      "namedAnimations": {
+        "cry": "q.bedrock_stateful('foongus', 'battle_cry')"
+      }
     },
     "walking": {
       "poseTypes": ["WALK"],
+      "condition": "!q.is_sprinting",
       "animations": [
-        "q.bedrock('foongus', 'ground_idle')"
+        "q.bedrock('foongus', 'ground_walk')"
+      ],
+      "quirks": ["q.bedrock_quirk('foongus', 'blink')"]
+    },
+    "running": {
+      "poseTypes": ["WALK"],
+      "condition": "q.is_sprinting",
+      "animations": [
+        "q.bedrock('foongus', 'ground_run')"
       ],
       "quirks": ["q.bedrock_quirk('foongus', 'blink')"]
     },
     "sleep": {
       "poseTypes": ["SLEEP"],
-      "animations": ["q.bedrock('foongus', 'sleep')"]
+      "animations": ["q.bedrock('foongus', 'sleep')"],
+      "namedAnimations": {"cry": "q.bedrock_stateful('dummy', 'cry')"}
+    },
+    "shoulder_left": {
+      "poseTypes": ["SHOULDER_LEFT"],
+      "animations": ["q.look('body')", "q.bedrock('foongus', 'shoulder_left')"],
+      "quirks": [
+        "q.bedrock_quirk('foongus', 'blink')"
+      ],
+      "transformedParts": [
+        {
+          "part": "body",
+          "position": [4, 0, 0]
+        }
+      ]
+    },
+    "shoulder_right": {
+      "poseTypes": ["SHOULDER_RIGHT"],
+      "animations": ["q.look('body')", "q.bedrock('foongus', 'shoulder_right')"],
+      "quirks": [
+        "q.bedrock_quirk('foongus', 'blink')"
+      ],
+      "transformedParts": [
+        {
+          "part": "body",
+          "position": [-4, 0, 0]
+        }
+      ]
     }
   }
  }

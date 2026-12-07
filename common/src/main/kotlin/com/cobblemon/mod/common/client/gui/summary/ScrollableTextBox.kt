@@ -6,23 +6,59 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
-package com.cobblemon.mod.common.client.gui.summary.widgets.screens.moves
+package com.cobblemon.mod.common.client.gui.summary
 
 import com.cobblemon.mod.common.client.gui.CobblemonRenderable
+import com.cobblemon.mod.common.client.render.drawScaledText
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.GuiGraphics
 import net.minecraft.client.gui.components.ObjectSelectionList
 import net.minecraft.network.chat.Component
 import net.minecraft.network.chat.MutableComponent
+import net.minecraft.util.Mth
 
-class MoveDescriptionScrollList(
+class ScrollableTextBoxEntry(
+    var line : MutableComponent
+) :
+    ObjectSelectionList.Entry<ScrollableTextBoxEntry>() {
+
+    override fun render(
+        context: GuiGraphics,
+        index: Int,
+        rowTop: Int,
+        rowLeft: Int,
+        rowWidth: Int,
+        rowHeight: Int,
+        mouseX: Int,
+        mouseY: Int,
+        isHovered: Boolean,
+        partialTicks: Float
+    ) {
+        drawScaledText(
+            context = context,
+            text = line,
+            x = rowLeft + 82,
+            y = rowTop,
+            scale = 0.5F,
+            shadow = true
+        )
+    }
+
+    override fun getNarration(): Component {
+        return line
+    }
+}
+
+class ScrollableTextBox(
     private val listX: Int,
     private val listY: Int,
+    height: Int,
+    width: Int,
     slotHeight: Int
-) : ObjectSelectionList<MoveDescriptionEntry>(
+) : ObjectSelectionList<ScrollableTextBoxEntry>(
     Minecraft.getInstance(),
-    60, // width
-    30, // height
+    width, // width
+    height, // height
     0, // top
     slotHeight
 ), CobblemonRenderable {
@@ -38,8 +74,31 @@ class MoveDescriptionScrollList(
         return x + width - 3
     }
 
+    override fun getMaxPosition(): Int {
+        return super.getMaxPosition() + 3 // add bottom padding
+    }
+
+    // we do our own scrollbar rendering, and this being true renders the vanilla one
+    override fun scrollbarVisible() = false
+
     override fun renderWidget(context: GuiGraphics, pMouseX: Int, pMouseY: Int, f: Float) {
         isHovered = pMouseX >= x && pMouseY >= y && pMouseX < x + width && pMouseY < y + height
+
+        if (maxScroll > 0) {
+            val right = x + width
+            val bottom = y + height
+            val darkGray = 0xFF5B595B.toInt()
+            val lightGray = 0xFF8C8C8C.toInt()
+            context.fill(right - 2, y + 2, right - 4, bottom - 2, darkGray)
+            // vanilla scrollbar mumbo jumbo
+            var scrollHeight = ((height * height).toFloat() / maxPosition.toFloat()).toInt()
+            scrollHeight = Mth.clamp(scrollHeight, 32, height - 8)
+            var scrollY = scrollAmount.toInt() * (height - scrollHeight + 2) / maxScroll + y - 1
+            if (scrollY < y) { scrollY = y }
+
+            context.fill(right - 2, scrollY + 2, right - 4, scrollY + scrollHeight - 3, lightGray)
+        }
+
         context.enableScissor(
             x,
             y,
@@ -79,7 +138,7 @@ class MoveDescriptionScrollList(
                 && mouseY < bottom
     }
 
-    fun setMoveDescription(moveDescription: MutableComponent) {
+    fun setText(moveDescription: MutableComponent) {
         clearEntries()
         val splitWidth = 100
         val text = moveDescription.string
@@ -103,7 +162,8 @@ class MoveDescriptionScrollList(
         }
 
         for (part in splitText) {
-            addEntry(MoveDescriptionEntry(Component.literal(part)))
+            addEntry(ScrollableTextBoxEntry(Component.literal(part)))
         }
+        scrollAmount = 0.0
     }
 }

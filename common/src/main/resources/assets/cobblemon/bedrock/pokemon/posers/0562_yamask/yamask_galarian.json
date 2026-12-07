@@ -5,7 +5,9 @@
   "profileTranslation": [0.00, 0.70, 0],
   "rootBone": "yamask_galarian",
   "animations": {
-    "cry": "q.bedrock_stateful('yamask_galarian', 'cry')"
+    "cry": "q.bedrock_stateful('yamask_galarian', 'cry')",
+    "physical": "q.bedrock_primary('yamask_galarian','physical',q.curve('symmetrical_wide'))",
+    "faint": "q.bedrock_primary('yamask_galarian','faint',q.curve('one'))"
   },
   "poses": {
 	"battle-standing": {
@@ -13,7 +15,7 @@
      "isBattle": true,
      "animations": [
 		"q.look('head_ai')",
-        "q.bedrock('yamask_galarian', 'ground_idle')"
+        "q.bedrock('yamask_galarian', 'battle_idle')"
       ],
       "quirks": [
         "q.bedrock_quirk('yamask_galarian', 'blink')"
@@ -32,8 +34,16 @@
     },
     "walking": {
       "poseTypes": ["WALK"],
+      "condition": "!q.is_sprinting",
       "animations": [
         "q.bedrock('yamask_galarian', 'ground_walk')"
+      ]
+    },
+    "running": {
+      "poseTypes": ["WALK"],
+      "condition":"q.is_sprinting",
+      "animations": [
+        "q.bedrock('yamask_galarian', 'ground_run')"
       ]
     },
     "sleep": {

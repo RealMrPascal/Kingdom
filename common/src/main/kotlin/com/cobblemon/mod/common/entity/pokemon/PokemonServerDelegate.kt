@@ -386,18 +386,20 @@ class PokemonServerDelegate : PokemonSideDelegate {
     }
 
     fun updateShownItem() {
-        val trackedShownItem = when {
+        val itemToShow = when {
             // Show Hand Item if Held item is hidden
             !entity.pokemon.heldItemVisible -> entity.mainHandItem
             // Show Held Item unless it is empty
             else -> (entity as PokemonEntity?)?.pokemon?.heldItemNoCopy()?.takeUnless { it.isEmpty }
             // Show Hand Item if Held item is empty
             ?: entity.mainHandItem
-        }.copy()
+        }
         /* Hide items tagged as hidden (If the item is in this list, it will not render) */
         .let { if (it.`is`(CobblemonItemTags.HIDDEN_ITEMS) || (entity.pokemon.isAlpha && entity.pokemon.isWild())) ItemStack.EMPTY else it}
 
-        entity.entityData.set(PokemonEntity.SHOWN_HELD_ITEM, trackedShownItem)
+        if (!ItemStack.matches(itemToShow, entity.shownItem)) {
+            entity.shownItem = itemToShow.copy()
+        }
     }
 
     fun updatePoseType() {

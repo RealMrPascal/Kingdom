@@ -5,7 +5,9 @@
   "profileTranslation": [ -0.02, 0.79, 0],
   "rootBone": "lycanroc_dusk",
   "animations": {
-    "cry": "q.bedrock_stateful('lycanroc_dusk', 'cry')"
+    "cry": "q.bedrock_stateful('lycanroc_dusk', 'cry')",
+    "physical": "q.bedrock_primary('lycanroc_dusk','physical',q.curve('symmetrical_wide'))",
+    "recoil": "q.bedrock_stateful('lycanroc_dusk','recoil')"
   },
   "poses": {
     "standing": {
@@ -16,12 +18,34 @@
         "PORTRAIT",
         "PROFILE"
       ],
+      "isBattle": false,
       "animations": [
         "q.look('head_ai', 1, 1, 25, -25, 40, -40)",
         "q.bedrock('lycanroc_dusk', 'ground_idle')"
       ],
       "quirks": [
-        "q.bedrock_quirk('lycanroc_dusk', 'blink')"
+        "q.bedrock_quirk('lycanroc_dusk', 'blink')",
+        "q.bedrock_quirk('lycanroc_dusk', q.array('ear_twitch_left', 'ear_twitch_right'), 12, 30, 1)",
+        "q.bedrock_quirk('lycanroc_dusk', 'berserk_quirk', 40, 80, 1)"
+      ]
+    },
+    "battle-standing": {
+      "poseTypes": [
+        "STAND",
+        "NONE",
+        "FLOAT",
+        "PORTRAIT",
+        "PROFILE"
+      ],
+      "isBattle": true,
+      "animations": [
+        "q.look('head_ai', 1, 1, 25, -25, 40, -40)",
+        "q.bedrock('lycanroc_dusk', 'battle_idle')"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('lycanroc_dusk', 'blink')",
+        "q.bedrock_quirk('lycanroc_dusk', q.array('ear_twitch_left', 'ear_twitch_right'), 6, 20, 1)",
+        "q.bedrock_quirk('lycanroc_dusk', 'berserk_quirk', 20, 60, 1)"
       ]
     },
     "walking": {
@@ -31,12 +55,17 @@
       ],
       "animations": [
         "q.look('head_ai', 1, 1, 25, -25, 40, -40)",
-        "q.bedrock('lycanroc_dusk', 'ground_idle')",
-        "q.quadruped_walk(1, 1, 'leg_front_left', 'leg_front_right', 'leg_back_left', 'leg_back_right')"
+        "q.bedrock('lycanroc_dusk', 'ground_walk')"
       ],
       "quirks": [
-        "q.bedrock_quirk('lycanroc_dusk', 'blink')"
+        "q.bedrock_quirk('lycanroc_dusk', 'blink')",
+        "q.bedrock_quirk('lycanroc_dusk', q.array('ear_twitch_left', 'ear_twitch_right'), 6, 20, 1)"
       ]
+    },
+    "sleep": {
+      "poseTypes":["SLEEP"],
+      "animations": ["q.bedrock('lycanroc_dusk','sleep')"],
+      "namedAnimations": {"cry": "q.bedrock_stateful('dummy', 'cry')"}
     }
   }
 }
