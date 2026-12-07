@@ -1,0 +1,72 @@
+{
+	"format_version": "1.10.0",
+	"particle_effect": {
+		"description": {
+			"identifier": "cobblemon:pinmissile_target_j",
+			"basic_render_parameters": {
+				"material": "particles_blend",
+				"texture": "textures/particles/vanilla/critical_hit"
+			}
+		},
+		"curves": {
+			"variable.bitespark": {
+				"type": "linear",
+				"input": "v.particle_age",
+				"horizontal_range": "v.particle_lifetime",
+				"nodes": [0, 0.5, 1, 0.2, 0.77, 0.11, 0.54, 0.07, 0.24, 0.12, 0.06, 0.03, 0.02, 0]
+			}
+		},
+		"events": {
+			"spark": {
+				"particle_effect": {
+					"effect": "cobblemon:pinmissile_targetspark_j",
+					"type": "particle"
+				}
+			}
+		},
+		"components": {
+			"minecraft:emitter_rate_instant": {
+				"num_particles": 1
+			},
+			"minecraft:emitter_lifetime_once": {
+				"active_time": 0.5
+			},
+			"minecraft:emitter_shape_point": {
+				"direction": ["v.particle_random_1-0.5", "v.particle_random_2-0.25", "-(v.particle_random_3-0.25)*0.6"]
+			},
+			"minecraft:particle_lifetime_expression": {
+				"max_lifetime": "0.6-(v.particle_random_4*0.1)"
+			},
+			"minecraft:particle_lifetime_events": {
+				"creation_event": "spark"
+			},
+			"minecraft:particle_initial_speed": "math.random(2.25,2.65)*0.5",
+			"minecraft:particle_motion_dynamic": {
+				"linear_drag_coefficient": 10
+			},
+			"minecraft:particle_appearance_billboard": {
+				"size": ["(0.2-(v.particle_random_4*0.05))*v.bitespark", "(0.2-(v.particle_random_4*0.05))*v.bitespark"],
+				"facing_camera_mode": "rotate_xyz",
+				"uv": {
+					"texture_width": 8,
+					"texture_height": 8,
+					"uv": [0, 0],
+					"uv_size": [7, 7]
+				}
+			},
+			"minecraft:particle_motion_collision": {
+				"collision_radius": 0.01
+			},
+			"minecraft:particle_appearance_tinting": {
+				"color": {
+					"interpolant": "v.particle_age / v.particle_lifetime",
+					"gradient": {
+						"0.0": "#FFFFFFFF",
+						"0.25": "#FFFFF681",
+						"1.0": "#FFFFC700"
+					}
+				}
+			}
+		}
+	}
+}

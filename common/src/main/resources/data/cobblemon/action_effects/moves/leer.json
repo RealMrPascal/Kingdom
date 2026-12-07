@@ -6,7 +6,7 @@
       },
       {
         "type": "animation",
-        "animation": ["scaryface", "status"]
+        "animation": ["leer", "status"]
       },
       {
         "type": "pause",

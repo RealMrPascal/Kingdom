@@ -1,0 +1,64 @@
+{
+	"format_version": "1.10.0",
+	"particle_effect": {
+		"description": {
+			"identifier": "cobblemon:facade_targetspark",
+			"basic_render_parameters": {
+				"material": "particles_alpha",
+				"texture": "textures/particles/vanilla/critical_hit"
+			}
+		},
+		"curves": {
+			"variable.spark": {
+				"type": "linear",
+				"input": "v.particle_age",
+				"horizontal_range": "v.particle_lifetime",
+				"nodes": [0, 1, 0.88, 0.75, 0.5, 0.25, 0]
+			}
+		},
+		"components": {
+			"minecraft:emitter_rate_instant": {
+				"num_particles": 8
+			},
+			"minecraft:emitter_lifetime_once": {
+				"active_time": 0.5
+			},
+			"minecraft:emitter_shape_point": {
+				"direction": ["(v.particle_random_1-0.5)*90", "(v.particle_random_2-0.5)*90", "(v.particle_random_3-0.5)*90"]
+			},
+			"minecraft:particle_lifetime_expression": {
+				"max_lifetime": 0.5
+			},
+			"minecraft:particle_initial_speed": "math.random(3.25,8.55)*2",
+			"minecraft:particle_motion_dynamic": {
+				"linear_acceleration": [0, -2, 0],
+				"linear_drag_coefficient": 6
+			},
+			"minecraft:particle_appearance_billboard": {
+				"size": ["0.09*v.spark", "0.09*v.spark"],
+				"facing_camera_mode": "rotate_xyz",
+				"uv": {
+					"texture_width": 8,
+					"texture_height": 8,
+					"uv": [0, 0],
+					"uv_size": [7, 7]
+				}
+			},
+			"minecraft:particle_motion_collision": {
+				"collision_radius": 0.01,
+				"expire_on_contact": true
+			},
+			"minecraft:particle_appearance_tinting": {
+				"color": {
+					"interpolant": "v.particle_random_4",
+					"gradient": {
+						"0.0": "#FFAEFAFF",
+						"0.17": "#FFC0F4FF",
+						"0.18": "#FFFFFBF4",
+						"1.0": "#FFFFE35F"
+					}
+				}
+			}
+		}
+	}
+}

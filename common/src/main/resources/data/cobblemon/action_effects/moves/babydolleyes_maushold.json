@@ -1,0 +1,194 @@
+{
+  "timeline": [
+    {
+      "type": "add_holds",
+      "holds": ["effects"]
+    },
+    {
+      "type": "parallel",
+      "keyframes": [
+        {
+          "type": "entity_particles",
+          "effect": "cobblemon:babydolleyes_actoreye",
+          "locators": ["eye1"]
+        },
+        {
+          "type": "entity_particles",
+          "effect": "cobblemon:babydolleyes_actoreye",
+          "locators": ["eye2"]
+        },
+        {
+          "type": "entity_particles",
+          "effect": "cobblemon:babydolleyes_actoreye",
+          "locators": ["eye3"]
+        },
+        {
+          "type": "entity_particles",
+          "effect": "cobblemon:babydolleyes_actoreye",
+          "locators": ["eye4"]
+        },
+        {
+          "type": "entity_particles",
+          "effect": "cobblemon:babydolleyes_actoreyemaushold",
+          "locators": ["eye5"]
+        },
+        {
+          "type": "entity_particles",
+          "effect": "cobblemon:babydolleyes_actoreyemaushold",
+          "locators": ["eye6"]
+        },
+        {
+          "type": "entity_particles",
+          "effect": "cobblemon:babydolleyes_actoreyemaushold",
+          "locators": ["eye7"]
+        },
+        {
+          "type": "entity_particles",
+          "effect": "cobblemon:babydolleyes_actoreyemaushold",
+          "locators": ["eye8"]
+        }
+      ]
+    },
+    {
+      "type": "pause",
+      "pause": 0.5
+    },
+    {
+      "type": "parallel",
+      "keyframes": [
+        {
+          "type": "entity_particles",
+          "effect": "cobblemon:babydolleyes_actorring",
+          "locators": ["eye1"]
+        },
+        {
+          "type": "entity_particles",
+          "effect": "cobblemon:babydolleyes_actorring",
+          "locators": ["eye2"]
+        },
+        {
+          "type": "entity_particles",
+          "effect": "cobblemon:babydolleyes_actorring",
+          "locators": ["eye3"]
+        },
+        {
+          "type": "entity_particles",
+          "effect": "cobblemon:babydolleyes_actorring",
+          "locators": ["eye4"]
+        },
+        {
+          "type": "entity_particles",
+          "effect": "cobblemon:babydolleyes_actorringmaushold",
+          "locators": ["eye5"]
+        },
+        {
+          "type": "entity_particles",
+          "effect": "cobblemon:babydolleyes_actorringmaushold",
+          "locators": ["eye6"]
+        },
+        {
+          "type": "entity_particles",
+          "effect": "cobblemon:babydolleyes_actorringmaushold",
+          "locators": ["eye7"]
+        },
+        {
+          "type": "entity_particles",
+          "effect": "cobblemon:babydolleyes_actorringmaushold",
+          "locators": ["eye8"]
+        },
+        {
+          "type": "entity_particles",
+          "effect": "cobblemon:babydolleyes_actorsparkle",
+          "locators": ["eye1"]
+        },
+        {
+          "type": "entity_particles",
+          "effect": "cobblemon:babydolleyes_actorsparkle",
+          "locators": ["eye2"]
+        },
+        {
+          "type": "entity_particles",
+          "effect": "cobblemon:babydolleyes_actorsparkle",
+          "locators": ["eye3"]
+        },
+        {
+          "type": "entity_particles",
+          "effect": "cobblemon:babydolleyes_actorsparkle",
+          "locators": ["eye4"]
+        },
+        {
+          "type": "entity_particles",
+          "effect": "cobblemon:babydolleyes_actorsparklemaushold",
+          "locators": ["eye5"]
+        },
+        {
+          "type": "entity_particles",
+          "effect": "cobblemon:babydolleyes_actorsparklemaushold",
+          "locators": ["eye6"]
+        },
+        {
+          "type": "entity_particles",
+          "effect": "cobblemon:babydolleyes_actorsparklemaushold",
+          "locators": ["eye7"]
+        },
+        {
+          "type": "entity_particles",
+          "effect": "cobblemon:babydolleyes_actorsparklemaushold",
+          "locators": ["eye8"]
+        },
+        {
+          "type": "entity_particles",
+          "effect": "cobblemon:babydolleyes_actorrays",
+          "locators": ["eye1"]
+        },
+        {
+          "type": "entity_particles",
+          "effect": "cobblemon:babydolleyes_actorrays",
+          "locators": ["eye2"]
+        },
+        {
+          "type": "entity_particles",
+          "effect": "cobblemon:babydolleyes_actorrays",
+          "locators": ["eye3"]
+        },
+        {
+          "type": "entity_particles",
+          "effect": "cobblemon:babydolleyes_actorrays",
+          "locators": ["eye4"]
+        },
+        {
+          "type": "entity_particles",
+          "effect": "cobblemon:babydolleyes_actorraysmaushold",
+          "locators": ["eye5"]
+        },
+        {
+          "type": "entity_particles",
+          "effect": "cobblemon:babydolleyes_actorraysmaushold",
+          "locators": ["eye6"]
+        },
+        {
+          "type": "entity_particles",
+          "effect": "cobblemon:babydolleyes_actorraysmaushold",
+          "locators": ["eye7"]
+        },
+        {
+          "type": "entity_particles",
+          "effect": "cobblemon:babydolleyes_actorraysmaushold",
+          "locators": ["eye8"]
+        }
+      ]
+    },
+    {
+      "type": "pause",
+      "pause": 1.0
+    },
+    {
+      "type": "remove_holds",
+      "holds": ["effects"]
+    },
+    {
+      "type": "pause",
+      "pause": 1.9
+    }
+  ]
+}

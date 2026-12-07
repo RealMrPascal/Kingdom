@@ -1,0 +1,27 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.overheat.actor": {
+			"animation_length": 1,
+			"bones": {
+				"root_part": {
+					"position": [0, 0, 0],
+					"scale": {
+						"0.0": [1, 1, 1],
+						"0.0417": [1.025, 1.025, 1.025],
+						"0.0833": {"pre": [1.025, 1.025, 1.025], "post": ["0.925-math.sin(q.anim_time*90*64)*0.07", "0.925-math.sin(q.anim_time*90*64)*0.07", "0.925-math.sin(q.anim_time*90*64)*0.07"]},
+						"0.125": {"pre": ["0.925-math.sin(q.anim_time*90*64)*0.07", "0.925-math.sin(q.anim_time*90*64)*0.07", "0.925-math.sin(q.anim_time*90*64)*0.07"], "post": ["0.925-math.sin(q.anim_time*90*64)*0.07", "0.925-math.sin(q.anim_time*90*64)*0.07", "0.925-math.sin(q.anim_time*90*64)*0.07"]},
+						"0.3333": ["0.99-math.sin(q.anim_time*90*64)*0.02", "0.99-math.sin(q.anim_time*90*64)*0.02", "0.99-math.sin(q.anim_time*90*64)*0.02"],
+						"0.5": [1, 1, 1]
+					}
+				}
+			},
+			"particle_effects": {
+				"0.0": {
+					"effect": "overheat_actorsmoke",
+					"locator": "root"
+				}
+			}
+		}
+	}
+}

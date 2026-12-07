@@ -1,0 +1,29 @@
+{
+  "timeline": [
+    {
+      "type": "add_holds",
+      "holds": ["effects"]
+    },
+    {
+      "type": "animation",
+      "animation": ["honeclaws", "status"]
+    },
+    {
+      "type": "entity_particles",
+      "effect": "cobblemon:honeclaws_actor",
+      "locators": ["middle"]
+    },
+    {
+      "type": "pause",
+      "pause": 1.5
+    },
+    {
+      "type": "remove_holds",
+      "holds": ["effects"]
+    },
+    {
+      "type": "pause",
+      "pause": 1.25
+    }
+  ]
+}

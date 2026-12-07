@@ -1,0 +1,64 @@
+{
+	"format_version": "1.10.0",
+	"particle_effect": {
+		"description": {
+			"identifier": "cobblemon:followme_actorimage",
+			"basic_render_parameters": {
+				"material": "particles_blend",
+				"texture": "textures/particles/generic/finger"
+			}
+		},
+		"curves": {
+			"variable.s": {
+				"type": "linear",
+				"input": "v.particle_age",
+				"horizontal_range": "v.particle_lifetime",
+				"nodes": [1, 0.97, 0.88, 0.77, 0.55, 0.25]
+			}
+		},
+		"events": {
+			"point": {
+				"particle_effect": {
+					"effect": "cobblemon:metronome_actorpoint",
+					"type": "particle"
+				}
+			}
+		},
+		"components": {
+			"minecraft:emitter_rate_instant": {
+				"num_particles": 1
+			},
+			"minecraft:emitter_lifetime_once": {
+				"active_time": 1
+			},
+			"minecraft:emitter_shape_point": {},
+			"minecraft:particle_lifetime_expression": {
+				"max_lifetime": 0.7
+			},
+			"minecraft:particle_lifetime_events": {
+				"timeline": {
+					"1.04": "point"
+				}
+			},
+			"minecraft:particle_appearance_billboard": {
+				"size": ["0.5*v.s", "0.5*v.s"],
+				"facing_camera_mode": "lookat_y",
+				"uv": {
+					"texture_width": 192,
+					"texture_height": 24,
+					"uv": [0, 0],
+					"uv_size": [24, 24]
+				}
+			},
+			"minecraft:particle_appearance_tinting": {
+				"color": {
+					"interpolant": "v.particle_age / v.particle_lifetime",
+					"gradient": {
+						"0.0": "#6FFFFFFF",
+						"1.0": "#00FFFFFF"
+					}
+				}
+			}
+		}
+	}
+}

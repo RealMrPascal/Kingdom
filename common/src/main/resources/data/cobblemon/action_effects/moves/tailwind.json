@@ -1,0 +1,31 @@
+{
+  "timeline": [
+    {
+      "type": "add_holds",
+      "holds": ["effects"]
+    },
+    {
+      "type": "animation",
+      "animation": ["tailwind", "status"],
+      "delay": 1
+    },
+    {
+      "type": "entity_particles",
+      "entityCondition":"q.entity.is_user == true && q.failed == false",
+      "effect": "cobblemon:tailwind_actorwind",
+      "locators": ["root"]
+    },
+    {
+      "type": "pause",
+      "pause": 0.5
+    },
+    {
+      "type": "remove_holds",
+      "holds": ["effects"]
+    },
+    {
+      "type": "pause",
+      "pause": 1.25
+    }
+  ]
+}

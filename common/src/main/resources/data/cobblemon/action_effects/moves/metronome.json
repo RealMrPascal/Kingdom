@@ -1,0 +1,30 @@
+{
+  "timeline": [
+    {
+      "type": "add_holds",
+      "holds": ["effects"]
+    },
+    {
+      "type": "animation",
+      "animation": ["metronome", "status"]
+    },
+    {
+      "type": "entity_particles",
+      "effect": "cobblemon:metronome_actorhand",
+      "locators": ["hand_primary"]
+    },
+    {
+      "type": "entity_particles",
+      "effect": "cobblemon:metronome_actor",
+      "locators": ["top"]
+    },
+    {
+      "type": "pause",
+      "pause": 3
+    },
+    {
+      "type": "remove_holds",
+      "holds": ["effects"]
+    }
+  ]
+}

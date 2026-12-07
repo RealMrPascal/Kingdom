@@ -1,0 +1,35 @@
+{
+  "timeline": [
+    {
+      "type": "add_holds",
+      "holds": ["effects"]
+    },
+    {
+      "type": "animation",
+      "animation": ["dualwingbeat", "wingattack", "physical"]
+    },
+    {
+      "type": "pause",
+      "pause": 1.0
+    },
+    {
+      "type": "entity_particles",
+      "entityCondition": "q.entity.is_user == false && q.missed(q.entity.uuid) == false",
+      "effect": "cobblemon:dualwingbeat_target",
+      "locator": "target"
+    },
+    {
+      "type": "pause",
+      "pause": 0.07
+    },
+    {
+      "type": "remove_holds",
+      "holds": ["effects"]
+    },
+    {
+      "type": "pause",
+      "condition": "q.target_fainted == false",
+      "pause": 1.4
+    }
+  ]
+}

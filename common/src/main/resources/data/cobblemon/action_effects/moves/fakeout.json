@@ -1,0 +1,51 @@
+{
+  "timeline": [
+    {
+      "type": "add_holds",
+      "holds": ["effects"]
+    },
+    {
+      "type": "animation",
+      "animation": ["fakeout", "doubleslap", "slap", "physical"]
+    },
+    {
+      "type": "pause",
+      "pause": 0.82
+    },
+    {
+      "type": "parallel",
+      "keyframes": [
+        {
+          "type": "entity_particles",
+          "entityCondition": "q.entity.is_user == false && q.missed(q.entity.uuid) == false",
+          "effect": "cobblemon:fakeout_targethand1",
+          "locator": "target"
+        },
+        {
+          "type": "entity_particles",
+          "entityCondition": "q.entity.is_user == false && q.missed(q.entity.uuid) == false",
+          "effect": "cobblemon:fakeout_targethand2",
+          "locator": "target"
+        }
+      ]
+    },
+    {
+      "type": "pause",
+      "pause": 0.18
+    },
+    {
+      "type": "entity_particles",
+      "entityCondition": "q.entity.is_user == false && q.missed(q.entity.uuid) == false",
+      "effect": "cobblemon:fakeout_targethit",
+      "locator": "target"
+    },
+    {
+      "type": "remove_holds",
+      "holds": ["effects"]
+    },
+    {
+      "type": "pause",
+      "pause": 1.4
+    }
+  ]
+}

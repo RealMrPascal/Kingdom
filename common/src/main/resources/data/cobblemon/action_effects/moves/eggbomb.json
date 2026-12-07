@@ -20,14 +20,16 @@
         {
         "type": "entity_particles",
         "effect": "cobblemon:eggbomb_actoregg",
-        "entityCondition": "q.entity.is_user == true && q.missed(q.entity.uuid) == false",
+        "entityCondition": "q.entity.is_user == true",
+        "condition": "q.missed(q.target.uuid) == false",
         "locators": ["special", "target"],
         "targetLocators": ["target"]
       },
       {
         "type": "entity_particles",
         "effect": "cobblemon:eggbomb_actoreggmiss",
-        "entityCondition": "q.entity.is_user == true && q.missed(q.entity.uuid) == true",
+        "entityCondition": "q.entity.is_user == true",
+        "condition": "q.missed(q.target.uuid) == true",
         "locators": ["special", "target"],
         "targetLocators": ["target"]
       }

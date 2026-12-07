@@ -1,0 +1,52 @@
+{
+  "timeline": [
+    {
+      "type": "add_holds",
+      "holds": ["effects"]
+    },
+    {
+      "type": "animation",
+      "animation": ["focusenergy", "status"]
+    },
+    {
+      "type": "pause",
+      "pause": 0.1
+    },
+    {
+      "type": "entity_particles",
+      "effect": "cobblemon:focusenergy_actor",
+      "locators": ["root"]
+    },
+    {
+      "type": "pause",
+      "pause": 0.3
+    },
+    {
+      "type": "entity_particles",
+      "effect": "cobblemon:focusenergy_actorbuild",
+      "locators": ["middle"]
+    },
+    {
+      "type": "pause",
+      "pause": 0.7
+    },
+    {
+      "type": "entity_particles",
+      "effect": "cobblemon:focusenergy_actorburst",
+      "locators": ["root"]
+    },
+    {
+      "type": "entity_particles",
+      "effect": "cobblemon:focusenergy_actorboost",
+      "locators": ["root"]
+    },
+    {
+      "type": "remove_holds",
+      "holds": ["effects"]
+    },
+    {
+      "type": "pause",
+      "pause": 1.25
+    }
+  ]
+}

@@ -14,14 +14,16 @@
 - Cramorant
 - Surskit
 - Masquerain
-- Karrablast(texture update)
-- Vaporeon(bone adjustment)
-- Galarian Yamask(small change in stone height)
-- Runerigus(eye adjustment)
+- Karrablast (texture update)
+- Zoroark (texture update)
+- Blaziken (fire emissives)
+- Vaporeon (bone adjustment)
+- Galarian Yamask (small change in stone height)
+- Runerigus (eye adjustment)
 - Togedemaru (eye locators)
-- Minior(eye locators)
-- Foongus(bone rearrangement)
-- Marill(toe adjustment)
+- Minior (eye locators)
+- Foongus (bone rearrangement)
+- Marill (toe adjustment)
 
 
 ### Animation updates for the following Pokémon
@@ -36,7 +38,7 @@
 - Galarian Yamask
 - Runerigus
 - Noibat
-- Lycanroc Dusk form
+- Dusk Lycanroc
 - Caterpie
 - Amoonguss
 - Azumarill
@@ -77,6 +79,42 @@
 - Pokémon can now have their Minecraft footstep sounds silenced in their species file. This doesn't affect emitting game events.
 
 ### Particles
+#### New Move Animations
+- Acrobatics
+- Air Cutter
+- Air Slash
+- Baby-Doll Eyes
+- Dual Wingbeat
+- Electro Ball
+- Facade
+- Fake Out 
+- Feather Dance 
+- Focus Energy 
+- Follow Me 
+- Foresight 
+- Fury Attack 
+- Fury Swipes 
+- Heat Wave 
+- Hone Claws 
+- Mean Look
+- Metronome
+- Overheat
+- Peck
+- Pin Missile
+- Pluck
+- Poison Sting
+- Rapid Spin
+- Roar
+- Sketch
+- Tailwind
+- Twineedle
+- Whirlwind
+- Wing Attack
+
+#### Updated Move Animations
+- Egg Bomb
+- Leer
+- Water Shuriken
 
 ### Localization
 - Updated translations for:

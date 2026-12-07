@@ -1,0 +1,98 @@
+{
+  "timeline": [
+    {
+      "type": "add_holds",
+      "holds": ["effects"]
+    },
+    {
+      "type": "animation",
+      "animation": ["whirlwind", "gust", "special"],
+      "delay": 1.2
+    },
+    {
+      "type": "parallel",
+      "keyframes": [
+        {
+          "type": "entity_particles",
+          "effect": "cobblemon:whirlwind_actor",
+          "condition": "q.failed == false",
+          "locators": ["target"],
+          "targetLocators": ["target"]
+        },
+        {
+          "type": "entity_particles",
+          "condition": "q.failed == true",
+          "effect": "cobblemon:whirlwind_actorfail",
+          "locators": ["target"]
+        }
+      ]
+    },
+    {
+      "type": "pause",
+      "pause": 0.01
+    },
+    {
+      "type": "parallel",
+      "keyframes": [
+        {
+          "type": "entity_particles",
+          "effect": "cobblemon:whirlwind_actorwind",
+          "condition": "q.failed == false",
+          "locators": ["target"],
+          "targetLocators": ["target"]
+        },
+        {
+          "type": "entity_particles",
+          "condition": "q.failed == true",
+          "effect": "cobblemon:whirlwind_actorwindfail",
+          "locators": ["target"]
+        }
+      ]
+    },
+    {
+      "type": "parallel",
+      "keyframes": [
+        {
+          "type": "entity_particles",
+          "effect": "cobblemon:whirlwind_actorwindpuff",
+          "condition": "q.failed == false",
+          "locators": ["target"],
+          "targetLocators": ["target"]
+        },
+        {
+          "type": "entity_particles",
+          "condition": "q.failed == true",
+          "effect": "cobblemon:whirlwind_actorwindpufffail",
+          "locators": ["target"]
+        }
+      ]
+    },
+    {
+      "type": "pause",
+      "pause": 0.04
+    },
+    {
+      "type": "entity_molang",
+      "entityCondition":"q.entity.is_user == false && q.failed == false",
+      "expressions": ["q.play_animation(q.bedrock_stateful('whirlwind', 'target'))"]
+    },
+    {
+      "type": "pause",
+      "pause": 0.75
+    },
+    {
+      "type": "animation",
+      "entityCondition":"q.entity.is_user == false && q.failed == false",
+      "animation": ["recoil"],
+      "delay": 0.25
+    },
+    {
+      "type": "remove_holds",
+      "holds": ["effects"]
+    },
+    {
+      "type": "pause",
+      "pause": 1.6
+    }
+  ]
+}
