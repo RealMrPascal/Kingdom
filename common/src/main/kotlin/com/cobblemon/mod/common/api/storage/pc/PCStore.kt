@@ -280,36 +280,28 @@ open class PCStore(
 
     fun validateMoves(moves: List<PCPokemonMove>): Boolean {
         if (moves.isEmpty() || moves.size > MovePCPokemonBatchPacket.MAX_MOVES) return false
-        if (moves.map { it.oldPosition }.toSet().size != moves.size ||
-            moves.map { it.newPosition }.toSet().size != moves.size ||
-            moves.map { it.pokemonID }.toSet().size != moves.size
+        if (moves.distinctBy { it.oldPosition }.size != moves.size ||
+            moves.distinctBy { it.newPosition }.size != moves.size ||
+            moves.distinctBy { it.pokemonID }.size != moves.size
         ) return false
-        if (moves.any { (_, source, target) -> !isValidPosition(source) || !isValidPosition(target) }) return false
 
-        val sourcePositions = moves.mapTo(mutableSetOf()) { it.oldPosition }
-        val pokemonMoves = moves.map { move ->
-            val pokemon = get(move.oldPosition)?.takeIf { it.uuid == move.pokemonID } ?: return false
-            move to pokemon
+        val sources = moves.mapTo(mutableSetOf()) { it.oldPosition }
+        return moves.all { (pokemonID, source, target) ->
+            isValidPosition(source) && isValidPosition(target) &&
+                get(source)?.uuid == pokemonID &&
+                (get(target) == null || target in sources)
         }
-
-        return !pokemonMoves.any { (move, _) -> get(move.newPosition) != null && move.newPosition !in sourcePositions }
     }
 
     fun moveBatch(moves: List<PCPokemonMove>): Boolean {
         if (!validateMoves(moves)) return false
 
-        val pokemonMoves = moves.map { move ->
-            val pokemon = get(move.oldPosition)?.takeIf { it.uuid == move.pokemonID } ?: return false
-            move to pokemon
-        }
-
+        val pokemonMoves = moves.map { it to get(it.oldPosition)!! }
         pokemonMoves.forEach { (move, _) -> setAtPosition(move.oldPosition, null) }
         pokemonMoves.forEach { (move, pokemon) -> setAtPosition(move.newPosition, pokemon) }
-        val affectedBoxes = pokemonMoves
-            .flatMap { (move, _) -> listOf(move.oldPosition.box, move.newPosition.box) }
+        moves.flatMap { listOf(it.oldPosition.box, it.newPosition.box) }
             .distinct()
-            .map { boxes[it] }
-        affectedBoxes.forEach { sendPacketToObservers(SetPCBoxPacket(it)) }
+            .forEach { sendPacketToObservers(SetPCBoxPacket(boxes[it])) }
 
         pcChangeObservable.emit(Unit)
         return true

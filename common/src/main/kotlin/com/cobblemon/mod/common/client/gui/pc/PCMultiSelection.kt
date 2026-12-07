@@ -1,37 +1,53 @@
+/*
+ * Copyright (C) 2023 Cobblemon Contributors
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://www.mozilla.org/MPL/2.0/.
+ */
+
 package com.cobblemon.mod.common.client.gui.pc
 
+import com.cobblemon.mod.common.api.storage.pc.PCPosition
 import com.cobblemon.mod.common.pokemon.Pokemon
 
-data class PCMultiSelection(
-    private val grid: MutableList<MutableList<Pokemon?>> = mutableListOf(),
-    val sourceBox: Int = 0,
-    val sourceColumn: Int = 0,
-    val sourceRow: Int = 0
-) {
-    fun getHorizontalSize(): Int = grid.firstOrNull()?.size ?: 0
-    fun getVerticalSize(): Int = grid.size
+class PCMultiSelection private constructor(val entries: List<Entry>, private val keepsShape: Boolean) {
+    data class Entry(val source: PCPosition, val pokemon: Pokemon, val column: Int, val row: Int)
 
-    constructor(horizontalSize: Int, verticalSize: Int, sourceBox: Int, sourceColumn: Int, sourceRow: Int) : this(
-        MutableList(verticalSize) { MutableList<Pokemon?>(horizontalSize) { null } },
-        sourceBox,
-        sourceColumn,
-        sourceRow
-    )
+    val origin: PCPosition = entries.first().let { PCPosition(it.source.box, it.source.slot - it.row * COLUMNS - it.column) }
 
-    fun getPokemon(x: Int, y: Int): Pokemon? {
-        return grid[y][x]
-    }
+    operator fun contains(pokemon: Pokemon) = entries.any { it.pokemon == pokemon }
 
-    fun setPokemon(x: Int, y: Int, pokemon: Pokemon?) {
-        grid[y][x] = pokemon
-    }
-
-    fun pokemonEntries(): List<Triple<Int, Int, Pokemon>> {
-        return grid.flatMapIndexed { y, row ->
-            row.mapIndexedNotNull { x, pokemon -> pokemon?.let { Triple(x, y, it) } }
+    fun targets(destination: PCPosition): List<PCPosition>? {
+        val destinationColumn = destination.slot % COLUMNS
+        return entries.map { entry ->
+            val slot = destination.slot + entry.row * COLUMNS + entry.column
+            if (slot >= COLUMNS * ROWS || (keepsShape && destinationColumn + entry.column >= COLUMNS)) return null
+            PCPosition(destination.box, slot)
         }
     }
 
-    fun getPokemonCount(): Int = pokemonEntries().size
+    fun plus(position: PCPosition, pokemon: Pokemon) = of(entries.map { it.source to it.pokemon } + (position to pokemon))
 
+    fun minus(pokemon: Pokemon) = of(entries.filter { it.pokemon != pokemon }.map { it.source to it.pokemon })
+
+    companion object {
+        const val COLUMNS = 6
+        const val ROWS = 5
+
+        fun of(slots: List<Pair<PCPosition, Pokemon>>): PCMultiSelection? {
+            if (slots.isEmpty()) return null
+            if (slots.all { it.first.box == slots.first().first.box }) {
+                val minColumn = slots.minOf { it.first.slot % COLUMNS }
+                val minRow = slots.minOf { it.first.slot / COLUMNS }
+                val entries = slots.map { (position, pokemon) ->
+                    Entry(position, pokemon, position.slot % COLUMNS - minColumn, position.slot / COLUMNS - minRow)
+                }
+                return PCMultiSelection(entries, keepsShape = true)
+            }
+            val entries = slots.sortedWith(compareBy({ it.first.box }, { it.first.slot }))
+                .mapIndexed { index, (position, pokemon) -> Entry(position, pokemon, index % COLUMNS, index / COLUMNS) }
+            return PCMultiSelection(entries, keepsShape = false)
+        }
+    }
 }

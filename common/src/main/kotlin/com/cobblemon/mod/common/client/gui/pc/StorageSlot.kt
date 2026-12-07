@@ -23,7 +23,6 @@ import com.cobblemon.mod.common.pokemon.Pokemon
 import com.cobblemon.mod.common.util.cobblemonResource
 import com.cobblemon.mod.common.util.lang
 import com.cobblemon.mod.common.util.math.fromEulerXYZDegrees
-import juuxel.adorn.util.Colors
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.GuiGraphics
 import net.minecraft.client.gui.components.Button
@@ -33,7 +32,6 @@ import net.minecraft.network.chat.Component
 import net.minecraft.util.Mth
 import org.joml.Quaternionf
 import org.joml.Vector3f
-import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.roundToInt
 
@@ -61,8 +59,7 @@ open class StorageSlot(
     }
 
     override fun renderWidget(context: GuiGraphics, mouseX: Int, mouseY: Int, delta: Float) {
-        val selectionArea = parent.pcGui.getSelectionArea()
-        if (selectionArea != null && parent.getSelectedPokemon(selectionArea).contains(this)) {
+        if (this is BoxStorageSlot && parent.pcGui.isDragHighlighted(this)) {
             val highlightColor = 0x40FFFFFF
             context.fill(x + 1, y, x + (SIZE - 1), y + SIZE, highlightColor)
             context.fill(x, y + 1, x + 1, y + (SIZE - 1), highlightColor)
@@ -71,7 +68,6 @@ open class StorageSlot(
         if (shouldRender()) {
             renderSlot(context, x, y, delta)
         }
-
     }
 
     fun renderSlot(context: GuiGraphics, posX: Int, posY: Int, partialTicks: Float) {
@@ -146,21 +142,14 @@ open class StorageSlot(
                 )
             }
 
-            // Pokemon health
-            // Taken from vanilla durability rendering
-            val currentHealth = pokemon.currentHealth
-            val maxHealth = pokemon.maxHealth.toFloat()
-            if (currentHealth < maxHealth && CobblemonClient.pcHealthToggle) {
-                val damageValue = maxHealth - currentHealth
-                val f = max(0.0f, (maxHealth - (maxHealth - currentHealth)) / maxHealth)
-                val color = Mth.hsvToRgb(f / 3.0f, 1.0f, 1.0f)
-                val totalWidth = 12
-                val width = (totalWidth - damageValue * totalWidth / pokemon.maxHealth.toFloat()).roundToInt();
-                val k = posX + 1
-                val l = posY + 6
-                val bgColor = if (this is PartyStorageSlot) Colors.BLACK else 0xFF3E3E3E.toInt()
-                context.fill(RenderType.guiOverlay(), k, l, k + totalWidth, l + 1, bgColor)
-                context.fill(RenderType.guiOverlay(), k, l, k + width, l + 1, color or bgColor)
+            if (CobblemonClient.pcHealthToggle && pokemon.currentHealth < pokemon.maxHealth) {
+                val fraction = max(0F, pokemon.currentHealth.toFloat() / pokemon.maxHealth)
+                val barWidth = 12
+                val barX = posX + 1
+                val barY = posY + 6
+                val bgColor = if (this is PartyStorageSlot) 0xFF000000.toInt() else 0xFF3E3E3E.toInt()
+                context.fill(RenderType.guiOverlay(), barX, barY, barX + barWidth, barY + 1, bgColor)
+                context.fill(RenderType.guiOverlay(), barX, barY, barX + (barWidth * fraction).roundToInt(), barY + 1, Mth.hsvToRgb(fraction / 3F, 1F, 1F) or bgColor)
             }
             matrices.popPose()
         }

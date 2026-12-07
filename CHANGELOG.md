@@ -2,7 +2,8 @@
 ## [1.8.5 (MONTH xth, 2026)](#1-8-5)
 
 ### Additions
-- You can now drag to select multiple Pokémon inside the PC menu.
+- Added multi-select to the PC: click and drag over a box to select a group of Pokémon, then click a slot to move them all at once, keeping their layout, or release them together with "Release All".
+- Hold Ctrl or Alt and click Pokémon to add or remove them from the selection one at a time, even across boxes. Hold Ctrl and drag to select only the Pokémon you drag over.
 - Added the `healersSetSpawn` gamerule. When enabled, using a healing machine will set your spawnpoint.
 - A Pokémon holding a Power item now gains 1 point in the corresponding riding stat every two minutes while being ridden. The interval is configurable, and can be disabled with `-1`.
 - Added sounds to Play rough, Gigaton Hammer and Pyro Ball

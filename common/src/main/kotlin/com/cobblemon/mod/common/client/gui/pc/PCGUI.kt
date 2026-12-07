@@ -51,6 +51,7 @@ import net.minecraft.sounds.SoundEvent
 import kotlin.isInitialized
 import net.minecraft.resources.ResourceLocation
 import net.minecraft.util.FastColor
+import kotlin.math.abs
 import org.lwjgl.glfw.GLFW
 
 class PCGUI(
@@ -133,52 +134,51 @@ class PCGUI(
     var selectPointerOffsetIncrement = false
     var displayOptions = false
 
-    private var dragStartX: Int? = null
-    private var dragStartY: Int? = null
-    private var dragEndX: Int? = null
-    private var dragEndY: Int? = null
-    private var selectionDragActive = false
+    private var dragStart: Pair<Int, Int>? = null
+    private var dragEnd: Pair<Int, Int>? = null
+    private var ctrlDrag = false
+    private val dragPath = linkedSetOf<BoxStorageSlot>()
+
+    fun isDragHighlighted(slot: BoxStorageSlot): Boolean {
+        if (dragEnd == null) return false
+        if (ctrlDrag) return slot in dragPath && storageWidget.isSelectable(slot)
+        return getSelectionArea()?.let { storageWidget.isInSelectionArea(slot, it) } == true
+    }
+
+    private fun addToDragPath(fromX: Double, fromY: Double, toX: Double, toY: Double) {
+        val steps = (maxOf(abs(toX - fromX), abs(toY - fromY)) / 4).toInt() + 1
+        for (i in 0..steps) {
+            val t = i.toDouble() / steps
+            storageWidget.boxSlotAt(fromX + (toX - fromX) * t, fromY + (toY - fromY) * t)?.let(dragPath::add)
+        }
+    }
 
     data class SelectionArea(val left: Int, val top: Int, val right: Int, val bottom: Int)
 
-    private data class BoxGridBounds(val left: Int, val top: Int, val right: Int, val bottom: Int) {
-        fun contains(x: Int, y: Int) = x in left..< right && y >= top && y < bottom
-    }
-
-    private fun getBoxGridBounds(): BoxGridBounds {
-        val left = storageWidget.x
-        val top = storageWidget.y
-        return BoxGridBounds(
-            left,
-            top,
-            left + StorageWidget.SCREEN_WIDTH,
-            top + StorageWidget.SCREEN_HEIGHT
-        )
-    }
+    private fun isInBoxGrid(x: Int, y: Int) =
+        x in storageWidget.x until storageWidget.x + StorageWidget.SCREEN_WIDTH &&
+            y in storageWidget.y until storageWidget.y + StorageWidget.SCREEN_HEIGHT
 
     fun getSelectionArea(): SelectionArea? {
-        if (!selectionDragActive) return null
-        val startX = dragStartX ?: return null
-        val startY = dragStartY ?: return null
-        val endX = dragEndX ?: return null
-        val endY = dragEndY ?: return null
-        val bounds = getBoxGridBounds()
-        if (!bounds.contains(startX, startY)) return null
-
-        val columns = 6
-        val rows = 5
+        if (ctrlDrag) return null
+        val (startX, startY) = dragStart ?: return null
+        val (endX, endY) = dragEnd ?: return null
+        val columns = PCMultiSelection.COLUMNS
+        val rows = PCMultiSelection.ROWS
         val slotPitch = StorageSlot.SIZE + StorageWidget.BOX_SLOT_PADDING
-        val gridLeft = bounds.left + StorageWidget.BOX_SLOT_START_OFFSET_X
-        val gridTop = bounds.top + StorageWidget.BOX_SLOT_START_OFFSET_Y + if (displayOptions) 5 else 0
+        val gridLeft = storageWidget.x + StorageWidget.BOX_SLOT_START_OFFSET_X
+        val gridTop = storageWidget.y + StorageWidget.BOX_SLOT_START_OFFSET_Y + if (displayOptions) 5 else 0
+        val clampedEndX = endX.coerceIn(storageWidget.x, storageWidget.x + StorageWidget.SCREEN_WIDTH - 1)
+        val clampedEndY = endY.coerceIn(storageWidget.y, storageWidget.y + StorageWidget.SCREEN_HEIGHT - 1)
         val startColumn = ((startX - gridLeft) / slotPitch).coerceIn(0, columns - 1)
-        val endColumn = (((endX.coerceIn(bounds.left, bounds.right - 1)) - gridLeft) / slotPitch).coerceIn(0, columns - 1)
+        val endColumn = ((clampedEndX - gridLeft) / slotPitch).coerceIn(0, columns - 1)
         val startRow = ((startY - gridTop) / slotPitch).coerceIn(0, rows - 1)
-        val endRow = (((endY.coerceIn(bounds.top, bounds.bottom - 1)) - gridTop) / slotPitch).coerceIn(0, rows - 1)
+        val endRow = ((clampedEndY - gridTop) / slotPitch).coerceIn(0, rows - 1)
         return SelectionArea(
-            gridLeft + minOf(startColumn, endColumn) * slotPitch, // left
-            gridTop + minOf(startRow, endRow) * slotPitch, // top
-            gridLeft + (maxOf(startColumn, endColumn) * slotPitch) + StorageSlot.SIZE, // right
-            gridTop + (maxOf(startRow, endRow) * slotPitch) + StorageSlot.SIZE // bottom
+            left = gridLeft + minOf(startColumn, endColumn) * slotPitch,
+            top = gridTop + minOf(startRow, endRow) * slotPitch,
+            right = gridLeft + maxOf(startColumn, endColumn) * slotPitch + StorageSlot.SIZE,
+            bottom = gridTop + maxOf(startRow, endRow) * slotPitch + StorageSlot.SIZE
         )
     }
 
@@ -537,20 +537,6 @@ class PCGUI(
                 shadow = true
             )
 
-//            var dexNo = pokemon.species.nationalPokedexNumber.toString()
-//            while (dexNo.length < 4) {
-//                dexNo = "0$dexNo"
-//            }
-//            drawScaledText(
-//                context = context,
-//                font = CobblemonResources.DEFAULT_LARGE,
-//                text = Component.literal(dexNo).bold(),
-//                x = x + 38,
-//                y = y + 1.5,
-//                shadow = true,
-//                scale = 0.85f
-//            )
-
             drawScaledText(
                 context = context,
                 font = CobblemonResources.DEFAULT_LARGE,
@@ -811,17 +797,12 @@ class PCGUI(
 
     override fun mouseClicked(mouseX: Double, mouseY: Double, button: Int): Boolean {
         storageWidget.clearPendingStorageSlotClick()
-        selectionDragActive = false
-        val clickX = mouseX.toInt()
-        val clickY = mouseY.toInt()
-        if (storageWidget.multiSelection == null && button == 0 &&
-            getBoxGridBounds().contains(clickX, clickY) &&
-            storageWidget.pastureWidget == null) {
-            dragStartX = clickX
-            dragStartY = clickY
-        } else {
-            dragStartX = null
-            dragStartY = null
+        dragEnd = null
+        dragPath.clear()
+        ctrlDrag = hasControlDown()
+        dragStart = (mouseX.toInt() to mouseY.toInt()).takeIf { (x, y) ->
+            button == GLFW.GLFW_MOUSE_BUTTON_LEFT && (ctrlDrag || storageWidget.multiSelection == null) &&
+                storageWidget.pastureWidget == null && isInBoxGrid(x, y)
         }
 
         // Trigger child component function as they will need to check the entire screen click area
@@ -852,18 +833,17 @@ class PCGUI(
         storageWidget.pastureWidget?.let { pasture ->
             if (pasture.pastureScrollList.isHovered) pasture.pastureScrollList.mouseDragged(mouseX, mouseY, button, deltaX, deltaY)
         }
-        if (button == 0 && storageWidget.pastureWidget == null) {
-            val startX = dragStartX
-            val startY = dragStartY
-            if (startX != null && startY != null) {
-                val offsetX = mouseX - startX
-                val offsetY = mouseY - startY
-                if (offsetX * offsetX + offsetY * offsetY >= 25.0) {
-                    selectionDragActive = true
-                    storageWidget.clearPendingStorageSlotClick()
-                    dragEndX = mouseX.toInt()
-                    dragEndY = mouseY.toInt()
+        val start = dragStart
+        if (button == GLFW.GLFW_MOUSE_BUTTON_LEFT && start != null && storageWidget.pastureWidget == null) {
+            val offsetX = mouseX - start.first
+            val offsetY = mouseY - start.second
+            if (dragEnd != null || offsetX * offsetX + offsetY * offsetY >= 25.0) {
+                storageWidget.clearPendingStorageSlotClick()
+                if (ctrlDrag) {
+                    val (fromX, fromY) = dragEnd ?: start
+                    addToDragPath(fromX.toDouble(), fromY.toDouble(), mouseX, mouseY)
                 }
+                dragEnd = mouseX.toInt() to mouseY.toInt()
             }
         }
         return super.mouseDragged(mouseX, mouseY, button, deltaX, deltaY)
@@ -872,20 +852,17 @@ class PCGUI(
     override fun mouseReleased(mouseX: Double, mouseY: Double, button: Int): Boolean {
         val handled = super.mouseReleased(mouseX, mouseY, button)
         if (button == GLFW.GLFW_MOUSE_BUTTON_LEFT) {
-            if (selectionDragActive) {
-                dragEndX = mouseX.toInt()
-                dragEndY = mouseY.toInt()
-                storageWidget.updateSelection()
+            if (dragEnd != null) {
+                dragEnd = mouseX.toInt() to mouseY.toInt()
+                if (ctrlDrag) storageWidget.addToSelection(dragPath) else getSelectionArea()?.let(storageWidget::selectArea)
                 storageWidget.clearPendingStorageSlotClick()
             } else {
                 storageWidget.completePendingStorageSlotClick(mouseX, mouseY)
             }
         }
-        dragStartX = null
-        dragStartY = null
-        dragEndX = null
-        dragEndY = null
-        selectionDragActive = false
+        dragStart = null
+        dragEnd = null
+        dragPath.clear()
         return handled
     }
 
