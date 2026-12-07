@@ -1,4 +1,4 @@
-# Poké Ball definitions
+# Poke Ball definitions
 
 Poké Balls are data-driven. Every ball is described by a JSON file in
 `data/cobblemon/pokeballs/` (or `<namespace>/pokeballs/` in any datapack). The
@@ -35,15 +35,14 @@ the optional ones listed below). Unknown IDs resolve to strange ball.
 | `throw_power` | float | yes | Multiplier applied to the throw velocity. |
 | `modifier` | object | yes | Catch-rate modifier; see [Catch rate modifiers WIP](./catch_rate_modifiers.md). |
 | `ancient` | boolean | no | Defaults to `false`. Primarily used by ancient balls for now, to play special hop anims.|
-| `beam_color` | string | no | Defaults to red. Color of the capture beam. Expects hex  |
+| `beam_color` | string | no | Defaults to `#ff0000`, the red color. Color of the capture beam. Expects hex in `#aabbcc00` format.  |
 | `item_properties` | object | no | Optional item properties: `fireResistant` (boolean, default `false`) and `rarity` (Minecraft rarity name, default `COMMON`). |
 | `effects` | array | no | Capture effects applied after a successful catch. All built-in definitions currently declare an empty array; see [Effects](effects.md). Note that the current JSON adapter does not read this list and it is not synced to clients, so data-loaded balls have no capture effects yet. |
 
 
 ### Modifier variants
 
-`modifier.variant` selects the catch-rate formula. The adapter recognizes these
-variants (names should be always in lowercase):
+`variant` selects the appropriate variant for the modifier. We have a few for now, and mod developers can register more :) 
 
 | Variant | Fields | Effect |
 | --- | --- | --- |
@@ -71,13 +70,13 @@ omitted:
 }
 ```
 
-The second example looks for molang script in `data/cobblemon/molang`.
+## NOTE: Expression exposes these molang variables for you to peruse:
 
 Available query values include:
-* `q.pokemon`
-* `q.thrower`
-* `q.world`
-* `q.biome`
-* `q.battle`
-* `q.same_gender_in_party`
-* `q.same_species_in_party`
+* `q.pokemon` - pokemon object
+* `q.thrower` - actor who thrown the ball
+* `q.world` - current dimension the entity is in
+* `q.biome` - current biome the entity is in
+* `q.battle` - in case if pokemon we try to catch is in battle 
+* `q.same_gender_in_party` - handle for love ball - checks if party has the same gender as battler opposite
+* `q.same_species_in_party` - handle for love ball - checks if party has the same species as battler opposite
