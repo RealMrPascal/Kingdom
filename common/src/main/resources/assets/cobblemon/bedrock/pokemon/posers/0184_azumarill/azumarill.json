@@ -115,6 +115,7 @@
       ]
     },
     "sleep": {
+      "namedAnimations": {"cry": "q.bedrock_stateful('dummy', 'cry')"},
       "poseName": "sleep",
       "poseTypes": ["SLEEP"],
       "animations": [

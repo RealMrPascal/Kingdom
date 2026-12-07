@@ -122,6 +122,7 @@
       ]
     },
     "surface-sleep": {
+      "namedAnimations": {"cry": "q.bedrock_stateful('dummy', 'cry')"},
       "poseTypes": ["SLEEP"],
       "isTouchingWater": true,
       "animations": [
@@ -129,6 +130,7 @@
       ]
     },
     "battle-sleep": {
+      "namedAnimations": {"cry": "q.bedrock_stateful('dummy', 'cry')"},
       "poseTypes": ["SLEEP"],
       "isBattle": true,
       "isTouchingWater": false,
@@ -137,6 +139,7 @@
       ]
     },
     "sleep": {
+      "namedAnimations": {"cry": "q.bedrock_stateful('dummy', 'cry')"},
       "poseTypes": ["SLEEP"],
       "isBattle": false,
       "isTouchingWater": false,

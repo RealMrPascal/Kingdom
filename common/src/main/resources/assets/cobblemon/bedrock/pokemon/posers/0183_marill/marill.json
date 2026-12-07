@@ -79,6 +79,7 @@
       "quirks": ["q.bedrock_quirk('marill', 'blink')"]
     },
     "sleep": {
+      "namedAnimations": {"cry": "q.bedrock_stateful('dummy', 'cry')"},
       "poseName": "sleep",
       "poseTypes": ["SLEEP"],
       "animations": [
