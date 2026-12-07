@@ -68,6 +68,7 @@
       ]
     },
     "resting": {
+      "canSleep": true,
       "times": [
         "any"
       ],
@@ -209,6 +210,16 @@
   "forms": [
     {
       "name": "Hisui",
+      "behaviour": {
+        "resting": {
+          "times": [
+            "any"
+          ],
+          "drowsyChance": 0.0014,
+          "rouseChance": 0.0042,
+          "canSleep": false
+        }
+      },
       "primaryType": "electric",
       "secondaryType": "grass",
       "maleRatio": -1,

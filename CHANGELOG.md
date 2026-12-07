@@ -10,9 +10,43 @@
   - Added footstep sounds to Charizard, Venusaur, Blastoise, Parasect, Arcanine, Dewgong, Rhydon, Rhyhorn, Parasect, Mr. Mime, Lapras, Aerodactyl, Dragonite, Ariados, Girafarig, Heracross, Ursaring, Mantine, Skarmory, Slaking, Camerupt, Flygon, Altaria, Tropius, Salamence, Metagross, Staraptor, Bastiodon, Honchkrow, Garchomp, Lickilicky, Mamoswine, Zebstrika, Darmanitan, Crustle, Archeops, Golurk, Bouffalant, Braviary, Hisuian Braviary, Skiddo, Gogoat, Tyrantrum, Goodra, Hisuian Goodra, Noivern, Vikavolt, Mudsdale, Corviknight, Duraludon, Wyrdeer, Ursaluna, Sneasler, Kilowattrel, Espathra, Cyclizar, Farigiraf and Archaludon.
 - Unremarkable and Masterpiece Teacups now have new sounds
 
+### Model updates for the following Pokémon
+- Cramorant
+- Surskit
+- Masquerain
+- Karrablast (texture update)
+- Zoroark (texture update)
+- Blaziken (fire emissives)
+- Vaporeon (bone adjustment)
+- Galarian Yamask (small change in stone height)
+- Runerigus (eye adjustment)
+- Togedemaru (eye locators)
+- Minior (eye locators)
+- Foongus (bone rearrangement)
+- Marill (toe adjustment)
+
+
 ### Animation updates for the following Pokémon
 - Trapinch
 - Vibrava
+- Eevee
+- Vaporeon
+- Flareon
+- Cramorant
+- Dreepy
+- Drakloak
+- Galarian Yamask
+- Runerigus
+- Noibat
+- Dusk Lycanroc
+- Caterpie
+- Amoonguss
+- Azumarill
+- Electrode
+- Wurmple
+- Karrablast
+- Zorua
+- Zoroark
 
 ### Changes
 - Amethyst now grows from Typegem core blocks like typegems do
@@ -45,6 +79,42 @@
 - Pokémon can now have their Minecraft footstep sounds silenced in their species file. This doesn't affect emitting game events.
 
 ### Particles
+#### New Move Animations
+- Acrobatics
+- Air Cutter
+- Air Slash
+- Baby-Doll Eyes
+- Dual Wingbeat
+- Electro Ball
+- Facade
+- Fake Out 
+- Feather Dance 
+- Focus Energy 
+- Follow Me 
+- Foresight 
+- Fury Attack 
+- Fury Swipes 
+- Heat Wave 
+- Hone Claws 
+- Mean Look
+- Metronome
+- Overheat
+- Peck
+- Pin Missile
+- Pluck
+- Poison Sting
+- Rapid Spin
+- Roar
+- Sketch
+- Tailwind
+- Twineedle
+- Whirlwind
+- Wing Attack
+
+#### Updated Move Animations
+- Egg Bomb
+- Leer
+- Water Shuriken
 
 ### Localization
 - Updated translations for:

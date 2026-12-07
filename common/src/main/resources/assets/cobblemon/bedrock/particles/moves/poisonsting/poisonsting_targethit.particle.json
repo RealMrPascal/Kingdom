@@ -1,0 +1,78 @@
+{
+	"format_version": "1.10.0",
+	"particle_effect": {
+		"description": {
+			"identifier": "cobblemon:poisonsting_targethit",
+			"basic_render_parameters": {
+				"material": "particles_alpha",
+				"texture": "textures/particles/generic/minihit"
+			}
+		},
+		"curves": {
+			"variable.s": {
+				"type": "linear",
+				"input": "v.particle_age",
+				"horizontal_range": "v.particle_lifetime",
+				"nodes": [0, 1, 0.75, 0.5, 0.38, 0.25, 0.16, 0.07, 0.04, 0]
+			}
+		},
+		"events": {
+			"ring": {
+				"particle_effect": {
+					"effect": "cobblemon:poisonsting_targetring",
+					"type": "particle"
+				}
+			},
+			"sparks": {
+				"particle_effect": {
+					"effect": "cobblemon:poisonsting_targetsparks",
+					"type": "particle"
+				}
+			}
+		},
+		"components": {
+			"minecraft:emitter_rate_instant": {
+				"num_particles": 1
+			},
+			"minecraft:emitter_lifetime_once": {
+				"active_time": 0.3
+			},
+			"minecraft:emitter_shape_point": {
+				"offset": [0, 0, 0]
+			},
+			"minecraft:particle_lifetime_expression": {
+				"max_lifetime": 0.3
+			},
+			"minecraft:particle_lifetime_events": {
+				"creation_event": ["ring", "sparks"]
+			},
+			"minecraft:particle_initial_spin": {
+				"rotation": "math.random_integer(0,1)*90"
+			},
+			"minecraft:particle_appearance_billboard": {
+				"size": ["0.4*v.s", "0.4*v.s"],
+				"facing_camera_mode": "rotate_xyz",
+				"uv": {
+					"texture_width": 39,
+					"texture_height": 26,
+					"flipbook": {
+						"base_UV": [0, "math.round(v.particle_random_2)*13"],
+						"size_UV": [13, 13],
+						"step_UV": [13, 0],
+						"frames_per_second": 12,
+						"max_frame": 3
+					}
+				}
+			},
+			"minecraft:particle_appearance_tinting": {
+				"color": {
+					"interpolant": "v.particle_age / v.particle_lifetime",
+					"gradient": {
+						"0.25": "#FFF289FF",
+						"1.0": "#FFB400FF"
+					}
+				}
+			}
+		}
+	}
+}

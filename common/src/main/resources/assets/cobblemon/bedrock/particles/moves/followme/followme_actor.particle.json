@@ -1,0 +1,72 @@
+{
+	"format_version": "1.10.0",
+	"particle_effect": {
+		"description": {
+			"identifier": "cobblemon:followme_actor",
+			"basic_render_parameters": {
+				"material": "particles_alpha",
+				"texture": "textures/particles/generic/finger"
+			}
+		},
+		"curves": {
+			"variable.s": {
+				"type": "linear",
+				"input": "v.particle_age",
+				"horizontal_range": "v.particle_lifetime",
+				"nodes": [0, 0, 0.5, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.5, 0]
+			},
+			"variable.t": {
+				"type": "linear",
+				"input": "v.particle_age",
+				"horizontal_range": "v.particle_lifetime",
+				"nodes": [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+			}
+		},
+		"events": {
+			"after": {
+				"particle_effect": {
+					"effect": "cobblemon:followme_actorimage",
+					"type": "particle"
+				}
+			}
+		},
+		"components": {
+			"minecraft:emitter_rate_instant": {
+				"num_particles": 1
+			},
+			"minecraft:emitter_lifetime_once": {
+				"active_time": 1
+			},
+			"minecraft:emitter_shape_point": {},
+			"minecraft:particle_lifetime_expression": {
+				"max_lifetime": 1.1
+			},
+			"minecraft:particle_lifetime_events": {
+				"timeline": {
+					"0.11": "after",
+					"0.31": "after",
+					"0.51": "after",
+					"0.71": "after",
+					"0.91": "after"
+				}
+			},
+			"minecraft:particle_motion_parametric": {
+				"relative_position": [
+					"math.sin((v.particle_age*180)+80)*math.clamp(v.entity_width*1.2,0.6,10)",
+					"math.clamp(v.entity_height*0.5,0.3,7)+(v.t*0.175)",
+					"math.cos((v.particle_age*180)+80)*math.clamp(v.entity_width*1.2,0.6,10)"
+				]
+			},
+			"minecraft:particle_appearance_billboard": {
+				"size": ["0.5*v.s", "0.5*v.s"],
+				"facing_camera_mode": "lookat_y",
+				"uv": {
+					"texture_width": 192,
+					"texture_height": 24,
+					"uv": [0, 0],
+					"uv_size": [24, 24]
+				}
+			}
+		}
+	}
+}

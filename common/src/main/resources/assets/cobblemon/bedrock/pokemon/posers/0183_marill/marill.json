@@ -4,7 +4,9 @@
   "profileScale": 0.81,
   "profileTranslation": [0.0, 0.5, 0.0],
   "rootBone": "marill",
-  "animations": {},
+  "animations": {
+    "cry": "q.bedrock_stateful('marill','cry')"
+  },
   "poses": {
     "standing": {
       "poseName": "standing",
@@ -15,23 +17,69 @@
     "walking": {
       "poseName": "walking",
       "poseTypes": ["WALK"],
+      "condition": "!q.is_sprinting",
       "animations": [
         "q.look('head_ai')",
-        "q.biped_walk(0.66, 0.6, 'leg_left', 'leg_right')",
-        "q.bedrock('marill', 'ground_idle')"
+        "q.bedrock('marill', 'ground_walk')"
       ],
       "quirks": ["q.bedrock_quirk('marill', 'blink')"]
     },
-    "swimming": {
+    "running": {
+      "poseName": "walking",
+      "poseTypes": ["WALK"],
+      "condition": "q.is_sprinting",
+      "animations": [
+        "q.look('head_ai')",
+        "q.bedrock('marill', 'ground_run')"
+      ],
+      "quirks": ["q.bedrock_quirk('marill', 'blink')"]
+    },
+    "water-idle": {
       "poseName": "swimming",
-      "poseTypes": ["SWIM", "FLOAT"],
+      "poseTypes": ["FLOAT"],
+      "isTouchingWater": true,
+      "isUnderWater": true,
       "animations": [
         "q.look('head_ai')",
         "q.bedrock('marill', 'water_idle')"
       ],
       "quirks": ["q.bedrock_quirk('marill', 'blink')"]
     },
+    "water-swim": {
+      "poseName": "swimming",
+      "poseTypes": ["SWIM"],
+      "isTouchingWater": true,
+      "isUnderWater": true,
+      "animations": [
+        "q.look('head_ai')",
+        "q.bedrock('marill', 'water_swim')"
+      ],
+      "quirks": ["q.bedrock_quirk('marill', 'blink')"]
+    },
+    "surfacewater-idle": {
+      "poseName": "surfaceswimming",
+      "poseTypes": ["FLOAT"],
+      "isTouchingWater": true,
+      "isUnderWater":false,
+      "animations": [
+        "q.look('head_ai')",
+        "q.bedrock('marill', 'surfacewater_idle')"
+      ],
+      "quirks": ["q.bedrock_quirk('marill', 'blink')"]
+    },
+    "surfacewater-swim": {
+      "poseName": "swimming",
+      "poseTypes": ["SWIM"],
+      "isTouchingWater": true,
+      "isUnderWater": false,
+      "animations": [
+        "q.look('head_ai')",
+        "q.bedrock('marill', 'surfacewater_swim')"
+      ],
+      "quirks": ["q.bedrock_quirk('marill', 'blink')"]
+    },
     "sleep": {
+      "namedAnimations": {"cry": "q.bedrock_stateful('dummy', 'cry')"},
       "poseName": "sleep",
       "poseTypes": ["SLEEP"],
       "animations": [

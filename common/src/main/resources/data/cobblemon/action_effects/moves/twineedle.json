@@ -1,0 +1,45 @@
+{
+  "timeline": [
+    {
+      "type": "add_holds",
+      "holds": ["effects"]
+    },
+    {
+      "type": "animation",
+      "animation": ["twineedle", "jab", "physical"]
+    },
+    {
+      "type": "pause",
+      "pause": 0.7
+    },
+    {
+      "type": "entity_particles",
+      "entityCondition": "q.entity.is_user == false && q.missed(q.entity.uuid) == false",
+      "effect": "cobblemon:twineedle_target",
+      "locator": "target"
+    },
+    {
+      "type": "pause",
+      "pause": 0.4
+    },
+    {
+      "type": "animation",
+      "animation": ["recoil"],
+      "entityCondition": "q.entity.is_user == false && q.missed(q.entity.uuid) == false",
+      "delay": 0.35
+    },
+    {
+      "type": "pause",
+      "pause": 0.03
+    },
+    {
+      "type": "remove_holds",
+      "holds": ["effects"]
+    },
+    {
+      "type": "pause",
+      "condition": "q.target_fainted == false",
+      "pause": 1.4
+    }
+  ]
+}

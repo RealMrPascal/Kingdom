@@ -1,0 +1,84 @@
+{
+  "portraitScale": 1.5,
+"portraitTranslation": [-0.4, -0.3, 0.0],
+"profileScale": 0.8,
+"profileTranslation": [0.0, 0.5, 0.0],
+"rootBone": "electrode",
+    "animations": {
+        "cry": "q.bedrock_stateful('electrode', 'cry')",
+        "recoil": "q.bedrock_stateful('electrode', 'recoil')",
+        "physical": "q.bedrock_primary('electrode', 'physical', q.curve('symmetrical_wide'))",
+        "special": "q.bedrock_primary('electrode', 'special', q.curve('symmetrical_wide'))",
+        "explosion": "q.bedrock_primary('electrode', 'explosion', q.curve('symmetrical_wide'))"
+    },
+  "poses": {
+    "battle-standing": {
+      "poseTypes": [
+        "STAND"
+      ],
+      "isBattle": true,
+      "animations": [
+        "q.look('body')",
+        "q.bedrock('electrode', 'battle_idle')"
+      ],
+        "quirks": [
+            "q.bedrock_quirk('electrode', 'blink')",
+            "q.bedrock_quirk('electrode', q.array('quirk', 'quirk2'), 12, 30, 1)"
+        ]
+    },
+    "standing": {
+      "poseTypes": [
+        "STAND",
+        "NONE",
+        "PORTRAIT",
+        "PROFILE"
+      ],
+      "isBattle": false,
+      "animations": [
+        "q.look('body')",
+        "q.bedrock('electrode', 'ground_idle')"
+      ],
+        "quirks": [
+            "q.bedrock_quirk('electrode', 'blink')",
+            "q.bedrock_quirk('electrode', q.array('quirk', 'quirk2'), 12, 30, 1)"
+        ]
+    },
+    "walking": {
+        "poseTypes": [
+            "WALK"
+        ],
+        "condition": "!q.is_sprinting",
+        "animations": [
+            "q.look('body')",
+            "q.bedrock('electrode', 'ground_walk')"
+        ],
+        "quirks": [
+            "q.bedrock_quirk('electrode', 'blink')",
+            "q.bedrock_quirk('electrode', q.array('quirk', 'quirk2'), 12, 30, 1)"
+        ]
+    },
+    "running": {
+      "poseName": "run",
+      "poseTypes": ["WALK"],
+      "condition": "q.is_sprinting",
+      "animations": [
+        "q.look('body')",
+        "q.bedrock('electrode', 'ground_run')"
+      ],
+        "quirks": [
+            "q.bedrock_quirk('electrode', 'blink')",
+            "q.bedrock_quirk('electrode', q.array('quirk', 'quirk2'), 12, 30, 1)"
+        ]
+    },
+    "sleep": {
+      "namedAnimations": {"cry": "q.bedrock_stateful('dummy', 'cry')"},
+      "poseTypes": [
+        "SLEEP"
+      ],
+      "animations": [
+        "q.bedrock('electrode', 'sleep')"
+       
+      ]
+    }
+  }
+}

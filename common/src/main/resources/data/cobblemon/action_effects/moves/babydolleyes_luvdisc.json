@@ -1,0 +1,115 @@
+{
+  "timeline": [
+    {
+      "type": "add_holds",
+      "holds": ["effects"]
+    },
+    {
+      "type": "fork",
+      "condition": "q.user.is_in_water == true",
+      "ifTrue": [
+        {
+          "type": "parallel",
+          "keyframes": [
+            {
+              "type": "entity_particles",
+              "effect": "cobblemon:babydolleyes_actorluvdisceye1",
+              "locators": ["eye1"]
+            },
+            {
+              "type": "entity_particles",
+              "effect": "cobblemon:babydolleyes_actorluvdisceye2",
+              "locators": ["eye2"]
+            }
+          ]
+        },
+        {
+          "type": "pause",
+          "pause": 0.5
+        },
+        {
+          "type": "parallel",
+          "keyframes": [
+            {
+              "type": "entity_particles",
+              "effect": "cobblemon:babydolleyes_actorluvdiscringeye1",
+              "locators": ["eye1"]
+            },
+            {
+              "type": "entity_particles",
+              "effect": "cobblemon:babydolleyes_actorluvdiscringeye2",
+              "locators": ["eye2"]
+            },
+            {
+              "type": "entity_particles",
+              "effect": "cobblemon:babydolleyes_actorluvdiscsparkleeye1",
+              "locators": ["eye1"]
+            },
+            {
+              "type": "entity_particles",
+              "effect": "cobblemon:babydolleyes_actorluvdiscsparkleeye2",
+              "locators": ["eye2"]
+            },
+            {
+              "type": "entity_particles",
+              "effect": "cobblemon:babydolleyes_actorluvdiscrayseye1",
+              "locators": ["eye1"]
+            },
+            {
+              "type": "entity_particles",
+              "effect": "cobblemon:babydolleyes_actorluvdiscrayseye2",
+              "locators": ["eye2"]
+            }
+          ]
+        },
+        {
+          "type": "pause",
+          "pause": 1.0
+        }
+      ],
+      "ifFalse": [
+        {
+          "type": "entity_particles",
+          "effect": "cobblemon:babydolleyes_actoreyeluvdisc",
+          "locators": ["eye2"]
+        },
+        {
+          "type": "pause",
+          "pause": 0.5
+        },
+        {
+          "type": "parallel",
+          "keyframes": [
+            {
+              "type": "entity_particles",
+              "effect": "cobblemon:babydolleyes_actorringluvdisc",
+              "locators": ["eye2"]
+            },
+            {
+              "type": "entity_particles",
+              "effect": "cobblemon:babydolleyes_actorsparkleluvdisc",
+              "locators": ["eye2"]
+            },
+            {
+              "type": "entity_particles",
+              "effect": "cobblemon:babydolleyes_actorraysluvdisc",
+              "locators": ["eye2"]
+            }
+          ]
+        },
+        {
+          "type": "pause",
+          "pause": 1.0
+        }
+      ]
+    },
+    {
+      "type": "remove_holds",
+      "holds": ["effects"]
+    },
+    {
+      "type": "pause",
+      "pause": 1.9
+    }
+  ]
+}

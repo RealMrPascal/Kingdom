@@ -37,8 +37,13 @@
 					"pivot": [0, 12.15, 0]
 				},
 				{
-					"name": "locator_target",
+					"name": "body2",
 					"parent": "body",
+					"pivot": [0, 12.15, 0]
+				},
+				{
+					"name": "locator_target",
+					"parent": "body2",
 					"pivot": [0, 9.4, -15],
 					"locators": {
 						"target": [0, 9.4, -15]
@@ -46,7 +51,7 @@
 				},
 				{
 					"name": "locator_middle",
-					"parent": "body",
+					"parent": "body2",
 					"pivot": [0, 12.4, 0],
 					"locators": {
 						"middle": [0, 12.4, 0]
@@ -54,7 +59,7 @@
 				},
 				{
 					"name": "waist",
-					"parent": "body",
+					"parent": "body2",
 					"pivot": [0, 12.15, 5.75]
 				},
 				{
@@ -671,7 +676,7 @@
 				},
 				{
 					"name": "back_legs",
-					"parent": "body",
+					"parent": "body2",
 					"pivot": [0, 12.15, 5.75]
 				},
 				{

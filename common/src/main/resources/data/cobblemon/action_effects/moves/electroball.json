@@ -1,0 +1,73 @@
+{
+  "timeline": [
+    {
+      "type": "add_holds",
+      "holds": ["effects"]
+    },
+    {
+      "type": "entity_particles",
+      "entityCondition": "q.entity.is_user == true && q.failed(q.target.uuid) == false",
+      "effect": "cobblemon:electroball_actorbolts",
+      "locators": ["target"],
+      "delay": 0.2
+    },
+    {
+      "type": "animation",
+      "animation": ["electroball", "physical"]
+    },
+    {
+      "type": "parallel",
+      "keyframes": [
+        {
+          "type": "entity_particles",
+          "effect": "cobblemon:electroball_actorbullet",
+          "entityCondition": "q.entity.is_user == true && q.failed(q.target.uuid) == false",
+          "locators": ["target"],
+          "targetLocators": ["target"]
+        },  
+        {
+          "type": "entity_particles",
+          "entityCondition": "q.entity.is_user == true && q.failed(q.target.uuid) == false",
+          "effect": "cobblemon:electroball_actorsparks",
+          "locators": ["target"],
+          "targetLocators": ["target"]
+        }   
+      ]
+    },
+    {
+      "type": "pause",
+      "pause": "(math.clamp((q.user.distance_to_pos(q.target.x, q.target.y, q.target.z)),0.1,15)/20)+0.85"
+    },
+    {
+      "type": "parallel",
+      "keyframes": [
+        {
+          "type": "entity_particles",
+          "entityCondition": "q.entity.is_user == false && q.missed(q.entity.uuid) == false && q.failed(q.entity.uuid) == false",
+          "effect": "cobblemon:electroball_targetimpact",
+          "locators": ["target"]
+        },
+        {
+          "type": "entity_particles",
+          "entityCondition": "q.entity.is_user == false && q.missed(q.entity.uuid) == false && q.failed(q.entity.uuid) == false",
+          "effect": "cobblemon:electroball_targethit",
+          "locators": ["target"]
+        }
+      ]
+    },
+    {
+      "type": "remove_holds",
+      "holds": ["effects"]
+    },
+    {
+      "type": "entity_particles",
+      "entityCondition": "q.entity.is_user == false && q.missed(q.entity.uuid) == false && q.failed(q.entity.uuid) == false",
+      "effect": "cobblemon:electroball_targetshockwave",
+      "locators": ["target"]
+    },
+    {
+      "type": "pause",
+      "pause": 1.85
+    }
+  ]
+}

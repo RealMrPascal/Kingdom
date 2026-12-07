@@ -4,6 +4,14 @@
   "profileScale": 0.61,
   "profileTranslation": [-0.03, 0.85, 0.0],
   "rootBone": "karrablast",
+  "animations": {
+    "cry": "q.bedrock_stateful('karrablast', 'cry')",
+    "recoil": "q.bedrock_stateful('karrablast', 'recoil')",
+    "physical": "q.bedrock_primary('karrablast', 'physical', q.curve('symmetrical_wide'))",
+    "special": "q.bedrock_primary('karrablast', 'special', q.curve('symmetrical_wide'))",
+    "status": "q.bedrock_primary('karrablast', 'status', q.curve('symmetrical_wide'))",
+    "faint": "q.bedrock_primary('karrablast', 'faint', q.curve('one'))"
+  },
   "poses": {
     "standing": {
       "poseTypes": [
@@ -20,16 +28,52 @@
         "q.bedrock_quirk('karrablast', 'blink')"
       ]
     },
+    "battle-standing": {
+      "poseTypes": [
+        "STAND"
+      ],
+      "isBattle": true,
+      "animations": [
+        "q.bedrock('karrablast', 'battle_idle')"
+      ],
+      "namedAnimations": {
+        "cry": "q.bedrock_stateful('karrablast', 'battle_cry')"
+      },
+      "quirks": [
+        "q.bedrock_quirk('karrablast', 'blink')"
+      ]
+    },
     "walking": {
       "poseTypes": [
         "WALK","SWIM"
       ],
+      "condition": "!q.is_sprinting",
       "animations": [
-        "q.biped_walk(0.66, 0.6, 'leg_left', 'leg_right')",
-        "q.bedrock('karrablast', 'ground_idle')"
+        "q.bedrock('karrablast', 'ground_walk')"
       ],
       "quirks": [
         "q.bedrock_quirk('karrablast', 'blink')"
+      ]
+    },
+    "running": {
+      "poseTypes": [
+        "WALK"
+      ],
+      "condition": "q.is_sprinting",
+      "animations": [
+        "q.bedrock('karrablast', 'ground_run')"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('karrablast', 'blink')"
+      ]
+    },
+    "sleep": {
+      "namedAnimations": {"cry": "q.bedrock_stateful('dummy', 'cry')"},
+      "poseTypes": [
+        "SLEEP"
+      ],
+      "animations": [
+        "q.bedrock('karrablast', 'sleep')"
       ]
     }
   }

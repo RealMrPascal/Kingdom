@@ -30,7 +30,7 @@
       "animations": [
         "q.look('neck', 0.5, 1, 10, -10, 20, -20)",
         "q.look('head', 1, 0.25, 10, -15, 5, -5)",
-        "q.bedrock('gyarados', 'air_fly')"
+        "q.bedrock('dragonite', 'air_fly')"
       ]
     },
     "water-jump": {

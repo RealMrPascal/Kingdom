@@ -14,16 +14,15 @@
         "animations": [
           "q.look('head')",
           "q.bedrock('caterpie', 'ground_idle')"
-        ],
-        "quirks": ["q.bedrock_quirk('caterpie', 'blink')"]
+        ]
+
       },
       "walking": {
          "poseTypes": ["WALK"],
          "animations": [
             "q.look('head')",
             "q.bedrock('caterpie', 'ground_walk')"
-         ],
-         "quirks": ["q.bedrock_quirk('caterpie', 'blink')"]
+         ]
       },
       "swimming": {
          "poseTypes": ["WALK","SWIM"],
@@ -32,8 +31,7 @@
             "q.pitch_tilt('body')",
             "q.look('head')",
             "q.bedrock('caterpie', 'ground_walk')"
-         ],
-         "quirks": ["q.bedrock_quirk('caterpie', 'blink')"]
+         ]
       },
       "sleep": {
          "poseTypes": ["SLEEP"],
@@ -45,7 +43,6 @@
       "shoulder_left": {
          "poseTypes": ["SHOULDER_LEFT"],
          "animations": ["q.look('head')", "q.bedrock('caterpie', 'ground_idle')"],
-         "quirks": ["q.bedrock_quirk('caterpie', 'blink')"],
          "transformedParts": [
             {
                "part": "body",
@@ -56,7 +53,6 @@
       "shoulder_right": {
          "poseTypes": ["SHOULDER_RIGHT"],
          "animations": ["q.look('head')", "q.bedrock('caterpie', 'ground_idle')"],
-         "quirks": ["q.bedrock_quirk('caterpie', 'blink')"],
          "transformedParts": [
             {
                "part": "body",
