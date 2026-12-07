@@ -10,10 +10,11 @@ package com.cobblemon.mod.common.client.gui.pc
 
 import com.cobblemon.mod.common.Cobblemon
 import com.cobblemon.mod.common.api.gui.blitk
+import com.cobblemon.mod.common.client.CobblemonClient
 import com.cobblemon.mod.common.client.gui.CobblemonRenderable
+import com.cobblemon.mod.common.client.gui.PokemonGUIAnimationStyle
 import com.cobblemon.mod.common.client.gui.drawProfilePokemon
 import com.cobblemon.mod.common.client.gui.pasture.PasturePCGUIConfiguration
-import com.cobblemon.mod.common.client.gui.PokemonGUIAnimationStyle
 import com.cobblemon.mod.common.client.render.drawScaledText
 import com.cobblemon.mod.common.client.render.models.blockbench.FloatingState
 import com.cobblemon.mod.common.client.render.renderScaledGuiItemIcon
@@ -25,10 +26,14 @@ import com.cobblemon.mod.common.util.math.fromEulerXYZDegrees
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.GuiGraphics
 import net.minecraft.client.gui.components.Button
+import net.minecraft.client.renderer.RenderType
 import net.minecraft.client.sounds.SoundManager
 import net.minecraft.network.chat.Component
+import net.minecraft.util.Mth
 import org.joml.Quaternionf
 import org.joml.Vector3f
+import kotlin.math.max
+import kotlin.math.roundToInt
 
 open class StorageSlot(
     x: Int, y: Int,
@@ -54,6 +59,12 @@ open class StorageSlot(
     }
 
     override fun renderWidget(context: GuiGraphics, mouseX: Int, mouseY: Int, delta: Float) {
+        if (this is BoxStorageSlot && (parent.pcGui.isDragHighlighted(this) || isMarkedForSelection())) {
+            val highlightColor = 0x40FFFFFF
+            context.fill(x + 1, y, x + (SIZE - 1), y + SIZE, highlightColor)
+            context.fill(x, y + 1, x + 1, y + (SIZE - 1), highlightColor)
+            context.fill(x + SIZE - 1, y + 1, x + SIZE, y + (SIZE - 1), highlightColor)
+        }
         if (shouldRender()) {
             renderSlot(context, x, y, delta)
         }
@@ -129,6 +140,16 @@ open class StorageSlot(
                     scale = 0.5,
                     matrixStack = matrices
                 )
+            }
+
+            if (CobblemonClient.pcHealthToggle && pokemon.currentHealth < pokemon.maxHealth) {
+                val fraction = max(0F, pokemon.currentHealth.toFloat() / pokemon.maxHealth)
+                val barWidth = 12
+                val barX = posX + 1
+                val barY = posY + 6
+                val bgColor = if (this is PartyStorageSlot) 0xFF000000.toInt() else 0xFF3E3E3E.toInt()
+                context.fill(RenderType.guiOverlay(), barX, barY, barX + barWidth, barY + 1, bgColor)
+                context.fill(RenderType.guiOverlay(), barX, barY, barX + (barWidth * fraction).roundToInt(), barY + 1, Mth.hsvToRgb(fraction / 3F, 1F, 1F) or bgColor)
             }
             matrices.popPose()
         }

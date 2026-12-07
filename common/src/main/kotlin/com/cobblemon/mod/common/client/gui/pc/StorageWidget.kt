@@ -14,6 +14,7 @@ import com.cobblemon.mod.common.api.gui.blitk
 import com.cobblemon.mod.common.api.storage.StorePosition
 import com.cobblemon.mod.common.api.storage.party.PartyPosition
 import com.cobblemon.mod.common.api.storage.pc.PCPosition
+import com.cobblemon.mod.common.api.storage.pc.PCStore
 import com.cobblemon.mod.common.api.text.bold
 import com.cobblemon.mod.common.client.CobblemonClient
 import com.cobblemon.mod.common.client.CobblemonResources
@@ -39,7 +40,6 @@ import net.minecraft.client.gui.components.Button
 import net.minecraft.client.gui.screens.Screen
 import net.minecraft.client.resources.sounds.SimpleSoundInstance
 import net.minecraft.network.chat.Component
-import net.minecraft.resources.ResourceLocation
 import net.minecraft.sounds.SoundEvent
 
 class StorageWidget(
@@ -80,6 +80,16 @@ class StorageWidget(
     var selectedPosition: StorePosition? = null
     var grabbedSlot: GrabbedStorageSlot? = null
 
+    var multiSelection: PCMultiSelection? = null
+        private set(value) {
+            field = value
+            val previous = multiGrabbedSlots.associate { (entry, grabbed) -> entry.pokemon to grabbed }
+            multiGrabbedSlots = value?.entries?.map { it to (previous[it.pokemon] ?: GrabbedStorageSlot(0, 0, this, it.pokemon)) }.orEmpty()
+        }
+    private var multiGrabbedSlots = emptyList<Pair<PCMultiSelection.Entry, GrabbedStorageSlot>>()
+    private var pendingStorageSlotClick: Button? = null
+    private var movePending = false
+
     var box = 0
         set(value) {
             field =
@@ -113,19 +123,24 @@ class StorageWidget(
             subKey = "ui.generic.yes",
             onPress = {
                 if (canDeleteSelected() && displayConfirmRelease) {
-                    val position = selectedPosition ?: return@ReleaseConfirmButton
-                    val pokemon = getSelectedPokemon() ?: return@ReleaseConfirmButton
-
-                    val packet = when (position) {
-                        is PartyPosition -> ReleasePartyPokemonPacket(pokemon.uuid, position)
-                        is PCPosition -> ReleasePCPokemonPacket(pokemon.uuid, position)
-                        else -> return@ReleaseConfirmButton
+                    val selection = multiSelection
+                    if (selection != null) {
+                        selection.entries.forEach {
+                            CobblemonNetwork.sendToServer(ReleasePCPokemonPacket(it.pokemon.uuid, it.source))
+                        }
+                    } else {
+                        val position = selectedPosition ?: return@ReleaseConfirmButton
+                        val pokemon = getSelectedPokemon() ?: return@ReleaseConfirmButton
+                        val packet = when (position) {
+                            is PartyPosition -> ReleasePartyPokemonPacket(pokemon.uuid, position)
+                            is PCPosition -> ReleasePCPokemonPacket(pokemon.uuid, position)
+                            else -> return@ReleaseConfirmButton
+                        }
+                        CobblemonNetwork.sendToServer(packet)
                     }
 
-                    CobblemonNetwork.sendToServer(packet)
                     playSound(CobblemonSounds.PC_RELEASE)
                     resetSelected()
-                    displayConfirmRelease = false
                 }
             }
         )
@@ -149,6 +164,7 @@ class StorageWidget(
     }
 
     fun canDeleteSelected(): Boolean {
+        if (multiSelection != null) return true
         return !(selectedPosition is PartyPosition && party.filterNotNull().size <= 1)
                 && selectedPosition != null
                 && grabbedSlot != null
@@ -170,7 +186,7 @@ class StorageWidget(
                     parent = this,
                     pc = pc,
                     position = PCPosition(box, index),
-                    onPress = { this.onStorageSlotClicked(it) }
+                    onPress = { pendingStorageSlotClick = it }
                 ).also {  widget ->
                     this.addWidget(widget)
                     this.boxSlots.add(widget)
@@ -200,7 +216,7 @@ class StorageWidget(
                 parent = this,
                 party = party,
                 position = PartyPosition(partyIndex),
-                onPress = { this.onStorageSlotClicked(it) }
+                onPress = { pendingStorageSlotClick = it }
             ).also { widget ->
                 this.addWidget(widget)
                 this.partySlots.add(widget)
@@ -209,15 +225,99 @@ class StorageWidget(
     }
 
     private fun getSelectedPokemon(): Pokemon? {
-        val selectedPosition = this.selectedPosition ?: return null
-        return when (selectedPosition) {
-            is PCPosition -> pc.get(selectedPosition)
-            is PartyPosition -> party.get(selectedPosition)
+        return selectedPosition?.let(::pokemonAt)
+    }
+
+    private fun pokemonAt(position: StorePosition): Pokemon? {
+        return when (position) {
+            is PCPosition -> pc.get(position)
+            is PartyPosition -> party.get(position)
             else -> null
         }
     }
 
+    fun isSelectable(slot: BoxStorageSlot) = slot.getPokemon()?.let(pcGui.search::passes) == true
+
+    fun boxSlotAt(x: Double, y: Double) = boxSlots.firstOrNull { it.isMouseOver(x, y) }
+
+    fun isInSelectionArea(slot: BoxStorageSlot, area: PCGUI.SelectionArea): Boolean {
+        return slot.x < area.right && slot.x + StorageSlot.SIZE > area.left &&
+            slot.y < area.bottom && slot.y + StorageSlot.SIZE > area.top && isSelectable(slot)
+    }
+
+    fun clearPendingStorageSlotClick() {
+        pendingStorageSlotClick = null
+    }
+
+    fun completePendingStorageSlotClick(mouseX: Double, mouseY: Double) {
+        val button = pendingStorageSlotClick ?: return
+        pendingStorageSlotClick = null
+        if (button.isMouseOver(mouseX, mouseY)) {
+            onStorageSlotClicked(button)
+        }
+    }
+
+    private fun setSelection(selection: PCMultiSelection?, sound: SoundEvent) {
+        selectedPosition = null
+        grabbedSlot = null
+        pcGui.setPreviewPokemon(null)
+        if (selection != null || multiSelection != null) playSound(sound)
+        multiSelection = selection
+    }
+
+    fun selectArea(area: PCGUI.SelectionArea) {
+        setSelection(
+            PCMultiSelection.of(boxSlots.filter { isInSelectionArea(it, area) }.map { it.position to it.getPokemon()!! }),
+            CobblemonSounds.PC_GRAB
+        )
+    }
+
+    fun addToSelection(slots: Collection<BoxStorageSlot>) {
+        var selection = multiSelection
+        for (slot in slots) {
+            val pokemon = slot.getPokemon() ?: continue
+            if (!isSelectable(slot) || (selection != null && pokemon in selection)) continue
+            selection = selection?.plus(slot.position, pokemon) ?: PCMultiSelection.of(listOf(slot.position to pokemon))
+        }
+        if (selection !== multiSelection) setSelection(selection, CobblemonSounds.PC_GRAB)
+    }
+
+    private fun toggleInSelection(position: PCPosition, pokemon: Pokemon) {
+        val selection = multiSelection
+        if (selection != null && pokemon in selection) {
+            setSelection(selection.minus(pokemon), CobblemonSounds.PC_CLICK)
+        } else {
+            setSelection(selection?.plus(position, pokemon) ?: PCMultiSelection.of(listOf(position to pokemon)), CobblemonSounds.PC_GRAB)
+        }
+    }
+
+    private fun moveMultiSelectionTo(destination: PCPosition): Boolean {
+        val selection = multiSelection ?: return false
+        val targets = selection.targets(destination) ?: return false
+        val sources = selection.entries.mapTo(mutableSetOf()) { it.source }
+        val moves = selection.entries.zip(targets).flatMap { (entry, target) ->
+            val displaced = pc.get(target)?.takeIf { target !in sources }
+            listOfNotNull(
+                PCStore.PCPokemonMove(entry.pokemon.uuid, entry.source, target),
+                displaced?.let { PCStore.PCPokemonMove(it.uuid, target, entry.source) }
+            )
+        }
+
+        if (moves.distinctBy { it.newPosition }.size != moves.size) return false
+        MovePCPokemonBatchPacket(moves).sendToServer()
+        return true
+    }
+
+    fun isInMultiSelection(pokemon: Pokemon, position: PCPosition): Boolean {
+        return multiSelection?.entries?.any { it.source == position && it.pokemon == pokemon } == true
+    }
+
+    fun isMarking() = Screen.hasControlDown()
+
+    fun releaseLabel() = lang(if ((multiSelection?.entries?.size ?: 0) > 1) "ui.pc.release_all" else "ui.pc.release").bold()
+
     override fun renderWidget(context: GuiGraphics, mouseX: Int, mouseY: Int, delta: Float) {
+        updatePendingMove()
         val matrices = context.pose()
         // Party  Label
         if (pcGui.configuration.showParty) {
@@ -244,7 +344,7 @@ class StorageWidget(
                 drawScaledText(
                     context = context,
                     font = CobblemonResources.DEFAULT_LARGE,
-                    text = lang("ui.pc.release").bold(),
+                    text = releaseLabel(),
                     x = x + 223,
                     y = y + 119,
                     centered = true
@@ -308,6 +408,7 @@ class StorageWidget(
                 slot.render(context, mouseX, mouseY, delta)
                 val pokemon = slot.getPokemon()
                 if (grabbedSlot == null && slot.isHovered(mouseX, mouseY)
+                    && multiSelection == null
                     && pokemon != null && pokemon != pcGui.previewPokemon
                 ) {
                     pcGui.setPreviewPokemon(pokemon, pcGui.isPreviewInParty ?: false)
@@ -324,6 +425,7 @@ class StorageWidget(
                 slot.render(context, mouseX, mouseY, delta)
                 val pokemon = slot.getPokemon()
                 if (grabbedSlot == null && slot.isHovered(mouseX, mouseY)
+                    && multiSelection == null
                     && pokemon != null && pokemon != pcGui.previewPokemon
                 ) {
                     pcGui.setPreviewPokemon(pokemon, pcGui.isPreviewInParty ?: true)
@@ -335,8 +437,18 @@ class StorageWidget(
         pastureWidget?.render(context, mouseX, mouseY, delta)
         matrices.pushPose()
         matrices.translate(0.0, 0.0, 1000.0)
-        grabbedSlot?.render(context, mouseX, mouseY, delta)
+        renderSelectedPokemon(context, mouseX, mouseY, delta)
         matrices.popPose()
+    }
+
+    private fun renderSelectedPokemon(context: GuiGraphics, mouseX: Int, mouseY: Int, delta: Float) {
+        if (movePending) return
+        grabbedSlot?.render(context, mouseX, mouseY, delta)
+        if (isMarking()) return
+        val slotOffset = StorageSlot.SIZE + BOX_SLOT_PADDING
+        multiGrabbedSlots.forEach { (entry, grabbed) ->
+            grabbed.render(context, mouseX + entry.column * slotOffset, mouseY + entry.row * slotOffset, delta)
+        }
     }
 
     override fun mouseClicked(pMouseX: Double, pMouseY: Double, pButton: Int): Boolean {
@@ -371,23 +483,51 @@ class StorageWidget(
             else -> return
         }
 
+        val clickedPokemon = pokemonAt(clickedPosition)
+
+        if (isMarking() && clickedPosition is PCPosition && pcGui.configuration.selectOverride == null && !movePending) {
+            if (clickedPokemon != null && pcGui.search.passes(clickedPokemon)) toggleInSelection(clickedPosition, clickedPokemon)
+            return
+        }
+
+        multiSelection?.let { selection ->
+            when (clickedPosition) {
+                is PCPosition -> {
+                    if (clickedPosition == selection.origin) {
+                        resetSelected()
+                    } else if (moveMultiSelectionTo(clickedPosition)) {
+                        playSound(CobblemonSounds.PC_DROP)
+                        movePending = true
+                    }
+                }
+                is PartyPosition -> {
+                    val entry = selection.entries.singleOrNull() ?: return
+                    val pokemon = entry.pokemon
+                    val source = entry.source
+                    if (pc.get(source) !== pokemon) return
+                    val packet = clickedPokemon?.let {
+                        SwapPCPartyPokemonPacket(it.uuid, clickedPosition, pokemon.uuid, source)
+                    } ?: MovePCPokemonToPartyPacket(pokemon.uuid, source, clickedPosition)
+                    packet.sendToServer()
+                    playSound(CobblemonSounds.PC_DROP)
+                    movePending = true
+                }
+                else -> Unit
+            }
+            return
+        }
+
         // Reset release confirmation
         displayConfirmRelease = false
 
         // Clicking on itself, so unselect position
-        if (this.selectedPosition != null && this.selectedPosition == clickedPosition) {
+        if (selectedPosition == clickedPosition) {
             if (grabbedSlot != null) playSound(CobblemonSounds.PC_DROP)
             resetSelected()
             return
         }
 
         // Check for selecting a Pokémon
-        val clickedPokemon = when(button) {
-            is BoxStorageSlot -> pc.get(clickedPosition as PCPosition)
-            is PartyStorageSlot -> party.get(clickedPosition as PartyPosition)
-            else -> null
-        }
-
         val selectOverride = pcGui.configuration.selectOverride
         if (selectOverride != null) {
             selectOverride(pcGui, clickedPosition, clickedPokemon)
@@ -420,66 +560,74 @@ class StorageWidget(
                     }
                 }
 
-                this.selectedPosition = clickedPosition
-                this.pcGui.setPreviewPokemon(clickedPokemon, pcGui.isPreviewInParty ?: false)
-                grabbedSlot = GrabbedStorageSlot(
-                    x = button.x,
-                    y = button.y,
-                    parent = this,
-                    pokemon = clickedPokemon
-                )
-                playSound(CobblemonSounds.PC_GRAB)
-
+                if (clickedPosition is PCPosition) {
+                    multiSelection = PCMultiSelection.of(listOf(clickedPosition to clickedPokemon))
+                    playSound(CobblemonSounds.PC_GRAB)
+                    return
+                } else if (clickedPosition is PartyPosition) {
+                    this.selectedPosition = clickedPosition
+                    this.pcGui.setPreviewPokemon(clickedPokemon, pcGui.isPreviewInParty ?: false)
+                    grabbedSlot = GrabbedStorageSlot(
+                        x = button.x,
+                        y = button.y,
+                        parent = this,
+                        pokemon = clickedPokemon
+                    )
+                    playSound(CobblemonSounds.PC_GRAB)
+                }
             }
         } else  {
-            // Handle movement within the Box
-            val selectedPokemon = when(this.selectedPosition) {
-                is PCPosition -> pc.get(this.selectedPosition as PCPosition)
-                is PartyPosition -> party.get(this.selectedPosition as PartyPosition)
-                else -> null
-            } ?: return
-
-            // Box to Box
-            if (this.selectedPosition is PCPosition && clickedPosition is PCPosition) {
-                val packet = clickedPokemon?.let { SwapPCPokemonPacket(it.uuid, clickedPosition, selectedPokemon.uuid, this.selectedPosition as PCPosition) }
-                    ?: MovePCPokemonPacket(selectedPokemon.uuid, selectedPosition as PCPosition, clickedPosition)
-                packet.sendToServer()
-                playSound(CobblemonSounds.PC_DROP)
-                resetSelected()
-            }
-            // Box to Party
-            else if (this.selectedPosition is PCPosition && clickedPosition is PartyPosition) {
-                val packet = clickedPokemon?.let { SwapPCPartyPokemonPacket(clickedPokemon.uuid, clickedPosition, selectedPokemon.uuid, this.selectedPosition as PCPosition) }
-                    ?: MovePCPokemonToPartyPacket(selectedPokemon.uuid, this.selectedPosition as PCPosition, clickedPosition)
-                packet.sendToServer()
-                playSound(CobblemonSounds.PC_DROP)
-                resetSelected()
-            }
-            // Party to Box
-            else if (this.selectedPosition is PartyPosition && clickedPosition is PCPosition) {
-                if (ServerSettings.preventCompletePartyDeposit && this.party.filterNotNull().size == 1 && clickedPokemon == null) {
-                    return
+            val sourcePosition = selectedPosition ?: return
+            val selectedPokemon = pokemonAt(sourcePosition) ?: return
+            val packet = when {
+                // Box to Box
+                sourcePosition is PCPosition && clickedPosition is PCPosition ->
+                    clickedPokemon?.let { SwapPCPokemonPacket(it.uuid, clickedPosition, selectedPokemon.uuid, sourcePosition) }
+                        ?: MovePCPokemonPacket(selectedPokemon.uuid, sourcePosition, clickedPosition)
+                // Box to Party
+                sourcePosition is PCPosition && clickedPosition is PartyPosition ->
+                    clickedPokemon?.let { SwapPCPartyPokemonPacket(it.uuid, clickedPosition, selectedPokemon.uuid, sourcePosition) }
+                        ?: MovePCPokemonToPartyPacket(selectedPokemon.uuid, sourcePosition, clickedPosition)
+                // Party to Box
+                sourcePosition is PartyPosition && clickedPosition is PCPosition -> {
+                    if (ServerSettings.preventCompletePartyDeposit && party.filterNotNull().size == 1 && clickedPokemon == null) return
+                    clickedPokemon?.let { SwapPCPartyPokemonPacket(selectedPokemon.uuid, sourcePosition, it.uuid, clickedPosition) }
+                        ?: MovePartyPokemonToPCPacket(selectedPokemon.uuid, sourcePosition, clickedPosition)
                 }
-                val packet = clickedPokemon?.let { SwapPCPartyPokemonPacket(selectedPokemon.uuid, this.selectedPosition as PartyPosition, clickedPokemon.uuid, clickedPosition) }
-                    ?: MovePartyPokemonToPCPacket(selectedPokemon.uuid, this.selectedPosition as PartyPosition, clickedPosition)
-                packet.sendToServer()
-                playSound(CobblemonSounds.PC_DROP)
-                resetSelected()
+                // Party to Party
+                sourcePosition is PartyPosition && clickedPosition is PartyPosition ->
+                    clickedPokemon?.let { SwapPartyPokemonPacket(it.uuid, clickedPosition, selectedPokemon.uuid, sourcePosition) }
+                        ?: MovePartyPokemonPacket(selectedPokemon.uuid, sourcePosition, clickedPosition)
+                else -> return
             }
-            // Party to Party
-            else if (this.selectedPosition is PartyPosition && clickedPosition is PartyPosition) {
-                val packet = clickedPokemon?.let { SwapPartyPokemonPacket(it.uuid, clickedPosition, selectedPokemon.uuid, this.selectedPosition as PartyPosition) }
-                    ?: MovePartyPokemonPacket(selectedPokemon.uuid, selectedPosition as PartyPosition, clickedPosition)
-                packet.sendToServer()
-                playSound(CobblemonSounds.PC_DROP)
-                resetSelected()
-            }
+            packet.sendToServer()
+            playSound(CobblemonSounds.PC_DROP)
+            movePending = true
         }
     }
 
     fun resetSelected() {
+        movePending = false
         selectedPosition = null
         grabbedSlot = null
+        multiSelection = null
+        displayConfirmRelease = false
         pcGui.setPreviewPokemon(null)
+    }
+
+    private fun updatePendingMove() {
+        if (!movePending) return
+        val selection = multiSelection
+        val moved = if (selection != null) {
+            selection.entries.any { pc.get(it.source)?.uuid != it.pokemon.uuid }
+        } else {
+            val source = selectedPosition ?: return
+            val pokemon = grabbedSlot?.getPokemon() ?: return
+            pokemonAt(source)?.uuid != pokemon.uuid
+        }
+        if (moved) {
+            movePending = false
+            resetSelected()
+        }
     }
 }

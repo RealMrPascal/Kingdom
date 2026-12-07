@@ -50,6 +50,9 @@ import net.minecraft.network.chat.Component
 import net.minecraft.sounds.SoundEvent
 import kotlin.isInitialized
 import net.minecraft.resources.ResourceLocation
+import net.minecraft.util.FastColor
+import kotlin.math.abs
+import org.lwjgl.glfw.GLFW
 
 class PCGUI(
     val pc: ClientPC,
@@ -98,6 +101,8 @@ class PCGUI(
         private val buttonWallpaperResource = cobblemonResource("textures/gui/pc/pc_button_set_wallpaper.png")
         private val buttonInfoArrow = cobblemonResource("textures/gui/pc/info_arrow.png")
 
+        private val buttonHealthToggleResource = cobblemonResource("textures/gui/pc/pc_button_toggle_health.png")
+
         private val topSpacerResource = cobblemonResource("textures/gui/pc/pc_spacer_top.png")
         private val bottomSpacerResource = cobblemonResource("textures/gui/pc/pc_spacer_bottom.png")
         private val rightSpacerResource = cobblemonResource("textures/gui/pc/pc_spacer_right.png")
@@ -128,6 +133,54 @@ class PCGUI(
     var selectPointerOffsetY = 0
     var selectPointerOffsetIncrement = false
     var displayOptions = false
+
+    private var dragStart: Pair<Int, Int>? = null
+    private var dragEnd: Pair<Int, Int>? = null
+    private var ctrlDrag = false
+    private val dragPath = linkedSetOf<BoxStorageSlot>()
+
+    fun isDragHighlighted(slot: BoxStorageSlot): Boolean {
+        if (dragEnd == null) return false
+        if (ctrlDrag) return slot in dragPath && storageWidget.isSelectable(slot)
+        return getSelectionArea()?.let { storageWidget.isInSelectionArea(slot, it) } == true
+    }
+
+    private fun addToDragPath(fromX: Double, fromY: Double, toX: Double, toY: Double) {
+        val steps = (maxOf(abs(toX - fromX), abs(toY - fromY)) / 4).toInt() + 1
+        for (i in 0..steps) {
+            val t = i.toDouble() / steps
+            storageWidget.boxSlotAt(fromX + (toX - fromX) * t, fromY + (toY - fromY) * t)?.let(dragPath::add)
+        }
+    }
+
+    data class SelectionArea(val left: Int, val top: Int, val right: Int, val bottom: Int)
+
+    private fun isInBoxGrid(x: Int, y: Int) =
+        x in storageWidget.x until storageWidget.x + StorageWidget.SCREEN_WIDTH &&
+            y in storageWidget.y until storageWidget.y + StorageWidget.SCREEN_HEIGHT
+
+    fun getSelectionArea(): SelectionArea? {
+        if (ctrlDrag) return null
+        val (startX, startY) = dragStart ?: return null
+        val (endX, endY) = dragEnd ?: return null
+        val columns = PCMultiSelection.COLUMNS
+        val rows = PCMultiSelection.ROWS
+        val slotPitch = StorageSlot.SIZE + StorageWidget.BOX_SLOT_PADDING
+        val gridLeft = storageWidget.x + StorageWidget.BOX_SLOT_START_OFFSET_X
+        val gridTop = storageWidget.y + StorageWidget.BOX_SLOT_START_OFFSET_Y + if (displayOptions) 5 else 0
+        val clampedEndX = endX.coerceIn(storageWidget.x, storageWidget.x + StorageWidget.SCREEN_WIDTH - 1)
+        val clampedEndY = endY.coerceIn(storageWidget.y, storageWidget.y + StorageWidget.SCREEN_HEIGHT - 1)
+        val startColumn = ((startX - gridLeft) / slotPitch).coerceIn(0, columns - 1)
+        val endColumn = ((clampedEndX - gridLeft) / slotPitch).coerceIn(0, columns - 1)
+        val startRow = ((startY - gridTop) / slotPitch).coerceIn(0, rows - 1)
+        val endRow = ((clampedEndY - gridTop) / slotPitch).coerceIn(0, rows - 1)
+        return SelectionArea(
+            left = gridLeft + minOf(startColumn, endColumn) * slotPitch,
+            top = gridTop + minOf(startRow, endRow) * slotPitch,
+            right = gridLeft + maxOf(startColumn, endColumn) * slotPitch + StorageSlot.SIZE,
+            bottom = gridTop + maxOf(startRow, endRow) * slotPitch + StorageSlot.SIZE
+        )
+    }
 
     override fun renderBlurredBackground(delta: Float) {}
 
@@ -219,7 +272,6 @@ class PCGUI(
                     storageWidget.setupStorageSlots()
                     for (button in optionButtons) {
                         button.visible = displayOptions
-                        button.highlighted = false
                     }
                 }.also { it.highlighted = displayOptions }
             )
@@ -250,11 +302,27 @@ class PCGUI(
                 configuration.showParty = isVisible
                 wallpaperWidget.visible = !isVisible
                 (it as IconButton).highlighted = !isVisible
-                if (!unseenWallpapers.isEmpty()) MarkPCBoxWallpapersSeenPacket(unseenWallpapers).sendToServer()
+                if (unseenWallpapers.isNotEmpty()) MarkPCBoxWallpapersSeenPacket(unseenWallpapers).sendToServer()
             }.also {
                 it.visible = displayOptions
                 optionButtons.add(it)
             })
+
+            val healthButton = this.addRenderableWidget(IconButton(
+                pX = x + 230,
+                pY = y + 31,
+                buttonWidth = 20,
+                buttonHeight = 20,
+                resource = buttonHealthToggleResource,
+                label = "toggle_health_bars",
+            ) {
+                CobblemonClient.pcHealthToggle = !CobblemonClient.pcHealthToggle
+                (it as IconButton).highlighted = CobblemonClient.pcHealthToggle
+            }.also {
+                it.visible = displayOptions
+                optionButtons.add(it)
+            })
+            healthButton.highlighted = CobblemonClient.pcHealthToggle
 
             PokemonSortMode.entries.forEachIndexed { index, sortType ->
                 val typeName = sortType.name.lowercase()
@@ -313,6 +381,20 @@ class PCGUI(
         this.setPreviewPokemon(null)
 
         super.init()
+    }
+
+    private fun renderSelectionBox(context: GuiGraphics, area: SelectionArea) {
+        context.pose().pushPose()
+        context.pose().translate(0.0, 0.0, 1500.0)
+        val borderColor = FastColor.ARGB32.color(255, 205, 212, 255)
+        val bgColor = FastColor.ARGB32.color(75, 133, 183, 230)
+        val thickness = 1
+        context.fill(area.left, area.top, area.right, area.bottom, bgColor)
+        context.fill(area.left, area.top, area.right, area.top + thickness, borderColor)
+        context.fill(area.left, area.bottom - thickness, area.right, area.bottom, borderColor)
+        context.fill(area.left, area.top, area.left + thickness, area.bottom, borderColor)
+        context.fill(area.right - thickness, area.top, area.right, area.bottom, borderColor)
+        context.pose().popPose()
     }
 
     override fun render(context: GuiGraphics, mouseX: Int, mouseY: Int, delta: Float) {
@@ -454,6 +536,20 @@ class PCGUI(
                 y = y + 1.5,
                 shadow = true
             )
+
+//            var dexNo = pokemon.species.nationalPokedexNumber.toString()
+//            while (dexNo.length < 4) {
+//                dexNo = "0$dexNo"
+//            }
+//            drawScaledText(
+//                context = context,
+//                font = CobblemonResources.DEFAULT_LARGE,
+//                text = Component.literal(dexNo).bold(),
+//                x = x + 38,
+//                y = y + 1.5,
+//                shadow = true,
+//                scale = 0.85f
+//            )
 
             drawScaledText(
                 context = context,
@@ -685,11 +781,13 @@ class PCGUI(
             scale = SCALE
         )
 
-        if (!optionButtons.isEmpty() && displayOptions) {
+        if (optionButtons.isNotEmpty() && displayOptions) {
             for (button in optionButtons) button.showAlt = hasShiftDown()
         }
 
         super.render(context, mouseX, mouseY, delta)
+
+        getSelectionArea()?.let { renderSelectionBox(context, it) }
 
         // Item Tooltip
         if (pokemon != null) {
@@ -712,6 +810,15 @@ class PCGUI(
     }
 
     override fun mouseClicked(mouseX: Double, mouseY: Double, button: Int): Boolean {
+        storageWidget.clearPendingStorageSlotClick()
+        dragEnd = null
+        dragPath.clear()
+        ctrlDrag = hasControlDown()
+        dragStart = (mouseX.toInt() to mouseY.toInt()).takeIf { (x, y) ->
+            button == GLFW.GLFW_MOUSE_BUTTON_LEFT && (ctrlDrag || storageWidget.multiSelection == null) &&
+                storageWidget.pastureWidget == null && isInBoxGrid(x, y)
+        }
+
         // Trigger child component function as they will need to check the entire screen click area
         if (::boxNameWidget.isInitialized) boxNameWidget.mouseClicked(mouseX, mouseY, button)
         return super.mouseClicked(mouseX, mouseY, button)
@@ -740,7 +847,37 @@ class PCGUI(
         storageWidget.pastureWidget?.let { pasture ->
             if (pasture.pastureScrollList.isHovered) pasture.pastureScrollList.mouseDragged(mouseX, mouseY, button, deltaX, deltaY)
         }
+        val start = dragStart
+        if (button == GLFW.GLFW_MOUSE_BUTTON_LEFT && start != null && storageWidget.pastureWidget == null) {
+            val offsetX = mouseX - start.first
+            val offsetY = mouseY - start.second
+            if (dragEnd != null || offsetX * offsetX + offsetY * offsetY >= 25.0) {
+                storageWidget.clearPendingStorageSlotClick()
+                if (ctrlDrag) {
+                    val (fromX, fromY) = dragEnd ?: start
+                    addToDragPath(fromX.toDouble(), fromY.toDouble(), mouseX, mouseY)
+                }
+                dragEnd = mouseX.toInt() to mouseY.toInt()
+            }
+        }
         return super.mouseDragged(mouseX, mouseY, button, deltaX, deltaY)
+    }
+
+    override fun mouseReleased(mouseX: Double, mouseY: Double, button: Int): Boolean {
+        val handled = super.mouseReleased(mouseX, mouseY, button)
+        if (button == GLFW.GLFW_MOUSE_BUTTON_LEFT) {
+            if (dragEnd != null) {
+                dragEnd = mouseX.toInt() to mouseY.toInt()
+                if (ctrlDrag) storageWidget.addToSelection(dragPath) else getSelectionArea()?.let(storageWidget::selectArea)
+                storageWidget.clearPendingStorageSlotClick()
+            } else {
+                storageWidget.completePendingStorageSlotClick(mouseX, mouseY)
+            }
+        }
+        dragStart = null
+        dragEnd = null
+        dragPath.clear()
+        return handled
     }
 
     override fun keyPressed(keyCode: Int, scanCode: Int, modifiers: Int): Boolean {

@@ -49,7 +49,7 @@ class ReleaseButton(
             drawScaledText(
                 context = context,
                 font = CobblemonResources.DEFAULT_LARGE,
-                text = lang("ui.pc.release").bold(),
+                text = parent.releaseLabel(),
                 x = x + (WIDTH / 2),
                 y = y + 3.5,
                 centered = true,

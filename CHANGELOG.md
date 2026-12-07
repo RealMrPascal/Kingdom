@@ -3,6 +3,8 @@
 
 ### Additions
 - You can now view the biome, level, and date you caught a Pokémon.
+- Added multi-select to the PC: click and drag over a box to select a group of Pokémon, then click a slot to move them all at once, keeping their layout, or release them together with "Release All".
+- Hold Ctrl and click Pokémon to add or remove them from the selection one at a time, even across boxes, or hold Ctrl and drag to select only the Pokémon you drag over. Selected Pokémon stay highlighted in place while Ctrl is held.
 - Added the `healersSetSpawn` gamerule. When enabled, using a healing machine will set your spawnpoint.
 - A Pokémon holding a Power item now gains 1 point in the corresponding riding stat every two minutes while being ridden. The interval is configurable, and can be disabled with `-1`.
 - Added sounds to Play rough, Gigaton Hammer and Pyro Ball
