@@ -93,7 +93,6 @@ class KidnapEntity(
                     ) ?: return@callback
 
                     target as PathfinderMob
-                    KidnapState.repairIfOrphaned(target)
 
                     val kidnapFixation = KidnapEntityFixation(
                         target = target,
@@ -112,39 +111,36 @@ class KidnapEntity(
         return ObjectiveStatus.FIXATED
     }
 
+    /**
+     * Allows us to store the previous state of an entity's NoAI and NoGravity values,
+     * so that we can restore them when the fixation ends.
+     */
     object KidnapState {
-        private const val CARRIED_TAG = "cobblemon_kidnapped"
-        private const val HAD_NO_AI_TAG = "cobblemon_kidnapped_had_no_ai"
-        private const val HAD_NO_GRAVITY_TAG = "cobblemon_kidnapped_had_no_gravity"
+        private const val KIDNAPPED = "cobblemon_kidnapped"
+        private const val HAD_NO_AI = "cobblemon_kidnapped_had_no_ai"
+        private const val HAD_NO_GRAVITY = "cobblemon_kidnapped_had_no_gravity"
 
         private val active = mutableMapOf<UUID, KidnapEntityFixation>()
 
         fun mark(target: Mob, fixation: KidnapEntityFixation) {
-            target.addTag(CARRIED_TAG)
-            if (target.isNoAi) target.addTag(HAD_NO_AI_TAG)
-            if (target.isNoGravity) target.addTag(HAD_NO_GRAVITY_TAG)
+            target.addTag(KIDNAPPED)
+            if (target.isNoAi) target.addTag(HAD_NO_AI)
+            if (target.isNoGravity) target.addTag(HAD_NO_GRAVITY)
             active[target.uuid] = fixation
         }
 
         fun restore(target: Mob) {
             active.remove(target.uuid)
-            if (CARRIED_TAG !in target.tags) return
+            if (KIDNAPPED !in target.tags) return
 
-            target.isNoAi = HAD_NO_AI_TAG in target.tags
-            target.isNoGravity = HAD_NO_GRAVITY_TAG in target.tags
+            target.isNoAi = HAD_NO_AI in target.tags
+            target.isNoGravity = HAD_NO_GRAVITY in target.tags
             target.deltaMovement = Vec3.ZERO
             target.fallDistance = 0F
 
-            target.removeTag(CARRIED_TAG)
-            target.removeTag(HAD_NO_AI_TAG)
-            target.removeTag(HAD_NO_GRAVITY_TAG)
-        }
-
-        fun repairIfOrphaned(target: Mob) {
-            if (target.level().isClientSide) return
-            if (CARRIED_TAG !in target.tags) return
-            if (active[target.uuid]?.isCarrying() == true) return
-            restore(target)
+            target.removeTag(KIDNAPPED)
+            target.removeTag(HAD_NO_AI)
+            target.removeTag(HAD_NO_GRAVITY)
         }
     }
 
@@ -154,8 +150,6 @@ class KidnapEntity(
         override val movementTracker: MovementTracker
     ) : EntityFixation, MovementTrackerFixation, DisconnectAwareFixation {
         private var cleanedUp = false
-
-        fun isCarrying() = !cleanedUp && !carrier.isRemoved && carrier.biggerBrain.fixation === this
 
         override fun canDistract(distraction: Distraction, entity: LivingEntity) =
             distraction.hasAnyOf(DistractionType.DAMAGE, DistractionType.FORCE)
@@ -183,9 +177,15 @@ class KidnapEntity(
             }
         }
 
+        // TODO make this not run for every player, only when necessary
         override fun onPlayerDisconnect(player: ServerPlayer) {
-            if (!isLastPlayerSimulating(player, carrier)) return
+            cleanup()
+            if (carrier.biggerBrain.fixation === this) {
+                carrier.biggerBrain.fixation = null
+            }
+        }
 
+        override fun onEntityUnload() {
             cleanup()
             if (carrier.biggerBrain.fixation === this) {
                 carrier.biggerBrain.fixation = null
@@ -197,7 +197,6 @@ class KidnapEntity(
             cleanedUp = true
             movementTracker.stop()
             target.setPos(carrier.x, carrier.y, carrier.z)
-            target.walkAnimation.setSpeed(0.0F)
             KidnapState.restore(target)
         }
 

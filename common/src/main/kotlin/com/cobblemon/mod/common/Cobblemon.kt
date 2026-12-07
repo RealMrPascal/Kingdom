@@ -90,6 +90,7 @@ import com.cobblemon.mod.common.config.LastChangedVersion
 import com.cobblemon.mod.common.config.constraint.IntConstraint
 import com.cobblemon.mod.common.config.starter.StarterConfig
 import com.cobblemon.mod.common.data.CobblemonDataProvider
+import com.cobblemon.mod.common.entity.npc.NPCEntity
 import com.cobblemon.mod.common.events.AdvancementHandler
 import com.cobblemon.mod.common.events.CallbackHandler
 import com.cobblemon.mod.common.events.EntityCallbackHandler
@@ -267,6 +268,11 @@ object Cobblemon {
             starterHandler.handleJoin(it)
             it.requestWallpapers()
             sendServerSettingsPacketToPlayer(it)
+        }
+        PlatformEvents.SERVER_ENTITY_UNLOAD.subscribe { entity ->
+            if (entity is PokemonEntity || entity is NPCEntity) {
+                (entity.biggerBrain.fixation as? DisconnectAwareFixation)?.onEntityUnload()
+            }
         }
         PlatformEvents.SERVER_PLAYER_LOGOUT.subscribe {
             val player = it.player
