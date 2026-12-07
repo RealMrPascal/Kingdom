@@ -13,6 +13,9 @@
 ### Animation updates for the following Pokémon
 - Trapinch
 - Vibrava
+- Added sounds to Gigaton Hammer and Pyro Ball
+- Added stepsounds to Venusaur, Blastoise, Dewgong, Rhydon, Rhyhorn, Parasect and Mr. Mime.
+- Added `cosmetic_item` command
 
 ### Changes
 - Amethyst now grows from Typegem core blocks like typegems do
@@ -23,6 +26,8 @@
 - Pokémon that received footstep sounds this update no longer make the usual Minecraft footstep sounds. (Note, game event detection like with Sculk Sensors still functions as normal.)
   - Footstep sounds have also been removed for Gastly, Magnemite, Magneton, Magnezone, Crobat, Hydreigon, Volcarona, Dhelmise and Dragapult.
 - Skiddo no longer unintentionally plays its cry sound during its status animation.
+- Added lore support to held and cosmetic items
+- Pokemon can now wear every item with `cobblemon:aspect` component in their cosmetic slot
 
 ### Fixes
 - Fixed Ponigiri food values for AppleSkin integration
@@ -43,6 +48,8 @@
 - Fixed the Molang coalescing operator not working the way you'd expect a coalesce operator to. 
 - Added `v.spawnable_position` to the weight spawn rule component's "weight" expression
 - Pokémon can now have their Minecraft footstep sounds silenced in their species file. This doesn't affect emitting game events.
+- Cosmetic items can now add aspects automatically to pokemon when wore. for example `cosmetic_minecraft-dirt-test` if pokemon wears a dirt block with `[cobblemon:aspect='test']` component
+- Held items can now add automatically aspects to pokemon when held. for example `held_minecraft-dirt` if pokemon holds a dirt block or `cosmetic_minecraft-dirt-test` if pokemon holds a dirt block with `[cobblemon:aspect='test']` component
 
 ### Particles
 

@@ -2384,6 +2384,7 @@
   "cobblemon.command.spawnpokemon.nospecies": "Error: You need to include a Pokémon name or 'random'",
   "cobblemon.command.error.nonpc": "Error: You need to include a valid NPC identifier.",
   "cobblemon.command.held_item": "%1$s's %2$s was given the %3$s to hold.",
+  "cobblemon.command.cosmetic_item": "%1$s's %2$s was given the %3$s to wear.",
   "cobblemon.command.giveallmarks": "%1$s's %2$s was given all available marks.",
   "cobblemon.command.givemark": "%1$s's %2$s was given a %3$s.",
   "cobblemon.command.givemark.already_has": "%1$s's %2$s already has a %3$s!",

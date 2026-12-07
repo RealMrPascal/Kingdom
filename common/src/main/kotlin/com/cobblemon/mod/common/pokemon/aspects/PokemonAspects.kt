@@ -8,18 +8,17 @@
 
 package com.cobblemon.mod.common.pokemon.aspects
 
-import com.cobblemon.mod.common.Cobblemon
 import com.cobblemon.mod.common.CobblemonCosmeticItems
-import com.cobblemon.mod.common.CobblemonMemories
 import com.cobblemon.mod.common.api.pokemon.PokemonProperties
 import com.cobblemon.mod.common.api.pokemon.aspect.AspectProvider
 import com.cobblemon.mod.common.api.pokemon.aspect.SingleConditionalAspectProvider
 import com.cobblemon.mod.common.api.pokemon.stats.Stats
+import com.cobblemon.mod.common.item.components.BedrockAspectComponent
 import com.cobblemon.mod.common.pokemon.Characteristic
 import com.cobblemon.mod.common.pokemon.Gender
 import com.cobblemon.mod.common.pokemon.Nature
 import com.cobblemon.mod.common.pokemon.Pokemon
-import com.cobblemon.mod.common.util.getMemorySafely
+import com.cobblemon.mod.common.util.adapters.RegistryAccessResolver
 import com.cobblemon.mod.common.util.server
 
 val SHINY_ASPECT = object : SingleConditionalAspectProvider {
@@ -43,12 +42,35 @@ val GENDER_ASPECT = object : AspectProvider {
 
 val COSMETIC_SLOT_ASPECT = object : AspectProvider {
     override fun provide(pokemon: Pokemon): Set<String> {
-        val server = server() ?: return emptySet()
+        server() ?: return emptySet()
+
         if (pokemon.cosmeticItem.isEmpty) {
             return emptySet()
         }
-        val cosmeticItem = CobblemonCosmeticItems.findValidCosmeticForPokemonAndItem(server.registryAccess(), pokemon, pokemon.cosmeticItem)
-        return cosmeticItem?.aspects?.toSet() ?: emptySet()
+
+        val cosmeticItemAspectSet = CobblemonCosmeticItems.findValidCosmeticForPokemonAndItem(
+            RegistryAccessResolver.getAccess(),
+            pokemon,
+            pokemon.cosmeticItem
+        )?.aspects?.toSet() ?: emptySet()
+
+        val stackAspect = BedrockAspectComponent.getAspect(pokemon.cosmeticItem, BedrockAspectComponent.Type.COSMETIC)
+
+        return setOf(stackAspect).plus(cosmeticItemAspectSet)
+    }
+
+    override fun provide(properties: PokemonProperties) = emptySet<String>()
+}
+
+val HELD_ITEM_ASPECT = object : AspectProvider {
+    override fun provide(pokemon: Pokemon): Set<String> {
+        server() ?: return emptySet()
+
+        if (pokemon.heldItem.isEmpty) {
+            return emptySet()
+        }
+
+        return setOf(BedrockAspectComponent.getAspect(pokemon.heldItem, BedrockAspectComponent.Type.HELD))
     }
 
     override fun provide(properties: PokemonProperties) = emptySet<String>()
@@ -118,18 +140,18 @@ val CHARACTERISTIC_RAINBOW_ASPECT = object : AspectProvider {
                 -> "rainbow-green"
 
             (Stats.SPECIAL_DEFENCE to Stats.SPECIAL_ATTACK),
-            (Stats.SPECIAL_ATTACK to Stats.SPECIAL_DEFENCE) 
+            (Stats.SPECIAL_ATTACK to Stats.SPECIAL_DEFENCE)
                 -> "rainbow-cyan"
 
             (Stats.SPECIAL_ATTACK to Stats.SPECIAL_ATTACK),
             (Stats.SPECIAL_ATTACK to Stats.HP),
             (null to Stats.SPECIAL_ATTACK),
             (Stats.SPECIAL_DEFENCE to Stats.SPEED),
-            (Stats.SPEED to Stats.SPECIAL_DEFENCE) 
+            (Stats.SPEED to Stats.SPECIAL_DEFENCE)
                 -> "rainbow-blue"
 
             (Stats.SPECIAL_ATTACK to Stats.SPEED),
-            (Stats.SPEED to Stats.SPECIAL_ATTACK) 
+            (Stats.SPEED to Stats.SPECIAL_ATTACK)
                 -> "rainbow-purple"
 
             (Stats.SPEED to Stats.SPEED),
@@ -143,7 +165,7 @@ val CHARACTERISTIC_RAINBOW_ASPECT = object : AspectProvider {
             (Stats.ATTACK to Stats.SPEED),
                 -> "rainbow-pink"
 
-            (null to Stats.HP) 
+            (null to Stats.HP)
                 -> "rainbow-light-blue"
 
             else -> null

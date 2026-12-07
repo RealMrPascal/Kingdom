@@ -36,6 +36,7 @@ import com.cobblemon.mod.common.pokemon.RenderablePokemon
 import com.cobblemon.mod.common.pokemon.stat.CobblemonStatProvider
 import com.cobblemon.mod.common.pokemon.status.PersistentStatus
 import com.cobblemon.mod.common.util.DataKeys
+import com.cobblemon.mod.common.util.adapters.RegistryAccessResolver
 import com.cobblemon.mod.common.util.asIdentifierDefaultingNamespace
 import com.cobblemon.mod.common.util.isDouble
 import com.cobblemon.mod.common.util.isFloat
@@ -52,8 +53,11 @@ import java.util.UUID
 import kotlin.math.min
 import kotlin.random.Random
 import net.minecraft.ResourceLocationException
+import net.minecraft.advancements.critereon.ItemPredicate
+import net.minecraft.commands.arguments.item.ItemInput
 import net.minecraft.commands.arguments.item.ItemParser
 import net.minecraft.core.HolderLookup
+import net.minecraft.core.component.DataComponentPredicate
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.nbt.ListTag
 import net.minecraft.nbt.NbtOps
@@ -157,7 +161,8 @@ open class PokemonProperties {
                     null
                 }
             }
-            props.heldItem = parseString(keyPairs, listOf("helditem", "held_item"))
+            props.heldItem = parseItem(keyPairs, listOf("helditem", "held_item"))
+            props.cosmeticItem = parseItem(keyPairs, listOf("cosmetic", "cosmeticitem", "cosmetic_item"))
             props.minPerfectIVs = parseIntProperty(keyPairs, listOf("min_perfect_ivs"))?.coerceIn(0, Stats.PERMANENT.size)
             props.scaleModifier = parseFloatProperty(keyPairs, listOf("scale_modifier"))
 
@@ -340,6 +345,20 @@ open class PokemonProperties {
             }
             return null
         }
+
+        private fun parseItem(keyPairs: MutableList<Pair<String, String?>>, labels: Iterable<String>): ItemStack? {
+            val matched = getMatchedKeyPair(keyPairs, labels) ?: return null
+            val value = matched.second?.lowercase() ?: return null
+            return try {
+                val parseResult = ItemParser(RegistryAccessResolver.getAccess())
+                    .parse(StringReader(value))
+                val input = ItemInput(parseResult.item(), parseResult.components())
+
+                input.createItemStack(1, false)
+            } catch (_: Exception) {
+                null
+            }
+        }
     }
 
     var originalString: String = ""
@@ -366,8 +385,8 @@ open class PokemonProperties {
     var originalTrainer: String? = null // Original Trainer by Username or UUID
     var moves: List<String>? = null
     var movesetBuilders: List<ResourceLocation>? = null
-    var heldItem: String? = null
-    var cosmeticItem: String? = null
+    var heldItem: ItemStack? = null
+    var cosmeticItem: ItemStack? = null
     var scaleModifier: Float? = null
     var isAlpha: Boolean? = null
 
@@ -494,15 +513,13 @@ open class PokemonProperties {
                 pokemon.initializeMovesetFrom(movesetBuilder)
             }
         }
-        heldItem?.let { itemKey ->
-            val server = server() ?: return@let
-            val parser = ItemParser(server.registryAccess())
-            val result = parser.parse(StringReader(itemKey))
-
-            val stack = ItemStack(result.item)
-            stack.applyComponents(result.components)
+        heldItem?.let { stack ->
             if (stack.isEmpty) return@let
             pokemon.swapHeldItem(stack, decrement = true, aiCanDrop = false)
+        }
+        cosmeticItem?.let { stack ->
+            if (stack.isEmpty) return@let
+            pokemon.swapCosmeticItem(stack, decrement = true)
         }
         scaleModifier?.let { pokemon.scaleModifier = it }
         pokemon.updateAspects()
@@ -564,21 +581,21 @@ open class PokemonProperties {
         originalTrainer?.takeIf { it != pokemon.originalTrainer }?.let { return false }
         originalTrainerType?.takeIf { it != pokemon.originalTrainerType }?.let { return false }
         moves?.takeIf { it.any { move -> pokemon.moveSet.none { it.template.name == move } } }?.let { return false }
-        heldItem?.takeIf { itemKey ->
-            val server = server() ?: return@takeIf true
-            val parser = ItemParser(server.registryAccess())
-            val result = parser.parse(StringReader(itemKey))
+        heldItem?.takeIf { stack ->
+            val predicate = ItemPredicate.Builder.item()
+                .of(pokemon.heldItem.item)
+                .hasComponents(DataComponentPredicate.allOf(pokemon.heldItem.components))
+                .build()
 
-            if (!pokemon.heldItem.`is`(result.item)) return@takeIf true
+            return@takeIf !predicate.test(stack)
+        }?.let { return false }
+        cosmeticItem?.takeIf { stack ->
+            val predicate = ItemPredicate.Builder.item()
+                .of(pokemon.heldItem.item)
+                .hasComponents(DataComponentPredicate.allOf(pokemon.heldItem.components))
+                .build()
 
-            for (entry in result.components.entrySet()) {
-                val targetPropValue = pokemon.heldItem.get(entry.key)
-                if (targetPropValue != entry.value.get()) {
-                    return@takeIf true
-                }
-            }
-
-            return@takeIf false
+            return@takeIf !predicate.test(stack)
         }?.let { return false }
         scaleModifier?.takeIf { it != pokemon.scaleModifier }?.let { return false }
         return true
@@ -706,7 +723,14 @@ open class PokemonProperties {
         originalTrainer?.let { nbt.putString(DataKeys.POKEMON_ORIGINAL_TRAINER, it) }
         moves?.let { nbt.putString(DataKeys.POKEMON_PROPERTIES_MOVES, it.joinToString(separator = ",")) }
         movesetBuilders?.let { nbt.putString(DataKeys.POKEMON_PROPERTIES_MOVESET_BUILDERS, it.joinToString(separator = ",") { source -> source.toString() }) }
-        heldItem?.let {nbt.putString(DataKeys.POKEMON_PROPERTIES_HELDITEM, it)}
+        heldItem?.let {
+            val tag = ItemStack.SINGLE_ITEM_CODEC.encodeStart(NbtOps.INSTANCE, it)
+            nbt.put(DataKeys.POKEMON_PROPERTIES_HELDITEM, tag.orThrow)
+        }
+        cosmeticItem?.let {
+            val tag = ItemStack.SINGLE_ITEM_CODEC.encodeStart(NbtOps.INSTANCE, it)
+            nbt.put(DataKeys.POKEMON_PROPERTIES_COSMETICITEM, tag.orThrow)
+        }
         scaleModifier?.let { nbt.putFloat(DataKeys.POKEMON_SCALE_MODIFIER, it) }
         val custom = ListTag()
         customProperties.map { StringTag.valueOf(it.asString()) }.forEach { custom.add(it) }
@@ -742,8 +766,16 @@ open class PokemonProperties {
         originalTrainer = if (tag.contains(DataKeys.POKEMON_ORIGINAL_TRAINER)) tag.getString(DataKeys.POKEMON_ORIGINAL_TRAINER) else null
         moves = if (tag.contains(DataKeys.POKEMON_PROPERTIES_MOVES)) tag.getString(DataKeys.POKEMON_PROPERTIES_MOVES).split(",") else null
         movesetBuilders = if (tag.contains(DataKeys.POKEMON_PROPERTIES_MOVESET_BUILDERS)) tag.getString(DataKeys.POKEMON_PROPERTIES_MOVESET_BUILDERS).split(",").map { it.asIdentifierDefaultingNamespace() } else null
-        heldItem = if (tag.contains(DataKeys.POKEMON_PROPERTIES_HELDITEM)) tag.getString(DataKeys.POKEMON_PROPERTIES_HELDITEM) else null
         scaleModifier = if (tag.contains(DataKeys.POKEMON_SCALE_MODIFIER)) tag.getFloat(DataKeys.POKEMON_SCALE_MODIFIER) else null
+        heldItem = when(tag.contains(DataKeys.POKEMON_PROPERTIES_HELDITEM)) {
+            true -> ItemStack.parse(RegistryAccessResolver.getAccess(), tag.get(DataKeys.POKEMON_PROPERTIES_HELDITEM)!!).getOrNull()
+            false -> null
+        }
+        cosmeticItem = when(tag.contains(DataKeys.POKEMON_PROPERTIES_COSMETICITEM)) {
+            true -> ItemStack.parse(RegistryAccessResolver.getAccess(), tag.get(DataKeys.POKEMON_PROPERTIES_COSMETICITEM)!!).getOrNull()
+            false -> null
+        }
+
         val custom = tag.getList(DataKeys.POKEMON_PROPERTIES_CUSTOM, Tag.TAG_STRING.toInt())
         // This is kinda gross
         custom.forEach { customProperties.addAll(parse(it.asString).customProperties) }
@@ -780,7 +812,18 @@ open class PokemonProperties {
         originalTrainer?.let { json.addProperty(DataKeys.POKEMON_ORIGINAL_TRAINER, it) }
         moves?.let { json.addProperty(DataKeys.POKEMON_PROPERTIES_MOVES, it.joinToString(separator = ",")) }
         movesetBuilders?.let { json.addProperty(DataKeys.POKEMON_PROPERTIES_MOVESET_BUILDERS, it.joinToString(separator = ",") { source -> source.toString() }) }
-        heldItem?.let {json.addProperty(DataKeys.POKEMON_PROPERTIES_HELDITEM, it)}
+        heldItem?.let {
+            json.add(
+                DataKeys.POKEMON_PROPERTIES_HELDITEM,
+                ItemStack.SINGLE_ITEM_CODEC.encodeStart(JsonOps.INSTANCE, it).result().get()
+            )
+        }
+        cosmeticItem?.let {
+            json.add(
+                DataKeys.POKEMON_PROPERTIES_COSMETICITEM,
+                ItemStack.SINGLE_ITEM_CODEC.encodeStart(JsonOps.INSTANCE, it).result().get()
+            )
+        }
         scaleModifier?.let { json.addProperty(DataKeys.POKEMON_SCALE_MODIFIER, it) }
         val custom = JsonArray()
         customProperties.map { it.asString() }.forEach { custom.add(it) }
@@ -817,7 +860,12 @@ open class PokemonProperties {
         originalTrainer = json.get(DataKeys.POKEMON_ORIGINAL_TRAINER)?.asString
         moves = json.get(DataKeys.POKEMON_PROPERTIES_MOVES)?.asString?.split(",")
         movesetBuilders = json.get(DataKeys.POKEMON_PROPERTIES_MOVESET_BUILDERS)?.asString?.split(",")?.map { it.asIdentifierDefaultingNamespace() }
-        heldItem = json.get(DataKeys.POKEMON_PROPERTIES_HELDITEM)?.asString
+        heldItem = json.getAsJsonObject(DataKeys.POKEMON_PROPERTIES_HELDITEM)?.let {
+            ItemStack.SINGLE_ITEM_CODEC.decode(JsonOps.INSTANCE, it).result().getOrNull()?.first
+        }
+        cosmeticItem = json.getAsJsonObject(DataKeys.POKEMON_PROPERTIES_COSMETICITEM)?.let {
+            ItemStack.SINGLE_ITEM_CODEC.decode(JsonOps.INSTANCE, it).result().getOrNull()?.first
+        }
         scaleModifier = json.get(DataKeys.POKEMON_SCALE_MODIFIER)?.asFloat
         val custom = json.get(DataKeys.POKEMON_PROPERTIES_CUSTOM)?.asJsonArray
         // This is still kinda gross
@@ -859,6 +907,7 @@ open class PokemonProperties {
         moves?.let { pieces.add("moves=${it.joinToString(separator = ",")}") }
         movesetBuilders?.let { pieces.add("movesetbuilders=${it.joinToString(separator = ",") { source -> source.toString() }}") }
         heldItem?.let {pieces.add("helditem=$it")}
+        cosmeticItem?.let {pieces.add("cosmeticitem=$it")}
         scaleModifier?.let { pieces.add("scale_modifier=$it") }
         return pieces.joinToString(separator)
     }

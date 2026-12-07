@@ -81,6 +81,7 @@ import com.cobblemon.mod.common.entity.PlatformType
 import com.cobblemon.mod.common.entity.npc.NPCEntity
 import com.cobblemon.mod.common.entity.pokemon.PokemonEntity
 import com.cobblemon.mod.common.entity.pokemon.effects.IllusionEffect
+import com.cobblemon.mod.common.item.components.BedrockAspectComponent
 import com.cobblemon.mod.common.net.messages.client.PokemonUpdatePacket
 import com.cobblemon.mod.common.net.messages.client.effect.SpawnSnowstormEntityParticlePacket
 import com.cobblemon.mod.common.net.messages.client.pokemon.update.*
@@ -159,6 +160,7 @@ import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.MobSpawnType
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.ItemStack
+import net.minecraft.world.item.Items
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.CactusBlock
 import net.minecraft.world.level.block.CampfireBlock
@@ -1292,20 +1294,23 @@ open class Pokemon : ShowdownIdentifiable {
     fun swapHeldItem(stack: ItemStack, decrement: Boolean = true, aiCanDrop: Boolean = true): ItemStack {
         val existing = this.heldItem()
         val event = HeldItemEvent.Pre(this, stack, existing, decrement)
-        if (!isClient) {
-            CobblemonEvents.HELD_ITEM_PRE.post(event)
-        }
+
+        if (!isClient) CobblemonEvents.HELD_ITEM_PRE.post(event)
+
         if (!event.isCanceled) {
-            val giving = event.receiving.copy().apply { count = 1 }
-            if (event.decrement) {
-                event.receiving.shrink(1)
-            }
-            this.heldItem = giving
-            this.canDropHeldItem = giving.isEmpty || aiCanDrop
-            onChange(HeldItemUpdatePacket({ this }, giving))
+            this.heldItem = event.receiving.copy()
+                .apply { count = 1 }
+                .also { if (event.decrement) event.receiving.shrink(1) }
+
+            this.canDropHeldItem = this.heldItem.isEmpty || aiCanDrop
+
+            onChange(HeldItemUpdatePacket({ this }, this.heldItem()))
             CobblemonEvents.HELD_ITEM_POST.post(HeldItemEvent.Post(this, this.heldItem(), event.returning.copy(), event.decrement)) {
                 StashHandler.giveHeldItem(it)
             }
+
+            updateAspects()
+
             return event.returning
         }
         return stack
@@ -1334,16 +1339,18 @@ open class Pokemon : ShowdownIdentifiable {
     fun swapCosmeticItem(stack: ItemStack, decrement: Boolean = true): ItemStack {
         val existing = this.cosmeticItem.copy()
         val event = HeldItemEvent.Pre(this, stack, existing, decrement)
-        if (!isClient) {
-            CobblemonEvents.COSMETIC_ITEM_PRE.post(event)
-        }
+
+        if (!isClient) CobblemonEvents.COSMETIC_ITEM_PRE.post(event)
+
         if (!event.isCanceled) {
-            val giving = event.receiving.copy().apply { count = 1 }
-            if (event.decrement) {
-                event.receiving.shrink(1)
-            }
-            this.cosmeticItem = giving
-            CobblemonEvents.COSMETIC_ITEM_POST.post(HeldItemEvent.Post(this, this.cosmeticItem.copy(), event.returning.copy(), event.decrement))
+            this.cosmeticItem = event.receiving.copy()
+                .apply { count = 1 }
+                .also { if (event.decrement) event.receiving.shrink(1) }
+
+            CobblemonEvents.COSMETIC_ITEM_POST.post(HeldItemEvent.Post(this, this.cosmeticItem(), event.returning.copy(), event.decrement))
+
+            updateAspects()
+
             return event.returning
         }
         return stack
