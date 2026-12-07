@@ -36,7 +36,7 @@ A constant multiplier. Used by most built-in balls.
 
 | Field | Type | Description |
 | --- | --- | --- |
-| `value` | float | Catch-rate multiplier. Built-ins use `1.0` ( Poké Ball), `1.5` (Great Ball, Sport Ball), and `2.0` (Ultra Ball). |
+| `value` | float | Simple float. Provides constant result |
 
 `value` is always valid and is always used.
 
@@ -51,7 +51,7 @@ Always succeeds, without a catch calculation. Used by `master_ball` and
 }
 ```
 
-Internally this reports a value of `255` and marks the modifier as guaranteed.
+Marks catch rate as guaranteed and makes the ball catch the mon in 100% of occurrences. 
 
 ### `expression`
 
@@ -66,4 +66,4 @@ Evaluates a MoLang expression and uses the result as the multiplier.
 
 | Field | Type | Description |
 | --- | --- | --- |
-| `query` | string or string array | MoLang source, or the ID of a MoLang script. Arrays are joined with newlines, which is handy for multi-line scripts. |
+| `query` | string or string array | Can be a molang expression like `q.pokemon.in_battle` or resource location like `cobblemon:poke_ball` which will be resolved to molang script in `data/<namespace>/molang/<something>.molang`or a list of expressions |
