@@ -537,6 +537,20 @@ class PCGUI(
                 shadow = true
             )
 
+//            var dexNo = pokemon.species.nationalPokedexNumber.toString()
+//            while (dexNo.length < 4) {
+//                dexNo = "0$dexNo"
+//            }
+//            drawScaledText(
+//                context = context,
+//                font = CobblemonResources.DEFAULT_LARGE,
+//                text = Component.literal(dexNo).bold(),
+//                x = x + 38,
+//                y = y + 1.5,
+//                shadow = true,
+//                scale = 0.85f
+//            )
+
             drawScaledText(
                 context = context,
                 font = CobblemonResources.DEFAULT_LARGE,
