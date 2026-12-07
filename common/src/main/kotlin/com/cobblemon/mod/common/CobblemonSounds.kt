@@ -142,6 +142,8 @@ object CobblemonSounds : PlatformRegistry<Registry<SoundEvent>, ResourceKey<Regi
     @JvmField
     val MONITOR_BREAK = this.create("block.monitor.break")
     @JvmField
+    val ROTOM_SPAWN = this.create("block.monitor.rotom_spawn")
+    @JvmField
     val MONITOR_INSERT = this.create("block.monitor.insert")
     @JvmField
     val MONITOR_LOADING = this.create("block.monitor.loading")

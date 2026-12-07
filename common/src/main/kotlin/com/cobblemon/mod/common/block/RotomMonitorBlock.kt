@@ -92,13 +92,13 @@ class RotomMonitorBlock(settings: Properties) : Block(settings), PokemonDisguise
         }
     }
 
-    override val levelRange = 35..60
-
-    override val pokemonArgs = "rotom"
-
-    override val spawnSound = CobblemonSounds.MONITOR_BREAK
-
-    override val offset = Vec3(0.0, 1.0, 0.0)
+    override fun getLevelRange(state: BlockState) = 35..60
+    override fun getPokemonArgs(state: BlockState) = "rotom"
+    override fun getSpawnSound(state: BlockState) = CobblemonSounds.ROTOM_SPAWN
+    override fun getOffset(state: BlockState): Vec3 {
+        val normal = state.getValue(HORIZONTAL_FACING).opposite.normal
+        return Vec3(normal.x.toDouble(), 0.5, normal.z.toDouble())
+    }
 
     override fun getReplacementBlock(originalState: BlockState): BlockState =
         CobblemonBlocks.MONITOR.defaultBlockState()

@@ -9,15 +9,10 @@
 package com.cobblemon.mod.common.block.chest
 
 import com.cobblemon.mod.common.CobblemonSounds
-import com.cobblemon.mod.common.api.pokemon.PokemonProperties
-import com.cobblemon.mod.common.api.scheduling.afterOnServer
 import com.cobblemon.mod.common.block.PokemonDisguiseBlock
 import com.cobblemon.mod.common.block.entity.GildedChestBlockEntity
-import com.cobblemon.mod.common.entity.pokemon.PokemonEntity
 import com.cobblemon.mod.common.util.cobblemonResource
 import com.cobblemon.mod.common.util.math.FloatRange
-import com.cobblemon.mod.common.util.party
-import com.cobblemon.mod.common.util.toVec3d
 import com.mojang.serialization.MapCodec
 import com.mojang.serialization.codecs.RecordCodecBuilder
 import net.minecraft.core.BlockPos
@@ -27,8 +22,6 @@ import net.minecraft.network.chat.MutableComponent
 import net.minecraft.resources.ResourceLocation
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.server.level.ServerPlayer
-import net.minecraft.sounds.SoundEvent
-import net.minecraft.sounds.SoundSource
 import net.minecraft.util.RandomSource
 import net.minecraft.util.StringRepresentable
 import net.minecraft.world.Containers
@@ -254,10 +247,11 @@ class GildedChestBlock(settings: Properties, val type: Type = Type.RED) : BaseEn
         blockEntity.tick()
     }
 
-    override val levelRange = 5..30
-    override val pokemonArgs = "gimmighoul"
-    override val spawnSound = CobblemonSounds.GIMMIGHOUL_REVEAL
-    override val scaleRange = FloatRange(1f, 1f)
+    override fun getLevelRange(state: BlockState) = 5..30
+    override fun getPokemonArgs(state: BlockState) = "gimmighoul"
+    override fun getSpawnSound(state: BlockState) = CobblemonSounds.GIMMIGHOUL_REVEAL
+    // Anything other than default scale breaks the illusion of block -> pokemon
+    override fun getScaleRange(state: BlockState) = FloatRange(1f, 1f)
     override fun getPokemonFacing(state: BlockState): Direction = state.getValue(HORIZONTAL_FACING)
-    override val shinyRate = null
+    override fun getShinyRate(state: BlockState) = null
 }

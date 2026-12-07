@@ -267,6 +267,9 @@
   "block.monitor.break":{
     "sounds": [ { "name": "cobblemon:block/data_monitor/porygon_spawn", "volume":  0.8 } ]
   },
+  "block.monitor.rotom_spawn": {
+    "sounds": [ { "name": "cobblemon:block/data_monitor/rotom_spawn", "volume": 0.8 } ]
+  },
   "block.monitor.insert":{
     "sounds": [ { "name": "cobblemon:block/data_monitor/upgrade_use", "volume":  0.8 } ]
   },

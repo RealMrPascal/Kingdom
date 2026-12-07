@@ -13,7 +13,6 @@ import com.cobblemon.mod.common.api.pokemon.PokemonProperties
 import com.cobblemon.mod.common.api.scheduling.afterOnServer
 import com.cobblemon.mod.common.entity.pokemon.PokemonEntity
 import com.cobblemon.mod.common.util.math.FloatRange
-import com.cobblemon.mod.common.util.party
 import com.cobblemon.mod.common.util.toVec3d
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
@@ -47,30 +46,28 @@ interface PokemonDisguiseBlock {
     /**
      * An [IntRange] representing the possible level of the spawned Pokémon.
      */
-    val levelRange: IntRange
+    fun getLevelRange(state: BlockState): IntRange
 
     /**
      * A [String] representing the [PokemonProperties] of the spawned Pokémon.
      * Do not include level, scale, shiny, or alpha;
-     * Those are defined using [levelRange], [scaleRange], [shinyRate] and [alphaRate] respectively.
+     * Those are defined using [getLevelRange], [scaleRange], [getShinyRate] and [getAlphaRate] respectively.
      */
-    val pokemonArgs: String
+    fun getPokemonArgs(state: BlockState): String
 
     /**
      * The chance of the spawned Pokémon being a shiny.
      * Leave null if impossible.
-     * Defaults to [Cobblemon.config.shinyRate]
+     * Defaults to [com.cobblemon.mod.common.config.CobblemonConfig.shinyRate]
      */
-    val shinyRate: Float?
-        get() = Cobblemon.config.shinyRate
+    fun getShinyRate(state: BlockState): Float? = Cobblemon.config.shinyRate
 
     /**
      * The chance of the spawned Pokémon being an Alpha.
      * Leave null if impossible.
      * Defaults to null
      */
-    val alphaRate: Float?
-        get() = null
+    fun getAlphaRate(state: BlockState): Float? = null
 
     /**
      * The [BlockState] to replace the block with on interaction.
@@ -82,33 +79,28 @@ interface PokemonDisguiseBlock {
     fun getReplacementBlock(originalState: BlockState): BlockState? = Blocks.AIR.defaultBlockState()
 
     /**
-     * Whether or not a battle should be initiated when the Pokémon spawns.
-     * Defaults to true.
-     * Does not affect players in creative mode.
+     * Whether a battle should be initiated when the Pokémon spawns.
+     * Defaults to true unless player is in creative mode.
      */
-    val shouldInitiateBattle: Boolean
-        get() = true
+    fun shouldInitiateBattle(state: BlockState, player: ServerPlayer): Boolean = !player.isCreative
 
     /**
      * The [SoundEvent], if any, to play when the Pokémon spawns.
      * Defaults to null.
      */
-    val spawnSound: SoundEvent?
-        get() = null
+    fun getSpawnSound(state: BlockState): SoundEvent? = null
 
     /**
      * A [FloatRange] representing the possible scale of the spawned Pokémon.
      * Defaults to config values.
      */
-    val scaleRange: FloatRange
-        get() = FloatRange(Cobblemon.config.pokemonIntrinsicSizeMin, Cobblemon.config.pokemonIntrinsicSizeMax)
+    fun getScaleRange(state: BlockState): FloatRange = FloatRange(Cobblemon.config.pokemonIntrinsicSizeMin, Cobblemon.config.pokemonIntrinsicSizeMax)
 
     /**
-     * Defines a [Vec3] offset for where the Pokémon will spawn.
+     * Returns a [Vec3] offset for where the Pokémon will spawn.
      * Defaults to 0, 0, 0
      */
-    val offset: Vec3
-        get() = Vec3(0.0, 0.0, 0.0)
+    fun getOffset(state: BlockState): Vec3 = Vec3(0.0, 0.0, 0.0)
 
     /**
      * Returns the direction the Pokémon should be facing upon spawning.
@@ -126,9 +118,9 @@ interface PokemonDisguiseBlock {
      */
     fun spawnPokemon(level: Level, pos: BlockPos, state: BlockState, player: ServerPlayer): InteractionResult {
         val random = RandomSource.create()
-        val isShiny = shinyRate?.let { random.nextInt(it.toInt()) == 0 } ?: false
-        val isAlpha = alphaRate?.let { random.nextInt(it.toInt()) == 0 } ?: false
-        val properties = "$pokemonArgs lvl=${levelRange.random()} scale_modifier=${scaleRange.random()} alpha=${isAlpha} shiny=${isShiny}"
+        val isShiny = getShinyRate(state)?.let { random.nextInt(it.toInt()) == 0 } ?: false
+        val isAlpha = getAlphaRate(state)?.let { random.nextInt(it.toInt()) == 0 } ?: false
+        val properties = "${getPokemonArgs(state)} lvl=${getLevelRange(state).random()} scale_modifier=${getScaleRange(state).random()} alpha=${isAlpha} shiny=${isShiny}"
         val pokemon = PokemonProperties.parse(properties)
         val entity = pokemon.createEntity(level)
 
@@ -139,7 +131,7 @@ interface PokemonDisguiseBlock {
         val offsetDir = state.getValue(HorizontalDirectionalBlock.FACING)
         val vec = pos.toVec3d()
             .add(offsetDir.stepX * 0.1 + 0.5, 0.0, offsetDir.stepZ * 0.1 + 0.5)
-            .add(offset)
+            .add(getOffset(state))
         entity.moveTo(vec.x, vec.y, vec.z, yaw, entity.xRot)
         entity.yBodyRot = yaw
         entity.yBodyRotO = yaw
@@ -158,11 +150,10 @@ interface PokemonDisguiseBlock {
             if (player !in player.level().players()) {
                 return@afterOnServer
             }
-            if (!player.isCreative && shouldInitiateBattle) {
+            if (shouldInitiateBattle(state, player)) {
                 entity.forceBattle(player)
-            } else {
-                spawnSound?.let { level.playSound(null, pos, it, SoundSource.NEUTRAL) }
             }
+            getSpawnSound(state)?.let { level.playSound(null, pos, it, SoundSource.NEUTRAL) }
         }
         return InteractionResult.SUCCESS
     }
