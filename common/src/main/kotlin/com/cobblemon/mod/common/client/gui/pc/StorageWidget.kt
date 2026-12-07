@@ -298,6 +298,8 @@ class StorageWidget(
         return multiSelection?.entries?.any { it.source == position && it.pokemon == pokemon } == true
     }
 
+    fun isMarking() = Screen.hasControlDown()
+
     fun releaseLabel() = lang(if ((multiSelection?.entries?.size ?: 0) > 1) "ui.pc.release_all" else "ui.pc.release").bold()
 
     override fun renderWidget(context: GuiGraphics, mouseX: Int, mouseY: Int, delta: Float) {
@@ -428,6 +430,7 @@ class StorageWidget(
     private fun renderSelectedPokemon(context: GuiGraphics, mouseX: Int, mouseY: Int, delta: Float) {
         if (movePending) return
         grabbedSlot?.render(context, mouseX, mouseY, delta)
+        if (isMarking()) return
         val slotOffset = StorageSlot.SIZE + BOX_SLOT_PADDING
         multiGrabbedSlots.forEach { (entry, grabbed) ->
             grabbed.render(context, mouseX + entry.column * slotOffset, mouseY + entry.row * slotOffset, delta)
@@ -472,7 +475,7 @@ class StorageWidget(
             else -> null
         }
 
-        if ((Screen.hasControlDown() || Screen.hasAltDown()) && clickedPosition is PCPosition && pcGui.configuration.selectOverride == null && !movePending) {
+        if (isMarking() && clickedPosition is PCPosition && pcGui.configuration.selectOverride == null && !movePending) {
             if (clickedPokemon != null && pcGui.search.passes(clickedPokemon)) toggleInSelection(clickedPosition, clickedPokemon)
             return
         }
@@ -589,6 +592,7 @@ class StorageWidget(
     }
 
     fun resetSelected() {
+        movePending = false
         selectedPosition = null
         grabbedSlot = null
         multiSelection = null

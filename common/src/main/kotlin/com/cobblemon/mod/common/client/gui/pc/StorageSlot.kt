@@ -59,7 +59,7 @@ open class StorageSlot(
     }
 
     override fun renderWidget(context: GuiGraphics, mouseX: Int, mouseY: Int, delta: Float) {
-        if (this is BoxStorageSlot && parent.pcGui.isDragHighlighted(this)) {
+        if (this is BoxStorageSlot && (parent.pcGui.isDragHighlighted(this) || isMarkedForSelection())) {
             val highlightColor = 0x40FFFFFF
             context.fill(x + 1, y, x + (SIZE - 1), y + SIZE, highlightColor)
             context.fill(x, y + 1, x + 1, y + (SIZE - 1), highlightColor)
