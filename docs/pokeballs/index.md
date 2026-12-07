@@ -3,7 +3,7 @@
 Poké Balls are data-driven. Every ball is described by a JSON file in
 `data/cobblemon/pokeballs/` (or `<namespace>/pokeballs/` in any datapack). The
 file name determines the ID: `poke_ball.json` in `cobblemon` folder registers `cobblemon:poke_ball`.
-Only the file name matters — balls in subfolders are registered by their file
+Only the file name matters - balls in subfolders are registered by their file
 name, and a datapack file with the same name as a built-in file overrides it.
 All fields must be present in each definition (except
 the optional ones listed below). Unknown IDs resolve to strange ball.
@@ -25,7 +25,7 @@ the optional ones listed below). Unknown IDs resolve to strange ball.
 }
 ```
 
-### Top-level fields
+### Definition fields
 
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -39,9 +39,6 @@ the optional ones listed below). Unknown IDs resolve to strange ball.
 | `item_properties` | object | no | Optional item properties: `fireResistant` (boolean, default `false`) and `rarity` (Minecraft rarity name, default `COMMON`). |
 | `effects` | array | no | Capture effects applied after a successful catch. All built-in definitions currently declare an empty array; see [Effects](effects.md). Note that the current JSON adapter does not read this list and it is not synced to clients, so data-loaded balls have no capture effects yet. |
 
-The `name` field is not used — the ID comes from the file name. There is no
-item-ID field either: the matching item is looked up by the ball's ID when the
-registry is reloaded.
 
 ### Modifier variants
 
