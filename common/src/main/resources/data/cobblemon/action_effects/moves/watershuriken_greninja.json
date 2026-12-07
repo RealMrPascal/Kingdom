@@ -5,55 +5,82 @@
       "holds": ["effects"]
     },
     {
-      "type": "animation",
-      "entityCondition": "q.entity.is_user == true && q.hit_count <= 2",
-      "animation": ["watershuriken_2hit", "special"]
-    },
-    {
-      "type": "animation",
-      "entityCondition": "q.entity.is_user == true && q.hit_count == 3",
-      "animation": ["watershuriken_3hit", "special"]
-    },
-    {
-      "type": "animation",
-      "entityCondition": "q.entity.is_user == true && q.hit_count == 4",
-      "animation": ["watershuriken_4hit", "special"]
-    },
-    {
-      "type": "animation",
-      "entityCondition": "q.entity.is_user == true && q.hit_count == 5",
-      "animation": ["watershuriken_5hit", "special"]
+      "type": "parallel",
+      "keyframes": [
+        {
+          "type": "animation",
+          "entityCondition": "q.entity.is_user == true && q.hit_count <= 2",
+          "animation": ["watershuriken_2hit", "special"]
+        },
+        {
+          "type": "animation",
+          "entityCondition": "q.entity.is_user == true && q.hit_count == 3",
+          "animation": ["watershuriken_3hit", "special"]
+        },
+        {
+          "type": "animation",
+          "entityCondition": "q.entity.is_user == true && q.hit_count == 4",
+          "animation": ["watershuriken_4hit", "special"]
+        },
+        {
+          "type": "animation",
+          "entityCondition": "q.entity.is_user == true && q.hit_count == 5",
+          "animation": ["watershuriken_5hit", "special"]
+        }
+      ]
     },
     {
       "type": "pause",
-      "pause": 0.17
+      "pause": 0.2
+    },
+    {
+      "type": "parallel",
+      "keyframes": [
+        {
+          "type": "entity_particles",
+          "entityCondition": "q.entity.is_user == true",
+          "condition": "q.missed(q.target.uuid) == false",
+          "effect": "cobblemon:watershuriken_actorhor",
+          "locators": ["hand_primary", "target"],
+          "targetLocators": ["target"]
+        },
+        {
+          "type": "entity_molang",
+          "entityCondition": "q.entity.is_user == true",
+          "expressions": ["q.sound('move.watershuriken.actor_2');"]
+        }
+      ]
+    },
+    {
+      "type": "pause",
+      "pause": 0.15
     },
     {
       "type": "entity_particles",
       "entityCondition": "q.entity.is_user == true",
-      "effect": "cobblemon:watershuriken_actorhor",
-      "locators": ["hand_primary", "target"],
-      "targetLocators": ["target"]
-    },
-    {
-      "type": "pause",
-      "pause": 0.14
-    },
-    {
-      "type": "entity_particles",
-      "entityCondition": "q.entity.is_user == true",
+      "condition": "q.missed(q.target.uuid) == false",
       "effect": "cobblemon:watershuriken_actorhor",
       "locators": ["hand_secondary", "target"],
       "targetLocators": ["target"]
     },
     {
       "type": "pause",
-      "pause": 0.16
+      "pause": 0.15
     },
     {
-      "type": "animation",
-      "entityCondition": "q.entity.is_user == false && q.missed(q.entity.uuid) == false && q.hit_count >= 1",
-      "animation": ["recoil"]
+      "type": "parallel",
+      "keyframes": [
+        {
+          "type": "animation",
+          "entityCondition": "q.entity.is_user == false && q.missed(q.entity.uuid) == false && q.hit_count >= 1",
+          "animation": ["recoil"]
+        },
+        {
+          "type": "entity_molang",
+          "entityCondition": "q.entity.is_user == false && q.missed(q.entity.uuid) == false && q.hit_count >= 1",
+          "expressions": ["q.sound('move.watershuriken.target_2');"]
+        }
+      ]
     },
     {
       "type": "pause",
@@ -62,19 +89,25 @@
     {
       "type": "pause",
       "condition": "q.hit_count >= 2",
-      "pause": 0.14
+      "pause": 0.145
     },
     {
-      "type": "pause",
-      "condition": "q.hit_count >= 4",
-      "pause": 0.05
-    },
-    {
-      "type": "entity_particles",
-      "entityCondition": "q.entity.is_user == true && q.hit_count >= 3",
-      "effect": "cobblemon:watershuriken_actor",
-      "locators": ["hand_primary", "target"],
-      "targetLocators": ["target"]
+      "type": "parallel",
+      "keyframes": [
+        {
+          "type": "entity_particles",
+          "entityCondition": "q.entity.is_user == true && q.hit_count >= 3",
+          "condition": "q.missed(q.target.uuid) == false",
+          "effect": "cobblemon:watershuriken_actor",
+          "locators": ["hand_primary", "target"],
+          "targetLocators": ["target"]
+        },
+        {
+          "type": "entity_molang",
+          "entityCondition": "q.entity.is_user == true && q.hit_count >= 3",
+          "expressions": ["q.sound('move.watershuriken.actor_3');"]
+        }
+      ]
     },
     {
       "type": "pause",
@@ -82,26 +115,42 @@
       "pause": 0.25
     },
     {
-      "type": "animation",
-      "entityCondition": "q.entity.is_user == false && q.missed(q.entity.uuid) == false && q.hit_count >= 4",
-      "animation": ["recoil"]
+      "type": "parallel",
+      "keyframes": [
+        {
+          "type": "animation",
+          "entityCondition": "q.entity.is_user == false && q.missed(q.entity.uuid) == false && q.hit_count >= 4",
+          "animation": ["recoil"]
+        },
+        {
+          "type": "entity_molang",
+          "entityCondition": "q.entity.is_user == false && q.missed(q.entity.uuid) == false && q.hit_count >= 3",
+          "expressions": ["q.sound('move.watershuriken.target_3');"]
+        }
+      ]
     },
     {
       "type": "pause",
       "condition": "q.hit_count >= 4",
-      "pause": 0.41
+      "pause": 0.43
     },
     {
-      "type": "pause",
-      "condition": "q.hit_count == 5",
-      "pause": 0.03
-    },
-    {
-      "type": "entity_particles",
-      "entityCondition": "q.entity.is_user == true && q.hit_count >= 4",
-      "effect": "cobblemon:watershuriken_actorvert",
-      "locators": ["hand_primary", "target"],
-      "targetLocators": ["target"]
+      "type": "parallel",
+      "keyframes": [
+        {
+          "type": "entity_particles",
+          "entityCondition": "q.entity.is_user == true && q.hit_count >= 4",
+          "condition": "q.missed(q.target.uuid) == false",
+          "effect": "cobblemon:watershuriken_actorvert",
+          "locators": ["hand_primary", "target"],
+          "targetLocators": ["target"]
+        },
+        {
+          "type": "entity_molang",
+          "entityCondition": "q.entity.is_user == true && q.hit_count >= 4",
+          "expressions": ["q.sound('move.watershuriken.actor_4');"]
+        }
+      ]
     },
     {
       "type": "pause",
@@ -109,9 +158,19 @@
       "pause": 0.28
     },
     {
-      "type": "animation",
-      "entityCondition": "q.entity.is_user == false && q.missed(q.entity.uuid) == false && q.hit_count == 5",
-      "animation": ["recoil"]
+      "type": "parallel",
+      "keyframes": [
+        {
+          "type": "animation",
+          "entityCondition": "q.entity.is_user == false && q.missed(q.entity.uuid) == false && q.hit_count == 5",
+          "animation": ["recoil"]
+        },
+        {
+          "type": "entity_molang",
+          "entityCondition": "q.entity.is_user == false && q.missed(q.entity.uuid) == false && q.hit_count >= 4",
+          "expressions": ["q.sound('move.watershuriken.target_4');"]
+        }
+      ]
     },
     {
       "type": "pause",
@@ -119,11 +178,22 @@
       "pause": 0.76
     },
     {
-      "type": "entity_particles",
-      "entityCondition": "q.entity.is_user == true && q.hit_count == 5",
-      "effect": "cobblemon:watershuriken_actorhor",
-      "locators": ["hand_primary", "target"],
-      "targetLocators": ["target"]
+      "type": "parallel",
+      "keyframes": [
+        {
+          "type": "entity_particles",
+          "entityCondition": "q.entity.is_user == true && q.hit_count == 5",
+          "condition": "q.missed(q.target.uuid) == false",
+          "effect": "cobblemon:watershuriken_actorhor",
+          "locators": ["hand_primary", "target"],
+          "targetLocators": ["target"]
+        },
+        {
+          "type": "entity_molang",
+          "entityCondition": "q.entity.is_user == true && q.hit_count == 5",
+          "expressions": ["q.sound('move.watershuriken.actor_5');"]
+        }
+      ]
     },
     {
       "type": "pause",
@@ -135,9 +205,19 @@
       "holds": ["effects"]
     },
     {
-      "type": "animation",
-      "entityCondition": "q.entity.is_user == false && q.missed(q.entity.uuid) == false",
-      "animation": ["recoil"]
+      "type": "parallel",
+      "keyframes": [
+        {
+          "type": "animation",
+          "entityCondition": "q.entity.is_user == false && q.missed(q.entity.uuid) == false",
+          "animation": ["recoil"]
+        },
+        {
+          "type": "entity_molang",
+          "entityCondition": "q.entity.is_user == false && q.missed(q.entity.uuid) == false && q.hit_count == 5",
+          "expressions": ["q.sound('move.watershuriken.target_5');"]
+        }
+      ]
     },
     {
       "type": "pause",

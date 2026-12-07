@@ -1396,6 +1396,10 @@
 				"right_feather_tip3": {
 					"rotation": [0, 30, 0]
 				}
+			},
+			"timeline": {
+				"0.4167": "q.run_molang('cobblemon:stepsound_claw_medium');",
+				"1.1667": "q.run_molang('cobblemon:stepsound_claw_medium');"
 			}
 		},
 		"animation.skarmory.ride_ground_walk": {
@@ -2227,6 +2231,10 @@
 				"right_feather_tip3": {
 					"rotation": [0, 19.66667, 0]
 				}
+			},
+			"timeline": {
+				"0.1667": "q.run_molang('cobblemon:stepsound_claw_medium');",
+				"0.5417": "q.run_molang('cobblemon:stepsound_claw_medium');"
 			}
 		},
 		"animation.skarmory.ride_ground_run": {

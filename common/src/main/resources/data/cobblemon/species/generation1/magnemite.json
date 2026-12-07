@@ -7,6 +7,7 @@
   "maleRatio": -1,
   "height": 3,
   "weight": 60,
+  "silenceStepSounds": true,
   "pokedex": [
     "cobblemon.species.magnemite.desc"
   ],

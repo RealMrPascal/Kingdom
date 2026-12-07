@@ -5,7 +5,8 @@
   "profileTranslation": [0, 0.45, 0],
   "rootBone": "vaporeon",
   "animations": {
-    "cry": "q.bedrock_stateful('vaporeon', 'cry')"
+    "cry": "q.bedrock_stateful('vaporeon', 'cry')",
+    "recoil": "q.bedrock_stateful('vaporeon','recoil')"
   },
   "poses": {
     "standing": {
@@ -13,8 +14,7 @@
         "STAND",
         "NONE",
         "PORTRAIT",
-        "PROFILE",
-        "FLOAT"
+        "PROFILE"
       ],
       "isBattle": false,
       "animations": [
@@ -25,18 +25,81 @@
         "q.bedrock_quirk('vaporeon', 'blink')"
       ]
     },
+    "battle-standing": {
+      "poseTypes":[
+        "STAND"
+      ],
+      "isBattle": true,
+      "isTouchingWater": false,
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('vaporeon', 'battle_idle')"
+      ]
+    },
     "walking": {
       "poseTypes": [
         "WALK",
         "SWIM"
       ],
+      "condition": "!q.is_sprinting",
+      "isTouchingWater":false,
       "animations": [
         "q.look('head', 1, 1, 70, -45, 45, -45)",
-        "q.bedrock('vaporeon', 'ground_idle')",
-        "q.quadruped_walk(0.66, 1.4, 'frontleg_left', 'frontleg_right', 'back_leg_left', 'back_leg_right')"
+        "q.bedrock('vaporeon', 'ground_walk')"
       ],
       "quirks": [
         "q.bedrock_quirk('vaporeon', 'blink')"
+      ]
+    },
+    "running": {
+      "poseTypes": [
+        "WALK",
+        "SWIM"
+      ],
+      "condition": "q.is_sprinting",
+      "isTouchingWater":false,
+      "animations": [
+        "q.look('head', 1, 1, 70, -45, 45, -45)",
+        "q.bedrock('vaporeon', 'ground_run')"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('vaporeon', 'blink')"
+      ]
+    },
+    "water_idle": {
+      "poseTypes": [
+        "STAND",
+        "FLOAT"
+      ],
+      "isTouchingWater": true,
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('vaporeon', 'water_idle')"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('vaporeon', 'blink')"
+      ]
+    },
+    "water_swim": {
+      "poseTypes": [
+        "WALK",
+        "SWIM"
+      ],
+      "isTouchingWater": true,
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('vaporeon', 'water_swim')"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('vaporeon', 'blink')"
+      ]
+    },
+    "sleep": {
+      "poseTypes": [
+        "SLEEP"
+      ],
+      "animations": [
+        "q.bedrock('vaporeon', 'sleep')"
       ]
     }
   }

@@ -1147,6 +1147,33 @@
       { "name": "cobblemon:block/item_block/jar_glass_liquid_step_4", "volume": 0.2 }
     ]
   },
+  "block.item_block.teacup.place": {
+    "subtitle": "subtitles.block.generic.place",
+    "sounds": [
+      { "name": "cobblemon:block/item_block/teacup_place_1", "volume": 0.3 },
+      { "name": "cobblemon:block/item_block/teacup_place_2", "volume": 0.3 },
+      { "name": "cobblemon:block/item_block/teacup_place_3", "volume": 0.3 },
+      { "name": "cobblemon:block/item_block/teacup_place_4", "volume": 0.3 }
+    ]
+  },
+  "block.item_block.teacup.break": {
+    "subtitle": "subtitles.block.generic.break",
+    "sounds": [
+      { "name": "cobblemon:block/item_block/teacup_break_1", "volume": 0.4 },
+      { "name": "cobblemon:block/item_block/teacup_break_2", "volume": 0.4 },
+      { "name": "cobblemon:block/item_block/teacup_break_3", "volume": 0.4 },
+      { "name": "cobblemon:block/item_block/teacup_break_4", "volume": 0.4 }
+    ]
+  },
+  "block.item_block.teacup.step": {
+    "subtitle": "subtitles.block.generic.footsteps",
+    "sounds": [
+      { "name": "cobblemon:block/item_block/teacup_step_1", "volume": 0.2 },
+      { "name": "cobblemon:block/item_block/teacup_step_2", "volume": 0.2 },
+      { "name": "cobblemon:block/item_block/teacup_step_3", "volume": 0.2 },
+      { "name": "cobblemon:block/item_block/teacup_step_4", "volume": 0.2 }
+    ]
+  },
   "move.absorb.actor": {
     "sounds": [ { "name": "cobblemon:move/absorb/absorb_actor", "volume": 0.3 } ]
   },
@@ -1652,6 +1679,18 @@
   },
   "move.horndrill.target_2": {
     "sounds": [ { "name": "cobblemon:move/horndrill/horndrill_target_2", "volume": 1.0 } ]
+  },
+  "move.playrough.actor_1": {
+    "sounds": [ { "name": "cobblemon:move/playrough/playrough_actor_1", "volume": 1.0 } ]
+  },
+  "move.playrough.actor_2": {
+    "sounds": [ { "name": "cobblemon:move/playrough/playrough_actor_2", "volume": 1.0 } ]
+  },
+  "move.playrough.actor_3": {
+    "sounds": [ { "name": "cobblemon:move/playrough/playrough_actor_3", "volume": 1.0 } ]
+  },
+  "move.playrough.target": {
+    "sounds": [ { "name": "cobblemon:move/playrough/playrough_target", "volume": 1.0 } ]
   },
   "move.gigatonhammer.actor": {
     "sounds": [ { "name": "cobblemon:move/gigatonhammer/gigatonhammer_actor", "volume": 1.0 } ]

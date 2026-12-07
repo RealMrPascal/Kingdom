@@ -1,0 +1,64 @@
+{
+	"format_version": "1.10.0",
+	"particle_effect": {
+		"description": {
+			"identifier": "cobblemon:electroball_bullet",
+			"basic_render_parameters": {
+				"material": "particles_alpha",
+				"texture": "textures/particles/moves/electroball"
+			}
+		},
+		"curves": {
+			"variable.scale": {
+				"type": "bezier",
+				"input": "v.particle_age",
+				"horizontal_range": 0.2,
+				"nodes": [0, 0.47, 0.75, 1]
+			}
+		},
+		"events": {
+			"expand": {
+				"particle_effect": {
+					"effect": "cobblemon:electroball_expand",
+					"type": "emitter"
+				}
+			}
+		},
+		"components": {
+			"minecraft:emitter_rate_instant": {
+				"num_particles": 1
+			},
+			"minecraft:emitter_lifetime_once": {
+				"active_time": 1
+			},
+			"minecraft:emitter_lifetime_events": {
+				"timeline": {
+					"0.05": "expand"
+				}
+			},
+			"minecraft:emitter_shape_point": {},
+			"minecraft:particle_lifetime_expression": {
+				"max_lifetime": "((math.clamp(v.target_distance,0.1,15))/20)+0.9"
+			},
+			"minecraft:particle_motion_parametric": {
+				"relative_position": ["-v.target_deltax*((math.clamp((v.particle_age-0.9),0,30)) / (v.particle_lifetime-0.9))", "v.target_deltay*((math.clamp((v.particle_age-0.9),0,30)) / (v.particle_lifetime-0.9))", "-v.target_deltaz*((math.clamp((v.particle_age-0.9),0,30)) / (v.particle_lifetime-0.9))"]
+			},
+			"minecraft:particle_appearance_billboard": {
+				"size": ["0.75*(((v.particle_age<0.2)*math.clamp(v.scale,0,1))+(v.particle_age>=0.2))", "0.75*(((v.particle_age<0.2)*math.clamp(v.scale,0,1))+(v.particle_age>=0.2))"],
+				"facing_camera_mode": "rotate_xyz",
+				"uv": {
+					"texture_width": 192,
+					"texture_height": 24,
+					"flipbook": {
+						"base_UV": [0, 0],
+						"size_UV": [24, 24],
+						"step_UV": [24, 0],
+						"frames_per_second": 20,
+						"max_frame": 8,
+						"loop": true
+					}
+				}
+			}
+		}
+	}
+}

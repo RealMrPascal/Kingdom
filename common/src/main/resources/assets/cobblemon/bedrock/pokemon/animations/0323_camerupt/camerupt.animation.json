@@ -208,6 +208,12 @@
 						"1.0": [10.74, 0, 0]
 					}
 				}
+			},
+			"timeline": {
+				"0.0": "q.run_molang('cobblemon:stepsound_standard_large');",
+				"0.125": "q.run_molang('cobblemon:stepsound_standard_large');",
+				"0.5": "q.run_molang('cobblemon:stepsound_standard_large');",
+				"0.625": "q.run_molang('cobblemon:stepsound_standard_large');"
 			}
 		},
 		"animation.camerupt.ground_run": {
@@ -395,6 +401,10 @@
 				"seat_6_locator": {
 					"rotation": ["0+Math.cos((query.anim_time) * 90 * 16 - 90) * 3", "0+Math.cos((query.anim_time) * 90 * 8) * -3", 0]
 				}
+			},
+			"timeline": {
+				"0.0417": "q.run_molang('cobblemon:stepsound_standard_large');",
+				"0.2917": "q.run_molang('cobblemon:stepsound_standard_large');"
 			}
 		},
 		"animation.camerupt.ride_jump": {

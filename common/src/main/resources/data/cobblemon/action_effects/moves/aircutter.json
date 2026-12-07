@@ -1,0 +1,58 @@
+{
+  "timeline": [
+    {
+      "type": "add_holds",
+      "holds": ["effects"]
+    },
+    {
+      "type": "animation",
+      "animation": ["aircutter", "gust", "special"],
+      "delay": 0.5
+    },
+    {
+      "type": "entity_particles",
+      "effect": "cobblemon:aircutter_actor",
+      "locators": ["root"]
+    },
+    {
+      "type": "pause",
+      "pause": 0.25
+    },
+    {
+      "type": "entity_particles",
+      "effect": "cobblemon:aircutter_actorwind",
+      "locators": ["root"],
+      "targetLocators": ["root"]
+    },
+    {
+      "type": "pause",
+      "pause": 0.5
+    },
+    {
+      "type": "entity_particles",
+      "effect": "cobblemon:aircutter_actorproj",
+      "condition": "q.missed(q.target.uuid) == false",
+      "locators": ["special_attack", "target"],
+      "targetLocators": ["target"]
+    },
+    {
+      "type": "entity_particles",
+      "effect": "cobblemon:aircutter_actormiss",
+      "condition": "q.missed(q.target.uuid) == true",
+      "locators": ["special_attack", "target"],
+      "targetLocators": ["target"]
+    },
+    {
+      "type": "pause",
+      "pause": 0.35
+    },
+    {
+      "type": "remove_holds",
+      "holds": ["effects"]
+    },
+    {
+      "type": "pause",
+      "pause": 1.6
+    }
+  ]
+}

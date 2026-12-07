@@ -919,6 +919,10 @@
 						"1.0": [0, 0, 0]
 					}
 				}
+			},
+			"timeline": {
+				"0.0417": "q.run_molang('cobblemon:stepsound_claw_medium');",
+				"0.5417": "q.run_molang('cobblemon:stepsound_claw_medium');"
 			}
 		},
 		"animation.noivern.ground_run2": {
@@ -1605,6 +1609,10 @@
 						"0.2083": [0, 0, 0]
 					}
 				}
+			},
+			"timeline": {
+				"0.0": "q.run_molang('cobblemon:stepsound_claw_large');",
+				"0.125": "q.run_molang('cobblemon:stepsound_claw_medium');"
 			}
 		},
 		"animation.noivern.ride_ground": {

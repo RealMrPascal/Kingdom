@@ -1341,6 +1341,12 @@
 					"rotation": [-32, 0, 0],
 					"position": [0, -4.7, 0.1]
 				}
+			},
+			"timeline": {
+				"0.0": "q.run_molang('cobblemon:stepsound_standard_large');",
+				"1.0": "q.run_molang('cobblemon:stepsound_standard_large');",
+				"2.0": "q.run_molang('cobblemon:stepsound_standard_large');",
+				"3.0": "q.run_molang('cobblemon:stepsound_standard_large');"
 			}
 		},
 		"animation.slaking.ground_run": {
@@ -2513,6 +2519,12 @@
 						"2.0": [-39, 0, 0]
 					}
 				}
+			},
+			"timeline": {
+				"0.0833": "q.run_molang('cobblemon:stepsound_standard_medium');",
+				"0.5833": "q.run_molang('cobblemon:stepsound_standard_large');",
+				"1.0833": "q.run_molang('cobblemon:stepsound_standard_medium');",
+				"1.5833": "q.run_molang('cobblemon:stepsound_standard_large');"
 			}
 		},
 		"animation.slaking.physical": {

@@ -1,0 +1,49 @@
+{
+  "timeline": [
+    {
+      "type": "add_holds",
+      "holds": ["effects"]
+    },
+    {
+      "type": "entity_particles",
+      "effect": "cobblemon:babydolleyes_actoreye",
+      "locators": ["eye"]
+    },
+    {
+      "type": "pause",
+      "pause": 0.5
+    },
+    {
+      "type": "parallel",
+      "keyframes": [
+        {
+          "type": "entity_particles",
+          "effect": "cobblemon:babydolleyes_actorring",
+          "locators": ["eye"]
+        },
+        {
+          "type": "entity_particles",
+          "effect": "cobblemon:babydolleyes_actorsparkle",
+          "locators": ["eye"]
+        },
+        {
+          "type": "entity_particles",
+          "effect": "cobblemon:babydolleyes_actorrays",
+          "locators": ["eye"]
+        }
+      ]
+    },
+    {
+      "type": "pause",
+      "pause": 1.0
+    },
+    {
+      "type": "remove_holds",
+      "holds": ["effects"]
+    },
+    {
+      "type": "pause",
+      "pause": 1.9
+    }
+  ]
+}

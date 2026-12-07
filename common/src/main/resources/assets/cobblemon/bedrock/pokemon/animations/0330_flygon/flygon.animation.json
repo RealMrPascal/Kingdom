@@ -861,6 +861,10 @@
 					"rotation": [39, 0, 0],
 					"position": [0, 0, 0]
 				}
+			},
+			"timeline": {
+				"0.0": "q.run_molang('cobblemon:stepsound_standard_medium');",
+				"0.75": "q.run_molang('cobblemon:stepsound_standard_medium');"
 			}
 		},
 		"animation.flygon.ground_run": {
@@ -1490,6 +1494,10 @@
 						}
 					}
 				}
+			},
+			"timeline": {
+				"0.2917": "q.run_molang('cobblemon:stepsound_standard_large');",
+				"0.7917": "q.run_molang('cobblemon:stepsound_standard_large');"
 			}
 		},
 		"animation.flygon.air_idle": {

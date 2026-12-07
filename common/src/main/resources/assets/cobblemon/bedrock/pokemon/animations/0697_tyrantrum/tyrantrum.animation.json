@@ -1584,6 +1584,10 @@
 						"2.3333": [0, 0, 0]
 					}
 				}
+			},
+			"timeline": {
+				"1.25": "q.run_molang('cobblemon:stepsound_standard_large');",
+				"2.4583": "q.run_molang('cobblemon:stepsound_standard_large');"
 			}
 		},
 		"animation.tyrantrum.special": {
@@ -4991,6 +4995,12 @@
 				"finger_front_left2": {
 					"rotation": [0, -17.5, 0]
 				}
+			},
+			"timeline": {
+				"0.0": "q.run_molang('cobblemon:stepsound_standard_large');",
+				"1.0": "q.run_molang('cobblemon:stepsound_standard_large');",
+				"2.0": "q.run_molang('cobblemon:stepsound_standard_large');",
+				"3.0": "q.run_molang('cobblemon:stepsound_standard_large');"
 			}
 		},
 		"animation.tyrantrum.ground_run": {
@@ -5963,6 +5973,14 @@
 						"4.0": [0, 0, 0]
 					}
 				}
+			},
+			"timeline": {
+				"0.0": "q.run_molang('cobblemon:stepsound_standard_large');",
+				"0.6667": "q.run_molang('cobblemon:stepsound_standard_large');",
+				"1.3333": "q.run_molang('cobblemon:stepsound_standard_large');",
+				"2.0": "q.run_molang('cobblemon:stepsound_standard_large');",
+				"2.6667": "q.run_molang('cobblemon:stepsound_standard_large');",
+				"3.3333": "q.run_molang('cobblemon:stepsound_standard_large');"
 			}
 		},
 		"animation.tyrantrum.ride_ground_run": {

@@ -7,6 +7,7 @@
   "maleRatio": 0.5,
   "height": 16,
   "weight": 460,
+  "silenceStepSounds": true,
   "pokedex": [
     "cobblemon.species.volcarona.desc"
   ],

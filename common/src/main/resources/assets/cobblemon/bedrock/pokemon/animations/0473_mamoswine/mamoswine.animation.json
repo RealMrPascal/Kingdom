@@ -409,6 +409,10 @@
 					"rotation": [0, "-math.cos(q.anim_time*90*4/1.5-10)*1", "2.5*math.cos(q.anim_time*90*4/1.5-40)*1"],
 					"position": [0, "-math.cos(q.anim_time*90*8/1.5)*1", 0]
 				}
+			},
+			"timeline": {
+				"0.0417": "q.run_molang('cobblemon:stepsound_standard_large');",
+				"0.7917": "q.run_molang('cobblemon:stepsound_standard_large');"
 			}
 		},
 		"animation.mamoswine.ground_run": {
@@ -761,6 +765,12 @@
 						"1.0": [-24.5, 0, 0]
 					}
 				}
+			},
+			"timeline": {
+				"0.0": "q.run_molang('cobblemon:stepsound_standard_large');",
+				"0.375": "q.run_molang('cobblemon:stepsound_standard_large');",
+				"0.5": "q.run_molang('cobblemon:stepsound_standard_large');",
+				"0.9167": "q.run_molang('cobblemon:stepsound_standard_large');"
 			}
 		},
 		"animation.mamoswine.ride_ground_walk": {

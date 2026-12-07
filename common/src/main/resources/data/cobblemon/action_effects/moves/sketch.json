@@ -1,0 +1,41 @@
+{
+  "timeline": [
+    {
+      "type": "add_holds",
+      "holds": ["effects"]
+    },
+    {
+      "type": "animation",
+      "animation": ["sketch", "special"],
+      "delay": 1.1
+    },
+    {
+      "type": "entity_particles",
+      "effect": "cobblemon:sketch_actor",
+      "locators": ["tail_tip"]
+    },
+    {
+      "type": "pause",
+      "pause": 0.1
+    },
+    {
+      "type": "entity_particles",
+      "entityCondition": "q.entity.is_user == false && q.missed(q.entity.uuid) == false",
+      "effect": "cobblemon:sketch_actorhit",
+      "locators": ["target"]
+    },
+    {
+      "type": "entity_particles",
+      "effect": "cobblemon:sketch_actoreffect",
+      "locators": ["middle"]
+    },
+    {
+      "type": "remove_holds",
+      "holds": ["effects"]
+    },
+    {
+      "type": "pause",
+      "pause": 1.6
+    }
+  ]
+}

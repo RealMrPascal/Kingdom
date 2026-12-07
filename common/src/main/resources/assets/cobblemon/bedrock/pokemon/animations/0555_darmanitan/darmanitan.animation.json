@@ -1318,6 +1318,12 @@
 				"right_eyebrow2": {
 					"rotation": [0, 0, "0-math.sin(q.anim_time*90*20-40)*0.5"]
 				}
+			},
+			"timeline": {
+				"0.1667": "q.run_molang('cobblemon:stepsound_minecraft');",
+				"0.25": "q.run_molang('cobblemon:stepsound_standard_large');",
+				"0.8333": "q.run_molang('cobblemon:stepsound_minecraft');",
+				"0.9167": "q.run_molang('cobblemon:stepsound_standard_large');"
 			}
 		},
 		"animation.darmanitan.ground_run": {
@@ -2188,6 +2194,10 @@
 				"right_eyebrow2": {
 					"rotation": [0, 0, "0-math.sin(q.anim_time*90*20-40)*0.5"]
 				}
+			},
+			"timeline": {
+				"0.1667": "q.run_molang('cobblemon:stepsound_standard_large');",
+				"0.875": "q.run_molang('cobblemon:stepsound_standard_large');"
 			}
 		},
 		"animation.darmanitan.cry": {

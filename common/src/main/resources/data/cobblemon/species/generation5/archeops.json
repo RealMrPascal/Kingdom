@@ -7,6 +7,7 @@
   "maleRatio": 0.875,
   "height": 14,
   "weight": 320,
+  "silenceStepSounds": true,
   "pokedex": [
     "cobblemon.species.archeops.desc"
   ],

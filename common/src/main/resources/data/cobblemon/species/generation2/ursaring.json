@@ -6,6 +6,7 @@
   "maleRatio": 0.5,
   "height": 18,
   "weight": 1258,
+  "silenceStepSounds": true,
   "pokedex": [
     "cobblemon.species.ursaring.desc"
   ],

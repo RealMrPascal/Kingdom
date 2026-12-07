@@ -13,6 +13,7 @@ import com.cobblemon.mod.common.api.gui.MultiLineLabelK
 import com.cobblemon.mod.common.api.gui.blitk
 import com.cobblemon.mod.common.api.text.*
 import com.cobblemon.mod.common.client.CobblemonResources
+import com.cobblemon.mod.common.client.gui.summary.ScrollableTextBox
 import com.cobblemon.mod.common.client.gui.summary.widgets.SoundlessWidget
 import com.cobblemon.mod.common.client.gui.summary.widgets.common.reformatNatureTextIfMinted
 import com.cobblemon.mod.common.client.gui.summary.widgets.screens.stats.StatWidget.Companion.SCALE
@@ -27,6 +28,7 @@ import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.GuiGraphics
 import net.minecraft.network.chat.Component
 import net.minecraft.network.chat.MutableComponent
+import net.minecraft.resources.ResourceLocation
 
 class InfoWidget(
     pX: Int,
@@ -43,6 +45,25 @@ class InfoWidget(
         private const val SIZE_ICON_HEIGHT = 16
 
         private val infoBaseResource = cobblemonResource("textures/gui/summary/summary_info_base.png")
+    }
+
+    private var metDataWidget: ScrollableTextBox = ScrollableTextBox(x + 5, y + 123, 20, 61, 5)
+
+    init {
+        pokemon.metData?.let { metData ->
+            val biome = ResourceLocation.parse(metData.biome.registeredName)
+            val biomeName = Component.translatable("biome.${biome.namespace}.${biome.path}")
+            metDataWidget.setText(lang("ui.info.met_data.${metData.variant.serializedName}",
+            biomeName,
+                metData.date.monthValue,
+                metData.date.dayOfMonth,
+                metData.date.year,
+                metData.level
+            ))
+        } ?: run {
+            metDataWidget.setText(lang("ui.info.met_data.unavailable"))
+        }
+        addWidget(metDataWidget)
     }
 
     override fun renderWidget(context: GuiGraphics, pMouseX: Int, pMouseY: Int, pPartialTicks: Float) {
@@ -162,6 +183,8 @@ class InfoWidget(
             shadow = true
         )
         matrices.popPose()
+
+        metDataWidget.render(context, pMouseX, pMouseY, pPartialTicks)
 
         drawScaledText(
             context = context,

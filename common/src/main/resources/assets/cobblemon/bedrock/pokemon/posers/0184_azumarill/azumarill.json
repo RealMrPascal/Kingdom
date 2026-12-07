@@ -4,39 +4,124 @@
   "profileScale": 0.79,
   "profileTranslation": [0.0, 0.54, 0.0],
   "rootBone": "azumarill",
-  "animations": {},
+  "animations": {
+    "cry": "q.bedrock_stateful('azumarill','cry')",
+    "physical": "q.bedrock_primary('azumarill','physical',q.curve('symmetrical_wide'))",
+    "status": "q.bedrock_primary('azumarill','status',q.curve('symmetrical_wide'))"
+  },
   "poses": {
     "standing": {
       "poseName": "standing",
       "poseTypes": ["STAND", "NONE", "PORTRAIT", "PROFILE"],
+      "isBattle": false,
       "animations": ["q.look('head_ai')", "q.bedrock('azumarill', 'ground_idle')"],
-      "quirks": ["q.bedrock_quirk('azumarill', 'blink')"]
+      "quirks": [
+        "q.bedrock_quirk('azumarill', 'blink')",
+        "q.bedrock_quirk('azumarill','quirk')"
+      ]
+    },
+    "battle-standing": {
+      "poseName": "standing",
+      "poseTypes": ["STAND", "NONE", "PORTRAIT", "PROFILE"],
+      "isBattle": true,
+      "animations": ["q.look('head_ai')", "q.bedrock('azumarill', 'battle_idle')"],
+      "quirks": [
+        "q.bedrock_quirk('azumarill', 'blink')",
+        "q.bedrock_quirk('azumarill','quirk')"
+      ],
+      "namedAnimations": {
+        "cry": "q.bedrock_stateful('azumarill', 'battle_cry')"
+      }
     },
     "walking": {
       "poseName": "walking",
       "poseTypes": ["WALK"],
+      "condition": "!q.is_sprinting",
       "animations": [
         "q.look('head_ai')",
-        "q.biped_walk(0.66, 0.6, 'leg_left', 'leg_right')",
-        "q.bedrock('azumarill', 'ground_idle')"
+        "q.bedrock('azumarill', 'ground_walk')"
       ],
-      "quirks": ["q.bedrock_quirk('azumarill', 'blink')"]
+      "quirks": [
+        "q.bedrock_quirk('azumarill', 'blink')",
+        "q.bedrock_quirk('azumarill','quirk')"
+      ]
     },
-    "swimming": {
+    "running": {
+      "poseTypes": ["WALK"],
+      "condition": "q.is_sprinting",
+      "animations": [
+        "q.look('head_ai')",
+        "q.bedrock('azumarill', 'ground_run')"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('azumarill', 'blink')",
+        "q.bedrock_quirk('azumarill','quirk')"
+      ]
+    },
+    "water-idle": {
       "poseName": "swimming",
-      "poseTypes": ["SWIM", "FLOAT"],
+      "poseTypes": ["FLOAT"],
+      "isTouchingWater": true,
+      "isUnderWater": true,
       "animations": [
         "q.look('head_ai')",
         "q.bedrock('azumarill', 'water_idle')"
       ],
-      "quirks": ["q.bedrock_quirk('azumarill', 'blink')"]
+      "quirks": [
+        "q.bedrock_quirk('azumarill', 'blink')",
+        "q.bedrock_quirk('azumarill','quirk')"
+      ]
+    },
+    "water-swim": {
+      "poseName": "swimming",
+      "poseTypes": ["SWIM"],
+      "isTouchingWater": true,
+      "isUnderWater": true,
+      "animations": [
+        "q.look('head_ai')",
+        "q.bedrock('azumarill', 'water_swim')"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('azumarill', 'blink')",
+        "q.bedrock_quirk('azumarill','quirk')"
+      ]
+    },
+    "surfacewater-idle": {
+      "poseName": "swimming",
+      "poseTypes": ["FLOAT"],
+      "isTouchingWater": true,
+      "isUnderWater":false,
+      "animations": [
+        "q.look('head_ai')",
+        "q.bedrock('azumarill', 'watersurface_idle')"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('azumarill', 'blink')",
+        "q.bedrock_quirk('azumarill','quirk')"
+      ]
+    },
+    "surfacewater-swim": {
+      "poseName": "swimming",
+      "poseTypes": ["SWIM"],
+      "isTouchingWater": true,
+      "isUnderWater": false,
+      "animations": [
+        "q.look('head_ai')",
+        "q.bedrock('azumarill', 'watersurface_swim')"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('azumarill', 'blink')",
+        "q.bedrock_quirk('azumarill','quirk')"
+      ]
     },
     "sleep": {
+      "namedAnimations": {"cry": "q.bedrock_stateful('dummy', 'cry')"},
       "poseName": "sleep",
       "poseTypes": ["SLEEP"],
       "animations": [
         "q.bedrock('azumarill', 'sleep')"
-      ]
+      ],
+      "quirks": ["q.bedrock_quirk('azumarill','sleep_quirk')"]
     }
   }
 }

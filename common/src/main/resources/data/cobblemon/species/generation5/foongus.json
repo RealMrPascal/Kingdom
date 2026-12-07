@@ -1,4 +1,5 @@
 {
+  "shoulderMountable": true,
   "implemented": true,
   "nationalPokedexNumber": 590,
   "name": "Foongus",
@@ -101,6 +102,9 @@
       ]
     },
     "moving": {
+      "walk": {
+        "walkSpeed": "0.14"
+      },
       "swim": {
         "avoidsWater": true
       }

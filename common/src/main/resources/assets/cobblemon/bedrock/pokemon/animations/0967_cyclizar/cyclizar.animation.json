@@ -401,6 +401,10 @@
 				"fingers_right": {
 					"rotation": ["15+Math.cos((query.anim_time)*90*8-130)*-3", 0, 0]
 				}
+			},
+			"timeline": {
+				"0.0": "q.run_molang('cobblemon:stepsound_standard_medium');",
+				"0.5": "q.run_molang('cobblemon:stepsound_standard_medium');"
 			}
 		},
 		"animation.cyclizar.ground_run": {
@@ -795,6 +799,10 @@
 						"0.4167": [0, 0, 0]
 					}
 				}
+			},
+			"timeline": {
+				"0.0833": "q.run_molang('cobblemon:stepsound_standard_medium');",
+				"0.375": "q.run_molang('cobblemon:stepsound_standard_medium');"
 			}
 		},
 		"animation.cyclizar.mount_idle": {
@@ -1201,6 +1209,10 @@
 						}
 					}
 				}
+			},
+			"timeline": {
+				"0.0417": "q.run_molang('cobblemon:stepsound_standard_medium');",
+				"0.5417": "q.run_molang('cobblemon:stepsound_standard_medium');"
 			}
 		},
 		"animation.cyclizar.ride_mount_walk": {

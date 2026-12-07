@@ -1942,10 +1942,9 @@
 					}
 				}
 			},
-			"sound_effects": {
-				"1.1667": {
-					"effect": "zebstrika_cry"
-				}
+			"timeline": {
+				"0.0": "q.run_molang('cobblemon:stepsound_hoof_medium');",
+				"0.5": "q.run_molang('cobblemon:stepsound_hoof_medium');"
 			}
 		},
 		"animation.zebstrika.ground_run": {
@@ -2678,6 +2677,12 @@
 						}
 					}
 				}
+			},
+			"timeline": {
+				"0.0333": "q.run_molang('cobblemon:stepsound_hoof_large');",
+				"0.1": "q.run_molang('cobblemon:stepsound_hoof_medium');",
+				"0.1667": "q.run_molang('cobblemon:stepsound_hoof_medium');",
+				"0.2333": "q.run_molang('cobblemon:stepsound_hoof_medium');"
 			}
 		},
 		"animation.zebstrika.walkspeed_test": {

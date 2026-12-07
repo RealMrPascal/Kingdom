@@ -1,0 +1,115 @@
+{
+  "portraitScale": 2.2,
+  "portraitTranslation": [0, -0.9, 0],
+  "profileScale": 0.7,
+  "profileTranslation": [0, 0.6, 0],
+  "rootBone": "surskit",
+  "animations": {
+    "cry": "q.bedrock_stateful('surskit', 'cry')",
+    "recoil": "q.bedrock_stateful('surskit', 'recoil')"
+  },
+  "poses": {
+    "portrait": {
+      "poseTypes": ["PORTRAIT", "PROFILE", "NONE"],
+      "animations": [
+        "q.bedrock('surskit', 'ground_idle')"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('surskit', 'blink')"
+      ]
+    },
+    "surface-battle-idle": {
+      "poseTypes": ["STAND", "FLOAT"],
+      "isBattle": true,
+      "isTouchingWater": true,
+      "animations": [
+        "q.bedrock('surskit', 'water_surface_battle_idle')"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('surskit', 'blink')"
+      ]
+    },
+    "surface-idle": {
+      "poseTypes": ["STAND", "FLOAT"],
+      "isBattle": false,
+      "isTouchingWater": true,
+      "animations": [
+        "q.bedrock('surskit', 'water_surface_idle')"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('surskit', 'blink')"
+      ]
+    },
+    "battle-standing": {
+      "poseTypes": ["STAND", "FLOAT"],
+      "isBattle": true,
+      "isTouchingWater": false,
+      "animations": [
+        "q.bedrock('surskit', 'battle_idle')"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('surskit', 'blink')"
+      ]
+    },
+    "standing": {
+      "poseTypes": ["STAND", "FLOAT"],
+      "isBattle": false,
+      "isTouchingWater": false,
+      "animations": [
+        "q.bedrock('surskit', 'ground_idle')"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('surskit', 'blink')",
+        "q.bedrock_quirk('surskit', 'quirk')"
+      ]
+    },
+    "surface-walking": {
+      "poseTypes": ["WALK", "SWIM"],
+      "isTouchingWater": true,
+      "animations": [
+        "q.bedrock('surskit', 'water_surface_walk')"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('surskit', 'blink')"
+      ]
+    },
+    "walking": {
+      "poseTypes": ["WALK", "SWIM"],
+      "isTouchingWater": false,
+      "condition": "!q.is_sprinting",
+      "animations": [
+        "q.bedrock('surskit', 'ground_walk')"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('surskit', 'blink')"
+      ]
+    },
+    "running": {
+      "poseTypes": ["WALK", "SWIM"],
+      "isTouchingWater": false,
+      "condition": "q.is_sprinting",
+      "animations": [
+        "q.bedrock('surskit', 'ground_run')"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('surskit', 'blink')"
+      ]
+    },
+    "surface-sleep": {
+      "namedAnimations": {"cry": "q.bedrock_stateful('dummy', 'cry')"},
+      "poseTypes": ["SLEEP"],
+      "isTouchingWater": true,
+      "animations": [
+        "q.bedrock('surskit', 'water_surface_sleep')"
+      ]
+    },
+    "sleep": {
+      "namedAnimations": {"cry": "q.bedrock_stateful('dummy', 'cry')"},
+      "poseTypes": ["SLEEP"],
+      "isTouchingWater": false,
+      "animations": [
+        "q.bedrock('surskit', 'sleep')"
+      ]
+    }
+  }
+}

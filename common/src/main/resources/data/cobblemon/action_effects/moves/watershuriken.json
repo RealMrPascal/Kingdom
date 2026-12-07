@@ -19,8 +19,22 @@
       "targetLocators": ["target"]
     },
     {
+      "type": "entity_molang",
+      "entityCondition": "q.entity.is_user == true && q.missed(q.entity.uuid) == false",
+      "expressions": ["q.sound('move.watershuriken.actor_1');"]
+    },
+    {
       "type": "pause",
-      "pause": 0.5
+      "pause": 0.45
+    },
+    {
+      "type": "entity_molang",
+      "entityCondition": "q.entity.is_user == false && q.missed(q.entity.uuid) == false",
+      "expressions": ["q.sound('move.watershuriken.target_1');"]
+    },
+    {
+      "type": "pause",
+      "pause": 0.05
     },
     {
       "type": "animation",

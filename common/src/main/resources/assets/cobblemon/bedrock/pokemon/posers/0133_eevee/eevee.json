@@ -5,7 +5,8 @@
   "profileTranslation": [0, 0.6, 0],
   "rootBone": "eevee",
   "animations": {
-    "cry": "q.bedrock_stateful('eevee', 'cry')"
+    "cry": "q.bedrock_stateful('eevee', 'cry')",
+    "recoil": "q.bedrock_stateful('eevee', 'recoil')"
   },
   "poses": {
     "standing": {
@@ -16,6 +17,8 @@
         "PROFILE",
         "FLOAT"
       ],
+      "isBattle": false,
+      "isTouchingWater": false,
       "animations": [
         "q.look('head', 1, 1, 70, -45, 45, -45)",
         "q.bedrock('eevee', 'ground_idle')"
@@ -24,18 +27,87 @@
         "q.bedrock_quirk('eevee', 'blink')"
       ]
     },
+    "battle-standing": {
+      "poseTypes":[
+      "STAND"
+        ],
+      "isBattle": true,
+      "isTouchingWater": false,
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('eevee', 'battle_idle')"
+      ]
+    },
     "walking": {
       "poseTypes": [
         "WALK",
         "SWIM"
       ],
+      "condition": "!q.is_sprinting",
+      "isTouchingWater":false,
       "animations": [
         "q.look('head', 1, 1, 70, -45, 45, -45)",
-        "q.bedrock('eevee', 'ground_idle')",
-        "q.quadruped_walk(0.66, 1.4, 'front_leg_left', 'front_leg_right', 'back_leg_left', 'back_leg_right')"
+        "q.bedrock('eevee', 'ground_walk')"
       ],
       "quirks": [
-        "q.bedrock_quirk('eevee', 'blink')"
+        "q.bedrock_quirk('eevee', 'blink')",
+        "q.bedrock_quirk('eevee', 'look_quirk')"
+      ]
+    },
+    "running": {
+      "poseTypes": [
+        "WALK",
+        "SWIM"
+      ],
+      "condition": "q.is_sprinting",
+      "isTouchingWater":false,
+      "animations": [
+        "q.look('head', 1, 1, 70, -45, 45, -45)",
+        "q.bedrock('eevee', 'ground_run')"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('eevee', 'blink')",
+        "q.bedrock_quirk('eevee', 'look_quirk')"
+      ]
+    },
+    "surfacewater_idle": {
+      "poseTypes": [
+        "STAND",
+        "FLOAT"
+      ],
+      "isTouchingWater": true,
+      "isUnderWater": false,
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('eevee', 'surfacewater_idle')"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('eevee', 'blink')",
+        "q.bedrock_quirk('eevee', 'look_quirk')"
+      ]
+    },
+    "surfacewater_swim": {
+      "poseTypes": [
+        "WALK",
+        "SWIM"
+      ],
+      "isTouchingWater": true,
+      "isUnderWater": false,
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('eevee', 'surfacewater_swim')"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('eevee', 'blink')",
+        "q.bedrock_quirk('eevee', 'look_quirk')"
+      ]
+    },
+    "sleep": {
+      "poseTypes": [
+        "SLEEP"
+      ],
+      "animations": [
+        "q.bedrock('eevee', 'sleep')"
       ]
     },
     "shoulder_left": {
@@ -45,7 +117,7 @@
       ],
       "animations": [
         "q.look('head')",
-        "q.bedrock('eevee', 'ground_idle')"
+        "q.bedrock('eevee', 'shoulder_left')"
       ],
       "quirks": [
         "q.bedrock_quirk('eevee', 'blink')"
@@ -53,10 +125,11 @@
       "transformedParts": [
         {
           "part": "body",
-          "position": [5, 0, 0]
+          "position": [0, 0, 0]
         }
       ]
     },
+
     "shoulder_right": {
       "poseName": "shoulder_right",
       "poseTypes": [
@@ -64,7 +137,7 @@
       ],
       "animations": [
         "q.look('head')",
-        "q.bedrock('eevee', 'ground_idle')"
+        "q.bedrock('eevee', 'shoulder_right')"
       ],
       "quirks": [
         "q.bedrock_quirk('eevee', 'blink')"
@@ -72,7 +145,7 @@
       "transformedParts": [
         {
           "part": "body",
-          "position": [-5, 0, 0]
+          "position": [0, 0, 0]
         }
       ]
     }

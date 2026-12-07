@@ -1233,6 +1233,10 @@
 						"-math.clamp(math.sin(q.anim_time*90*1.5-30+180)*10,-10,8)"
 					]
 				}
+			},
+			"timeline": {
+				"0.0": "q.run_molang('cobblemon:stepsound_standard_large');",
+				"1.2917": "q.run_molang('cobblemon:stepsound_standard_large');"
 			}
 		},
 		"animation.bastiodon.ground_run": {
@@ -2821,6 +2825,12 @@
 						}
 					}
 				}
+			},
+			"timeline": {
+				"0.0": "q.run_molang('cobblemon:stepsound_standard_large');",
+				"0.0833": "q.run_molang('cobblemon:stepsound_standard_large');",
+				"0.5": "q.run_molang('cobblemon:stepsound_standard_large');",
+				"0.5833": "q.run_molang('cobblemon:stepsound_standard_large');"
 			}
 		},
 		"animation.bastiodon.battle_idle": {

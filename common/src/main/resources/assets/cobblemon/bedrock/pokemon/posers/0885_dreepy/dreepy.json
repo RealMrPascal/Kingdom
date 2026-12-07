@@ -6,25 +6,48 @@
   "rootBone": "dreepy",
   "animations": {
     "faint": "q.bedrock_primary('dreepy', 'faint', q.curve('one'))",
-    "cry": "q.bedrock_stateful('dreepy', 'cry')"
+    "cry": "q.bedrock_stateful('dreepy', 'cry')",
+    "status": "q.bedrock_primary('dreepy','status',q.curve('symmetrical_wide'))",
+    "physical": "q.bedrock_primary('dreepy','physical',q.curve('symmetrical_wide'))",
+    "special": "q.bedrock_primary('dreepy','special',q.curve('symmetrical_wide'))",
+    "recoil": "q.bedrock_stateful('dreepy','recoil')"
   },
   "poses": {
     "battle-standing": {
       "poseTypes": ["STAND","HOVER"],
       "isBattle": true,
       "animations": ["q.look('head')", "q.bedrock('dreepy', 'battle_idle')"],
-      "quirks": ["q.bedrock_quirk('dreepy', 'blink')"]
+      "quirks": [
+        "q.bedrock_quirk('dreepy', 'blink')",
+        "q.bedrock_quirk('dreepy','quirk')"
+      ]
     },
     "standing": {
       "poseTypes": ["STAND", "NONE", "PORTRAIT", "PROFILE","HOVER"],
       "isBattle": false,
       "animations": ["q.look('head')", "q.bedrock('dreepy', 'ground_idle')"],
-      "quirks": ["q.bedrock_quirk('dreepy', 'blink')"]
+      "quirks": [
+        "q.bedrock_quirk('dreepy', 'blink')",
+        "q.bedrock_quirk('dreepy','quirk')"
+      ]
     },
     "walking": {
       "poseTypes": ["WALK","FLY"],
+      "condition": "!q.is_sprinting",
       "animations": ["q.look('head')", "q.bedrock('dreepy', 'ground_walk')"],
-      "quirks": ["q.bedrock_quirk('dreepy', 'blink')"]
+      "quirks": [
+        "q.bedrock_quirk('dreepy', 'blink')",
+        "q.bedrock_quirk('dreepy','quirk')"
+      ]
+    },
+    "running": {
+      "poseTypes": ["WALK","FLY"],
+      "condition": "q.is_sprinting",
+      "animations": ["q.bedrock('dreepy','ground_run')"],
+      "quirks": [
+        "q.bedrock_quirk('dreepy', 'blink')",
+        "q.bedrock_quirk('dreepy','quirk')"
+      ]
     },
     "sleep": {
       "poseTypes": ["SLEEP"],
@@ -33,22 +56,28 @@
     "shoulder_left": {
       "poseTypes": ["SHOULDER_LEFT"],
       "animations": ["q.look('head')", "q.bedrock('dreepy', 'shoulder_left')"],
-      "quirks": ["q.bedrock_quirk('dreepy', 'blink')"],
+      "quirks": [
+        "q.bedrock_quirk('dreepy', 'blink')",
+        "q.bedrock_quirk('dreepy','quirk')"
+      ],
       "transformedParts": [
         {
           "part": "body",
-          "position": [3, 0, 0]
+          "position": [0, 0, 0]
         }
       ]
     },
     "shoulder_right": {
       "poseTypes": ["SHOULDER_RIGHT"],
       "animations": ["q.look('head')", "q.bedrock('dreepy', 'shoulder_right')"],
-      "quirks": ["q.bedrock_quirk('dreepy', 'blink')"],
+      "quirks": [
+        "q.bedrock_quirk('dreepy', 'blink')",
+        "q.bedrock_quirk('dreepy','quirk')"
+      ],
       "transformedParts": [
         {
           "part": "body",
-          "position": [-3, 0, 0]
+          "position": [0, 0, 0]
         }
       ]
     }

@@ -863,6 +863,12 @@
 						"1.8333": [0, 0, 0]
 					}
 				}
+			},
+			"timeline": {
+				"0.4167": "q.run_molang('cobblemon:stepsound_hoof_large');",
+				"0.7917": "q.run_molang('cobblemon:stepsound_hoof_large');",
+				"1.4583": "q.run_molang('cobblemon:stepsound_hoof_large');",
+				"1.8333": "q.run_molang('cobblemon:stepsound_hoof_large');"
 			}
 		},
 		"animation.mudsdale.ground_run": {
@@ -1439,6 +1445,12 @@
 						"0.9167": [0, 0, 0]
 					}
 				}
+			},
+			"timeline": {
+				"0.0": "q.run_molang('cobblemon:stepsound_hoof_medium');",
+				"0.4583": "q.run_molang('cobblemon:stepsound_hoof_large');",
+				"0.7083": "q.run_molang('cobblemon:stepsound_hoof_large');",
+				"0.7917": "q.run_molang('cobblemon:stepsound_hoof_medium');"
 			}
 		},
 		"animation.mudsdale.ride_ground_walk": {

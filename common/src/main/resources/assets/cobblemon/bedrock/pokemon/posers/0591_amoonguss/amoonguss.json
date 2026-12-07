@@ -4,26 +4,49 @@
   "profileScale": 0.66,
   "profileTranslation": [0.01, 0.74, 0],
   "rootBone": "amoonguss",
+  "animations":{
+    "cry": "q.bedrock_stateful('amoonguss','cry')",
+    "recoil": "q.bedrock_stateful('amoonguss','recoil')",
+    "physical": "q.bedrock_primary('amoonguss','physical',q.curve('symmetrical_wide'))",
+    "special": "q.bedrock_primary('amoonguss','special',q.curve('symmetrical_wide'))",
+    "status": "q.bedrock_primary('amoonguss','status',q.curve('symmetrical_wide'))",
+    "faint": "q.bedrock_primary('amoonguss','faint',q.curve('one'))"
+  },
   "poses": {
     "standing": {
       "poseTypes": ["STAND", "NONE", "PORTRAIT", "PROFILE"],
+      "isBattle": false,
       "animations": [
         "q.bedrock('amoonguss', 'ground_idle')"
       ],
       "quirks": [
         "q.bedrock_quirk('amoonguss', 'blink')"
       ]
+    },"battle-standing": {
+      "poseTypes": ["STAND", "NONE", "PORTRAIT", "PROFILE"],
+      "isBattle": true,
+      "animations": [
+        "q.bedrock('amoonguss', 'battle_idle')"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('amoonguss', 'blink')",
+        "q.bedrock_quirk('amoonguss','battle_quirk')"
+      ],
+      "namedAnimations": {
+        "cry": "q.bedrock_stateful('amoonguss', 'battle_cry')"
+      }
     },
     "walking": {
       "poseTypes": ["WALK"],
       "animations": [
-        "q.bedrock('amoonguss', 'ground_idle')"
+        "q.bedrock('amoonguss', 'ground_walk')"
       ],
       "quirks": ["q.bedrock_quirk('amoonguss', 'blink')"]
     },
     "sleep": {
       "poseTypes": ["SLEEP"],
-      "animations": ["q.bedrock('amoonguss', 'sleep')"]
+      "animations": ["q.bedrock('amoonguss', 'sleep')"],
+      "namedAnimations": {"cry": "q.bedrock_stateful('dummy', 'cry')"}
     }
   }
  }

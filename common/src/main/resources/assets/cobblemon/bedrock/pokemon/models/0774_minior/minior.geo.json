@@ -188,6 +188,14 @@
 					]
 				},
 				{
+					"name": "locator_eye_left",
+					"parent": "eye_left",
+					"pivot": [2.5, 8.75, -5],
+					"locators": {
+						"eye2": [2.5, 8.75, -5]
+					}
+				},
+				{
 					"name": "eye_right",
 					"parent": "eyes",
 					"pivot": [-2.5, 8.75, -5],
@@ -196,6 +204,14 @@
 						{"origin": [-6, 6.25, -5], "size": [4, 5, 0], "uv": [110, 29]},
 						{"origin": [-3.5, 7.75, -5], "size": [2, 2, 1], "inflate": 0.02, "uv": [112, 40]}
 					]
+				},
+				{
+					"name": "locator_eye_right",
+					"parent": "eye_right",
+					"pivot": [-2.5, 8.75, -5],
+					"locators": {
+						"eye1": [-2.5, 8.75, -5]
+					}
 				},
 				{
 					"name": "face_ditto",
@@ -251,7 +267,7 @@
 					]
 				},
 				{
-					"name": "locator_physcial",
+					"name": "locator_physical",
 					"parent": "arm_top",
 					"pivot": [0, 17.25, 0],
 					"locators": {

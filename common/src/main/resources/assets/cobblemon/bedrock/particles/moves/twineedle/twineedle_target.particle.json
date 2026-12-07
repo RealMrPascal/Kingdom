@@ -1,0 +1,78 @@
+{
+	"format_version": "1.10.0",
+	"particle_effect": {
+		"description": {
+			"identifier": "cobblemon:twineedle_target",
+			"basic_render_parameters": {
+				"material": "particles_alpha",
+				"texture": "textures/particles/generic/pointjab"
+			}
+		},
+		"curves": {
+			"variable.t": {
+				"type": "linear",
+				"input": "v.emitter_age",
+				"horizontal_range": "v.emitter_lifetime",
+				"nodes": [1.2, -0.5]
+			}
+		},
+		"events": {
+			"impact": {
+				"particle_effect": {
+					"effect": "cobblemon:twineedle_targethit",
+					"type": "particle"
+				}
+			},
+			"bubble": {
+				"particle_effect": {
+					"effect": "cobblemon:twineedle_targetbubble",
+					"type": "emitter"
+				}
+			}
+		},
+		"components": {
+			"minecraft:emitter_rate_steady": {
+				"spawn_rate": 3,
+				"max_particles": 2
+			},
+			"minecraft:emitter_lifetime_once": {
+				"active_time": 0.7
+			},
+			"minecraft:emitter_shape_point": {
+				"offset": ["(v.t)*0.8", 0.6, -1.2],
+				"direction": [0, -5, 10]
+			},
+			"minecraft:particle_lifetime_expression": {
+				"max_lifetime": 0.2
+			},
+			"minecraft:particle_lifetime_events": {
+				"timeline": {
+					"0.04": "impact",
+					"0.10": "bubble"
+				}
+			},
+			"minecraft:particle_initial_speed": 12,
+			"minecraft:particle_motion_dynamic": {
+				"linear_drag_coefficient": 10
+			},
+			"minecraft:particle_appearance_billboard": {
+				"size": [0.75, 0.17188],
+				"facing_camera_mode": "lookat_direction",
+				"uv": {
+					"texture_width": 48,
+					"texture_height": 44,
+					"flipbook": {
+						"base_UV": [0, 0],
+						"size_UV": [48, 11],
+						"step_UV": [0, 11],
+						"frames_per_second": 20,
+						"max_frame": 4
+					}
+				}
+			},
+			"minecraft:particle_appearance_tinting": {
+				"color": [0.68627, 0, 0.93333, 1]
+			}
+		}
+	}
+}

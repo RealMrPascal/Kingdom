@@ -507,8 +507,6 @@ object VaryingModelRepository {
         inbuilt("jangmo-o", ::JangmoOModel)
         inbuilt("hakamo-o", ::HakamoOModel)
         inbuilt("kommo-o", ::KommoOModel)
-        inbuilt("trapinch", ::TrapinchModel)
-        inbuilt("vibrava", ::VibravaModel)
         inbuilt("larvitar", ::LarvitarModel)
         inbuilt("pupitar", ::PupitarModel)
         inbuilt("impidimp", ::ImpidimpModel)

@@ -28,10 +28,20 @@
     },
     "walking": {
       "poseTypes": ["WALK","FLY"],
+      "condition": "!q.is_sprinting",
       "animations": ["q.look('head')", "q.bedrock('drakloak', 'ground_walk')"],
       "quirks": [
         "q.bedrock_quirk('drakloak', 'blink')",
         "q.bedrock_quirk('drakloak', 'blink2')"
+      ]
+    },
+    "running": {
+      "poseTypes": ["WALK","FLY"],
+      "condition": "q.is_sprinting",
+      "animations": ["q.bedrock('drakloak','ground_run')"],
+      "quirks": [
+        "q.bedrock_quirk('drakloak', 'blink')",
+        "q.bedrock_quirk('drakloak','quirk')"
       ]
     },
     "sleep": {
