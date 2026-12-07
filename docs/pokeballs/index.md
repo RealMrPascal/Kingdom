@@ -46,7 +46,7 @@ registry is reloaded.
 ### Modifier variants
 
 `modifier.variant` selects the catch-rate formula. The adapter recognizes these
-variants (names are case-insensitive and should be always in lowercase):
+variants (names should be always in lowercase):
 
 | Variant | Fields | Effect |
 | --- | --- | --- |
