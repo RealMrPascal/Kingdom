@@ -2150,6 +2150,21 @@ open class PokemonEntity(
             return
         }
 
+        val mooshtankFeature = this.pokemon.getFeature<StringSpeciesFeature>(DataKeys.IS_MOOSHTANK)
+        if (mooshtankFeature != null && mooshtankFeature.value != "false") {
+            val mushroom = if (mooshtankFeature.value == "brown") Items.BROWN_MUSHROOM else Items.RED_MUSHROOM
+            this.level().playSound(null, this, SoundEvents.SHEEP_SHEAR, shearedSoundCategory, 1.0F, 1.0F)
+            mooshtankFeature.value = "false"
+            this.pokemon.markFeatureDirty(mooshtankFeature)
+            this.pokemon.updateAspects()
+            val count = this.random.nextInt(2) + 1
+            for (j in 0 until count) {
+                val itemEntity = this.spawnAtLocation(mushroom, 1) ?: return
+                jitterDropItem(itemEntity)
+            }
+            return
+        }
+
         val feature = this.pokemon.getFeature<FlagSpeciesFeature>(DataKeys.HAS_BEEN_SHEARED) ?: return
         this.level().playSound(null, this, SoundEvents.SHEEP_SHEAR, shearedSoundCategory, 1.0F, 1.0F)
         feature.enabled = true
@@ -2184,6 +2199,9 @@ open class PokemonEntity(
     override fun readyForShearing(): Boolean {
         if (this.isBusy || this.pokemon.isFainted()) {
             return false
+        }
+        if (this.pokemon.aspects.any { it.contains("mooshtank") && !it.contains("mooshtank-false") }) {
+            return true
         }
         val slowpokeRegrowthFeature = SlowpokeTailRegrowthSpeciesFeatureProvider.getFromPokemon(pokemon)
         return if (slowpokeRegrowthFeature != null && slowpokeRegrowthFeature.regrowthSeconds > 0) {
