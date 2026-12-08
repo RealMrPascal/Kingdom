@@ -40,8 +40,6 @@ object CobblemonMemories {
     @JvmField
     val DIALOGUES = register<List<ActiveDialogue>>("npc_dialogues")
     @JvmField
-    val ACTIVE_ACTION_EFFECT = register<ActionEffectContext>("active_action_effect")
-    @JvmField
     val POTENTIAL_MATE = register<PokemonEntity>("potential_mate")
     @JvmField
     val MATE_SCAN_COOLDOWN = register("mate_scan_cooldown", PrimitiveCodec.BOOL)

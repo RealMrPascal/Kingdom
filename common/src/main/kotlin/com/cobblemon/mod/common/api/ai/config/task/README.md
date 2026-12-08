@@ -111,13 +111,6 @@ It will rely on the brain schedule to decide what activity to switch back to (us
 ### look_at_speaker
 The 'look_at_speaker' type creates a task that will set the entity's look target to the speaker of the dialogue.
 
-### switch_to_action_effect
-The 'switch_to_action_effect' type creates a task that will switch the entity to the action effect activity when it is performing an action effect.
-
-### switch_from_action_effect
-The 'switch_from_action_effect' type creates a task that will switch the entity from the action effect activity when it is no longer performing an action effect.
-It will rely on the brain schedule to decide what activity to switch back to (usually idle).
-
 ### switch_to_fight
 The 'switch_to_fight' type creates a task that will switch the entity to the fight activity when it has an attack target.
 - `condition`: A MoLang expression (with `q.entity` as the entity) that determines if this entire task should exist on the entity or not. This runs at the time of entity creation, not on tick.

@@ -260,8 +260,6 @@ class NPCEntity(world: Level) : AgeableMob(CobblemonEntities.NPC, world), Posabl
     val battleIds: Set<UUID>
         get() = entityData.get(BATTLE_IDS)
 
-    var actionEffect: ActionEffectContext? = null
-
     /** Essentially a cached form of what was serialized to make memory reloads still work despite dynamic brain activities on class change. */
     private var brainDynamic: Dynamic<*>? = null
 

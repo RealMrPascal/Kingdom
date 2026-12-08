@@ -73,8 +73,6 @@ interface TaskConfig {
             cobblemonResource("switch_to_chatting") to SwitchToChattingTaskConfig::class.java,
             cobblemonResource("switch_from_chatting") to SwitchFromChattingTaskConfig::class.java,
             cobblemonResource("look_at_speaker") to LookAtSpeakerTaskConfig::class.java,
-            cobblemonResource("switch_to_action_effect") to SwitchToActionEffectTaskConfig::class.java,
-            cobblemonResource("switch_from_action_effect") to SwitchFromActionEffectTaskConfig::class.java,
             cobblemonResource("exit_battle_when_hurt") to ExitBattleWhenHurtTaskConfig::class.java,
             cobblemonResource("switch_to_panic_when_hurt") to SwitchToPanicWhenHurtTaskConfig::class.java,
             cobblemonResource("switch_to_panic_when_hostiles_nearby") to SwitchToPanicWhenHostilesNearbyTaskConfig::class.java,

@@ -27,8 +27,6 @@
           "switch_to_chatting",
           "switch_from_chatting",
           "look_at_speaker",
-          "switch_to_action_effect",
-          "switch_from_action_effect",
           "exit_battle_when_hurt",
           "switch_to_panic_when_hurt",
           "switch_to_panic_when_hostiles_nearby",

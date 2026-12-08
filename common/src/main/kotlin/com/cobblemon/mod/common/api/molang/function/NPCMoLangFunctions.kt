@@ -224,6 +224,7 @@ object NPCMoLangFunctions : AbstractMoLangFunctionHolder<NPCEntity>() {
             runtime.environment.cloneFrom(params.environment)
             runtime.withNPCValue(value = npc)
             val actionEffect = ActionEffects.actionEffects[params.getString(0).asIdentifierDefaultingNamespace()]
+            val script = params.getStringOrNull(1)?.asIdentifierDefaultingNamespace()
             if (actionEffect != null) {
                 val context =
                     ActionEffectContext(
@@ -232,14 +233,10 @@ object NPCMoLangFunctions : AbstractMoLangFunctionHolder<NPCEntity>() {
                         runtime = runtime,
                         level = npc.level(),
                     )
-                npc.actionEffect = context
-                npc.brain.setMemory(CobblemonMemories.ACTIVE_ACTION_EFFECT, context)
-                npc.brain.setActiveActivityIfPossible(CobblemonActivities.ACTION_EFFECT)
-                actionEffect.run(context).thenRun {
-                    val npcActionEffect = npc.brain.getMemory(CobblemonMemories.ACTIVE_ACTION_EFFECT).orElse(null)
-                    if (npcActionEffect == context && npc.brain.isActive(CobblemonActivities.ACTION_EFFECT)) {
-                        npc.brain.eraseMemory(CobblemonMemories.ACTIVE_ACTION_EFFECT)
-                        npc.actionEffect = null
+
+                actionEffect.run(context).thenAccept {
+                    if (script != null) {
+                        CobblemonScripts.run(script, runtime)
                     }
                 }
 

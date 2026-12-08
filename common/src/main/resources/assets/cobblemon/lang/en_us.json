@@ -3882,8 +3882,6 @@
   "cobblemon.behaviour.fights_melee.desc": "Can move to and attack a target with melee.",
   "cobblemon.behaviour.floats.name": "Stays Afloat",
   "cobblemon.behaviour.floats.desc": "Keeps itself above water when submerged.",
-  "cobblemon.behaviour.does_action_effects.name": "Action Effect Support",
-  "cobblemon.behaviour.does_action_effects.desc": "Pauses idle activity when running action effects.",
   "cobblemon.behaviour.panics.name": "Panics",
   "cobblemon.behaviour.panics.desc": "Panics when hurt or near hostiles.",
   "cobblemon.behaviour.retaliates.name": "Retaliates",
