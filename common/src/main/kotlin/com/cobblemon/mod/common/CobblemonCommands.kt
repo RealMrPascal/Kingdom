@@ -81,5 +81,6 @@ object CobblemonCommands {
         // with a certain system environment variable set
         CobblemonInfoCommand.register(dispatcher)
         DebugCobblemonAICommand.register(dispatcher)
+        DebugCobblemonMoveCollisionCommand.register(dispatcher)
     }
 }

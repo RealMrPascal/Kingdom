@@ -10,6 +10,7 @@ package com.cobblemon.mod.common.platform.events
 
 import com.cobblemon.mod.common.api.reactive.CancelableObservable
 import com.cobblemon.mod.common.api.reactive.EventObservable
+import net.minecraft.world.entity.Entity
 
 /**
  * A class for our converted events from platform specific to a trigger on common.
@@ -71,6 +72,9 @@ object PlatformEvents {
     val CLIENT_ENTITY_LOAD = EventObservable<ClientEntityEvent.Load>()
     @JvmField
     val CLIENT_ENTITY_UNLOAD = EventObservable<ClientEntityEvent.Unload>()
+
+    @JvmField
+    val SERVER_ENTITY_UNLOAD = EventObservable<Entity>()
 
     @JvmField
     val RENDER = EventObservable<RenderEvent>()

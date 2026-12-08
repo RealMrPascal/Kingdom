@@ -8,7 +8,7 @@
 
 package com.cobblemon.mod.common.client.render.entity
 
-import com.cobblemon.mod.common.pokemon.ai.moves.AreaOfEffectMove
+import com.cobblemon.mod.common.client.CobblemonClient
 import com.mojang.blaze3d.vertex.PoseStack
 import com.mojang.blaze3d.vertex.VertexConsumer
 import net.minecraft.client.renderer.MultiBufferSource
@@ -36,7 +36,10 @@ class RealtimeAoeEntityRenderer(
     ) {
 
         val consumer = buffer.getBuffer(RenderType.lines())
-        if (true) {
+        if (CobblemonClient.renderRealTimeMoveCollisions && entity.shape != null) {
+            // TODO: client must track if it's rendering the collisionShapes.
+            // This means that the server should send back a packet on successfully executing the
+            // debugcobblemonCollisionShapes to set the render flag on the client
             entity.shape?.debugRender(poseStack, consumer)
         }
 
@@ -89,55 +92,8 @@ class RealtimeAoeEntityRenderer(
             .setNormal(pose, nx, ny, nz)
     }
 
-    private fun drawSphere(
-        poseStack: PoseStack,
-        consumer: VertexConsumer,
-        radius: Float,
-        segments: Int,
-        r: Float,
-        g: Float,
-        b: Float,
-        a: Float
-    ) {
-        val step = (Math.PI * 2.0 / segments)
 
-        for (i in 0 until segments) {
-
-            val a0 = (i * step).toFloat()
-            val a1 = ((i + 1) * step).toFloat()
-
-            val c0 = cos(a0)
-            val s0 = sin(a0)
-
-            val c1 = cos(a1)
-            val s1 = sin(a1)
-
-            // XZ circle
-            line(
-                poseStack, consumer,
-                radius * c0, 0f, radius * s0,
-                radius * c1, 0f, radius * s1,
-                r, g, b, a
-            )
-
-            // XY circle
-            line(
-                poseStack, consumer,
-                radius * c0, radius * s0, 0f,
-                radius * c1, radius * s1, 0f,
-                r, g, b, a
-            )
-
-            // YZ circle
-            line(
-                poseStack, consumer,
-                0f, radius * c0, radius * s0,
-                0f, radius * c1, radius * s1,
-                r, g, b, a
-            )
-        }
-    }
-
+    // TODO: move into a CylinderShape class
     private fun drawCylinder(
         poseStack: PoseStack,
         consumer: VertexConsumer,

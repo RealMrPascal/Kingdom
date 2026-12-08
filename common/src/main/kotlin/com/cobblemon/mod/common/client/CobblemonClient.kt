@@ -113,6 +113,7 @@ object CobblemonClient {
     var teamData = ClientPlayerTeamData()
     var biggerBrainDebugData: BiggerBrainState? = null
     var debuggedEntityId : Int = -1
+    var renderRealTimeMoveCollisions : Boolean = false
 
     /*var posableModelRepositories = listOf(
         PokemonModelRepository,

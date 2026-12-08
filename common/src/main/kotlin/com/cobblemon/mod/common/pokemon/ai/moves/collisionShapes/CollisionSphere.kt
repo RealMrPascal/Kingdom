@@ -24,8 +24,8 @@ class CollisionSphere(
 
     override val typeId = cobblemonResource("collision_sphere")
 
-    var renderSegments = 20
-    var drawColour = floatArrayOf(1.0f, 0.0f, 0.0f) // default red
+    val renderSegments = 20
+    val drawColour = floatArrayOf(1.0f, 0.0f, 0.0f) // default red
 
     override fun intersect(
         position: Vec3,

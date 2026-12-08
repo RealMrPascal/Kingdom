@@ -14,9 +14,11 @@ import com.cobblemon.mod.common.platform.events.ServerEvent
 import com.cobblemon.mod.common.platform.events.ServerPlayerEvent
 import com.cobblemon.mod.common.platform.events.ServerPlayerTickEvent
 import com.cobblemon.mod.common.platform.events.ServerTickEvent
+import net.minecraft.server.level.ServerLevel
 import net.minecraft.server.level.ServerPlayer
 import net.neoforged.bus.api.SubscribeEvent
 import net.neoforged.neoforge.common.NeoForge
+import net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent
 import net.neoforged.neoforge.event.entity.player.PlayerEvent
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent
@@ -89,13 +91,21 @@ object NeoForgePlatformEventHandler {
     }
 
     @SubscribeEvent
+    fun onEntityLeave(e: EntityLeaveLevelEvent) {
+        if (e.level is ServerLevel) {
+            PlatformEvents.SERVER_ENTITY_UNLOAD.post(e.entity)
+        }
+    }
+
+    @SubscribeEvent
     fun onDeath(e: LivingDeathEvent) {
-        val player = e.entity as? ServerPlayer ?: return
-        PlatformEvents.PLAYER_DEATH.postThen(
-            event = ServerPlayerEvent.Death(player),
-            ifSucceeded = {},
-            ifCanceled = { e.isCanceled = true }
-        )
+        if (e.entity as? ServerPlayer != null) {
+            PlatformEvents.PLAYER_DEATH.postThen(
+                event = ServerPlayerEvent.Death(e.entity as ServerPlayer),
+                ifSucceeded = {},
+                ifCanceled = { e.isCanceled = true }
+            )
+        }
     }
 
     @SubscribeEvent
