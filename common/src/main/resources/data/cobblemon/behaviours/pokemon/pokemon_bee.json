@@ -46,7 +46,12 @@
       "senses": [
         "cobblemon:flower_sense",
         "cobblemon:beehive_sense",
-        "cobblemon:sacc_leaf_sense"
+        "cobblemon:sacc_leaf_sense",
+        {
+          "type": "cobblemon:memory_aspect",
+          "memory": "cobblemon:has_nectar",
+          "aspect": "has_nectar"
+        }
       ]
     }
   ]

@@ -8,6 +8,7 @@
 
 package com.cobblemon.mod.common.api.ai.biggerbrain.sense
 
+import com.bedrockk.molang.runtime.MoLangRuntime
 import com.cobblemon.mod.common.api.ai.biggerbrain.BiggerBrain
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.ai.memory.MemoryModuleType
