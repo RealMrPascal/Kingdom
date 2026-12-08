@@ -29,7 +29,7 @@ enum class DistractionType {
     ;
 
     companion object {
-        fun above(distractionType: DistractionType): Set<DistractionType> = entries.filter { it.ordinal > distractionType.ordinal }.toSet()
+        fun atOrAbove(distractionType: DistractionType): Set<DistractionType> = entries.filter { it.ordinal > distractionType.ordinal }.toSet()
         fun below(distractionType: DistractionType): Set<DistractionType> = entries.filter { it.ordinal < distractionType.ordinal }.toSet()
     }
 }

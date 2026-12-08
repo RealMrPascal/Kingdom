@@ -33,7 +33,7 @@ import net.minecraft.world.entity.ai.sensing.SensorType
  * @author Hiroku
  * @since December 2nd, 2024
  */
-class RunScript : SingleTaskConfig {
+class RunScriptTaskConfig : SingleTaskConfig {
     companion object {
         const val SCRIPT_CATEGORY = "script"
     }
@@ -54,7 +54,7 @@ class RunScript : SingleTaskConfig {
         it.group(
             it.registered(MemoryModuleType.LOOK_TARGET) // I think I need to have at least something here?
         ).apply(it) { _ ->
-            Trigger { world, entity, _ ->
+            Trigger { _, entity, _ ->
                 mainThreadRuntime.withQueryValue("entity", entity.asMostSpecificMoLangValue())
                 return@Trigger CobblemonScripts.run(
                     identifier = script.resolveString(mainThreadRuntime).asIdentifierDefaultingNamespace(),

@@ -145,6 +145,7 @@ object EntityMoLangFunctions : AbstractMoLangFunctionHolder<Entity>() {
             entity.addTag(tag)
             DoubleValue.ONE
         }
+        functions["eye_height"] = { _ -> DoubleValue(entity.eyeHeight) }
         functions["remove_tag"] = { params ->
             val tag = params.getString(0)
             entity.removeTag(tag)

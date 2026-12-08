@@ -59,7 +59,7 @@ class LookAtSpeaker(
             fixation = brain.fixate(
                 LookAndLockFixation(
                     lookingTracker = LookingTracker.forTargetEntity(entity, lookEntity, trackEyeHeight = true),
-                    distractionTypes = DistractionType.above(DistractionType.IDLE_BOREDOM),
+                    distractionTypes = DistractionType.atOrAbove(DistractionType.COMFORT),
                     condition = { lookEntity in getChattingPlayers(entity, brain) },
                     description = "Look at chatting player"
                 )

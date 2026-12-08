@@ -9,6 +9,7 @@
 package com.cobblemon.mod.common.api.molang.function
 
 import com.bedrockk.molang.runtime.MoParams
+import com.bedrockk.molang.runtime.struct.QueryStruct
 import com.bedrockk.molang.runtime.struct.VariableStruct
 import com.bedrockk.molang.runtime.value.DoubleValue
 import com.bedrockk.molang.runtime.value.MoValue
@@ -16,8 +17,16 @@ import com.cobblemon.mod.common.Cobblemon
 import com.cobblemon.mod.common.CobblemonMemories
 import com.cobblemon.mod.common.api.ai.CobblemonBlockPosTracker
 import com.cobblemon.mod.common.api.ai.CobblemonWanderControl
+import com.cobblemon.mod.common.api.ai.biggerbrain.LookingTracker
+import com.cobblemon.mod.common.api.ai.biggerbrain.RegularMovementTracker
+import com.cobblemon.mod.common.api.ai.biggerbrain.distraction.DistractionType
+import com.cobblemon.mod.common.api.ai.biggerbrain.fixation.LookAndMoveFixation
+import com.cobblemon.mod.common.api.ai.movement.MovementIntent
+import com.cobblemon.mod.common.api.ai.movement.TraversalPolicy
 import com.cobblemon.mod.common.api.ai.movement.createMovementStruct
+import com.cobblemon.mod.common.api.molang.MoLangFunctions.addFunctions
 import com.cobblemon.mod.common.api.molang.ObjectValue
+import com.cobblemon.mod.common.entity.MoLangScriptingEntity
 import com.cobblemon.mod.common.entity.npc.NPCEntity
 import com.cobblemon.mod.common.entity.pokemon.PokemonEntity
 import com.cobblemon.mod.common.util.asIdentifierDefaultingNamespace
@@ -26,6 +35,7 @@ import com.cobblemon.mod.common.util.getBooleanOrNull
 import com.cobblemon.mod.common.util.getDoubleOrNull
 import com.cobblemon.mod.common.util.getIntOrNull
 import com.cobblemon.mod.common.util.getMemorySafely
+import com.cobblemon.mod.common.util.getStringOrNull
 import com.cobblemon.mod.common.util.hasMemoryFromString
 import com.cobblemon.mod.common.util.isDoingActivityFromString
 import com.cobblemon.mod.common.util.isLookingAt
@@ -264,6 +274,17 @@ object LivingEntityMoLangFunctions : AbstractMoLangFunctionHolder<LivingEntity>(
             DoubleValue.ZERO
         }
 
+        if (entity is MoLangScriptingEntity) {
+            val struct = QueryStruct(hashMapOf())
+            functions["bigger_brain"] = {
+                // lazy loads because this can happen before brain initialization
+                if (struct.functions.isEmpty()) {
+                    struct.addFunctions(BiggerBrainMoLangFunctions.attach(entity.biggerBrain))
+                }
+                struct
+            }
+        }
+
         when (entity) {
             is PathfinderMob -> {
                 functions["walk_to"] = { params ->
@@ -272,18 +293,36 @@ object LivingEntityMoLangFunctions : AbstractMoLangFunctionHolder<LivingEntity>(
                     val z = params.getDouble(2)
                     val speedMultiplier = params.getDoubleOrNull(3) ?: 0.35
 
-                    if (entity.brain.checkMemory(MemoryModuleType.WALK_TARGET, MemoryStatus.REGISTERED)) {
-                        entity.brain.setMemory(
-                            MemoryModuleType.WALK_TARGET,
-                            WalkTarget(Vec3(x, y, z), speedMultiplier.toFloat(), 1),
-                        )
-                        entity.brain.setMemory(
-                            MemoryModuleType.LOOK_TARGET,
-                            BlockPosTracker(Vec3(x, y + entity.eyeHeight, z)),
-                        )
+                    if (entity is MoLangScriptingEntity) {
+                        val intent = params.getStringOrNull(4)?.let { MovementIntent.valueOf(it.uppercase()) } ?: MovementIntent.COMFORT
+                        val walkTarget = WalkTarget(Vec3(x, y, z), speedMultiplier.toFloat(), 0)
+                        val movementTracker = RegularMovementTracker.attempt(entity, walkTarget, TraversalPolicy.forIntent(entity, intent))
+                        if (movementTracker == null) {
+                            DoubleValue.ZERO
+                        } else {
+                            entity.biggerBrain.fixate(
+                                LookAndMoveFixation(
+                                    lookingTracker = LookingTracker.fromNavigationPathOrWalkTarget(entity, walkTarget),
+                                    movementTracker = movementTracker,
+                                    description = "Moving to position",
+                                    distractionTypes = DistractionType.atOrAbove(DistractionType.DAMAGE)
+                                )
+                            )
+                        }
                     } else {
-                        entity.navigation.moveTo(x, y, z, speedMultiplier)
-                        entity.lookControl.setLookAt(Vec3(x, y + entity.eyeHeight, z))
+                        if (entity.brain.checkMemory(MemoryModuleType.WALK_TARGET, MemoryStatus.REGISTERED)) {
+                            entity.brain.setMemory(
+                                MemoryModuleType.WALK_TARGET,
+                                WalkTarget(Vec3(x, y, z), speedMultiplier.toFloat(), 1),
+                            )
+                            entity.brain.setMemory(
+                                MemoryModuleType.LOOK_TARGET,
+                                BlockPosTracker(Vec3(x, y + entity.eyeHeight, z)),
+                            )
+                        } else {
+                            entity.navigation.moveTo(x, y, z, speedMultiplier)
+                            entity.lookControl.setLookAt(Vec3(x, y + entity.eyeHeight, z))
+                        }
                     }
                 }
 

@@ -3,19 +3,13 @@
   "description": "cobblemon.behaviour.stationary.desc",
   "configurations": [
     {
-      "type": "add_memories_and_sensors",
-      "memories": [
-        "minecraft:walk_target"
-      ]
-    },
-    {
-      "type": "add_tasks_to_activity",
-      "activity": "minecraft:idle",
-      "tasksByPriority": {
+      "type": "cobblemon:add",
+      "objectivesByPriority": {
         "1": [
           {
             "type": "run_script",
             "script": "cobblemon:home_walk_task",
+            "description": "Stay at position",
             "variables": [
               {
                 "variableName": "home_x",

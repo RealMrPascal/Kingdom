@@ -12,12 +12,11 @@ import com.cobblemon.mod.common.Cobblemon
 import com.cobblemon.mod.common.CobblemonNetwork.sendPacket
 import com.cobblemon.mod.common.api.permission.CobblemonPermissions
 import com.cobblemon.mod.common.api.text.gray
+import com.cobblemon.mod.common.api.text.plus
 import com.cobblemon.mod.common.api.text.red
 import com.cobblemon.mod.common.api.text.white
 import com.cobblemon.mod.common.entity.MoLangScriptingEntity
-import com.cobblemon.mod.common.entity.pokemon.PokemonEntity
 import com.cobblemon.mod.common.net.messages.client.debug.UpdateTrackedBrainDataPacket
-import com.cobblemon.mod.common.util.commandLang
 import com.cobblemon.mod.common.util.requiresWithPermission
 import com.cobblemon.mod.common.util.traceFirstEntityCollision
 import com.mojang.brigadier.Command
@@ -54,7 +53,7 @@ object DebugCobblemonAICommand {
 
         Cobblemon.serverPlayerDebuggingBrainEntities[player.uuid] = targetEntity.uuid
         targetEntity.biggerBrain.debuggingPlayers.add(player.uuid)
-        player.sendSystemMessage("Debugging ${targetEntity.name}".white())
+        player.sendSystemMessage("Debugging ".white().plus(targetEntity.displayName!!.copy()))
         return Command.SINGLE_SUCCESS
     }
 }

@@ -107,7 +107,8 @@ interface ObjectiveConfig {
             cobblemonResource("rams") to RamTarget.Config::class.java,
             cobblemonResource("randomly_follow_players") to RandomFollowPlayer.Config::class.java,
             cobblemonResource("look_in_direction") to LookInDirection.Config::class.java,
-            cobblemonResource("look_at_speaker") to LookAtSpeaker.Config::class.java
+            cobblemonResource("look_at_speaker") to LookAtSpeaker.Config::class.java,
+            cobblemonResource("run_script") to RunScript.Config::class.java,
             )
     }
 

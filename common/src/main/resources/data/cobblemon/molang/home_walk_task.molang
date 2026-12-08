@@ -1,4 +1,10 @@
-t.should_run = math.mod(q.entity.world.game_time, 20) == 0 && q.entity.is_doing_activity('idle') && !q.entity.has_walk_target;
+t.brain = q.entity.bigger_brain;
+t.brain.is_fixated(v.home_walk_fixation) ? {
+    return 'FIXATED';
+} : !t.brain.can_distract('COMFORT') ? {
+    return 'BLOCKED';
+};
+t.should_run = math.mod(q.entity.world.game_time, 20) == 0;
 t.home_x = q.entity.config.home_x;
 t.home_y = q.entity.config.home_y;
 t.home_z = q.entity.config.home_z;
@@ -6,5 +12,14 @@ t.home_radius = q.entity.config.home_radius;
 
 t.is_too_far_from_home = q.entity.distance_to_pos(t.home_x, t.home_y, t.home_z) > t.home_radius && !(t.home_x == 0 && t.home_y == 0 && t.home_z == 0);
 t.should_run && t.is_too_far_from_home ? {
-    q.entity.walk_to(t.home_x, t.home_y, t.home_z);
+    t.look_tracker = t.brain.looking_tracker(t.home_x, t.home_y + q.entity.eye_height, t.home_z);
+    t.movement_tracker = t.brain.position_movement_tracker(t.home_x, t.home_y, t.home_z, 0.35, 0, 'COMFORT');
+    t.movement_tracker == 0 ? {
+        'Could not make a path home. Tragic news.';
+        return 'INACTIVE';
+    };
+    v.home_walk_fixation = t.brain.look_and_move('DAMAGE', t.look_tracker, t.movement_tracker, 'Moving to home');
+    return 'FIXATED';
+} : {
+    return 'ACTIVE';
 };

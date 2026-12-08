@@ -46,6 +46,7 @@ interface BehaviourConfig {
             cobblemonResource("add_variables") to AddVariablesConfig::class.java,
             cobblemonResource("set_variables") to SetVariablesConfig::class.java,
             cobblemonResource("add_memories_and_sensors") to AddMemoriesAndSensorsConfig::class.java,
+            cobblemonResource("add") to AddConfig::class.java
         )
     }
 
