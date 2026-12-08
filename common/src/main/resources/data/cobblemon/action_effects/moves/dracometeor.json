@@ -37,7 +37,8 @@
                         {
                             "type": "entity_particles",
                             "effect": "cobblemon:dracometeor_accent",
-                            "locator": ["root"]
+                            "locator": ["root"],
+                            "targetLocators": ["root"]
                         },
                         {
                             "type": "pause",
@@ -204,7 +205,8 @@
                         {
                             "type": "entity_particles",
                             "effect": "cobblemon:dracometeor_missaccent",
-                            "locator": ["root"]
+                            "locator": ["root"],
+                            "targetLocators": ["root"]
                         },
                         {
                             "type": "pause",

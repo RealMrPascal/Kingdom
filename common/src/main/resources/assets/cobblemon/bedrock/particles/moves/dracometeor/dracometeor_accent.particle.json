@@ -33,7 +33,7 @@
 				"active_time": 3
 			},
 			"minecraft:emitter_shape_disc": {
-				"offset": [0, 10, 6],
+				"offset": [0, "10+(v.target_deltay-math.mod(v.target_deltay,2))", 6],
 				"radius": 3,
 				"plane_normal": [0, 2, -1],
 				"direction": ["((v.particle_random_2*2)-1)/4", -0.5, "-(1.5+(((v.particle_random_4*2)-1)/2))"]
