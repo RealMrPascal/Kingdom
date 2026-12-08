@@ -7,6 +7,7 @@
   "maleRatio": 0.5,
   "height": 25,
   "weight": 2200,
+  "silenceStepSounds": true,
   "pokedex": [
     "cobblemon.species.lapras.desc"
   ],

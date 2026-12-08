@@ -747,6 +747,10 @@
 						}
 					}
 				}
+			},
+			"timeline": {
+				"0.0833": "q.run_molang('cobblemon:stepsound_hoof_medium');",
+				"0.5833": "q.run_molang('cobblemon:stepsound_hoof_medium');"
 			}
 		},
 		"animation.gogoat.ground_run": {
@@ -1361,6 +1365,12 @@
 						"0.5": [0, -0.24, 0]
 					}
 				}
+			},
+			"timeline": {
+				"0.0": "q.run_molang('cobblemon:stepsound_hoof_medium');",
+				"0.0833": "q.run_molang('cobblemon:stepsound_hoof_heavy');",
+				"0.1667": "q.run_molang('cobblemon:stepsound_hoof_medium');",
+				"0.4167": "q.run_molang('cobblemon:stepsound_hoof_medium');"
 			}
 		},
 		"animation.gogoat.ride_ground_walk": {

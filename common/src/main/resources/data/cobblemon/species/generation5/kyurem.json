@@ -67,6 +67,7 @@
     "72:outrage",
     "80:glaciate",
     "88:sheercold",
+    "form_change:glaciate",
     "tm:aerialace",
     "tm:ancientpower",
     "tm:avalanche",
@@ -237,6 +238,8 @@
         "72:outrage",
         "80:iceburn",
         "88:sheercold",
+        "form_change:fusionflare",
+        "form_change:iceburn",
         "tm:aerialace",
         "tm:ancientpower",
         "tm:avalanche",
@@ -371,6 +374,19 @@
         "herd": {
           "maxSize": 4
         }
+      },
+      "drops": {
+        "amount": 7,
+        "entries": [
+          {
+            "item": "minecraft:packed_ice",
+            "quantityRange": "2-4"
+          },
+          {
+            "item": "minecraft:dragon_breath",
+            "quantityRange": "2-3"
+          }
+        ]
       },
       "nestTypes": [
         "fiery",
@@ -435,6 +451,8 @@
         "72:outrage",
         "80:freezeshock",
         "88:sheercold",
+        "form_change:fusionbolt",
+        "form_change:freezeshock",
         "tm:aerialace",
         "tm:ancientpower",
         "tm:avalanche",
@@ -569,6 +587,19 @@
         "herd": {
           "maxSize": 4
         }
+      },
+      "drops": {
+        "amount": 7,
+        "entries": [
+          {
+            "item": "minecraft:packed_ice",
+            "quantityRange": "2-4"
+          },
+          {
+            "item": "minecraft:dragon_breath",
+            "quantityRange": "2-3"
+          }
+        ]
       },
       "nestTypes": [
         "icy",

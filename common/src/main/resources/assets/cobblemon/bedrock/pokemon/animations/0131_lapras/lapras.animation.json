@@ -612,6 +612,9 @@
 				"locator_target": {
 					"position": [0, 0, -3]
 				}
+			},
+			"timeline": {
+				"0.0": "q.run_molang('cobblemon:stepsound_standard_large');"
 			}
 		},
 		"animation.lapras.ride_ground_walk": {

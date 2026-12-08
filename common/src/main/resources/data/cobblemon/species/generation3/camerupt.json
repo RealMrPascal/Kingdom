@@ -7,6 +7,7 @@
   "maleRatio": 0.5,
   "height": 19,
   "weight": 2200,
+  "silenceStepSounds": true,
   "pokedex": [
     "cobblemon.species.camerupt.desc"
   ],

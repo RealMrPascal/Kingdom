@@ -835,6 +835,10 @@
 						}
 					}
 				}
+			},
+			"timeline": {
+				"0.5": "q.run_molang('cobblemon:stepsound_standard_large');",
+				"1.5": "q.run_molang('cobblemon:stepsound_standard_large');"
 			}
 		},
 		"animation.dragonite.sleep": {

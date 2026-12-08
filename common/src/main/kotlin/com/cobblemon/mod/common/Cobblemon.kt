@@ -292,6 +292,9 @@ object Cobblemon {
             serverPlayerStructs.remove(it.player.uuid)
             serverPlayerDebuggingBrainEntities.remove(it.player.uuid)
         }
+        PlatformEvents.PLAYER_RESPAWN.subscribe {
+            serverPlayerStructs.remove(it.player.uuid)
+        }
         PlatformEvents.PLAYER_DEATH.subscribe {
             PCLinkManager.removeLink(it.player.uuid)
             battleRegistry.getBattleByParticipatingPlayer(it.player)?.stop()

@@ -549,7 +549,7 @@
       "battleOnly": false
     },
     {
-      "name": "!",
+      "name": "Exclamation",
       "primaryType": "psychic",
       "maleRatio": -1,
       "height": 5,
@@ -564,7 +564,7 @@
       "battleOnly": false
     },
     {
-      "name": "?",
+      "name": "Question",
       "primaryType": "psychic",
       "maleRatio": -1,
       "height": 5,

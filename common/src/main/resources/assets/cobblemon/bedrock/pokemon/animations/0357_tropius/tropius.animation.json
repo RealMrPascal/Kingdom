@@ -1443,6 +1443,12 @@
 						"2.75": [0, 0, 0]
 					}
 				}
+			},
+			"timeline": {
+				"0.0": "q.run_molang('cobblemon:stepsound_standard_large');",
+				"0.75": "q.run_molang('cobblemon:stepsound_standard_large');",
+				"1.5": "q.run_molang('cobblemon:stepsound_standard_large');",
+				"2.25": "q.run_molang('cobblemon:stepsound_standard_large');"
 			}
 		},
 		"animation.tropius.ground_run": {
@@ -1872,6 +1878,10 @@
 						"0.5": [0, 0, 0]
 					}
 				}
+			},
+			"timeline": {
+				"0.0417": "q.run_molang('cobblemon:stepsound_standard_large');",
+				"0.375": "q.run_molang('cobblemon:stepsound_standard_large');"
 			}
 		},
 		"animation.tropius.walkspeed_test": {

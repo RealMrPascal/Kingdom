@@ -299,6 +299,23 @@
       "preEvolution": "burmy",
       "evolutions": [],
       "battleOnly": false,
+      "drops": {
+        "amount": 4,
+        "entries": [
+          {
+            "item": "minecraft:string",
+            "quantityRange": "0-2"
+          },
+          {
+            "item": "cobblemon:shed_shell",
+            "percentage": 5.0
+          },
+          {
+            "item": "cobblemon:occa_berry",
+            "percentage": 5.0
+          }
+        ]
+      },
       "nestTypes": [
         "leafy",
         "sandy",
@@ -440,6 +457,23 @@
       "preEvolution": "burmy",
       "evolutions": [],
       "battleOnly": false,
+      "drops": {
+        "amount": 4,
+        "entries": [
+          {
+            "item": "minecraft:string",
+            "quantityRange": "0-2"
+          },
+          {
+            "item": "cobblemon:shed_shell",
+            "percentage": 5.0
+          },
+          {
+            "item": "cobblemon:occa_berry",
+            "percentage": 5.0
+          }
+        ]
+      },
       "nestTypes": [
         "leafy",
         "sandy",

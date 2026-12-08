@@ -427,6 +427,12 @@
 				"neck2_spikes": {
 					"rotation": [0, "-math.cos(q.anim_time*90*4+30)*3", 0]
 				}
+			},
+			"timeline": {
+				"0.0": "q.run_molang('cobblemon:stepsound_hoof_medium');",
+				"0.0278": "q.run_molang('cobblemon:stepsound_hoof_medium');",
+				"0.5": "q.run_molang('cobblemon:stepsound_hoof_medium');",
+				"0.5278": "q.run_molang('cobblemon:stepsound_hoof_medium');"
 			}
 		},
 		"animation.girafarig.ground_run": {
@@ -876,6 +882,12 @@
 				"head_spikes": {
 					"rotation": [0, "-math.sin(q.anim_time*90*8+30)*8", 0]
 				}
+			},
+			"timeline": {
+				"0.2083": "q.run_molang('cobblemon:stepsound_hoof_medium');",
+				"0.25": "q.run_molang('cobblemon:stepsound_hoof_medium');",
+				"0.2917": "q.run_molang('cobblemon:stepsound_hoof_medium');",
+				"0.3333": "q.run_molang('cobblemon:stepsound_hoof_medium');"
 			}
 		},
 		"animation.girafarig.battle_idle": {

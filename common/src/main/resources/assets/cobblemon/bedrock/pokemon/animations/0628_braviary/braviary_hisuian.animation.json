@@ -2022,6 +2022,10 @@
 						"1.5": [-10, 0, 0]
 					}
 				}
+			},
+			"timeline": {
+				"0.0417": "q.run_molang('cobblemon:stepsound_claw_medium');",
+				"0.7917": "q.run_molang('cobblemon:stepsound_claw_medium');"
 			}
 		},
 		"animation.braviary_hisuian.air_idle": {
@@ -2294,7 +2298,7 @@
 			},
 			"timeline": {
 				"0.0417": "q.has_entity ? { q.sound('animation.plumage.wing_flap.medium'); };",
-				"1.3333": "q.has_entity ? { q.sound('animation.plumage.wing_flap.medium'); };"
+				"1.375": "q.has_entity ? { q.sound('animation.plumage.wing_flap.medium'); };"
 			}
 		},
 		"animation.braviary_hisuian.air_fly": {

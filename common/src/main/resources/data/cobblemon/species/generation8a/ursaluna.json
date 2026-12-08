@@ -7,6 +7,7 @@
   "maleRatio": 0.5,
   "height": 24,
   "weight": 2900,
+  "silenceStepSounds": true,
   "pokedex": [
     "cobblemon.species.ursaluna.desc"
   ],

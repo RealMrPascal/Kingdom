@@ -635,6 +635,10 @@
 					"rotation": [-20, 0, 0],
 					"position": [0, -1.75, 0]
 				}
+			},
+			"timeline": {
+				"0.0": "q.run_molang('cobblemon:stepsound_standard_large');",
+				"0.75": "q.run_molang('cobblemon:stepsound_standard_large');"
 			}
 		},
 		"animation.ursaring.ride_ground_walk": {
@@ -1134,6 +1138,10 @@
 					"rotation": [-45, 0, 0],
 					"position": [0, -3, 0]
 				}
+			},
+			"timeline": {
+				"0.1042": "q.run_molang('cobblemon:stepsound_standard_large');",
+				"0.4792": "q.run_molang('cobblemon:stepsound_standard_large');"
 			}
 		},
 		"animation.ursaring.ride_ground_run": {
