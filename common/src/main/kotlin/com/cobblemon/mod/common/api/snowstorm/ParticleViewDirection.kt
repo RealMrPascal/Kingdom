@@ -33,7 +33,7 @@ interface ParticleViewDirection : CodecMapped {
         keyFromString = ParticleViewDirectionType::valueOf,
         stringFromKey = { it.name }
     ) {
-        init {
+        override fun registerSubtypes() {
             registerSubtype(ParticleViewDirectionType.CUSTOM, CustomViewDirection::class.java, CustomViewDirection.CODEC)
             registerSubtype(ParticleViewDirectionType.FROM_MOTION, FromMotionViewDirection::class.java, FromMotionViewDirection.CODEC)
         }

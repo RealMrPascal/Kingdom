@@ -31,7 +31,7 @@ interface ParticleEmitterRate : CodecMapped {
         stringFromKey = { it.name }
     ) {
         const val OVERFLOW_VARIABLE = "emitter_overflow"
-        init {
+        override fun registerSubtypes() {
             registerSubtype(ParticleEmitterRateType.INSTANT, InstantParticleEmitterRate::class.java, InstantParticleEmitterRate.CODEC)
             registerSubtype(ParticleEmitterRateType.STEADY, SteadyParticleEmitterRate::class.java, SteadyParticleEmitterRate.CODEC)
         }

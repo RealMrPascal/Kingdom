@@ -28,7 +28,7 @@ interface ParticleEmitterLifetime : CodecMapped {
         keyFromString = ParticleEmitterLifetimeType::valueOf,
         stringFromKey = { it.name }
     ) {
-        init {
+        override fun registerSubtypes() {
             registerSubtype(ParticleEmitterLifetimeType.ONCE, OnceEmitterLifetime::class.java, OnceEmitterLifetime.CODEC)
             registerSubtype(ParticleEmitterLifetimeType.EXPRESSION, ExpressionEmitterLifetime::class.java, ExpressionEmitterLifetime.CODEC)
             registerSubtype(ParticleEmitterLifetimeType.LOOPING, LoopingEmitterLifetime::class.java, LoopingEmitterLifetime.CODEC)

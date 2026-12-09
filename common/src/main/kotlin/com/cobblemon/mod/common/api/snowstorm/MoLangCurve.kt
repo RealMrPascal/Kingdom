@@ -42,7 +42,7 @@ interface MoLangCurve : CodecMapped {
         keyFromValue = { it.type },
         stringFromKey = { it.name }
     ) {
-        init {
+        override fun registerSubtypes() {
             registerSubtype(CurveType.LINEAR, LinearMoLangCurve::class.java, LinearMoLangCurve.CODEC)
             registerSubtype(CurveType.CATMULL_ROM, CatmullRomMoLangCurve::class.java, CatmullRomMoLangCurve.CODEC)
             registerSubtype(CurveType.BEZIER, BezierMoLangCurve::class.java, BezierMoLangCurve.CODEC)

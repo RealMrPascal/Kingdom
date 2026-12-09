@@ -29,7 +29,7 @@ abstract class ParticleUVMode : CodecMapped {
         stringFromKey = { it.name },
         keyFromString = ParticleUVModeType::valueOf
     ) {
-        init {
+        override fun registerSubtypes() {
             registerSubtype(ParticleUVModeType.ANIMATED, AnimatedParticleUVMode::class.java, AnimatedParticleUVMode.CODEC)
             registerSubtype(ParticleUVModeType.STATIC, StaticParticleUVMode::class.java, StaticParticleUVMode.CODEC)
         }

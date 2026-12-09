@@ -14,6 +14,7 @@ import com.cobblemon.mod.common.util.readString
 import com.cobblemon.mod.common.util.writeString
 import com.mojang.serialization.Codec
 import net.minecraft.network.RegistryFriendlyByteBuf
+import java.util.concurrent.ConcurrentHashMap
 
 /**
  * A utility class to help give Codec support for map adapted class hierarchies.
@@ -26,10 +27,39 @@ abstract class ArbitrarilyMappedSerializableCompanion<T : CodecMapped, K>(
     val stringFromKey: (K) -> String,
     val keyFromValue: (T) -> K
 ) {
-    val codec: MappedCodec<T, K> = MappedCodec(codecRetriever = { subtypes[it]!!.codec }, keyFromString = keyFromString)
-    private val subtypes = mutableMapOf<K, RegisteredSubtype<out T>>()
+    private val subtypes = ConcurrentHashMap<K, RegisteredSubtype<out T>>()
+    private var initializingSubtypes = false
+    @Volatile
+    private var subtypesInitialized = false
+
+    val codec: MappedCodec<T, K> = MappedCodec(
+        codecRetriever = {
+            ensureSubtypesInitialized()
+            subtypes[it]!!.codec
+        },
+        keyFromString = keyFromString
+    )
+
+    protected open fun registerSubtypes() {}
+
+    private fun ensureSubtypesInitialized() {
+        if (!subtypesInitialized) {
+            synchronized(this) {
+                if (!subtypesInitialized && !initializingSubtypes) {
+                    initializingSubtypes = true
+                    try {
+                        registerSubtypes()
+                        subtypesInitialized = true
+                    } finally {
+                        initializingSubtypes = false
+                    }
+                }
+            }
+        }
+    }
 
     fun <E : T> registerSubtype(key: K, clazz: Class<E>, codec: Codec<E>) {
+        ensureSubtypesInitialized()
         subtypes[key] = RegisteredSubtype(clazz, codec)
     }
 
@@ -40,6 +70,7 @@ abstract class ArbitrarilyMappedSerializableCompanion<T : CodecMapped, K>(
     }
 
     fun readFromBuffer(buffer: RegistryFriendlyByteBuf): T {
+        ensureSubtypesInitialized()
         val typeString = buffer.readString()
         val clazz = subtypes[keyFromString(typeString)]?.clazz ?: throw IllegalArgumentException("Unrecognized subtype: $typeString")
         val value = clazz.getDeclaredConstructor().newInstance()
