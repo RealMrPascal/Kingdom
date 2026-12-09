@@ -29,6 +29,8 @@ repositories {
     maven(url = "https://thedarkcolour.github.io/KotlinForForge/")
     maven(url = "https://api.modrinth.com/maven")
     maven(url = "https://maven.neoforged.net/releases")
+    maven(url = "https://maven.terraformersmc.com/releases")
+    maven(url = "https://maven.shedaniel.me")
     mavenLocal()
 }
 
@@ -71,6 +73,7 @@ dependencies {
     // AppleSkin stores api under `api` classifier in their coordinates
     // Because of that, we cannot just add it to integrations bundle
     modCompileOnly(variantOf(libs.appleskin.api.neoforge) { classifier("api") })
+    modCompileOnly(libs.rei.neoforge)
 }
 
 tasks {
