@@ -8,6 +8,7 @@
 
 package com.cobblemon.mod.common.api.ai.biggerbrain
 
+import net.minecraft.core.BlockPos
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.PathfinderMob
 import net.minecraft.world.entity.ai.behavior.BlockPosTracker
@@ -30,6 +31,10 @@ class LookingTracker(val entity: PathfinderMob, val lookTarget: PositionTracker)
         fun fromNavigationPathOrWalkTarget(entity: PathfinderMob, walkTarget: WalkTarget): LookingTracker {
             val destinationPoint = entity.navigation.path?.endNode?.asVec3() ?: walkTarget.target.currentPosition()
             return LookingTracker(entity, BlockPosTracker(destinationPoint.add(0.0, entity.eyeHeight.toDouble(), 0.0)))
+        }
+
+        fun forBlockPos(entity: PathfinderMob, blockPos: BlockPos): LookingTracker {
+            return LookingTracker(entity, BlockPosTracker(blockPos))
         }
     }
     fun tick() {

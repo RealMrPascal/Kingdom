@@ -11,6 +11,12 @@
           "go_to_healing_machine"
         ]
       }
+    },
+    {
+      "type": "cobblemon:add",
+      "objectivesByPriority": {
+        "3": ["cobblemon:heal_using_healing_machine"]
+      }
     }
   ]
 }

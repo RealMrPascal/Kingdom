@@ -30,6 +30,7 @@ import com.cobblemon.mod.common.api.ai.biggerbrain.objective.FriendlyBehaviour
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.GatherNectar
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.GoToSleep
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.HarvestSweetBerryBush
+import com.cobblemon.mod.common.api.ai.biggerbrain.objective.HealUsingHealingMachine
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.Herd
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.LookAtNearbyEntities
 import com.cobblemon.mod.common.api.ai.biggerbrain.objective.MaintainFluidY
@@ -111,6 +112,7 @@ interface ObjectiveConfig {
             cobblemonResource("look_in_direction") to LookInDirection.Config::class.java,
             cobblemonResource("look_at_speaker") to LookAtSpeaker.Config::class.java,
             cobblemonResource("run_script") to RunScript.Config::class.java,
+            cobblemonResource("heal_using_healing_machine") to HealUsingHealingMachine.Config::class.java
             )
     }
 
