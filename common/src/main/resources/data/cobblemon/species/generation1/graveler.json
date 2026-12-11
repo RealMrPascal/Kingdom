@@ -92,27 +92,6 @@
     },
     "fireImmune": true
   },
-  "drops": {
-    "amount": 5,
-    "entries": [
-      {
-        "item": "minecraft:gravel",
-        "quantityRange": "0-2"
-      },
-      {
-        "item": "cobblemon:everstone",
-        "percentage": 5.0
-      },
-      {
-        "item": "cobblemon:black_augurite",
-        "percentage": 5.0
-      },
-      {
-        "item": "cobblemon:rindo_berry",
-        "percentage": 5.0
-      }
-    ]
-  },
   "moves": [
     "1:tackle",
     "1:defensecurl",
@@ -279,27 +258,6 @@
         "sturdy",
         "h:galvanize"
       ],
-      "drops": {
-        "amount": 5,
-        "entries": [
-          {
-            "item": "minecraft:raw_copper",
-            "quantityRange": "0-2"
-          },
-          {
-            "item": "cobblemon:cell_battery",
-            "percentage": 5.0
-          },
-          {
-            "item": "cobblemon:magnet",
-            "percentage": 5.0
-          },
-          {
-            "item": "cobblemon:shuca_berry",
-            "percentage": 5.0
-          }
-        ]
-      },
       "moves": [
         "1:tackle",
         "1:defensecurl",
@@ -478,6 +436,18 @@
           "willFlee": false
         },
         "fireImmune": true
+      },
+      "drops": {
+        "amount": 1,
+        "entries": [
+          {
+            "type": "loot_table",
+            "percentage": 100,
+            "quantity": 1,
+            "maxSelectableTimes": 1,
+            "id": "cobblemon:pokemon/graveler_alola"
+          }
+        ]
       }
     }
   ],
@@ -503,5 +473,17 @@
     "behaviour": {
       "key": "cobblemon:land/horse"
     }
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/graveler"
+      }
+    ]
   }
 }

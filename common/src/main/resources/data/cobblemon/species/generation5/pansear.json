@@ -47,23 +47,6 @@
     "height": 1.4,
     "fixed": false
   },
-  "drops": {
-    "amount": 3,
-    "entries": [
-      {
-        "item": "cobblemon:fire_stone",
-        "percentage": 2.5
-      },
-      {
-        "item": "cobblemon:charcoal_stick",
-        "percentage": 2.5
-      },
-      {
-        "item": "cobblemon:passho_berry",
-        "percentage": 2.5
-      }
-    ]
-  },
   "moves": [
     "1:scratch",
     "1:playnice",
@@ -257,5 +240,17 @@
       "willDefendOwner": true
     },
     "fireImmune": true
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/pansear"
+      }
+    ]
   }
 }

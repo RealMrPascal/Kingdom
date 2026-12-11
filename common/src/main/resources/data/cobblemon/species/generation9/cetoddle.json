@@ -81,19 +81,6 @@
       "willDefendOwner": true
     }
   },
-  "drops": {
-    "amount": 2,
-    "entries": [
-      {
-        "item": "minecraft:bone_block",
-        "quantityRange": "0-1"
-      },
-      {
-        "item": "cobblemon:aspear_berry",
-        "percentage": 2.5
-      }
-    ]
-  },
   "moves": [
     "1:tackle",
     "1:powdersnow",
@@ -182,5 +169,17 @@
       "requirements": [],
       "requiredContext": "cobblemon:ice_stone"
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/cetoddle"
+      }
+    ]
+  }
 }

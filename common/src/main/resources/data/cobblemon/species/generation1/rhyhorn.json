@@ -109,19 +109,6 @@
       "rouseChance": 0.0042
     }
   },
-  "drops": {
-    "amount": 2,
-    "entries": [
-      {
-        "item": "cobblemon:protector",
-        "percentage": 2.5
-      },
-      {
-        "item": "cobblemon:passho_berry",
-        "percentage": 2.5
-      }
-    ]
-  },
   "moves": [
     "1:tailwhip",
     "1:furyattack",
@@ -289,5 +276,17 @@
       "result": "rhydon",
       "variant": "level_up"
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/rhyhorn"
+      }
+    ]
+  }
 }

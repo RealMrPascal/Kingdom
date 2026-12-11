@@ -51,19 +51,6 @@
     "height": 0.7,
     "fixed": false
   },
-  "drops": {
-    "amount": 2,
-    "entries": [
-      {
-        "item": "minecraft:terracotta",
-        "quantityRange": "0-1"
-      },
-      {
-        "item": "cobblemon:hard_stone",
-        "percentage": 2.5
-      }
-    ]
-  },
   "moves": [
     "1:furycutter",
     "1:sandattack",
@@ -215,5 +202,17 @@
         }
       ]
     }
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/dwebble"
+      }
+    ]
   }
 }

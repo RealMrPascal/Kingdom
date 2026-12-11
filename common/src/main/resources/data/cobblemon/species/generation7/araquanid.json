@@ -80,19 +80,6 @@
       ]
     }
   },
-  "drops": {
-    "amount": 2,
-    "entries": [
-      {
-        "item": "cobblemon:mystic_water",
-        "percentage": 5.0
-      },
-      {
-        "item": "cobblemon:wepear_berry",
-        "percentage": 5.0
-      }
-    ]
-  },
   "moves": [
     "1:wideguard",
     "1:bubble",
@@ -197,5 +184,17 @@
     "legacy:toxic"
   ],
   "preEvolution": "dewpider",
-  "evolutions": []
+  "evolutions": [],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/araquanid"
+      }
+    ]
+  }
 }

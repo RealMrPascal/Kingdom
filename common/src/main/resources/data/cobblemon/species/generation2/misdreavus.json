@@ -101,23 +101,6 @@
       "willFlee": false
     }
   },
-  "drops": {
-    "amount": 3,
-    "entries": [
-      {
-        "item": "minecraft:phantom_membrane",
-        "percentage": 2.5
-      },
-      {
-        "item": "cobblemon:spell_tag",
-        "percentage": 2.5
-      },
-      {
-        "item": "cobblemon:kasib_berry",
-        "percentage": 2.5
-      }
-    ]
-  },
   "moves": [
     "1:growl",
     "1:psywave",
@@ -288,5 +271,17 @@
   "lightingData": {
     "lightLevel": 6,
     "liquidGlowMode": "BOTH"
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/misdreavus"
+      }
+    ]
   }
 }

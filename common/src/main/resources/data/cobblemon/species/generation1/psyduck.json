@@ -81,22 +81,6 @@
       ]
     }
   },
-  "drops": {
-    "amount": 3,
-    "entries": [
-      {
-        "item": "minecraft:feather",
-        "quantityRange": "0-1"
-      },
-      {
-        "item": "minecraft:chicken"
-      },
-      {
-        "item": "cobblemon:mystic_water",
-        "percentage": 2.5
-      }
-    ]
-  },
   "moves": [
     "1:watersport",
     "1:scratch",
@@ -273,5 +257,17 @@
         }
       ]
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/psyduck"
+      }
+    ]
+  }
 }

@@ -92,15 +92,6 @@
       ]
     }
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "item": "cobblemon:spell_tag",
-        "percentage": 2.5
-      }
-    ]
-  },
   "moves": [
     "1:astonish",
     "1:protect",
@@ -255,15 +246,6 @@
         "special_defence": 65,
         "speed": 30
       },
-      "drops": {
-        "amount": 1,
-        "entries": [
-          {
-            "item": "cobblemon:kasib_berry",
-            "percentage": 2.5
-          }
-        ]
-      },
       "moves": [
         "1:astonish",
         "1:protect",
@@ -400,7 +382,31 @@
             }
           ]
         }
+      },
+      "drops": {
+        "amount": 1,
+        "entries": [
+          {
+            "type": "loot_table",
+            "percentage": 100,
+            "quantity": 1,
+            "maxSelectableTimes": 1,
+            "id": "cobblemon:pokemon/yamask_galar"
+          }
+        ]
       }
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/yamask"
+      }
+    ]
+  }
 }

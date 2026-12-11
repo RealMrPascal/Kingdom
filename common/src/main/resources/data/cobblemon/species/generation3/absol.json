@@ -48,23 +48,6 @@
     "height": 2.1,
     "fixed": false
   },
-  "drops": {
-    "amount": 3,
-    "entries": [
-      {
-        "item": "cobblemon:razor_claw",
-        "percentage": 5.0
-      },
-      {
-        "item": "cobblemon:life_orb",
-        "percentage": 5.0
-      },
-      {
-        "item": "cobblemon:roseli_berry",
-        "percentage": 5.0
-      }
-    ]
-  },
   "moves": [
     "1:scratch",
     "1:feint",
@@ -322,5 +305,17 @@
         }
       ]
     }
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/absol"
+      }
+    ]
   }
 }

@@ -83,19 +83,6 @@
       "willFlee": false
     }
   },
-  "drops": {
-    "amount": 5,
-    "entries": [
-      {
-        "item": "minecraft:mutton",
-        "quantityRange": "2-4"
-      },
-      {
-        "item": "cobblemon:cheri_berry",
-        "percentage": 10.0
-      }
-    ]
-  },
   "moves": [
     "1:firepunch",
     "1:tackle",
@@ -322,5 +309,17 @@
   "lightingData": {
     "lightLevel": 12,
     "liquidGlowMode": "BOTH"
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/ampharos"
+      }
+    ]
   }
 }

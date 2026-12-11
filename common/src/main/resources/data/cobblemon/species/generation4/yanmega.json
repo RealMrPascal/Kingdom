@@ -80,19 +80,6 @@
       ]
     }
   },
-  "drops": {
-    "amount": 2,
-    "entries": [
-      {
-        "item": "cobblemon:wide_lens",
-        "percentage": 5.0
-      },
-      {
-        "item": "cobblemon:charti_berry",
-        "percentage": 5.0
-      }
-    ]
-  },
   "moves": [
     "1:nightslash",
     "1:tackle",
@@ -214,5 +201,17 @@
     "legacy:toxic"
   ],
   "preEvolution": "yanma",
-  "evolutions": []
+  "evolutions": [],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/yanmega"
+      }
+    ]
+  }
 }

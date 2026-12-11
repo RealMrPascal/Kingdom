@@ -83,15 +83,6 @@
       "willFlee": false
     }
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "item": "cobblemon:miracle_seed",
-        "percentage": 25.0
-      }
-    ]
-  },
   "moves": [
     "1:flowertrick",
     "1:leafage",
@@ -218,5 +209,17 @@
     "tutor:worryseed"
   ],
   "preEvolution": "floragato",
-  "evolutions": []
+  "evolutions": [],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/meowscarada"
+      }
+    ]
+  }
 }

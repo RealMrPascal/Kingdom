@@ -93,19 +93,6 @@
       "willDefendOwner": true
     }
   },
-  "drops": {
-    "amount": 2,
-    "entries": [
-      {
-        "item": "minecraft:clay_ball",
-        "quantityRange": "0-1"
-      },
-      {
-        "item": "cobblemon:rindo_berry",
-        "percentage": 2.5
-      }
-    ]
-  },
   "moves": [
     "1:watergun",
     "1:tailwhip",
@@ -274,19 +261,6 @@
         "waterabsorb",
         "h:unaware"
       ],
-      "drops": {
-        "amount": 2,
-        "entries": [
-          {
-            "item": "minecraft:clay_ball",
-            "quantityRange": "0-1"
-          },
-          {
-            "item": "cobblemon:pecha_berry",
-            "percentage": 2.5
-          }
-        ]
-      },
       "moves": [
         "1:tailwhip",
         "1:mudshot",
@@ -432,7 +406,31 @@
         "combat": {
           "willDefendOwner": true
         }
+      },
+      "drops": {
+        "amount": 1,
+        "entries": [
+          {
+            "type": "loot_table",
+            "percentage": 100,
+            "quantity": 1,
+            "maxSelectableTimes": 1,
+            "id": "cobblemon:pokemon/wooper_paldea"
+          }
+        ]
       }
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/wooper"
+      }
+    ]
+  }
 }

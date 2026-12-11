@@ -90,23 +90,6 @@
       ]
     }
   },
-  "drops": {
-    "amount": 3,
-    "entries": [
-      {
-        "item": "minecraft:gold_nugget",
-        "quantityRange": "0-1"
-      },
-      {
-        "item": "cobblemon:quick_claw",
-        "percentage": 2.5
-      },
-      {
-        "item": "cobblemon:pinap_berry",
-        "percentage": 2.5
-      }
-    ]
-  },
   "moves": [
     "1:growl",
     "1:fakeout",
@@ -306,23 +289,6 @@
         "special_defence": 40,
         "speed": 90
       },
-      "drops": {
-        "amount": 3,
-        "entries": [
-          {
-            "item": "minecraft:gold_nugget",
-            "quantityRange": "0-1"
-          },
-          {
-            "item": "cobblemon:quick_claw",
-            "percentage": 2.5
-          },
-          {
-            "item": "cobblemon:bluk_berry",
-            "percentage": 2.5
-          }
-        ]
-      },
       "moves": [
         "1:growl",
         "1:fakeout",
@@ -505,6 +471,18 @@
             }
           ]
         }
+      },
+      "drops": {
+        "amount": 1,
+        "entries": [
+          {
+            "type": "loot_table",
+            "percentage": 100,
+            "quantity": 1,
+            "maxSelectableTimes": 1,
+            "id": "cobblemon:pokemon/meowth_alola"
+          }
+        ]
       }
     },
     {
@@ -581,19 +559,6 @@
             }
           ]
         }
-      },
-      "drops": {
-        "amount": 2,
-        "entries": [
-          {
-            "item": "cobblemon:razor_claw",
-            "percentage": 2.5
-          },
-          {
-            "item": "cobblemon:wepear_berry",
-            "percentage": 2.5
-          }
-        ]
       },
       "moves": [
         "1:fakeout",
@@ -728,7 +693,19 @@
           ]
         }
       ],
-      "battleOnly": false
+      "battleOnly": false,
+      "drops": {
+        "amount": 1,
+        "entries": [
+          {
+            "type": "loot_table",
+            "percentage": 100,
+            "quantity": 1,
+            "maxSelectableTimes": 1,
+            "id": "cobblemon:pokemon/meowth_galar"
+          }
+        ]
+      }
     },
     {
       "name": "Gmax",
@@ -750,5 +727,17 @@
       "evolutions": [],
       "battleOnly": true
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/meowth"
+      }
+    ]
+  }
 }

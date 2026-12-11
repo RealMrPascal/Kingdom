@@ -50,19 +50,6 @@
     "height": 1.75,
     "fixed": false
   },
-  "drops": {
-    "amount": 4,
-    "entries": [
-      {
-        "item": "minecraft:dark_oak_sapling",
-        "quantityRange": "0-3"
-      },
-      {
-        "item": "cobblemon:tanga_berry",
-        "percentage": 10.0
-      }
-    ]
-  },
   "moves": [
     "1:feintattack",
     "1:whirlwind",
@@ -288,5 +275,17 @@
       "drowsyChance": 0.0333,
       "rouseChance": 0.0042
     }
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/shiftry"
+      }
+    ]
   }
 }

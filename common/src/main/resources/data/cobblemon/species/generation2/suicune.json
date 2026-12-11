@@ -47,14 +47,6 @@
     "height": 1,
     "fixed": false
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "item": "cobblemon:mystic_water"
-      }
-    ]
-  },
   "moves": [
     "1:leer",
     "1:bubblebeam",
@@ -199,5 +191,17 @@
         }
       ]
     }
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/suicune"
+      }
+    ]
   }
 }

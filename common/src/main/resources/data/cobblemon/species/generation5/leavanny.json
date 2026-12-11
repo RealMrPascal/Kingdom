@@ -49,27 +49,6 @@
     "height": 2.4,
     "fixed": false
   },
-  "drops": {
-    "amount": 6,
-    "entries": [
-      {
-        "item": "minecraft:string",
-        "quantityRange": "0-3"
-      },
-      {
-        "item": "cobblemon:mental_herb",
-        "percentage": 10.0
-      },
-      {
-        "item": "cobblemon:revival_herb",
-        "percentage": 10.0
-      },
-      {
-        "item": "cobblemon:coba_berry",
-        "percentage": 10.0
-      }
-    ]
-  },
   "moves": [
     "1:falseswipe",
     "1:tackle",
@@ -236,5 +215,17 @@
       "drowsyChance": 0.0333,
       "rouseChance": 0.0042
     }
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/leavanny"
+      }
+    ]
   }
 }

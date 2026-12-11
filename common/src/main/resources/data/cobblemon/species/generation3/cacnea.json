@@ -83,27 +83,6 @@
       ]
     }
   },
-  "drops": {
-    "amount": 4,
-    "entries": [
-      {
-        "item": "minecraft:cactus",
-        "quantityRange": "0-1"
-      },
-      {
-        "item": "cobblemon:poison_barb",
-        "percentage": 2.5
-      },
-      {
-        "item": "cobblemon:tanga_berry",
-        "percentage": 2.5
-      },
-      {
-        "item": "cobblemon:sticky_barb",
-        "percentage": 2.5
-      }
-    ]
-  },
   "moves": [
     "1:poisonsting",
     "1:leer",
@@ -260,5 +239,17 @@
         }
       ]
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/cacnea"
+      }
+    ]
+  }
 }

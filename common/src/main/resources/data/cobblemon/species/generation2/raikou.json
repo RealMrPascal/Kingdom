@@ -47,14 +47,6 @@
     "height": 1,
     "fixed": false
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "item": "cobblemon:magnet"
-      }
-    ]
-  },
   "moves": [
     "1:leer",
     "1:thundershock",
@@ -200,5 +192,17 @@
         }
       ]
     }
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/raikou"
+      }
+    ]
   }
 }

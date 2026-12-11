@@ -49,19 +49,6 @@
     "height": 0.82,
     "fixed": false
   },
-  "drops": {
-    "amount": 2,
-    "entries": [
-      {
-        "item": "minecraft:raw_iron",
-        "quantityRange": "0-1"
-      },
-      {
-        "item": "cobblemon:occa_berry",
-        "percentage": 2.5
-      }
-    ]
-  },
   "moves": [
     "1:sandattack",
     "1:furycutter",
@@ -190,5 +177,17 @@
       "drowsyChance": 0.0333,
       "rouseChance": 0.0042
     }
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/durant"
+      }
+    ]
   }
 }

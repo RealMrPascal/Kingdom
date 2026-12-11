@@ -49,23 +49,6 @@
     "fixed": false
   },
   "standingEyeHeight": 0.74,
-  "drops": {
-    "amount": 4,
-    "entries": [
-      {
-        "item": "minecraft:snowball",
-        "quantityRange": "0-2"
-      },
-      {
-        "item": "cobblemon:silver_powder",
-        "percentage": 5.0
-      },
-      {
-        "item": "cobblemon:charti_berry",
-        "percentage": 5.0
-      }
-    ]
-  },
   "moves": [
     "1:icywind",
     "1:powdersnow",
@@ -192,5 +175,17 @@
       "drowsyChance": 0.0033,
       "rouseChance": 0.0042
     }
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/frosmoth"
+      }
+    ]
   }
 }

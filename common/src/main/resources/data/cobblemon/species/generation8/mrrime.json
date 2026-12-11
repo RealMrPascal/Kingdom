@@ -51,15 +51,6 @@
     "height": 2.35,
     "fixed": false
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "item": "cobblemon:aspear_berry",
-        "percentage": 10.0
-      }
-    ]
-  },
   "moves": [
     "1:faketears",
     "1:slackoff",
@@ -264,5 +255,17 @@
         }
       ]
     }
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/mrrime"
+      }
+    ]
   }
 }

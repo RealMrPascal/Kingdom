@@ -121,15 +121,6 @@
       ]
     }
   },
-  "drops": {
-    "amount": 3,
-    "entries": [
-      {
-        "item": "minecraft:raw_iron",
-        "quantityRange": "0-3"
-      }
-    ]
-  },
   "moves": [
     "1:visegrip",
     "1:charge",
@@ -224,5 +215,17 @@
     "legacy:toxic"
   ],
   "preEvolution": "klang",
-  "evolutions": []
+  "evolutions": [],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/klinklang"
+      }
+    ]
+  }
 }

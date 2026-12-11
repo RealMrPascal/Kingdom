@@ -84,22 +84,6 @@
     },
     "fireImmune": true
   },
-  "drops": {
-    "amount": 4,
-    "entries": [
-      {
-        "item": "minecraft:magma_cream",
-        "quantityRange": "0-2"
-      },
-      {
-        "item": "minecraft:basalt"
-      },
-      {
-        "item": "cobblemon:passho_berry",
-        "percentage": 5.0
-      }
-    ]
-  },
   "moves": [
     "1:yawn",
     "1:smog",
@@ -231,5 +215,17 @@
   "lightingData": {
     "lightLevel": 15,
     "liquidGlowMode": "LAND"
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/magcargo"
+      }
+    ]
   }
 }

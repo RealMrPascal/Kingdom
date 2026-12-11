@@ -48,19 +48,6 @@
     "height": 1,
     "fixed": false
   },
-  "drops": {
-    "amount": 2,
-    "entries": [
-      {
-        "item": "cobblemon:silk_scarf",
-        "percentage": 2.5
-      },
-      {
-        "item": "cobblemon:chesto_berry",
-        "percentage": 2.5
-      }
-    ]
-  },
   "moves": [
     "1:pound",
     "1:growl",
@@ -212,5 +199,17 @@
     "combat": {
       "willDefendOwner": true
     }
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/minccino"
+      }
+    ]
   }
 }

@@ -49,19 +49,6 @@
     "height": 1.5,
     "fixed": false
   },
-  "drops": {
-    "amount": 2,
-    "entries": [
-      {
-        "item": "cobblemon:payapa_berry",
-        "percentage": 2.5
-      },
-      {
-        "item": "cobblemon:expert_belt",
-        "percentage": 2.5
-      }
-    ]
-  },
   "moves": [
     "1:pound",
     "1:meditate",
@@ -220,5 +207,17 @@
       "willDefendOwner": true,
       "willFlee": false
     }
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/mienfoo"
+      }
+    ]
   }
 }

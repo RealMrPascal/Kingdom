@@ -85,23 +85,6 @@
     },
     "fireImmune": true
   },
-  "drops": {
-    "amount": 3,
-    "entries": [
-      {
-        "item": "minecraft:coal",
-        "quantityRange": "0-1"
-      },
-      {
-        "item": "cobblemon:black_augurite",
-        "percentage": 2.5
-      },
-      {
-        "item": "cobblemon:passho_berry",
-        "percentage": 2.5
-      }
-    ]
-  },
   "moves": [
     "1:tackle",
     "1:smokescreen",
@@ -186,5 +169,17 @@
         }
       ]
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/rolycoly"
+      }
+    ]
+  }
 }

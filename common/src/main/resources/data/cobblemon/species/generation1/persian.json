@@ -86,23 +86,6 @@
       ]
     }
   },
-  "drops": {
-    "amount": 4,
-    "entries": [
-      {
-        "item": "minecraft:gold_nugget",
-        "quantityRange": "0-2"
-      },
-      {
-        "item": "cobblemon:quick_claw",
-        "percentage": 5.0
-      },
-      {
-        "item": "cobblemon:pinap_berry",
-        "percentage": 5.0
-      }
-    ]
-  },
   "moves": [
     "1:switcheroo",
     "1:scratch",
@@ -299,23 +282,6 @@
         "special_defence": 65,
         "speed": 115
       },
-      "drops": {
-        "amount": 4,
-        "entries": [
-          {
-            "item": "minecraft:gold_nugget",
-            "quantityRange": "0-2"
-          },
-          {
-            "item": "cobblemon:quick_claw",
-            "percentage": 5.0
-          },
-          {
-            "item": "cobblemon:bluk_berry",
-            "percentage": 5.0
-          }
-        ]
-      },
       "moves": [
         "1:quash",
         "1:switcheroo",
@@ -496,7 +462,31 @@
             }
           ]
         }
+      },
+      "drops": {
+        "amount": 1,
+        "entries": [
+          {
+            "type": "loot_table",
+            "percentage": 100,
+            "quantity": 1,
+            "maxSelectableTimes": 1,
+            "id": "cobblemon:pokemon/persian_alola"
+          }
+        ]
       }
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/persian"
+      }
+    ]
+  }
 }

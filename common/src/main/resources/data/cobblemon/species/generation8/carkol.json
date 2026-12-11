@@ -81,23 +81,6 @@
     },
     "fireImmune": true
   },
-  "drops": {
-    "amount": 4,
-    "entries": [
-      {
-        "item": "minecraft:coal",
-        "quantityRange": "0-2"
-      },
-      {
-        "item": "cobblemon:black_augurite",
-        "percentage": 5.0
-      },
-      {
-        "item": "cobblemon:passho_berry",
-        "percentage": 5.0
-      }
-    ]
-  },
   "moves": [
     "1:flamecharge",
     "1:tackle",
@@ -206,5 +189,17 @@
   "lightingData": {
     "lightLevel": 7,
     "liquidGlowMode": "LAND"
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/carkol"
+      }
+    ]
   }
 }

@@ -49,27 +49,6 @@
     "height": 0.75,
     "fixed": false
   },
-  "drops": {
-    "amount": 5,
-    "entries": [
-      {
-        "item": "minecraft:brown_mushroom",
-        "quantityRange": "0-2"
-      },
-      {
-        "item": "cobblemon:luminous_moss",
-        "percentage": 5.0
-      },
-      {
-        "item": "cobblemon:bright_powder",
-        "percentage": 5.0
-      },
-      {
-        "item": "cobblemon:kebia_berry",
-        "percentage": 5.0
-      }
-    ]
-  },
   "moves": [
     "1:absorb",
     "1:astonish",
@@ -205,5 +184,17 @@
   "lightingData": {
     "lightLevel": 8,
     "liquidGlowMode": "BOTH"
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/shiinotic"
+      }
+    ]
   }
 }

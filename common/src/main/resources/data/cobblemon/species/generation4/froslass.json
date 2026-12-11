@@ -89,27 +89,6 @@
       "willFlee": false
     }
   },
-  "drops": {
-    "amount": 5,
-    "entries": [
-      {
-        "item": "minecraft:snowball",
-        "quantityRange": "0-2"
-      },
-      {
-        "item": "cobblemon:dawn_stone",
-        "percentage": 5.0
-      },
-      {
-        "item": "cobblemon:never_melt_ice",
-        "percentage": 5.0
-      },
-      {
-        "item": "cobblemon:babiri_berry",
-        "percentage": 5.0
-      }
-    ]
-  },
   "moves": [
     "1:powdersnow",
     "1:leer",
@@ -262,5 +241,17 @@
     "special:sing"
   ],
   "preEvolution": "snorunt",
-  "evolutions": []
+  "evolutions": [],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/froslass"
+      }
+    ]
+  }
 }

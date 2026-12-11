@@ -83,27 +83,6 @@
       "willDefendOwner": true
     }
   },
-  "drops": {
-    "amount": 6,
-    "entries": [
-      {
-        "item": "minecraft:egg",
-        "quantityRange": "0-3"
-      },
-      {
-        "item": "cobblemon:oval_stone",
-        "percentage": 2.5
-      },
-      {
-        "item": "cobblemon:psychic_seed",
-        "percentage": 2.5
-      },
-      {
-        "item": "cobblemon:tanga_berry",
-        "percentage": 2.5
-      }
-    ]
-  },
   "moves": [
     "1:barrage",
     "1:hypnosis",
@@ -308,5 +287,17 @@
         }
       ]
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/exeggcute"
+      }
+    ]
+  }
 }

@@ -78,23 +78,6 @@
       "rouseChance": 0.0042
     }
   },
-  "drops": {
-    "amount": 5,
-    "entries": [
-      {
-        "item": "minecraft:bone",
-        "quantityRange": "0-2"
-      },
-      {
-        "item": "minecraft:blue_wool",
-        "quantityRange": "1-2"
-      },
-      {
-        "item": "cobblemon:chilan_berry",
-        "percentage": 5.0
-      }
-    ]
-  },
   "moves": [
     "1:leer",
     "1:tackle",
@@ -211,5 +194,17 @@
         }
       ]
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/herdier"
+      }
+    ]
+  }
 }

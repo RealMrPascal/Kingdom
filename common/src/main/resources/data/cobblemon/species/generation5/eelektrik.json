@@ -90,15 +90,6 @@
       "willFlee": false
     }
   },
-  "drops": {
-    "amount": 2,
-    "entries": [
-      {
-        "item": "minecraft:slime_ball",
-        "quantityRange": "0-2"
-      }
-    ]
-  },
   "moves": [
     "1:headbutt",
     "1:thunderwave",
@@ -205,5 +196,17 @@
       "requirements": [],
       "requiredContext": "cobblemon:thunder_stone"
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/eelektrik"
+      }
+    ]
+  }
 }

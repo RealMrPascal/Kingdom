@@ -87,23 +87,6 @@
       "willDefendOwner": true
     }
   },
-  "drops": {
-    "amount": 4,
-    "entries": [
-      {
-        "item": "minecraft:prismarine_crystals",
-        "quantityRange": "0-2"
-      },
-      {
-        "item": "cobblemon:deep_sea_scale",
-        "percentage": 5.0
-      },
-      {
-        "item": "cobblemon:persim_berry",
-        "percentage": 5.0
-      }
-    ]
-  },
   "moves": [
     "1:bubble",
     "1:supersonic",
@@ -228,5 +211,17 @@
   "lightingData": {
     "lightLevel": 15,
     "liquidGlowMode": "BOTH"
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/lanturn"
+      }
+    ]
   }
 }

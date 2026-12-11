@@ -101,19 +101,6 @@
       "willDefendOwner": true
     }
   },
-  "drops": {
-    "amount": 3,
-    "entries": [
-      {
-        "item": "minecraft:porkchop",
-        "quantityRange": "1-2"
-      },
-      {
-        "item": "cobblemon:oran_berry",
-        "percentage": 2.5
-      }
-    ]
-  },
   "moves": [
     "1:tackle",
     "1:tailwhip",
@@ -218,5 +205,17 @@
         }
       ]
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/lechonk"
+      }
+    ]
+  }
 }

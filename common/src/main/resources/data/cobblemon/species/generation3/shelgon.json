@@ -79,23 +79,6 @@
       ]
     }
   },
-  "drops": {
-    "amount": 3,
-    "entries": [
-      {
-        "item": "cobblemon:dragon_fang",
-        "percentage": 5.0
-      },
-      {
-        "item": "cobblemon:dragon_scale",
-        "percentage": 5.0
-      },
-      {
-        "item": "cobblemon:yache_berry",
-        "percentage": 5.0
-      }
-    ]
-  },
   "moves": [
     "1:rage",
     "1:bite",
@@ -232,5 +215,17 @@
         ]
       }
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/shelgon"
+      }
+    ]
+  }
 }

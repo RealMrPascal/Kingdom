@@ -3676,6 +3676,12 @@
   "tag.item.cobblemon.terrain_plants": "Terrain Plants",
   "tag.item.cobblemon.tall_flowers": "Tall Flowers",
   "tag.item.cobblemon.small_flowers": "Small Flowers",
+  "tag.item.cobblemon.drops.coral": "Any Coral",
+  "tag.item.cobblemon.drops.dead_coral": "Any Dead Coral",
+  "tag.item.cobblemon.drops.dyes": "Any Dye",
+  "tag.item.cobblemon.drops.ink_sacs": "Any Ink Sac",
+  "tag.item.cobblemon.drops.flowers": "Any Flower",
+  "tag.item.cobblemon.drops.apricorn_sprouts": "Any Apricorn Sprout",
 
   "tag.worldgen.biome.cobblemon.evolution.regional.bergmite_hisuibiome": "Hisuian",
   "tag.worldgen.biome.cobblemon.evolution.regional.bergmite_kalosbiome": "Kalosian",

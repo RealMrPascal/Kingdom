@@ -48,14 +48,6 @@
     "height": 2.7,
     "fixed": false
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "item": "cobblemon:metal_coat"
-      }
-    ]
-  },
   "moves": [
     "1:metalclaw",
     "1:chargebeam",
@@ -216,5 +208,17 @@
       "willDefendOwner": true,
       "willFlee": false
     }
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/registeel"
+      }
+    ]
   }
 }

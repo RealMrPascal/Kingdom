@@ -51,15 +51,6 @@
     "height": 2.75,
     "fixed": false
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "item": "cobblemon:shuca_berry",
-        "percentage": 5.0
-      }
-    ]
-  },
   "moves": [
     "1:spark",
     "1:belch",
@@ -329,15 +320,14 @@
         "liquidGlowMode": "BOTH"
       },
       "drops": {
-        "amount": 2,
+        "amount": 1,
         "entries": [
           {
-            "item": "cobblemon:shed_shell",
-            "percentage": 5.0
-          },
-          {
-            "item": "cobblemon:shuca_berry",
-            "percentage": 5.0
+            "type": "loot_table",
+            "percentage": 100,
+            "quantity": 1,
+            "maxSelectableTimes": 1,
+            "id": "cobblemon:pokemon/toxtricity_low_key"
           }
         ]
       }
@@ -536,5 +526,17 @@
   "lightingData": {
     "lightLevel": 10,
     "liquidGlowMode": "BOTH"
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/toxtricity"
+      }
+    ]
   }
 }

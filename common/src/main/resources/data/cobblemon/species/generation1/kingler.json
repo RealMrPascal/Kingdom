@@ -81,19 +81,6 @@
       "willFlee": false
     }
   },
-  "drops": {
-    "amount": 2,
-    "entries": [
-      {
-        "item": "cobblemon:kings_rock",
-        "percentage": 5.0
-      },
-      {
-        "item": "cobblemon:pinap_berry",
-        "percentage": 5.0
-      }
-    ]
-  },
   "moves": [
     "1:mudsport",
     "1:bubble",
@@ -253,5 +240,17 @@
       "evolutions": [],
       "battleOnly": true
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/kingler"
+      }
+    ]
+  }
 }

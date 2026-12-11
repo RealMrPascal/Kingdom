@@ -80,23 +80,6 @@
       ]
     }
   },
-  "drops": {
-    "amount": 4,
-    "entries": [
-      {
-        "item": "minecraft:slime_ball",
-        "quantityRange": "0-2"
-      },
-      {
-        "item": "cobblemon:black_sludge",
-        "percentage": 5.0
-      },
-      {
-        "item": "cobblemon:toxic_orb",
-        "percentage": 5.0
-      }
-    ]
-  },
   "moves": [
     "1:poisongas",
     "1:pound",
@@ -456,7 +439,31 @@
             }
           ]
         }
+      },
+      "drops": {
+        "amount": 1,
+        "entries": [
+          {
+            "type": "loot_table",
+            "percentage": 100,
+            "quantity": 1,
+            "maxSelectableTimes": 1,
+            "id": "cobblemon:pokemon/muk_alola"
+          }
+        ]
       }
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/muk"
+      }
+    ]
+  }
 }

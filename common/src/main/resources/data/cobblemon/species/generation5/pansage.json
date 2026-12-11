@@ -48,23 +48,6 @@
     "fixed": false
   },
   "standingEyeHeight": 0.6,
-  "drops": {
-    "amount": 3,
-    "entries": [
-      {
-        "item": "cobblemon:leaf_stone",
-        "percentage": 2.5
-      },
-      {
-        "item": "cobblemon:miracle_seed",
-        "percentage": 2.5
-      },
-      {
-        "item": "cobblemon:occa_berry",
-        "percentage": 2.5
-      }
-    ]
-  },
   "moves": [
     "1:scratch",
     "1:playnice",
@@ -257,5 +240,17 @@
     "combat": {
       "willDefendOwner": true
     }
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/pansage"
+      }
+    ]
   }
 }

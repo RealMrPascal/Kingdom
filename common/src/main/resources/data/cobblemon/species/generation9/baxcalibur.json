@@ -43,15 +43,6 @@
   "catchRate": 10,
   "eggCycles": 40,
   "baseFriendship": 50,
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "item": "cobblemon:haban_berry",
-        "percentage": 10.0
-      }
-    ]
-  },
   "moves": [
     "1:glaiverush",
     "1:snowscape",
@@ -170,5 +161,17 @@
       "drowsyChance": 0.0333,
       "rouseChance": 0.0042
     }
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/baxcalibur"
+      }
+    ]
   }
 }

@@ -50,27 +50,6 @@
     "height": 1,
     "fixed": false
   },
-  "drops": {
-    "amount": 4,
-    "entries": [
-      {
-        "item": "minecraft:string",
-        "quantityRange": "0-1"
-      },
-      {
-        "item": "minecraft:spider_eye",
-        "quantityRange": "0-1"
-      },
-      {
-        "item": "minecraft:rotten_flesh",
-        "quantityRange": "0-1"
-      },
-      {
-        "item": "cobblemon:poison_barb",
-        "percentage": 2.5
-      }
-    ]
-  },
   "moves": [
     "1:poisonsting",
     "1:stringshot",
@@ -255,5 +234,17 @@
     "blockInteract": {
       "immuneToCobwebBlock": true
     }
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/spinarak"
+      }
+    ]
   }
 }

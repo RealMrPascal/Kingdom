@@ -78,19 +78,6 @@
       "willFlee": false
     }
   },
-  "drops": {
-    "amount": 2,
-    "entries": [
-      {
-        "item": "cobblemon:mystic_water",
-        "percentage": 25.0
-      },
-      {
-        "item": "cobblemon:shell_bell",
-        "percentage": 25.0
-      }
-    ]
-  },
   "moves": [
     "1:megahorn",
     "1:tackle",
@@ -448,7 +435,31 @@
           "drowsyChance": 0.0333,
           "rouseChance": 0.0042
         }
+      },
+      "drops": {
+        "amount": 1,
+        "entries": [
+          {
+            "type": "loot_table",
+            "percentage": 100,
+            "quantity": 1,
+            "maxSelectableTimes": 1,
+            "id": "cobblemon:pokemon/samurott_hisui"
+          }
+        ]
       }
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/samurott"
+      }
+    ]
+  }
 }

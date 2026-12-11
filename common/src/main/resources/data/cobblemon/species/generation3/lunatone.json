@@ -89,19 +89,6 @@
     },
     "fireImmune": true
   },
-  "drops": {
-    "amount": 2,
-    "entries": [
-      {
-        "item": "cobblemon:moon_stone",
-        "percentage": 5.0
-      },
-      {
-        "item": "cobblemon:colbur_berry",
-        "percentage": 5.0
-      }
-    ]
-  },
   "moves": [
     "1:tackle",
     "1:harden",
@@ -241,5 +228,17 @@
     "legacy:swagger",
     "legacy:toxic"
   ],
-  "evolutions": []
+  "evolutions": [],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/lunatone"
+      }
+    ]
+  }
 }

@@ -84,19 +84,6 @@
       "willFlee": false
     }
   },
-  "drops": {
-    "amount": 2,
-    "entries": [
-      {
-        "item": "cobblemon:never_melt_ice",
-        "percentage": 5.0
-      },
-      {
-        "item": "cobblemon:aspear_berry",
-        "percentage": 5.0
-      }
-    ]
-  },
   "moves": [
     "1:skullbash",
     "1:tackle",
@@ -242,23 +229,6 @@
         "special_defence": 36,
         "speed": 38
       },
-      "drops": {
-        "amount": 4,
-        "entries": [
-          {
-            "item": "minecraft:ice",
-            "quantityRange": "0-2"
-          },
-          {
-            "item": "cobblemon:never_melt_ice",
-            "percentage": 5.0
-          },
-          {
-            "item": "cobblemon:babiri_berry",
-            "percentage": 5.0
-          }
-        ]
-      },
       "moves": [
         "1:rockslide",
         "1:powdersnow",
@@ -400,7 +370,31 @@
           "drowsyChance": 0.0333,
           "rouseChance": 0.0042
         }
+      },
+      "drops": {
+        "amount": 1,
+        "entries": [
+          {
+            "type": "loot_table",
+            "percentage": 100,
+            "quantity": 1,
+            "maxSelectableTimes": 1,
+            "id": "cobblemon:pokemon/avalugg_hisui"
+          }
+        ]
       }
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/avalugg"
+      }
+    ]
+  }
 }

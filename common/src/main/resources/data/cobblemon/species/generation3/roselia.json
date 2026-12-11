@@ -83,27 +83,6 @@
       "willDefendOwner": true
     }
   },
-  "drops": {
-    "amount": 4,
-    "entries": [
-      {
-        "item": "minecraft:rose_bush",
-        "quantityRange": "0-1"
-      },
-      {
-        "item": "cobblemon:poison_barb",
-        "percentage": 5.0
-      },
-      {
-        "item": "cobblemon:absorb_bulb",
-        "percentage": 5.0
-      },
-      {
-        "item": "cobblemon:pecha_berry",
-        "percentage": 5.0
-      }
-    ]
-  },
   "moves": [
     "1:absorb",
     "1:growth",
@@ -222,5 +201,17 @@
       "requirements": [],
       "requiredContext": "cobblemon:shiny_stone"
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/roselia"
+      }
+    ]
+  }
 }

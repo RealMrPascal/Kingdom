@@ -159,19 +159,6 @@
       ]
     }
   },
-  "drops": {
-    "amount": 4,
-    "entries": [
-      {
-        "item": "minecraft:ender_pearl",
-        "quantityRange": "0-3"
-      },
-      {
-        "item": "cobblemon:metal_coat",
-        "percentage": 10.0
-      }
-    ]
-  },
   "moves": [
     "1:metalclaw",
     "1:confusion",
@@ -396,5 +383,17 @@
       "battleOnly": true,
       "dynamaxBlocked": true
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/metagross"
+      }
+    ]
+  }
 }

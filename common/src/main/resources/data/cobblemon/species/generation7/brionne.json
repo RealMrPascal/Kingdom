@@ -96,19 +96,6 @@
       "willDefendOwner": true
     }
   },
-  "drops": {
-    "amount": 2,
-    "entries": [
-      {
-        "item": "cobblemon:mystic_water",
-        "percentage": 10.0
-      },
-      {
-        "item": "cobblemon:throat_spray",
-        "percentage": 10.0
-      }
-    ]
-  },
   "moves": [
     "1:pound",
     "1:watergun",
@@ -224,5 +211,17 @@
         }
       ]
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/brionne"
+      }
+    ]
+  }
 }

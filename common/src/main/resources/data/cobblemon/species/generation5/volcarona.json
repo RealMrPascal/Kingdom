@@ -132,23 +132,6 @@
       ]
     }
   },
-  "drops": {
-    "amount": 3,
-    "entries": [
-      {
-        "item": "minecraft:blaze_powder",
-        "percentage": 5.0
-      },
-      {
-        "item": "cobblemon:silver_powder",
-        "percentage": 5.0
-      },
-      {
-        "item": "cobblemon:charti_berry",
-        "percentage": 5.0
-      }
-    ]
-  },
   "moves": [
     "1:ember",
     "1:stringshot",
@@ -274,5 +257,17 @@
     "legacy:toxic"
   ],
   "preEvolution": "larvesta",
-  "evolutions": []
+  "evolutions": [],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/volcarona"
+      }
+    ]
+  }
 }

@@ -88,15 +88,6 @@
       ]
     }
   },
-  "drops": {
-    "amount": 48,
-    "entries": [
-      {
-        "item": "cobblemon:relic_coin",
-        "quantityRange": "24-48"
-      }
-    ]
-  },
   "moves": [
     "1:astonish",
     "1:tackle",
@@ -351,14 +342,6 @@
           "willDefendOwner": true
         }
       },
-      "drops": {
-        "amount": 1,
-        "entries": [
-          {
-            "item": "cobblemon:relic_coin"
-          }
-        ]
-      },
       "evolutions": [
         {
           "id": "gimmighoul_gholdengo",
@@ -517,7 +500,31 @@
           ]
         }
       ],
-      "battleOnly": false
+      "battleOnly": false,
+      "drops": {
+        "amount": 1,
+        "entries": [
+          {
+            "type": "loot_table",
+            "percentage": 100,
+            "quantity": 1,
+            "maxSelectableTimes": 1,
+            "id": "cobblemon:pokemon/gimmighoul_roaming"
+          }
+        ]
+      }
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/gimmighoul"
+      }
+    ]
+  }
 }

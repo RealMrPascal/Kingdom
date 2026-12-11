@@ -43,15 +43,6 @@
   "catchRate": 3,
   "eggCycles": 120,
   "baseFriendship": 0,
-  "drops": {
-    "amount": 5,
-    "entries": [
-      {
-        "item": "minecraft:eye_of_ender",
-        "quantityRange": "3-5"
-      }
-    ]
-  },
   "moves": [
     "1:leer",
     "1:wrap",
@@ -433,7 +424,19 @@
         "tutor:zenheadbutt"
       ],
       "evolutions": [],
-      "battleOnly": false
+      "battleOnly": false,
+      "drops": {
+        "amount": 1,
+        "entries": [
+          {
+            "type": "loot_table",
+            "percentage": 100,
+            "quantity": 1,
+            "maxSelectableTimes": 1,
+            "id": "cobblemon:pokemon/deoxys_attack"
+          }
+        ]
+      }
     },
     {
       "name": "Defense",
@@ -633,7 +636,19 @@
         "tutor:zenheadbutt"
       ],
       "evolutions": [],
-      "battleOnly": false
+      "battleOnly": false,
+      "drops": {
+        "amount": 1,
+        "entries": [
+          {
+            "type": "loot_table",
+            "percentage": 100,
+            "quantity": 1,
+            "maxSelectableTimes": 1,
+            "id": "cobblemon:pokemon/deoxys_defense"
+          }
+        ]
+      }
     },
     {
       "name": "Speed",
@@ -828,7 +843,19 @@
         "tutor:zenheadbutt"
       ],
       "evolutions": [],
-      "battleOnly": false
+      "battleOnly": false,
+      "drops": {
+        "amount": 1,
+        "entries": [
+          {
+            "type": "loot_table",
+            "percentage": 100,
+            "quantity": 1,
+            "maxSelectableTimes": 1,
+            "id": "cobblemon:pokemon/deoxys_speed"
+          }
+        ]
+      }
     }
   ],
   "behaviour": {
@@ -861,5 +888,17 @@
         }
       ]
     }
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/deoxys"
+      }
+    ]
   }
 }

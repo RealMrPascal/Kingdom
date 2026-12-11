@@ -118,6 +118,7 @@ interface CobblemonImplementation {
     fun registerMenu()
 
     fun registerEntitySubPredicates()
+    fun registerLootItemConditions()
 
     /**
      * TODO

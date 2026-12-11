@@ -374,15 +374,14 @@
         }
       },
       "drops": {
-        "amount": 7,
+        "amount": 1,
         "entries": [
           {
-            "item": "minecraft:packed_ice",
-            "quantityRange": "2-4"
-          },
-          {
-            "item": "minecraft:dragon_breath",
-            "quantityRange": "2-3"
+            "type": "loot_table",
+            "percentage": 100,
+            "quantity": 1,
+            "maxSelectableTimes": 1,
+            "id": "cobblemon:pokemon/kyurem_white"
           }
         ]
       }
@@ -581,15 +580,14 @@
         }
       },
       "drops": {
-        "amount": 7,
+        "amount": 1,
         "entries": [
           {
-            "item": "minecraft:packed_ice",
-            "quantityRange": "2-4"
-          },
-          {
-            "item": "minecraft:dragon_breath",
-            "quantityRange": "2-3"
+            "type": "loot_table",
+            "percentage": 100,
+            "quantity": 1,
+            "maxSelectableTimes": 1,
+            "id": "cobblemon:pokemon/kyurem_black"
           }
         ]
       }
@@ -618,11 +616,14 @@
     }
   },
   "drops": {
-    "amount": 3,
+    "amount": 1,
     "entries": [
       {
-        "item": "minecraft:dragon_breath",
-        "quantityRange": "2-3"
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/kyurem"
       }
     ]
   }

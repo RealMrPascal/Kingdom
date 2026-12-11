@@ -85,19 +85,6 @@
       "willFlee": false
     }
   },
-  "drops": {
-    "amount": 2,
-    "entries": [
-      {
-        "item": "cobblemon:razor_claw",
-        "percentage": 10.0
-      },
-      {
-        "item": "minecraft:bone_meal",
-        "percentage": 10.0
-      }
-    ]
-  },
   "moves": [
     "1:feint",
     "1:scratch",
@@ -252,5 +239,17 @@
     "legacy:watergun"
   ],
   "preEvolution": "kabuto",
-  "evolutions": []
+  "evolutions": [],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/kabutops"
+      }
+    ]
+  }
 }

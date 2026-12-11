@@ -98,27 +98,6 @@
       }
     }
   ],
-  "drops": {
-    "amount": 4,
-    "entries": [
-      {
-        "item": "minecraft:flint",
-        "quantityRange": "0-1"
-      },
-      {
-        "item": "cobblemon:hard_stone",
-        "percentage": 2.5
-      },
-      {
-        "item": "cobblemon:magnet",
-        "percentage": 2.5
-      },
-      {
-        "item": "cobblemon:chople_berry",
-        "percentage": 2.5
-      }
-    ]
-  },
   "moves": [
     "1:tackle",
     "4:harden",
@@ -257,5 +236,17 @@
       "requirements": [],
       "requiredContext": "cobblemon:thunder_stone"
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/nosepass"
+      }
+    ]
+  }
 }

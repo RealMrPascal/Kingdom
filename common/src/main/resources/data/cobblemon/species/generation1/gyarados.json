@@ -176,22 +176,6 @@
       ]
     }
   },
-  "drops": {
-    "amount": 3,
-    "entries": [
-      {
-        "item": "minecraft:salmon"
-      },
-      {
-        "item": "minecraft:bone_meal",
-        "percentage": 10.0
-      },
-      {
-        "item": "cobblemon:wacan_berry",
-        "percentage": 5.0
-      }
-    ]
-  },
   "moves": [
     "1:bite",
     "1:dragonrage",
@@ -388,5 +372,17 @@
       "battleOnly": true,
       "dynamaxBlocked": true
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/gyarados"
+      }
+    ]
+  }
 }

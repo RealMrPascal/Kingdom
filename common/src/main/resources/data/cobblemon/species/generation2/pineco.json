@@ -80,23 +80,6 @@
       ]
     }
   },
-  "drops": {
-    "amount": 3,
-    "entries": [
-      {
-        "item": "minecraft:string",
-        "quantityRange": "0-1"
-      },
-      {
-        "item": "cobblemon:occa_berry",
-        "percentage": 2.5
-      },
-      {
-        "item": "cobblemon:iron_ball",
-        "percentage": 2.5
-      }
-    ]
-  },
   "moves": [
     "1:tackle",
     "1:protect",
@@ -240,5 +223,17 @@
         ]
       }
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/pineco"
+      }
+    ]
+  }
 }

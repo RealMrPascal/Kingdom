@@ -42,15 +42,6 @@
   "catchRate": 45,
   "eggCycles": 15,
   "baseFriendship": 50,
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "item": "cobblemon:cheri_berry",
-        "percentage": 10.0
-      }
-    ]
-  },
   "moves": [
     "1:revivalblessing",
     "1:scratch",
@@ -185,5 +176,17 @@
       "willDefendOwner": true,
       "willFlee": false
     }
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/pawmot"
+      }
+    ]
   }
 }

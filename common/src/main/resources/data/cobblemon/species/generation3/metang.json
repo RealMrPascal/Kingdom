@@ -92,19 +92,6 @@
       "willFlee": false
     }
   },
-  "drops": {
-    "amount": 3,
-    "entries": [
-      {
-        "item": "minecraft:ender_pearl",
-        "quantityRange": "0-2"
-      },
-      {
-        "item": "cobblemon:metal_coat",
-        "percentage": 5.0
-      }
-    ]
-  },
   "moves": [
     "1:metalclaw",
     "1:confusion",
@@ -264,5 +251,17 @@
         }
       ]
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/metang"
+      }
+    ]
+  }
 }

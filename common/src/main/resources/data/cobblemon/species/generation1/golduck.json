@@ -77,22 +77,6 @@
       ]
     }
   },
-  "drops": {
-    "amount": 4,
-    "entries": [
-      {
-        "item": "minecraft:feather",
-        "quantityRange": "0-2"
-      },
-      {
-        "item": "minecraft:chicken"
-      },
-      {
-        "item": "cobblemon:mystic_water",
-        "percentage": 5.0
-      }
-    ]
-  },
   "moves": [
     "1:aquajet",
     "1:watersport",
@@ -272,5 +256,17 @@
     "special:mudsport"
   ],
   "preEvolution": "psyduck",
-  "evolutions": []
+  "evolutions": [],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/golduck"
+      }
+    ]
+  }
 }

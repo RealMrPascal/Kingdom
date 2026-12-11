@@ -149,19 +149,6 @@
       "rouseChance": 0.0042
     }
   },
-  "drops": {
-    "amount": 4,
-    "entries": [
-      {
-        "item": "minecraft:bone",
-        "quantityRange": "0-3"
-      },
-      {
-        "item": "cobblemon:rocky_helmet",
-        "percentage": 10.0
-      }
-    ]
-  },
   "moves": [
     "1:bite",
     "1:ancientpower",
@@ -347,5 +334,17 @@
       "battleOnly": true,
       "dynamaxBlocked": true
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/aerodactyl"
+      }
+    ]
+  }
 }

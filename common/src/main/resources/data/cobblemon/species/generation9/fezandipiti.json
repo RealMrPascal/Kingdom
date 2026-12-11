@@ -42,14 +42,6 @@
   "catchRate": 3,
   "eggCycles": 120,
   "baseFriendship": 0,
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "item": "cobblemon:fairy_feather"
-      }
-    ]
-  },
   "moves": [
     "1:doublekick",
     "1:peck",
@@ -186,5 +178,17 @@
       "drowsyChance": 0.0333,
       "rouseChance": 0.0042
     }
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/fezandipiti"
+      }
+    ]
   }
 }

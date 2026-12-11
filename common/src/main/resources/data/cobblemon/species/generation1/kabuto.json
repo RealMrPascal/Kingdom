@@ -85,19 +85,6 @@
       "willDefendOwner": true
     }
   },
-  "drops": {
-    "amount": 2,
-    "entries": [
-      {
-        "item": "cobblemon:razor_claw",
-        "percentage": 5.0
-      },
-      {
-        "item": "minecraft:bone_meal",
-        "percentage": 5.0
-      }
-    ]
-  },
   "moves": [
     "1:harden",
     "1:absorb",
@@ -241,5 +228,17 @@
         ]
       }
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/kabuto"
+      }
+    ]
+  }
 }

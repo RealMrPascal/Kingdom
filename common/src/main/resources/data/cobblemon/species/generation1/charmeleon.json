@@ -88,19 +88,6 @@
     },
     "fireImmune": true
   },
-  "drops": {
-    "amount": 3,
-    "entries": [
-      {
-        "item": "minecraft:blaze_powder",
-        "quantityRange": "0-2"
-      },
-      {
-        "item": "cobblemon:charcoal_stick",
-        "percentage": 10.0
-      }
-    ]
-  },
   "moves": [
     "1:scratch",
     "1:growl",
@@ -266,5 +253,17 @@
   "lightingData": {
     "lightLevel": 12,
     "liquidGlowMode": "LAND"
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/charmeleon"
+      }
+    ]
   }
 }

@@ -60,18 +60,6 @@
     }
   ],
   "standingEyeHeight": 0.6,
-  "drops": {
-    "amount": 3,
-    "entries": [
-      {
-        "item": "minecraft:mutton",
-        "quantityRange": "1-2"
-      },
-      {
-        "item": "minecraft:white_wool"
-      }
-    ]
-  },
   "moves": [
     "1:tackle",
     "1:growl",
@@ -164,5 +152,17 @@
       "drowsyChance": 0.0333,
       "rouseChance": 0.0042
     }
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/wooloo"
+      }
+    ]
   }
 }

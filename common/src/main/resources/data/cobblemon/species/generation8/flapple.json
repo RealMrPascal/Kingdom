@@ -51,18 +51,6 @@
     "fixed": false
   },
   "standingEyeHeight": 0.8,
-  "drops": {
-    "amount": 2,
-    "entries": [
-      {
-        "item": "minecraft:apple"
-      },
-      {
-        "item": "cobblemon:yache_berry",
-        "percentage": 5.0
-      }
-    ]
-  },
   "moves": [
     "1:wingattack",
     "1:recycle",
@@ -215,5 +203,17 @@
       "willDefendOwner": true,
       "willFlee": false
     }
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/flapple"
+      }
+    ]
   }
 }

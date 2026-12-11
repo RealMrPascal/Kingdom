@@ -86,15 +86,6 @@
       "willFlee": false
     }
   },
-  "drops": {
-    "amount": 3,
-    "entries": [
-      {
-        "item": "minecraft:turtle_scute",
-        "quantityRange": "0-3"
-      }
-    ]
-  },
   "moves": [
     "1:bide",
     "1:withdraw",
@@ -218,5 +209,17 @@
     "legacy:toxic"
   ],
   "preEvolution": "tirtouga",
-  "evolutions": []
+  "evolutions": [],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/carracosta"
+      }
+    ]
+  }
 }

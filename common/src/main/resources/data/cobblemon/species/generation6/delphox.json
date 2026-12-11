@@ -81,22 +81,6 @@
     },
     "fireImmune": true
   },
-  "drops": {
-    "amount": 5,
-    "entries": [
-      {
-        "item": "minecraft:stick"
-      },
-      {
-        "item": "minecraft:blaze_powder",
-        "quantityRange": "0-3"
-      },
-      {
-        "item": "cobblemon:charcoal_stick",
-        "percentage": 25.0
-      }
-    ]
-  },
   "moves": [
     "1:futuresight",
     "1:roleplay",
@@ -263,5 +247,17 @@
     "legacy:toxic"
   ],
   "preEvolution": "braixen",
-  "evolutions": []
+  "evolutions": [],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/delphox"
+      }
+    ]
+  }
 }

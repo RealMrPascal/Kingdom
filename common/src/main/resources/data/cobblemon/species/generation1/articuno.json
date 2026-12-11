@@ -132,21 +132,6 @@
       "rouseChance": 0.0042
     }
   },
-  "drops": {
-    "amount": 6,
-    "entries": [
-      {
-        "item": "minecraft:feather",
-        "quantityRange": "2-4"
-      },
-      {
-        "item": "minecraft:chicken"
-      },
-      {
-        "item": "cobblemon:never_melt_ice"
-      }
-    ]
-  },
   "moves": [
     "1:gust",
     "1:mist",
@@ -313,21 +298,6 @@
         "speed": 0
       },
       "eggCycles": 120,
-      "drops": {
-        "amount": 6,
-        "entries": [
-          {
-            "item": "minecraft:feather",
-            "quantityRange": "2-4"
-          },
-          {
-            "item": "minecraft:chicken"
-          },
-          {
-            "item": "cobblemon:twisted_spoon"
-          }
-        ]
-      },
       "moves": [
         "1:gust",
         "1:psychoshift",
@@ -472,7 +442,31 @@
           "drowsyChance": 0.0333,
           "rouseChance": 0.0042
         }
+      },
+      "drops": {
+        "amount": 1,
+        "entries": [
+          {
+            "type": "loot_table",
+            "percentage": 100,
+            "quantity": 1,
+            "maxSelectableTimes": 1,
+            "id": "cobblemon:pokemon/articuno_galar"
+          }
+        ]
       }
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/articuno"
+      }
+    ]
+  }
 }

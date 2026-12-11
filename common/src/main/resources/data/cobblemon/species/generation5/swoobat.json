@@ -87,19 +87,6 @@
       "willDefendOwner": true
     }
   },
-  "drops": {
-    "amount": 3,
-    "entries": [
-      {
-        "item": "minecraft:light_blue_wool",
-        "quantityRange": "1-2"
-      },
-      {
-        "item": "cobblemon:colbur_berry",
-        "percentage": 5.0
-      }
-    ]
-  },
   "moves": [
     "1:confusion",
     "1:odorsleuth",
@@ -246,5 +233,17 @@
     "legacy:toxic"
   ],
   "preEvolution": "woobat",
-  "evolutions": []
+  "evolutions": [],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/swoobat"
+      }
+    ]
+  }
 }

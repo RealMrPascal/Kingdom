@@ -52,18 +52,6 @@
     "height": 1.3,
     "fixed": false
   },
-  "drops": {
-    "amount": 2,
-    "entries": [
-      {
-        "item": "minecraft:bone"
-      },
-      {
-        "item": "cobblemon:nanab_berry",
-        "percentage": 5.0
-      }
-    ]
-  },
   "moves": [
     "1:growl",
     "1:tailwhip",
@@ -282,14 +270,6 @@
           "willFlee": false
         }
       },
-      "drops": {
-        "amount": 1,
-        "entries": [
-          {
-            "item": "minecraft:bone"
-          }
-        ]
-      },
       "moves": [
         "1:growl",
         "1:tailwhip",
@@ -482,6 +462,18 @@
       "lightingData": {
         "lightLevel": 9,
         "liquidGlowMode": "LAND"
+      },
+      "drops": {
+        "amount": 1,
+        "entries": [
+          {
+            "type": "loot_table",
+            "percentage": 100,
+            "quantity": 1,
+            "maxSelectableTimes": 1,
+            "id": "cobblemon:pokemon/marowak_alola"
+          }
+        ]
       }
     }
   ],
@@ -509,5 +501,17 @@
       "drowsyChance": 0.0333,
       "rouseChance": 0.0042
     }
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/marowak"
+      }
+    ]
   }
 }

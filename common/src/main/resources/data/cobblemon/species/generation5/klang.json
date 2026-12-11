@@ -88,15 +88,6 @@
       "willFlee": false
     }
   },
-  "drops": {
-    "amount": 2,
-    "entries": [
-      {
-        "item": "minecraft:raw_iron",
-        "quantityRange": "0-2"
-      }
-    ]
-  },
   "moves": [
     "1:visegrip",
     "1:charge",
@@ -199,5 +190,17 @@
         }
       ]
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/klang"
+      }
+    ]
+  }
 }

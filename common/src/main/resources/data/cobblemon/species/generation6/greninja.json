@@ -79,19 +79,6 @@
       "willFlee": false
     }
   },
-  "drops": {
-    "amount": 4,
-    "entries": [
-      {
-        "item": "minecraft:pearlescent_froglight",
-        "quantityRange": "0-3"
-      },
-      {
-        "item": "cobblemon:mystic_water",
-        "percentage": 25.0
-      }
-    ]
-  },
   "moves": [
     "1:nightslash",
     "1:roleplay",
@@ -326,18 +313,29 @@
         }
       },
       "drops": {
-        "amount": 5,
+        "amount": 1,
         "entries": [
           {
-            "item": "minecraft:pearlescent_froglight",
-            "quantityRange": "0-4"
-          },
-          {
-            "item": "cobblemon:mystic_water",
-            "percentage": 25.0
+            "type": "loot_table",
+            "percentage": 100,
+            "quantity": 1,
+            "maxSelectableTimes": 1,
+            "id": "cobblemon:pokemon/greninja_ash"
           }
         ]
       }
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/greninja"
+      }
+    ]
+  }
 }

@@ -98,23 +98,6 @@
     },
     "fireImmune": true
   },
-  "drops": {
-    "amount": 4,
-    "entries": [
-      {
-        "item": "minecraft:leather",
-        "quantityRange": "0-2"
-      },
-      {
-        "item": "minecraft:blaze_powder",
-        "percentage": 5.0
-      },
-      {
-        "item": "cobblemon:shuca_berry",
-        "percentage": 5.0
-      }
-    ]
-  },
   "moves": [
     "1:poisonjab",
     "1:megahorn",
@@ -253,19 +236,6 @@
         "pastelveil",
         "h:anticipation"
       ],
-      "drops": {
-        "amount": 3,
-        "entries": [
-          {
-            "item": "minecraft:leather",
-            "quantityRange": "0-2"
-          },
-          {
-            "item": "cobblemon:razz_berry",
-            "percentage": 5.0
-          }
-        ]
-      },
       "moves": [
         "1:psychocut",
         "1:megahorn",
@@ -430,6 +400,18 @@
       "lightingData": {
         "lightLevel": 11,
         "liquidGlowMode": "LAND"
+      },
+      "drops": {
+        "amount": 1,
+        "entries": [
+          {
+            "type": "loot_table",
+            "percentage": 100,
+            "quantity": 1,
+            "maxSelectableTimes": 1,
+            "id": "cobblemon:pokemon/rapidash_galar"
+          }
+        ]
       }
     }
   ],
@@ -459,5 +441,17 @@
   "lightingData": {
     "lightLevel": 15,
     "liquidGlowMode": "LAND"
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/rapidash"
+      }
+    ]
   }
 }

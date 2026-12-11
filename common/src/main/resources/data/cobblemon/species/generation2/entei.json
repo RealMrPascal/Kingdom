@@ -47,17 +47,6 @@
     "height": 1,
     "fixed": false
   },
-  "drops": {
-    "amount": 2,
-    "entries": [
-      {
-        "item": "cobblemon:charcoal_stick"
-      },
-      {
-        "item": "cobblemon:sacred_ash"
-      }
-    ]
-  },
   "moves": [
     "1:leer",
     "1:ember",
@@ -199,5 +188,17 @@
         }
       ]
     }
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/entei"
+      }
+    ]
   }
 }

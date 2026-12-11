@@ -47,19 +47,6 @@
     "height": 1.35,
     "fixed": false
   },
-  "drops": {
-    "amount": 2,
-    "entries": [
-      {
-        "item": "cobblemon:shiny_stone",
-        "percentage": 25.0
-      },
-      {
-        "item": "cobblemon:fairy_feather",
-        "percentage": 10.0
-      }
-    ]
-  },
   "moves": [
     "1:disarmingvoice",
     "1:tailwhip",
@@ -256,5 +243,17 @@
         }
       ]
     }
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/sylveon"
+      }
+    ]
   }
 }

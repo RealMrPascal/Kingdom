@@ -355,17 +355,20 @@
       "evolutions": []
     }
   ],
+  "lightingData": {
+    "lightLevel": 8,
+    "liquidGlowMode": "BOTH"
+  },
   "drops": {
     "amount": 1,
     "entries": [
       {
-        "item": "cobblemon:float_stone",
-        "percentage": 5.0
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/minior"
       }
     ]
-  },
-  "lightingData": {
-    "lightLevel": 8,
-    "liquidGlowMode": "BOTH"
   }
 }

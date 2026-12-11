@@ -85,15 +85,6 @@
       "willFlee": false
     }
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "item": "cobblemon:dubious_disc",
-        "percentage": 25.0
-      }
-    ]
-  },
   "moves": [
     "1:trickroom",
     "1:tackle",
@@ -228,5 +219,17 @@
     "legacy:toxic"
   ],
   "preEvolution": "porygon2",
-  "evolutions": []
+  "evolutions": [],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/porygonz"
+      }
+    ]
+  }
 }

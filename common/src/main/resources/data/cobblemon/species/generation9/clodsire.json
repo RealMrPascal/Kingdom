@@ -85,19 +85,6 @@
       "willFlee": false
     }
   },
-  "drops": {
-    "amount": 3,
-    "entries": [
-      {
-        "item": "minecraft:clay_ball",
-        "quantityRange": "0-2"
-      },
-      {
-        "item": "cobblemon:pecha_berry",
-        "percentage": 5.0
-      }
-    ]
-  },
   "moves": [
     "1:amnesia",
     "1:tailwhip",
@@ -208,5 +195,17 @@
     "tutor:zenheadbutt"
   ],
   "preEvolution": "wooper paldean",
-  "evolutions": []
+  "evolutions": [],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/clodsire"
+      }
+    ]
+  }
 }

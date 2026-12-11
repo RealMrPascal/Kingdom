@@ -83,19 +83,6 @@
       ]
     }
   },
-  "drops": {
-    "amount": 2,
-    "entries": [
-      {
-        "item": "minecraft:blaze_powder",
-        "percentage": 2.5
-      },
-      {
-        "item": "cobblemon:charti_berry",
-        "percentage": 2.5
-      }
-    ]
-  },
   "moves": [
     "1:ember",
     "1:smokescreen",
@@ -181,5 +168,17 @@
   "lightingData": {
     "lightLevel": 6,
     "liquidGlowMode": "BOTH"
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/sizzlipede"
+      }
+    ]
   }
 }

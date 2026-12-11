@@ -48,30 +48,6 @@
     "height": 1,
     "fixed": false
   },
-  "drops": {
-    "amount": 7,
-    "entries": [
-      {
-        "item": "minecraft:feather",
-        "quantityRange": "0-2"
-      },
-      {
-        "item": "minecraft:rotten_flesh",
-        "quantityRange": "0-2"
-      },
-      {
-        "item": "minecraft:chicken"
-      },
-      {
-        "item": "cobblemon:sharp_beak",
-        "percentage": 2.5
-      },
-      {
-        "item": "cobblemon:bluk_berry",
-        "percentage": 5.0
-      }
-    ]
-  },
   "moves": [
     "1:gust",
     "1:leer",
@@ -225,5 +201,17 @@
       "drowsyChance": 0.0333,
       "rouseChance": 0.0042
     }
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/mandibuzz"
+      }
+    ]
   }
 }

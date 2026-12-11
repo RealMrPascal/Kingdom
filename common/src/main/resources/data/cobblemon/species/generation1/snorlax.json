@@ -82,27 +82,6 @@
       ]
     }
   },
-  "drops": {
-    "amount": 8,
-    "entries": [
-      {
-        "item": "minecraft:apple",
-        "quantityRange": "0-3"
-      },
-      {
-        "item": "minecraft:apple",
-        "quantityRange": "0-3"
-      },
-      {
-        "item": "cobblemon:chesto_berry",
-        "percentage": 5.0
-      },
-      {
-        "item": "cobblemon:leftovers",
-        "percentage": 5.0
-      }
-    ]
-  },
   "moves": [
     "1:tackle",
     "1:defensecurl",
@@ -355,5 +334,17 @@
     "behaviour": {
       "key": "cobblemon:land/horse"
     }
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/snorlax"
+      }
+    ]
   }
 }

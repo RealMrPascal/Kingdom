@@ -101,19 +101,6 @@
       "willDefendOwner": true
     }
   },
-  "drops": {
-    "amount": 2,
-    "entries": [
-      {
-        "item": "minecraft:pearlescent_froglight",
-        "quantityRange": "0-1"
-      },
-      {
-        "item": "cobblemon:mystic_water",
-        "percentage": 5.0
-      }
-    ]
-  },
   "moves": [
     "1:pound",
     "1:growl",
@@ -237,5 +224,17 @@
         }
       ]
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/froakie"
+      }
+    ]
+  }
 }

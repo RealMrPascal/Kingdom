@@ -52,19 +52,6 @@
     "fixed": false
   },
   "standingEyeHeight": 0.74,
-  "drops": {
-    "amount": 2,
-    "entries": [
-      {
-        "item": "cobblemon:room_service",
-        "percentage": 5.0
-      },
-      {
-        "item": "cobblemon:bluk_berry",
-        "percentage": 5.0
-      }
-    ]
-  },
   "moves": [
     "1:storedpower",
     "1:playnice",
@@ -312,5 +299,17 @@
       "drowsyChance": 0.0333,
       "rouseChance": 0.0042
     }
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/indeedee"
+      }
+    ]
   }
 }

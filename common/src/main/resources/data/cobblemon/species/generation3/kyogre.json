@@ -50,14 +50,6 @@
     "height": 1,
     "fixed": false
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "item": "minecraft:heart_of_the_sea"
-      }
-    ]
-  },
   "moves": [
     "1:waterpulse",
     "1:scaryface",
@@ -221,6 +213,18 @@
         "herd": {
           "maxSize": 4
         }
+      },
+      "drops": {
+        "amount": 1,
+        "entries": [
+          {
+            "type": "loot_table",
+            "percentage": 100,
+            "quantity": 1,
+            "maxSelectableTimes": 1,
+            "id": "cobblemon:pokemon/kyogre_primal"
+          }
+        ]
       }
     }
   ],
@@ -255,5 +259,17 @@
       "drowsyChance": 0.0333,
       "rouseChance": 0.0042
     }
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/kyogre"
+      }
+    ]
   }
 }

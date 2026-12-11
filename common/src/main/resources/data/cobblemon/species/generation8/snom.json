@@ -77,23 +77,6 @@
       "rouseChance": 0.0042
     }
   },
-  "drops": {
-    "amount": 3,
-    "entries": [
-      {
-        "item": "minecraft:snowball",
-        "quantityRange": "0-1"
-      },
-      {
-        "item": "cobblemon:silver_powder",
-        "percentage": 2.5
-      },
-      {
-        "item": "cobblemon:charti_berry",
-        "percentage": 2.5
-      }
-    ]
-  },
   "moves": [
     "1:powdersnow",
     "1:strugglebug",
@@ -155,5 +138,17 @@
         ]
       }
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/snom"
+      }
+    ]
+  }
 }

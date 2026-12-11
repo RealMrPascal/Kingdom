@@ -52,23 +52,6 @@
     "height": 1.65,
     "fixed": false
   },
-  "drops": {
-    "amount": 4,
-    "entries": [
-      {
-        "item": "minecraft:slime_ball",
-        "quantityRange": "0-2"
-      },
-      {
-        "item": "cobblemon:shed_shell",
-        "percentage": 5.0
-      },
-      {
-        "item": "cobblemon:haban_berry",
-        "percentage": 5.0
-      }
-    ]
-  },
   "moves": [
     "1:tackle",
     "1:bubble",
@@ -207,27 +190,6 @@
         "width": 1.45,
         "height": 1.75,
         "fixed": false
-      },
-      "drops": {
-        "amount": 8,
-        "entries": [
-          {
-            "item": "minecraft:slime_ball",
-            "quantityRange": "0-3"
-          },
-          {
-            "item": "minecraft:iron_ingot",
-            "quantityRange": "0-3"
-          },
-          {
-            "item": "cobblemon:shed_shell",
-            "percentage": 10.0
-          },
-          {
-            "item": "cobblemon:bluk_berry",
-            "percentage": 10.0
-          }
-        ]
       },
       "moves": [
         "1:bubble",
@@ -370,6 +332,18 @@
             }
           ]
         }
+      },
+      "drops": {
+        "amount": 1,
+        "entries": [
+          {
+            "type": "loot_table",
+            "percentage": 100,
+            "quantity": 1,
+            "maxSelectableTimes": 1,
+            "id": "cobblemon:pokemon/sliggoo_hisui"
+          }
+        ]
       }
     }
   ],
@@ -402,5 +376,17 @@
         }
       ]
     }
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/sliggoo"
+      }
+    ]
   }
 }

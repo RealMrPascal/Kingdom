@@ -49,23 +49,6 @@
     "height": 1.15,
     "fixed": false
   },
-  "drops": {
-    "amount": 3,
-    "entries": [
-      {
-        "item": "minecraft:diamond",
-        "percentage": 5.0
-      },
-      {
-        "item": "cobblemon:babiri_berry",
-        "percentage": 5.0
-      },
-      {
-        "item": "cobblemon:float_stone",
-        "percentage": 5.0
-      }
-    ]
-  },
   "moves": [
     "1:tackle",
     "1:harden",
@@ -228,5 +211,17 @@
       "willDefendOwner": true
     },
     "fireImmune": true
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/carbink"
+      }
+    ]
   }
 }

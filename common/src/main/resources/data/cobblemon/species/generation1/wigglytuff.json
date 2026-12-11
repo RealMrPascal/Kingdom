@@ -80,23 +80,6 @@
       "willDefendOwner": true
     }
   },
-  "drops": {
-    "amount": 3,
-    "entries": [
-      {
-        "item": "cobblemon:moon_stone",
-        "percentage": 10.0
-      },
-      {
-        "item": "cobblemon:air_balloon",
-        "percentage": 10.0
-      },
-      {
-        "item": "cobblemon:oran_berry",
-        "percentage": 10.0
-      }
-    ]
-  },
   "moves": [
     "1:sing",
     "1:disable",
@@ -350,5 +333,17 @@
     "behaviour": {
       "key": "cobblemon:air/glider"
     }
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/wigglytuff"
+      }
+    ]
   }
 }

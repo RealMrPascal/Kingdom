@@ -92,23 +92,6 @@
       "willDefendOwner": true
     }
   },
-  "drops": {
-    "amount": 3,
-    "entries": [
-      {
-        "item": "minecraft:amethyst_shard",
-        "quantityRange": "0-1"
-      },
-      {
-        "item": "cobblemon:shuca_berry",
-        "percentage": 2.5
-      },
-      {
-        "item": "cobblemon:float_stone",
-        "percentage": 2.5
-      }
-    ]
-  },
   "moves": [
     "1:rockthrow",
     "1:harden",
@@ -193,5 +176,17 @@
         }
       ]
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/glimmet"
+      }
+    ]
+  }
 }

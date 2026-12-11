@@ -82,19 +82,6 @@
       ]
     }
   },
-  "drops": {
-    "amount": 2,
-    "entries": [
-      {
-        "item": "cobblemon:poison_barb",
-        "percentage": 10.0
-      },
-      {
-        "item": "cobblemon:pecha_berry",
-        "percentage": 10.0
-      }
-    ]
-  },
   "riding": {
     "behaviours": {
       "LAND": {
@@ -234,5 +221,17 @@
     "legacy:swagger"
   ],
   "preEvolution": "whirlipede",
-  "evolutions": []
+  "evolutions": [],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/scolipede"
+      }
+    ]
+  }
 }

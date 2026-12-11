@@ -93,27 +93,6 @@
       "willFlee": false
     }
   },
-  "drops": {
-    "amount": 4,
-    "entries": [
-      {
-        "item": "cobblemon:razor_claw",
-        "percentage": 2.5
-      },
-      {
-        "item": "cobblemon:grip_claw",
-        "percentage": 2.5
-      },
-      {
-        "item": "cobblemon:quick_claw",
-        "percentage": 2.5
-      },
-      {
-        "item": "cobblemon:chople_berry",
-        "percentage": 2.5
-      }
-    ]
-  },
   "moves": [
     "1:scratch",
     "1:leer",
@@ -311,23 +290,6 @@
       "aspects": [
         "hisuian"
       ],
-      "drops": {
-        "amount": 3,
-        "entries": [
-          {
-            "item": "cobblemon:razor_claw",
-            "percentage": 2.5
-          },
-          {
-            "item": "cobblemon:poison_barb",
-            "percentage": 2.5
-          },
-          {
-            "item": "cobblemon:payapa_berry",
-            "percentage": 2.5
-          }
-        ]
-      },
       "moves": [
         "1:rocksmash",
         "1:scratch",
@@ -484,7 +446,31 @@
           "willDefendOwner": true,
           "willFlee": false
         }
+      },
+      "drops": {
+        "amount": 1,
+        "entries": [
+          {
+            "type": "loot_table",
+            "percentage": 100,
+            "quantity": 1,
+            "maxSelectableTimes": 1,
+            "id": "cobblemon:pokemon/sneasel_hisui"
+          }
+        ]
       }
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/sneasel"
+      }
+    ]
+  }
 }

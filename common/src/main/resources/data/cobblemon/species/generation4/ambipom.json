@@ -78,15 +78,6 @@
       "willFlee": false
     }
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "item": "cobblemon:nanab_berry",
-        "percentage": 5.0
-      }
-    ]
-  },
   "moves": [
     "1:scratch",
     "1:tailwhip",
@@ -260,5 +251,17 @@
     "legacy:zapcannon"
   ],
   "preEvolution": "aipom",
-  "evolutions": []
+  "evolutions": [],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/ambipom"
+      }
+    ]
+  }
 }

@@ -48,6 +48,14 @@
 - Zorua
 - Zoroark
 
+### Particles
+
+### Cries added/updated for the following Pokémon
+
+### Model updates for the following Pokémon
+
+### Animation updates for the following Pokémon
+
 ### Changes
 - Amethyst now grows from Typegem core blocks like typegems do
 - Updated the recipe category for the Create compatibility EXP Candy recipe
@@ -70,7 +78,17 @@
 ### Developer
 - Fixed JsonArray to MoValue conversion not working properly. 
 
+### Developer
+
 ### Molang & Datapacks
+- Added a `loot_table` drop entry type. 
+  - Accepts an `id` field, pointing to a vanilla loot table.
+  - All base mod Pokémon have been moved to this new system.
+- Added the `cobblemon:requirement` loot item condition.
+  - Accepts a `requirement` field, containing a Requirement, using the existing Cobblemon requirement system.
+
+### Localization
+- `q.is_standing_on_blocks` now properly checks for non-full blocks like slabs, Mud or Soul Sand
 - `q.is_standing_on_blocks` now properly checks for non-full blocks like slabs, Mud or Soul Sand.
 - Added Molang functions to play footstep sounds based on the corresponding surface. These are intended to be used by Pokémon animations.
 - Pokémon can now have their Minecraft footstep sounds silenced in their poser. This doesn't affect emitting game events.

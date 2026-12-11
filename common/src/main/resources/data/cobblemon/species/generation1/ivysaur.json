@@ -94,19 +94,6 @@
       "willFlee": false
     }
   },
-  "drops": {
-    "amount": 3,
-    "entries": [
-      {
-        "item": "minecraft:melon_seeds",
-        "quantityRange": "0-2"
-      },
-      {
-        "item": "cobblemon:miracle_seed",
-        "percentage": 10.0
-      }
-    ]
-  },
   "moves": [
     "1:tackle",
     "1:growl",
@@ -245,5 +232,17 @@
         }
       ]
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/ivysaur"
+      }
+    ]
+  }
 }

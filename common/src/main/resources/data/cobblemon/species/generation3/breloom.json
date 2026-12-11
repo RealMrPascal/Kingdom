@@ -80,19 +80,6 @@
       "willFlee": false
     }
   },
-  "drops": {
-    "amount": 3,
-    "entries": [
-      {
-        "item": "minecraft:brown_mushroom",
-        "quantityRange": "0-2"
-      },
-      {
-        "item": "cobblemon:kebia_berry",
-        "percentage": 5.0
-      }
-    ]
-  },
   "moves": [
     "1:absorb",
     "1:tackle",
@@ -246,5 +233,17 @@
     "special:refresh"
   ],
   "preEvolution": "shroomish",
-  "evolutions": []
+  "evolutions": [],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/breloom"
+      }
+    ]
+  }
 }

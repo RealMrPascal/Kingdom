@@ -94,23 +94,6 @@
       "willDefendOwner": true
     }
   },
-  "drops": {
-    "amount": 3,
-    "entries": [
-      {
-        "item": "minecraft:snowball",
-        "quantityRange": "0-1"
-      },
-      {
-        "item": "minecraft:cod",
-        "quantityRange": "0-1"
-      },
-      {
-        "item": "cobblemon:aspear_berry",
-        "percentage": 2.5
-      }
-    ]
-  },
   "moves": [
     "1:powdersnow",
     "1:growl",
@@ -243,5 +226,17 @@
         }
       ]
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/cubchoo"
+      }
+    ]
+  }
 }

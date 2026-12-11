@@ -120,23 +120,6 @@
       ]
     }
   },
-  "drops": {
-    "amount": 3,
-    "entries": [
-      {
-        "item": "minecraft:phantom_membrane",
-        "percentage": 10.0
-      },
-      {
-        "item": "cobblemon:reaper_cloth",
-        "percentage": 10.0
-      },
-      {
-        "item": "cobblemon:kasib_berry",
-        "percentage": 10.0
-      }
-    ]
-  },
   "moves": [
     "1:firepunch",
     "1:icepunch",
@@ -302,5 +285,17 @@
     "legacy:toxic"
   ],
   "preEvolution": "dusclops",
-  "evolutions": []
+  "evolutions": [],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/dusknoir"
+      }
+    ]
+  }
 }

@@ -77,18 +77,6 @@
       "willDefendOwner": true
     }
   },
-  "drops": {
-    "amount": 2,
-    "entries": [
-      {
-        "item": "minecraft:sunflower"
-      },
-      {
-        "item": "cobblemon:coba_berry",
-        "percentage": 5.0
-      }
-    ]
-  },
   "moves": [
     "1:pound",
     "1:growth",
@@ -195,5 +183,17 @@
     "legacy:uproar"
   ],
   "preEvolution": "sunkern",
-  "evolutions": []
+  "evolutions": [],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/sunflora"
+      }
+    ]
+  }
 }

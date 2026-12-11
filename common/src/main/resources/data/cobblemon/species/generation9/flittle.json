@@ -85,18 +85,6 @@
       "willDefendOwner": true
     }
   },
-  "drops": {
-    "amount": 2,
-    "entries": [
-      {
-        "item": "minecraft:chicken"
-      },
-      {
-        "item": "cobblemon:tanga_berry",
-        "percentage": 2.5
-      }
-    ]
-  },
   "moves": [
     "1:growl",
     "1:peck",
@@ -184,5 +172,17 @@
         }
       ]
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/flittle"
+      }
+    ]
+  }
 }

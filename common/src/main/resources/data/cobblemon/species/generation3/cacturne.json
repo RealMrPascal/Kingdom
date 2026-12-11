@@ -82,27 +82,6 @@
       ]
     }
   },
-  "drops": {
-    "amount": 5,
-    "entries": [
-      {
-        "item": "minecraft:cactus",
-        "quantityRange": "0-2"
-      },
-      {
-        "item": "cobblemon:poison_barb",
-        "percentage": 5.0
-      },
-      {
-        "item": "cobblemon:tanga_berry",
-        "percentage": 5.0
-      },
-      {
-        "item": "cobblemon:sticky_barb",
-        "percentage": 5.0
-      }
-    ]
-  },
   "moves": [
     "1:revenge",
     "1:poisonsting",
@@ -272,5 +251,17 @@
     "legacy:toxic"
   ],
   "preEvolution": "cacnea",
-  "evolutions": []
+  "evolutions": [],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/cacturne"
+      }
+    ]
+  }
 }

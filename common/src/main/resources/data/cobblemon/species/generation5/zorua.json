@@ -52,19 +52,6 @@
     "height": 1,
     "fixed": false
   },
-  "drops": {
-    "amount": 4,
-    "entries": [
-      {
-        "item": "minecraft:sweet_berries",
-        "quantityRange": "1-3"
-      },
-      {
-        "item": "cobblemon:colbur_berry",
-        "percentage": 2.5
-      }
-    ]
-  },
   "moves": [
     "1:scratch",
     "1:leer",
@@ -333,7 +320,19 @@
           ]
         }
       ],
-      "battleOnly": false
+      "battleOnly": false,
+      "drops": {
+        "amount": 1,
+        "entries": [
+          {
+            "type": "loot_table",
+            "percentage": 100,
+            "quantity": 1,
+            "maxSelectableTimes": 1,
+            "id": "cobblemon:pokemon/zorua_hisui"
+          }
+        ]
+      }
     }
   ],
   "behaviour": {
@@ -366,5 +365,17 @@
     "combat": {
       "willDefendOwner": true
     }
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/zorua"
+      }
+    ]
   }
 }

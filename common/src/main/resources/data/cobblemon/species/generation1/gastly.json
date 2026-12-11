@@ -109,19 +109,6 @@
       "willFlee": false
     }
   },
-  "drops": {
-    "amount": 2,
-    "entries": [
-      {
-        "item": "cobblemon:spell_tag",
-        "percentage": 2.5
-      },
-      {
-        "item": "cobblemon:payapa_berry",
-        "percentage": 2.5
-      }
-    ]
-  },
   "moves": [
     "1:lick",
     "1:confuseray",
@@ -278,5 +265,17 @@
         }
       ]
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/gastly"
+      }
+    ]
+  }
 }

@@ -87,19 +87,6 @@
       "willDefendOwner": true
     }
   },
-  "drops": {
-    "amount": 4,
-    "entries": [
-      {
-        "item": "minecraft:white_wool",
-        "quantityRange": "1-3"
-      },
-      {
-        "item": "cobblemon:yache_berry",
-        "percentage": 10.0
-      }
-    ]
-  },
   "moves": [
     "1:splash",
     "1:synthesis",
@@ -217,5 +204,17 @@
     "special:falseswipe"
   ],
   "preEvolution": "skiploom",
-  "evolutions": []
+  "evolutions": [],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/jumpluff"
+      }
+    ]
+  }
 }

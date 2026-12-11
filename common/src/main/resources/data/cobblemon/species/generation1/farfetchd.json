@@ -94,26 +94,6 @@
       "willDefendOwner": true
     }
   },
-  "drops": {
-    "amount": 4,
-    "entries": [
-      {
-        "item": "minecraft:feather",
-        "quantityRange": "0-1"
-      },
-      {
-        "item": "minecraft:chicken"
-      },
-      {
-        "item": "cobblemon:medicinal_leek",
-        "quantityRange": "0-1"
-      },
-      {
-        "item": "cobblemon:chilan_berry",
-        "percentage": 5.0
-      }
-    ]
-  },
   "moves": [
     "1:peck",
     "1:sandattack",
@@ -288,26 +268,6 @@
         "special_defence": 62,
         "speed": 55
       },
-      "drops": {
-        "amount": 4,
-        "entries": [
-          {
-            "item": "minecraft:feather",
-            "quantityRange": "0-1"
-          },
-          {
-            "item": "minecraft:chicken"
-          },
-          {
-            "item": "cobblemon:medicinal_leek",
-            "quantityRange": "0-1"
-          },
-          {
-            "item": "cobblemon:coba_berry",
-            "percentage": 2.5
-          }
-        ]
-      },
       "moves": [
         "1:peck",
         "1:sandattack",
@@ -442,7 +402,31 @@
           "willDefendOwner": true,
           "willFlee": false
         }
+      },
+      "drops": {
+        "amount": 1,
+        "entries": [
+          {
+            "type": "loot_table",
+            "percentage": 100,
+            "quantity": 1,
+            "maxSelectableTimes": 1,
+            "id": "cobblemon:pokemon/farfetchd_galar"
+          }
+        ]
       }
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/farfetchd"
+      }
+    ]
+  }
 }

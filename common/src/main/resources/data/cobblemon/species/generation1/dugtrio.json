@@ -81,27 +81,6 @@
       "willDefendOwner": true
     }
   },
-  "drops": {
-    "amount": 5,
-    "entries": [
-      {
-        "item": "minecraft:dirt",
-        "quantityRange": "0-2"
-      },
-      {
-        "item": "minecraft:potato",
-        "percentage": 5.0
-      },
-      {
-        "item": "cobblemon:big_root",
-        "percentage": 5.0
-      },
-      {
-        "item": "cobblemon:soft_sand",
-        "percentage": 5.0
-      }
-    ]
-  },
   "moves": [
     "1:nightslash",
     "1:triattack",
@@ -407,27 +386,6 @@
       "preEvolution": "diglett alolan",
       "evolutions": [],
       "battleOnly": false,
-      "drops": {
-        "amount": 5,
-        "entries": [
-          {
-            "item": "minecraft:coarse_dirt",
-            "quantityRange": "0-2"
-          },
-          {
-            "item": "minecraft:potato",
-            "percentage": 5.0
-          },
-          {
-            "item": "cobblemon:big_root",
-            "percentage": 5.0
-          },
-          {
-            "item": "cobblemon:soft_sand",
-            "percentage": 5.0
-          }
-        ]
-      },
       "behaviour": {
         "herd": {
           "maxSize": 5,
@@ -454,7 +412,31 @@
         "combat": {
           "willDefendOwner": true
         }
+      },
+      "drops": {
+        "amount": 1,
+        "entries": [
+          {
+            "type": "loot_table",
+            "percentage": 100,
+            "quantity": 1,
+            "maxSelectableTimes": 1,
+            "id": "cobblemon:pokemon/dugtrio_alola"
+          }
+        ]
       }
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/dugtrio"
+      }
+    ]
+  }
 }

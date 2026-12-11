@@ -101,23 +101,6 @@
       ]
     }
   },
-  "drops": {
-    "amount": 5,
-    "entries": [
-      {
-        "item": "minecraft:slime_ball",
-        "quantityRange": "0-3"
-      },
-      {
-        "item": "cobblemon:shed_shell",
-        "percentage": 10.0
-      },
-      {
-        "item": "cobblemon:haban_berry",
-        "percentage": 10.0
-      }
-    ]
-  },
   "moves": [
     "1:feint",
     "1:tackle",
@@ -305,27 +288,6 @@
           }
         ]
       },
-      "drops": {
-        "amount": 10,
-        "entries": [
-          {
-            "item": "minecraft:slime_ball",
-            "quantityRange": "0-4"
-          },
-          {
-            "item": "minecraft:iron_ingot",
-            "quantityRange": "0-4"
-          },
-          {
-            "item": "cobblemon:shed_shell",
-            "percentage": 25.0
-          },
-          {
-            "item": "cobblemon:bluk_berry",
-            "percentage": 25.0
-          }
-        ]
-      },
       "moves": [
         "1:bubble",
         "1:irontail",
@@ -466,10 +428,34 @@
             }
           ]
         }
+      },
+      "drops": {
+        "amount": 1,
+        "entries": [
+          {
+            "type": "loot_table",
+            "percentage": 100,
+            "quantity": 1,
+            "maxSelectableTimes": 1,
+            "id": "cobblemon:pokemon/goodra_hisui"
+          }
+        ]
       }
     }
   ],
   "features": [
     "hisuian"
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/goodra"
+      }
+    ]
+  }
 }

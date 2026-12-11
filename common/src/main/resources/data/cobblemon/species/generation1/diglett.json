@@ -85,27 +85,6 @@
       "willDefendOwner": true
     }
   },
-  "drops": {
-    "amount": 4,
-    "entries": [
-      {
-        "item": "minecraft:dirt",
-        "quantityRange": "0-1"
-      },
-      {
-        "item": "minecraft:potato",
-        "percentage": 2.5
-      },
-      {
-        "item": "cobblemon:big_root",
-        "percentage": 2.5
-      },
-      {
-        "item": "cobblemon:soft_sand",
-        "percentage": 2.5
-      }
-    ]
-  },
   "moves": [
     "1:scratch",
     "1:sandattack",
@@ -401,27 +380,6 @@
         }
       ],
       "battleOnly": false,
-      "drops": {
-        "amount": 4,
-        "entries": [
-          {
-            "item": "minecraft:coarse_dirt",
-            "quantityRange": "0-1"
-          },
-          {
-            "item": "minecraft:potato",
-            "percentage": 2.5
-          },
-          {
-            "item": "cobblemon:big_root",
-            "percentage": 2.5
-          },
-          {
-            "item": "cobblemon:soft_sand",
-            "percentage": 2.5
-          }
-        ]
-      },
       "behaviour": {
         "herd": {
           "maxSize": 4,
@@ -452,7 +410,31 @@
         "combat": {
           "willDefendOwner": true
         }
+      },
+      "drops": {
+        "amount": 1,
+        "entries": [
+          {
+            "type": "loot_table",
+            "percentage": 100,
+            "quantity": 1,
+            "maxSelectableTimes": 1,
+            "id": "cobblemon:pokemon/diglett_alola"
+          }
+        ]
       }
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/diglett"
+      }
+    ]
+  }
 }

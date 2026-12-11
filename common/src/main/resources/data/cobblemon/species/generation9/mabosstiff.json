@@ -76,23 +76,6 @@
       "rouseChance": 0.0042
     }
   },
-  "drops": {
-    "amount": 5,
-    "entries": [
-      {
-        "item": "minecraft:bone",
-        "quantityRange": "0-2"
-      },
-      {
-        "item": "minecraft:rotten_flesh",
-        "quantityRange": "0-2"
-      },
-      {
-        "item": "cobblemon:tanga_berry",
-        "percentage": 5.0
-      }
-    ]
-  },
   "moves": [
     "1:comeuppance",
     "1:leer",
@@ -180,5 +163,17 @@
     "tutor:wildcharge"
   ],
   "preEvolution": "maschiff",
-  "evolutions": []
+  "evolutions": [],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/mabosstiff"
+      }
+    ]
+  }
 }

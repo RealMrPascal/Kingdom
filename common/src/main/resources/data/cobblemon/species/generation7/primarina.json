@@ -84,19 +84,6 @@
       "willFlee": false
     }
   },
-  "drops": {
-    "amount": 2,
-    "entries": [
-      {
-        "item": "cobblemon:mystic_water",
-        "percentage": 25.0
-      },
-      {
-        "item": "cobblemon:throat_spray",
-        "percentage": 25.0
-      }
-    ]
-  },
   "moves": [
     "1:sparklingaria",
     "1:pound",
@@ -228,5 +215,17 @@
     "legacy:toxic"
   ],
   "preEvolution": "brionne",
-  "evolutions": []
+  "evolutions": [],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/primarina"
+      }
+    ]
+  }
 }

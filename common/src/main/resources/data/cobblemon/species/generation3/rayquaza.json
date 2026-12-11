@@ -50,15 +50,6 @@
     "height": 3.8,
     "fixed": false
   },
-  "drops": {
-    "amount": 5,
-    "entries": [
-      {
-        "item": "minecraft:dragon_breath",
-        "quantityRange": "3-5"
-      }
-    ]
-  },
   "moves": [
     "1:twister",
     "1:scaryface",
@@ -314,5 +305,17 @@
     "herd": {
       "maxSize": 3
     }
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/rayquaza"
+      }
+    ]
   }
 }

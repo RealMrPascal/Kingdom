@@ -83,19 +83,6 @@
       "willFlee": false
     }
   },
-  "drops": {
-    "amount": 2,
-    "entries": [
-      {
-        "item": "cobblemon:black_belt",
-        "percentage": 5.0
-      },
-      {
-        "item": "cobblemon:payapa_berry",
-        "percentage": 5.0
-      }
-    ]
-  },
   "moves": [
     "1:revenge",
     "1:rollingkick",
@@ -230,5 +217,17 @@
     "legacy:toxic"
   ],
   "preEvolution": "tyrogue",
-  "evolutions": []
+  "evolutions": [],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/hitmontop"
+      }
+    ]
+  }
 }

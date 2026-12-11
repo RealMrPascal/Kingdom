@@ -79,23 +79,6 @@
       "willDefendOwner": true
     }
   },
-  "drops": {
-    "amount": 3,
-    "entries": [
-      {
-        "item": "cobblemon:moon_stone",
-        "percentage": 10.0
-      },
-      {
-        "item": "cobblemon:babiri_berry",
-        "percentage": 10.0
-      },
-      {
-        "item": "cobblemon:fairy_feather",
-        "percentage": 10.0
-      }
-    ]
-  },
   "moves": [
     "1:sing",
     "1:doubleslap",
@@ -329,5 +312,17 @@
     "legacy:zapcannon"
   ],
   "preEvolution": "clefairy",
-  "evolutions": []
+  "evolutions": [],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/clefable"
+      }
+    ]
+  }
 }

@@ -93,15 +93,6 @@
       "willDefendOwner": true
     }
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "item": "cobblemon:never_melt_ice",
-        "percentage": 5.0
-      }
-    ]
-  },
   "moves": [
     "1:growl",
     "1:powdersnow",
@@ -245,5 +236,17 @@
       "result": "aurorus",
       "variant": "level_up"
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/amaura"
+      }
+    ]
+  }
 }

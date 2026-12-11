@@ -113,19 +113,6 @@
       "willDefendOwner": true
     }
   },
-  "drops": {
-    "amount": 2,
-    "entries": [
-      {
-        "item": "minecraft:red_mushroom",
-        "quantityRange": "0-1"
-      },
-      {
-        "item": "cobblemon:cheri_berry",
-        "percentage": 2.5
-      }
-    ]
-  },
   "moves": [
     "1:absorb",
     "1:astonish",
@@ -217,5 +204,17 @@
         }
       ]
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/foongus"
+      }
+    ]
+  }
 }

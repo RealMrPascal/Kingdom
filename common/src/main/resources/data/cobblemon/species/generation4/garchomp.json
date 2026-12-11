@@ -177,19 +177,6 @@
       "rouseChance": 0.0042
     }
   },
-  "drops": {
-    "amount": 2,
-    "entries": [
-      {
-        "item": "cobblemon:dragon_fang",
-        "percentage": 10.0
-      },
-      {
-        "item": "cobblemon:haban_berry",
-        "percentage": 10.0
-      }
-    ]
-  },
   "moves": [
     "1:tackle",
     "1:sandattack",
@@ -389,5 +376,17 @@
       "battleOnly": true,
       "dynamaxBlocked": true
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/garchomp"
+      }
+    ]
+  }
 }

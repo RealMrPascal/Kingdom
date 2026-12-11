@@ -48,19 +48,6 @@
     "fixed": false
   },
   "standingEyeHeight": 0.92,
-  "drops": {
-    "amount": 4,
-    "entries": [
-      {
-        "item": "minecraft:string",
-        "quantityRange": "0-2"
-      },
-      {
-        "item": "minecraft:spider_eye",
-        "quantityRange": "0-2"
-      }
-    ]
-  },
   "moves": [
     "1:silktrap",
     "1:tackle",
@@ -186,5 +173,17 @@
         }
       ]
     }
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/spidops"
+      }
+    ]
   }
 }

@@ -77,30 +77,6 @@
       "willDefendOwner": true
     }
   },
-  "drops": {
-    "amount": 6,
-    "entries": [
-      {
-        "item": "minecraft:rabbit"
-      },
-      {
-        "item": "minecraft:rabbit_hide",
-        "quantityRange": "0-2"
-      },
-      {
-        "item": "minecraft:rabbit_foot",
-        "percentage": 5.0
-      },
-      {
-        "item": "minecraft:carrot",
-        "percentage": 5.0
-      },
-      {
-        "item": "cobblemon:chilan_berry",
-        "percentage": 5.0
-      }
-    ]
-  },
   "moves": [
     "1:rototiller",
     "1:tackle",
@@ -245,5 +221,17 @@
     "legacy:toxic"
   ],
   "preEvolution": "bunnelby",
-  "evolutions": []
+  "evolutions": [],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/diggersby"
+      }
+    ]
+  }
 }

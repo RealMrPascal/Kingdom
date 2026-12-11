@@ -152,19 +152,6 @@
       ]
     }
   },
-  "drops": {
-    "amount": 4,
-    "entries": [
-      {
-        "item": "minecraft:dragon_breath",
-        "quantityRange": "0-3"
-      },
-      {
-        "item": "cobblemon:roseli_berry",
-        "percentage": 10.0
-      }
-    ]
-  },
   "moves": [
     "1:triattack",
     "1:dragonrage",
@@ -329,5 +316,17 @@
     "legacy:uproar"
   ],
   "preEvolution": "zweilous",
-  "evolutions": []
+  "evolutions": [],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/hydreigon"
+      }
+    ]
+  }
 }

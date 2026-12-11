@@ -116,19 +116,6 @@
       "rouseChance": 0.0042
     }
   },
-  "drops": {
-    "amount": 2,
-    "entries": [
-      {
-        "item": "minecraft:magma_cream",
-        "percentage": 5.0
-      },
-      {
-        "item": "cobblemon:rawst_berry",
-        "percentage": 5.0
-      }
-    ]
-  },
   "moves": [
     "1:growl",
     "1:tackle",
@@ -337,5 +324,17 @@
       "battleOnly": true,
       "dynamaxBlocked": true
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/camerupt"
+      }
+    ]
+  }
 }

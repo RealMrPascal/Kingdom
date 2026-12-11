@@ -83,22 +83,6 @@
       "rouseChance": 0.0042
     }
   },
-  "drops": {
-    "amount": 5,
-    "entries": [
-      {
-        "item": "minecraft:feather",
-        "quantityRange": "0-3"
-      },
-      {
-        "item": "minecraft:chicken"
-      },
-      {
-        "item": "cobblemon:miracle_seed",
-        "percentage": 25.0
-      }
-    ]
-  },
   "moves": [
     "1:spiritshackle",
     "1:phantomforce",
@@ -462,21 +446,29 @@
         }
       },
       "drops": {
-        "amount": 6,
+        "amount": 1,
         "entries": [
           {
-            "item": "minecraft:feather",
-            "quantityRange": "0-4"
-          },
-          {
-            "item": "minecraft:chicken"
-          },
-          {
-            "item": "cobblemon:miracle_seed",
-            "percentage": 25.0
+            "type": "loot_table",
+            "percentage": 100,
+            "quantity": 1,
+            "maxSelectableTimes": 1,
+            "id": "cobblemon:pokemon/decidueye_hisui"
           }
         ]
       }
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/decidueye"
+      }
+    ]
+  }
 }

@@ -79,19 +79,6 @@
       "willFlee": false
     }
   },
-  "drops": {
-    "amount": 4,
-    "entries": [
-      {
-        "item": "minecraft:raw_iron",
-        "quantityRange": "0-3"
-      },
-      {
-        "item": "cobblemon:razz_berry",
-        "percentage": 10.0
-      }
-    ]
-  },
   "moves": [
     "1:gigatonhammer",
     "1:fairywind",
@@ -176,5 +163,17 @@
     "tutor:stoneedge"
   ],
   "preEvolution": "tinkatuff",
-  "evolutions": []
+  "evolutions": [],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/tinkaton"
+      }
+    ]
+  }
 }

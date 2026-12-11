@@ -51,19 +51,6 @@
     "height": 1.4,
     "fixed": false
   },
-  "drops": {
-    "amount": 2,
-    "entries": [
-      {
-        "item": "minecraft:phantom_membrane",
-        "percentage": 5.0
-      },
-      {
-        "item": "cobblemon:spell_tag",
-        "percentage": 5.0
-      }
-    ]
-  },
   "moves": [
     "1:knockoff",
     "1:screech",
@@ -308,5 +295,17 @@
       "willDefendOwner": true,
       "willFlee": false
     }
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/banette"
+      }
+    ]
   }
 }

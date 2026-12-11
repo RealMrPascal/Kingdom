@@ -92,19 +92,6 @@
       "willFlee": false
     }
   },
-  "drops": {
-    "amount": 2,
-    "entries": [
-      {
-        "item": "cobblemon:absorb_bulb",
-        "percentage": 10.0
-      },
-      {
-        "item": "cobblemon:pecha_berry",
-        "percentage": 10.0
-      }
-    ]
-  },
   "moves": [
     "1:megadrain",
     "1:aromatherapy",
@@ -220,5 +207,17 @@
     "legacy:takedown"
   ],
   "preEvolution": "gloom",
-  "evolutions": []
+  "evolutions": [],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/vileplume"
+      }
+    ]
+  }
 }

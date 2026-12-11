@@ -82,15 +82,6 @@
       "willDefendOwner": true
     }
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "item": "minecraft:gunpowder",
-        "quantityRange": "0-1"
-      }
-    ]
-  },
   "moves": [
     "1:charge",
     "1:tackle",
@@ -229,23 +220,6 @@
       "aspects": [
         "hisuian"
       ],
-      "drops": {
-        "amount": 3,
-        "entries": [
-          {
-            "item": "minecraft:gunpowder",
-            "quantityRange": "0-1"
-          },
-          {
-            "item": "cobblemon:red_apricorn",
-            "quantityRange": "0-1"
-          },
-          {
-            "item": "cobblemon:cheri_berry",
-            "percentage": 2.5
-          }
-        ]
-      },
       "moves": [
         "1:charge",
         "1:tackle",
@@ -340,7 +314,31 @@
           "requiredContext": "cobblemon:leaf_stone"
         }
       ],
-      "battleOnly": false
+      "battleOnly": false,
+      "drops": {
+        "amount": 1,
+        "entries": [
+          {
+            "type": "loot_table",
+            "percentage": 100,
+            "quantity": 1,
+            "maxSelectableTimes": 1,
+            "id": "cobblemon:pokemon/voltorb_hisui"
+          }
+        ]
+      }
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/voltorb"
+      }
+    ]
+  }
 }

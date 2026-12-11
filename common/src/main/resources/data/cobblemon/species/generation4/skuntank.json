@@ -49,15 +49,6 @@
     "height": 1.5,
     "fixed": false
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "item": "cobblemon:pecha_berry",
-        "percentage": 5.0
-      }
-    ]
-  },
   "moves": [
     "1:scratch",
     "1:poisongas",
@@ -226,5 +217,17 @@
       "drowsyChance": 0.0333,
       "rouseChance": 0.0042
     }
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/skuntank"
+      }
+    ]
   }
 }

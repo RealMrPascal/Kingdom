@@ -79,19 +79,6 @@
       ]
     }
   },
-  "drops": {
-    "amount": 2,
-    "entries": [
-      {
-        "item": "cobblemon:razor_claw",
-        "percentage": 5.0
-      },
-      {
-        "item": "cobblemon:wepear_berry",
-        "percentage": 5.0
-      }
-    ]
-  },
   "moves": [
     "1:ironhead",
     "1:metalburst",
@@ -220,5 +207,17 @@
     "legacy:uproar"
   ],
   "preEvolution": "meowth galarian",
-  "evolutions": []
+  "evolutions": [],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/perrserker"
+      }
+    ]
+  }
 }

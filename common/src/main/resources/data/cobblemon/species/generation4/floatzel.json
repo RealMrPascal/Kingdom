@@ -75,19 +75,6 @@
       ]
     }
   },
-  "drops": {
-    "amount": 3,
-    "entries": [
-      {
-        "item": "minecraft:salmon",
-        "quantityRange": "0-2"
-      },
-      {
-        "item": "cobblemon:wacan_berry",
-        "percentage": 5.0
-      }
-    ]
-  },
   "moves": [
     "1:icefang",
     "1:sonicboom",
@@ -226,5 +213,17 @@
     "legacy:toxic"
   ],
   "preEvolution": "buizel",
-  "evolutions": []
+  "evolutions": [],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/floatzel"
+      }
+    ]
+  }
 }

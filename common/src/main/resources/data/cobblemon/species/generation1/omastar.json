@@ -83,18 +83,6 @@
       "willFlee": false
     }
   },
-  "drops": {
-    "amount": 2,
-    "entries": [
-      {
-        "item": "minecraft:nautilus_shell"
-      },
-      {
-        "item": "minecraft:bone_meal",
-        "percentage": 10.0
-      }
-    ]
-  },
   "moves": [
     "1:constrict",
     "1:withdraw",
@@ -248,5 +236,17 @@
     },
     "seats": [],
     "behaviour": null
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/omastar"
+      }
+    ]
   }
 }

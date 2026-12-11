@@ -77,19 +77,6 @@
       "willDefendOwner": true
     }
   },
-  "drops": {
-    "amount": 3,
-    "entries": [
-      {
-        "item": "minecraft:wheat_seeds",
-        "quantityRange": "0-2"
-      },
-      {
-        "item": "cobblemon:chilan_berry",
-        "percentage": 5.0
-      }
-    ]
-  },
   "moves": [
     "1:pound",
     "1:followme",
@@ -199,5 +186,17 @@
       "evolutions": [],
       "battleOnly": false
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/maushold"
+      }
+    ]
+  }
 }

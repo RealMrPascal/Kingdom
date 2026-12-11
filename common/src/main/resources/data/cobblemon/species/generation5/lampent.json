@@ -95,22 +95,6 @@
     },
     "fireImmune": true
   },
-  "drops": {
-    "amount": 3,
-    "entries": [
-      {
-        "item": "minecraft:candle"
-      },
-      {
-        "item": "cobblemon:dusk_stone",
-        "percentage": 5.0
-      },
-      {
-        "item": "cobblemon:rawst_berry",
-        "percentage": 5.0
-      }
-    ]
-  },
   "moves": [
     "1:ember",
     "1:astonish",
@@ -231,5 +215,17 @@
   "lightingData": {
     "lightLevel": 12,
     "liquidGlowMode": "LAND"
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/lampent"
+      }
+    ]
   }
 }

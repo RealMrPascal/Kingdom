@@ -93,15 +93,6 @@
       "willFlee": false
     }
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "item": "cobblemon:oran_berry",
-        "percentage": 5.0
-      }
-    ]
-  },
   "moves": [
     "1:switcheroo",
     "1:tackle",
@@ -259,15 +250,6 @@
       "aspects": [
         "galarian"
       ],
-      "drops": {
-        "amount": 1,
-        "entries": [
-          {
-            "item": "cobblemon:chople_berry",
-            "percentage": 5.0
-          }
-        ]
-      },
       "moves": [
         "1:nightslash",
         "1:switcheroo",
@@ -424,7 +406,31 @@
           "willDefendOwner": true,
           "willFlee": false
         }
+      },
+      "drops": {
+        "amount": 1,
+        "entries": [
+          {
+            "type": "loot_table",
+            "percentage": 100,
+            "quantity": 1,
+            "maxSelectableTimes": 1,
+            "id": "cobblemon:pokemon/linoone_galar"
+          }
+        ]
       }
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/linoone"
+      }
+    ]
+  }
 }

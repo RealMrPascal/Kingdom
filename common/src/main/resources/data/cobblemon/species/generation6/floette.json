@@ -101,18 +101,6 @@
       "willDefendOwner": true
     }
   },
-  "drops": {
-    "amount": 2,
-    "entries": [
-      {
-        "item": "minecraft:poppy"
-      },
-      {
-        "item": "cobblemon:kebia_berry",
-        "percentage": 5.0
-      }
-    ]
-  },
   "moves": [
     "1:tackle",
     "1:vinewhip",
@@ -255,23 +243,7 @@
           "requiredContext": "cobblemon:shiny_stone"
         }
       ],
-      "battleOnly": false,
-      "drops": {
-        "amount": 3,
-        "entries": [
-          {
-            "item": "minecraft:dandelion"
-          },
-          {
-            "item": "cobblemon:misty_seed",
-            "percentage": 5.0
-          },
-          {
-            "item": "cobblemon:kebia_berry",
-            "percentage": 5.0
-          }
-        ]
-      }
+      "battleOnly": false
     },
     {
       "name": "Orange",
@@ -300,23 +272,7 @@
           "requiredContext": "cobblemon:shiny_stone"
         }
       ],
-      "battleOnly": false,
-      "drops": {
-        "amount": 3,
-        "entries": [
-          {
-            "item": "minecraft:orange_tulip"
-          },
-          {
-            "item": "cobblemon:misty_seed",
-            "percentage": 5.0
-          },
-          {
-            "item": "cobblemon:kebia_berry",
-            "percentage": 5.0
-          }
-        ]
-      }
+      "battleOnly": false
     },
     {
       "name": "Blue",
@@ -345,23 +301,7 @@
           "requiredContext": "cobblemon:shiny_stone"
         }
       ],
-      "battleOnly": false,
-      "drops": {
-        "amount": 3,
-        "entries": [
-          {
-            "item": "minecraft:cornflower"
-          },
-          {
-            "item": "cobblemon:misty_seed",
-            "percentage": 5.0
-          },
-          {
-            "item": "cobblemon:kebia_berry",
-            "percentage": 5.0
-          }
-        ]
-      }
+      "battleOnly": false
     },
     {
       "name": "White",
@@ -390,23 +330,7 @@
           "requiredContext": "cobblemon:shiny_stone"
         }
       ],
-      "battleOnly": false,
-      "drops": {
-        "amount": 3,
-        "entries": [
-          {
-            "item": "minecraft:oxeye_daisy"
-          },
-          {
-            "item": "cobblemon:misty_seed",
-            "percentage": 5.0
-          },
-          {
-            "item": "cobblemon:kebia_berry",
-            "percentage": 5.0
-          }
-        ]
-      }
+      "battleOnly": false
     },
     {
       "name": "Eternal",
@@ -435,22 +359,6 @@
         "speed": 92
       },
       "baseExperienceYield": 193,
-      "drops": {
-        "amount": 3,
-        "entries": [
-          {
-            "item": "minecraft:wither_rose"
-          },
-          {
-            "item": "cobblemon:misty_seed",
-            "percentage": 5.0
-          },
-          {
-            "item": "cobblemon:kebia_berry",
-            "percentage": 5.0
-          }
-        ]
-      },
       "moves": [
         "1:tackle",
         "1:vinewhip",
@@ -590,5 +498,17 @@
         }
       }
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/floette"
+      }
+    ]
+  }
 }

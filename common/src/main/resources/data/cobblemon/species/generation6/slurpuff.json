@@ -48,23 +48,6 @@
     "height": 1.3,
     "fixed": false
   },
-  "drops": {
-    "amount": 4,
-    "entries": [
-      {
-        "item": "minecraft:sugar",
-        "quantityRange": "0-2"
-      },
-      {
-        "item": "minecraft:cake",
-        "percentage": 5.0
-      },
-      {
-        "item": "cobblemon:babiri_berry",
-        "percentage": 5.0
-      }
-    ]
-  },
   "moves": [
     "1:sweetscent",
     "1:tackle",
@@ -185,5 +168,17 @@
       "drowsyChance": 0.0333,
       "rouseChance": 0.0042
     }
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/slurpuff"
+      }
+    ]
   }
 }

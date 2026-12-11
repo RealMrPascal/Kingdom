@@ -82,19 +82,6 @@
       "rouseChance": 0.0042
     }
   },
-  "drops": {
-    "amount": 2,
-    "entries": [
-      {
-        "item": "cobblemon:chople_berry",
-        "percentage": 5.0
-      },
-      {
-        "item": "cobblemon:expert_belt",
-        "percentage": 5.0
-      }
-    ]
-  },
   "moves": [
     "1:quickattack",
     "1:foresight",
@@ -331,5 +318,17 @@
         }
       }
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/lucario"
+      }
+    ]
+  }
 }

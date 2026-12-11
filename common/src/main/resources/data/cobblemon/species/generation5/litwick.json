@@ -92,23 +92,6 @@
     },
     "fireImmune": true
   },
-  "drops": {
-    "amount": 3,
-    "entries": [
-      {
-        "item": "minecraft:candle",
-        "quantityRange": "0-1"
-      },
-      {
-        "item": "cobblemon:dusk_stone",
-        "percentage": 2.5
-      },
-      {
-        "item": "cobblemon:rawst_berry",
-        "percentage": 2.5
-      }
-    ]
-  },
   "moves": [
     "1:astonish",
     "1:smog",
@@ -230,5 +213,17 @@
   "lightingData": {
     "lightLevel": 11,
     "liquidGlowMode": "LAND"
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/litwick"
+      }
+    ]
   }
 }

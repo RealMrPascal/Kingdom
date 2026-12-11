@@ -72,14 +72,6 @@
       "maxSize": 3
     }
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "item": "minecraft:nether_star"
-      }
-    ]
-  },
   "moves": [
     "1:mudshot",
     "1:scaryface",
@@ -292,7 +284,31 @@
           "maxSize": 4
         },
         "fireImmune": true
+      },
+      "drops": {
+        "amount": 1,
+        "entries": [
+          {
+            "type": "loot_table",
+            "percentage": 100,
+            "quantity": 1,
+            "maxSelectableTimes": 1,
+            "id": "cobblemon:pokemon/groudon_primal"
+          }
+        ]
       }
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/groudon"
+      }
+    ]
+  }
 }

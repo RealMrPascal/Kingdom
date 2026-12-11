@@ -82,23 +82,6 @@
       ]
     }
   },
-  "drops": {
-    "amount": 3,
-    "entries": [
-      {
-        "item": "minecraft:slime_ball",
-        "quantityRange": "0-1"
-      },
-      {
-        "item": "cobblemon:black_sludge",
-        "percentage": 2.5
-      },
-      {
-        "item": "cobblemon:toxic_orb",
-        "percentage": 2.5
-      }
-    ]
-  },
   "moves": [
     "1:poisongas",
     "1:pound",
@@ -451,7 +434,31 @@
             }
           ]
         }
+      },
+      "drops": {
+        "amount": 1,
+        "entries": [
+          {
+            "type": "loot_table",
+            "percentage": 100,
+            "quantity": 1,
+            "maxSelectableTimes": 1,
+            "id": "cobblemon:pokemon/grimer_alola"
+          }
+        ]
       }
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/grimer"
+      }
+    ]
+  }
 }

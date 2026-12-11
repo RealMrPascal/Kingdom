@@ -49,19 +49,6 @@
     "height": 2.45,
     "fixed": false
   },
-  "drops": {
-    "amount": 2,
-    "entries": [
-      {
-        "item": "cobblemon:big_root",
-        "percentage": 10.0
-      },
-      {
-        "item": "cobblemon:kebia_berry",
-        "percentage": 10.0
-      }
-    ]
-  },
   "moves": [
     "1:sweetscent",
     "1:mirrorcoat",
@@ -166,5 +153,17 @@
       "drowsyChance": 0.0333,
       "rouseChance": 0.0042
     }
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/arboliva"
+      }
+    ]
   }
 }

@@ -48,23 +48,6 @@
     "height": 0.9,
     "fixed": false
   },
-  "drops": {
-    "amount": 3,
-    "entries": [
-      {
-        "item": "cobblemon:magnet",
-        "percentage": 5.0
-      },
-      {
-        "item": "cobblemon:cell_battery",
-        "percentage": 5.0
-      },
-      {
-        "item": "cobblemon:cheri_berry",
-        "percentage": 5.0
-      }
-    ]
-  },
   "moves": [
     "1:growl",
     "1:thunderwave",
@@ -233,5 +216,17 @@
     "combat": {
       "willDefendOwner": true
     }
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/minun"
+      }
+    ]
   }
 }

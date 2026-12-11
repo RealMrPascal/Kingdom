@@ -82,19 +82,6 @@
       ]
     }
   },
-  "drops": {
-    "amount": 2,
-    "entries": [
-      {
-        "item": "cobblemon:big_root",
-        "percentage": 10.0
-      },
-      {
-        "item": "cobblemon:pinap_berry",
-        "percentage": 10.0
-      }
-    ]
-  },
   "moves": [
     "1:stockpile",
     "1:swallow",
@@ -221,5 +208,17 @@
     "special:teeterdance"
   ],
   "preEvolution": "weepinbell",
-  "evolutions": []
+  "evolutions": [],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/victreebel"
+      }
+    ]
+  }
 }

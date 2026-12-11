@@ -90,22 +90,6 @@
       "willFlee": false
     }
   },
-  "drops": {
-    "amount": 3,
-    "entries": [
-      {
-        "item": "minecraft:salmon"
-      },
-      {
-        "item": "minecraft:bone_meal",
-        "percentage": 5.0
-      },
-      {
-        "item": "cobblemon:prism_scale",
-        "percentage": 2.5
-      }
-    ]
-  },
   "moves": [
     "1:splash",
     "15:tackle",
@@ -189,5 +173,17 @@
         }
       ]
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/feebas"
+      }
+    ]
+  }
 }

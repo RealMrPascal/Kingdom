@@ -52,15 +52,6 @@
     "fixed": false
   },
   "standingEyeHeight": 0.78,
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "item": "cobblemon:kasib_berry",
-        "percentage": 5.0
-      }
-    ]
-  },
   "moves": [
     "1:shadowclaw",
     "1:scaryface",
@@ -200,5 +191,17 @@
         }
       ]
     }
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/runerigus"
+      }
+    ]
   }
 }

@@ -86,23 +86,6 @@
       "willFlee": false
     }
   },
-  "drops": {
-    "amount": 5,
-    "entries": [
-      {
-        "item": "minecraft:snowball",
-        "quantityRange": "0-3"
-      },
-      {
-        "item": "cobblemon:never_melt_ice",
-        "percentage": 10.0
-      },
-      {
-        "item": "cobblemon:aspear_berry",
-        "percentage": 10.0
-      }
-    ]
-  },
   "moves": [
     "1:weatherball",
     "1:harden",
@@ -193,5 +176,17 @@
     "legacy:toxic"
   ],
   "preEvolution": "vanillish",
-  "evolutions": []
+  "evolutions": [],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/vanilluxe"
+      }
+    ]
+  }
 }

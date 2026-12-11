@@ -84,27 +84,6 @@
       ]
     }
   },
-  "drops": {
-    "amount": 4,
-    "entries": [
-      {
-        "item": "minecraft:armadillo_scute",
-        "quantityRange": "0-1"
-      },
-      {
-        "item": "cobblemon:grip_claw",
-        "percentage": 2.5
-      },
-      {
-        "item": "cobblemon:quick_claw",
-        "percentage": 2.5
-      },
-      {
-        "item": "cobblemon:soft_sand",
-        "percentage": 2.5
-      }
-    ]
-  },
   "moves": [
     "1:scratch",
     "1:defensecurl",
@@ -477,26 +456,29 @@
         }
       },
       "drops": {
-        "amount": 4,
+        "amount": 1,
         "entries": [
           {
-            "item": "minecraft:armadillo_scute",
-            "quantityRange": "0-1"
-          },
-          {
-            "item": "cobblemon:grip_claw",
-            "percentage": 2.5
-          },
-          {
-            "item": "cobblemon:quick_claw",
-            "percentage": 2.5
-          },
-          {
-            "item": "cobblemon:chople_berry",
-            "percentage": 2.5
+            "type": "loot_table",
+            "percentage": 100,
+            "quantity": 1,
+            "maxSelectableTimes": 1,
+            "id": "cobblemon:pokemon/sandshrew_alola"
           }
         ]
       }
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/sandshrew"
+      }
+    ]
+  }
 }

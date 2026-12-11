@@ -135,22 +135,6 @@
       "rouseChance": 0.0042
     }
   },
-  "drops": {
-    "amount": 4,
-    "entries": [
-      {
-        "item": "minecraft:white_wool",
-        "quantityRange": "0-2"
-      },
-      {
-        "item": "minecraft:chicken"
-      },
-      {
-        "item": "cobblemon:yache_berry",
-        "percentage": 5.0
-      }
-    ]
-  },
   "moves": [
     "1:pluck",
     "1:peck",
@@ -368,5 +352,17 @@
   ],
   "flyingEyeHeight": 0.87,
   "standingEyeHeight": 0.87,
-  "swimmingEyeHeight": 0.87
+  "swimmingEyeHeight": 0.87,
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/altaria"
+      }
+    ]
+  }
 }

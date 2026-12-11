@@ -49,19 +49,6 @@
     "height": 2.05,
     "fixed": false
   },
-  "drops": {
-    "amount": 2,
-    "entries": [
-      {
-        "item": "cobblemon:black_sludge",
-        "percentage": 5.0
-      },
-      {
-        "item": "cobblemon:payapa_berry",
-        "percentage": 5.0
-      }
-    ]
-  },
   "moves": [
     "1:astonish",
     "1:mudslap",
@@ -262,5 +249,17 @@
       "drowsyChance": 0.0333,
       "rouseChance": 0.0042
     }
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/toxicroak"
+      }
+    ]
   }
 }

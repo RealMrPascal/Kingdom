@@ -50,15 +50,6 @@
     "height": 1.5,
     "fixed": false
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "item": "cobblemon:spell_tag",
-        "percentage": 5.0
-      }
-    ]
-  },
   "moves": [
     "1:teatime",
     "1:strengthsap",
@@ -198,5 +189,17 @@
       "willDefendOwner": true,
       "willFlee": false
     }
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/polteageist"
+      }
+    ]
   }
 }

@@ -80,26 +80,6 @@
     },
     "fireImmune": true
   },
-  "drops": {
-    "amount": 6,
-    "entries": [
-      {
-        "item": "minecraft:rabbit_hide",
-        "quantityRange": "0-3"
-      },
-      {
-        "item": "minecraft:rabbit"
-      },
-      {
-        "item": "minecraft:rabbit_foot",
-        "percentage": 25.0
-      },
-      {
-        "item": "cobblemon:charcoal_stick",
-        "percentage": 25.0
-      }
-    ]
-  },
   "moves": [
     "1:pyroball",
     "1:feint",
@@ -238,5 +218,17 @@
       "evolutions": [],
       "battleOnly": true
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/cinderace"
+      }
+    ]
+  }
 }

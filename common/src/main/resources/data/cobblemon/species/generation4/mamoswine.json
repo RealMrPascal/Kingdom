@@ -106,27 +106,6 @@
       "rouseChance": 0.0042
     }
   },
-  "drops": {
-    "amount": 8,
-    "entries": [
-      {
-        "item": "minecraft:porkchop",
-        "quantityRange": "2-3"
-      },
-      {
-        "item": "minecraft:brown_wool",
-        "quantityRange": "2-3"
-      },
-      {
-        "item": "cobblemon:never_melt_ice",
-        "percentage": 10.0
-      },
-      {
-        "item": "cobblemon:aspear_berry",
-        "percentage": 10.0
-      }
-    ]
-  },
   "moves": [
     "1:ancientpower",
     "1:peck",
@@ -264,5 +243,17 @@
     "legacy:toxic"
   ],
   "preEvolution": "piloswine",
-  "evolutions": []
+  "evolutions": [],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/mamoswine"
+      }
+    ]
+  }
 }

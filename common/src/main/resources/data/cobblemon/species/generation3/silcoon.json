@@ -72,19 +72,6 @@
       "maxSize": 5
     }
   },
-  "drops": {
-    "amount": 3,
-    "entries": [
-      {
-        "item": "minecraft:string",
-        "quantityRange": "0-2"
-      },
-      {
-        "item": "cobblemon:pecha_berry",
-        "percentage": 2.5
-      }
-    ]
-  },
   "moves": [
     "1:harden",
     "1:tackle",
@@ -130,5 +117,17 @@
         ]
       }
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/silcoon"
+      }
+    ]
+  }
 }

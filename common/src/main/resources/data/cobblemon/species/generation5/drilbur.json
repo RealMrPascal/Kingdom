@@ -84,23 +84,6 @@
       ]
     }
   },
-  "drops": {
-    "amount": 3,
-    "entries": [
-      {
-        "item": "minecraft:dirt",
-        "quantityRange": "0-1"
-      },
-      {
-        "item": "cobblemon:soft_sand",
-        "percentage": 2.5
-      },
-      {
-        "item": "cobblemon:pinap_berry",
-        "percentage": 2.5
-      }
-    ]
-  },
   "moves": [
     "1:mudsport",
     "1:rapidspin",
@@ -210,5 +193,17 @@
         }
       ]
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/drilbur"
+      }
+    ]
+  }
 }

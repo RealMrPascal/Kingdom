@@ -49,19 +49,6 @@
     "height": 0.75,
     "fixed": false
   },
-  "drops": {
-    "amount": 2,
-    "entries": [
-      {
-        "item": "minecraft:wheat_seeds",
-        "quantityRange": "0-1"
-      },
-      {
-        "item": "cobblemon:chilan_berry",
-        "percentage": 2.5
-      }
-    ]
-  },
   "moves": [
     "1:pound",
     "1:babydolleyes",
@@ -183,5 +170,17 @@
     "combat": {
       "willDefendOwner": true
     }
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/tandemaus"
+      }
+    ]
   }
 }

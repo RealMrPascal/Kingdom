@@ -50,15 +50,6 @@
     "height": 1.5,
     "fixed": false
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "item": "cobblemon:soft_sand",
-        "percentage": 5.0
-      }
-    ]
-  },
   "moves": [
     "1:skullbash",
     "1:wrap",
@@ -197,5 +188,17 @@
         }
       ]
     }
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/sandaconda"
+      }
+    ]
   }
 }

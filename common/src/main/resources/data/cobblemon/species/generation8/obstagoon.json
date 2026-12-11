@@ -84,15 +84,6 @@
       "willFlee": false
     }
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "item": "cobblemon:chople_berry",
-        "percentage": 10.0
-      }
-    ]
-  },
   "moves": [
     "1:obstruct",
     "1:crosschop",
@@ -222,5 +213,17 @@
     "legacy:snore"
   ],
   "preEvolution": "linoone galarian",
-  "evolutions": []
+  "evolutions": [],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/obstagoon"
+      }
+    ]
+  }
 }

@@ -83,23 +83,6 @@
       "willDefendOwner": true
     }
   },
-  "drops": {
-    "amount": 4,
-    "entries": [
-      {
-        "item": "minecraft:lily_pad",
-        "quantityRange": "0-2"
-      },
-      {
-        "item": "cobblemon:mental_herb",
-        "percentage": 5.0
-      },
-      {
-        "item": "cobblemon:kebia_berry",
-        "percentage": 5.0
-      }
-    ]
-  },
   "moves": [
     "1:astonish",
     "1:growl",
@@ -238,5 +221,17 @@
       "requirements": [],
       "requiredContext": "cobblemon:water_stone"
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/lombre"
+      }
+    ]
+  }
 }

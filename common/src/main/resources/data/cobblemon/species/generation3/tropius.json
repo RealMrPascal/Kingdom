@@ -139,15 +139,6 @@
       "rouseChance": 0.0042
     }
   },
-  "drops": {
-    "amount": 2,
-    "entries": [
-      {
-        "item": "cobblemon:nanab_berry",
-        "quantityRange": "0-2"
-      }
-    ]
-  },
   "moves": [
     "1:leer",
     "1:gust",
@@ -285,5 +276,17 @@
     "legacy:swagger",
     "legacy:toxic"
   ],
-  "evolutions": []
+  "evolutions": [],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/tropius"
+      }
+    ]
+  }
 }

@@ -146,26 +146,6 @@
       "rouseChance": 0.0042
     }
   },
-  "drops": {
-    "amount": 6,
-    "entries": [
-      {
-        "item": "minecraft:feather",
-        "quantityRange": "0-3"
-      },
-      {
-        "item": "minecraft:chicken"
-      },
-      {
-        "item": "cobblemon:sharp_beak",
-        "percentage": 5.0
-      },
-      {
-        "item": "cobblemon:yache_berry",
-        "percentage": 10.0
-      }
-    ]
-  },
   "moves": [
     "1:tackle",
     "1:growl",
@@ -270,5 +250,17 @@
     "legacy:toxic"
   ],
   "preEvolution": "staravia",
-  "evolutions": []
+  "evolutions": [],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/staraptor"
+      }
+    ]
+  }
 }

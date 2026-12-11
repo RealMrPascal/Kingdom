@@ -76,23 +76,6 @@
       "rouseChance": 0.0042
     }
   },
-  "drops": {
-    "amount": 7,
-    "entries": [
-      {
-        "item": "minecraft:bone",
-        "quantityRange": "0-3"
-      },
-      {
-        "item": "minecraft:blue_wool",
-        "quantityRange": "2-3"
-      },
-      {
-        "item": "cobblemon:chilan_berry",
-        "percentage": 10.0
-      }
-    ]
-  },
   "moves": [
     "1:icefang",
     "1:firefang",
@@ -207,5 +190,17 @@
     "legacy:toxic"
   ],
   "preEvolution": "herdier",
-  "evolutions": []
+  "evolutions": [],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/stoutland"
+      }
+    ]
+  }
 }

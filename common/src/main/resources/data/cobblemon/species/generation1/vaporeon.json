@@ -103,19 +103,6 @@
       "rouseChance": 0.0042
     }
   },
-  "drops": {
-    "amount": 2,
-    "entries": [
-      {
-        "item": "cobblemon:water_stone",
-        "percentage": 25.0
-      },
-      {
-        "item": "cobblemon:mystic_water",
-        "percentage": 10.0
-      }
-    ]
-  },
   "moves": [
     "0:bubble",
     "1:tailwhip",
@@ -266,5 +253,17 @@
     "special:sing"
   ],
   "preEvolution": "eevee",
-  "evolutions": []
+  "evolutions": [],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/vaporeon"
+      }
+    ]
+  }
 }

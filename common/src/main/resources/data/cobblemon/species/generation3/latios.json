@@ -143,15 +143,6 @@
     "height": 1.7,
     "fixed": false
   },
-  "drops": {
-    "amount": 4,
-    "entries": [
-      {
-        "item": "minecraft:feather",
-        "quantityRange": "2-4"
-      }
-    ]
-  },
   "moves": [
     "1:psywave",
     "1:healblock",
@@ -386,5 +377,17 @@
         }
       }
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/latios"
+      }
+    ]
+  }
 }

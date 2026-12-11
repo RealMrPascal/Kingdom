@@ -105,26 +105,6 @@
       "willDefendOwner": true
     }
   },
-  "drops": {
-    "amount": 4,
-    "entries": [
-      {
-        "item": "minecraft:cod"
-      },
-      {
-        "item": "minecraft:bone_meal",
-        "percentage": 5.0
-      },
-      {
-        "item": "cobblemon:rindo_berry",
-        "percentage": 2.5
-      },
-      {
-        "item": "cobblemon:prism_scale",
-        "percentage": 2.5
-      }
-    ]
-  },
   "moves": [
     "1:pound",
     "1:bubble",
@@ -249,5 +229,17 @@
   "lightingData": {
     "lightLevel": 7,
     "liquidGlowMode": "BOTH"
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/finneon"
+      }
+    ]
   }
 }

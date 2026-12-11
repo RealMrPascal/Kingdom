@@ -48,23 +48,6 @@
     "fixed": false
   },
   "standingEyeHeight": 0.7,
-  "drops": {
-    "amount": 3,
-    "entries": [
-      {
-        "item": "cobblemon:water_stone",
-        "percentage": 5.0
-      },
-      {
-        "item": "cobblemon:mystic_water",
-        "percentage": 5.0
-      },
-      {
-        "item": "cobblemon:rindo_berry",
-        "percentage": 5.0
-      }
-    ]
-  },
   "moves": [
     "1:leer",
     "1:lick",
@@ -218,5 +201,17 @@
       "drowsyChance": 0.0333,
       "rouseChance": 0.0042
     }
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/simipour"
+      }
+    ]
   }
 }

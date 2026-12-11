@@ -134,21 +134,6 @@
     },
     "fireImmune": true
   },
-  "drops": {
-    "amount": 6,
-    "entries": [
-      {
-        "item": "minecraft:feather",
-        "quantityRange": "2-4"
-      },
-      {
-        "item": "minecraft:cooked_chicken"
-      },
-      {
-        "item": "cobblemon:charcoal_stick"
-      }
-    ]
-  },
   "moves": [
     "1:gust",
     "1:leer",
@@ -310,21 +295,6 @@
         "speed": 0
       },
       "eggCycles": 120,
-      "drops": {
-        "amount": 6,
-        "entries": [
-          {
-            "item": "minecraft:feather",
-            "quantityRange": "2-4"
-          },
-          {
-            "item": "minecraft:chicken"
-          },
-          {
-            "item": "cobblemon:sharp_beak"
-          }
-        ]
-      },
       "moves": [
         "1:gust",
         "1:leer",
@@ -448,11 +418,35 @@
       "lightingData": {
         "lightLevel": 12,
         "liquidGlowMode": "LAND"
+      },
+      "drops": {
+        "amount": 1,
+        "entries": [
+          {
+            "type": "loot_table",
+            "percentage": 100,
+            "quantity": 1,
+            "maxSelectableTimes": 1,
+            "id": "cobblemon:pokemon/moltres_galar"
+          }
+        ]
       }
     }
   ],
   "lightingData": {
     "lightLevel": 15,
     "liquidGlowMode": "LAND"
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/moltres"
+      }
+    ]
   }
 }

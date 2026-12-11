@@ -79,15 +79,6 @@
       ]
     }
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "item": "cobblemon:mystic_water",
-        "percentage": 5.0
-      }
-    ]
-  },
   "moves": [
     "1:tackle",
     "10:watergun",
@@ -200,15 +191,6 @@
       "aspects": [
         "sunny-form"
       ],
-      "drops": {
-        "amount": 1,
-        "entries": [
-          {
-            "item": "cobblemon:heat_rock",
-            "percentage": 5.0
-          }
-        ]
-      },
       "evolutions": [],
       "battleOnly": true,
       "behaviour": {
@@ -242,6 +224,18 @@
             }
           ]
         }
+      },
+      "drops": {
+        "amount": 1,
+        "entries": [
+          {
+            "type": "loot_table",
+            "percentage": 100,
+            "quantity": 1,
+            "maxSelectableTimes": 1,
+            "id": "cobblemon:pokemon/castform_sunny"
+          }
+        ]
       }
     },
     {
@@ -259,17 +253,20 @@
       "aspects": [
         "rainy-form"
       ],
+      "evolutions": [],
+      "battleOnly": true,
       "drops": {
         "amount": 1,
         "entries": [
           {
-            "item": "cobblemon:damp_rock",
-            "percentage": 5.0
+            "type": "loot_table",
+            "percentage": 100,
+            "quantity": 1,
+            "maxSelectableTimes": 1,
+            "id": "cobblemon:pokemon/castform_rainy"
           }
         ]
-      },
-      "evolutions": [],
-      "battleOnly": true
+      }
     },
     {
       "name": "Snowy",
@@ -286,17 +283,32 @@
       "aspects": [
         "snowy-form"
       ],
+      "evolutions": [],
+      "battleOnly": true,
       "drops": {
         "amount": 1,
         "entries": [
           {
-            "item": "cobblemon:icy_rock",
-            "percentage": 5.0
+            "type": "loot_table",
+            "percentage": 100,
+            "quantity": 1,
+            "maxSelectableTimes": 1,
+            "id": "cobblemon:pokemon/castform_snowy"
           }
         ]
-      },
-      "evolutions": [],
-      "battleOnly": true
+      }
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/castform"
+      }
+    ]
+  }
 }

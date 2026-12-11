@@ -49,19 +49,6 @@
     "height": 2.25,
     "fixed": false
   },
-  "drops": {
-    "amount": 2,
-    "entries": [
-      {
-        "item": "minecraft:iron_helmet",
-        "percentage": 5.0
-      },
-      {
-        "item": "cobblemon:chople_berry",
-        "percentage": 5.0
-      }
-    ]
-  },
   "moves": [
     "1:metalburst",
     "1:scratch",
@@ -245,5 +232,17 @@
       "drowsyChance": 0.0333,
       "rouseChance": 0.0042
     }
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/bisharp"
+      }
+    ]
   }
 }

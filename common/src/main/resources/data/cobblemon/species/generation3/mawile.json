@@ -80,23 +80,6 @@
       ]
     }
   },
-  "drops": {
-    "amount": 3,
-    "entries": [
-      {
-        "item": "cobblemon:razor_fang",
-        "percentage": 5.0
-      },
-      {
-        "item": "cobblemon:occa_berry",
-        "percentage": 5.0
-      },
-      {
-        "item": "cobblemon:iron_ball",
-        "percentage": 5.0
-      }
-    ]
-  },
   "moves": [
     "1:astonish",
     "1:visegrip",
@@ -316,5 +299,17 @@
         }
       }
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/mawile"
+      }
+    ]
+  }
 }

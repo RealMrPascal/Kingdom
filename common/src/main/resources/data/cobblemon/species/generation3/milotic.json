@@ -148,19 +148,6 @@
       "rouseChance": 0.0042
     }
   },
-  "drops": {
-    "amount": 2,
-    "entries": [
-      {
-        "item": "minecraft:bone_meal",
-        "percentage": 10.0
-      },
-      {
-        "item": "cobblemon:prism_scale",
-        "percentage": 5.0
-      }
-    ]
-  },
   "moves": [
     "1:watergun",
     "1:wrap",
@@ -291,5 +278,17 @@
     "legacy:toxic"
   ],
   "preEvolution": "feebas",
-  "evolutions": []
+  "evolutions": [],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/milotic"
+      }
+    ]
+  }
 }

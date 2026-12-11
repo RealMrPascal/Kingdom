@@ -139,27 +139,6 @@
       ]
     }
   },
-  "drops": {
-    "amount": 6,
-    "entries": [
-      {
-        "item": "minecraft:raw_iron",
-        "quantityRange": "0-3"
-      },
-      {
-        "item": "cobblemon:magnet",
-        "percentage": 10.0
-      },
-      {
-        "item": "cobblemon:metal_coat",
-        "percentage": 10.0
-      },
-      {
-        "item": "cobblemon:shuca_berry",
-        "percentage": 10.0
-      }
-    ]
-  },
   "moves": [
     "1:mirrorcoat",
     "1:barrier",
@@ -288,5 +267,17 @@
     "special:refresh"
   ],
   "preEvolution": "magneton",
-  "evolutions": []
+  "evolutions": [],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/magnezone"
+      }
+    ]
+  }
 }

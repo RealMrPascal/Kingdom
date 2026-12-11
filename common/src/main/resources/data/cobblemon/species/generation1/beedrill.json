@@ -86,23 +86,6 @@
       "willFlee": false
     }
   },
-  "drops": {
-    "amount": 3,
-    "entries": [
-      {
-        "item": "cobblemon:poison_barb",
-        "percentage": 5.0
-      },
-      {
-        "item": "cobblemon:shed_shell",
-        "percentage": 5.0
-      },
-      {
-        "item": "cobblemon:pinap_berry",
-        "percentage": 5.0
-      }
-    ]
-  },
   "moves": [
     "1:furyattack",
     "1:twineedle",
@@ -325,5 +308,17 @@
     "behaviour": {
       "key": "cobblemon:air/glider"
     }
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/beedrill"
+      }
+    ]
   }
 }

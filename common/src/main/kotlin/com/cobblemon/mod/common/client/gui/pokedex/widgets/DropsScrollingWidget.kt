@@ -10,6 +10,9 @@ package com.cobblemon.mod.common.client.gui.pokedex.widgets
 
 import com.cobblemon.mod.common.api.drop.DropTable
 import com.cobblemon.mod.common.api.drop.ItemDropEntry
+import com.cobblemon.mod.common.api.drop.LootTableDropEntry
+import com.cobblemon.mod.common.api.pokemon.PokemonSpecies
+import com.cobblemon.mod.common.api.pokemon.requirement.Requirement
 import com.cobblemon.mod.common.api.text.bold
 import com.cobblemon.mod.common.client.CobblemonResources
 import com.cobblemon.mod.common.client.gui.ScrollingWidget
@@ -17,17 +20,27 @@ import com.cobblemon.mod.common.client.gui.pokedex.PokedexGUIConstants
 import com.cobblemon.mod.common.client.render.drawScaledText
 import com.cobblemon.mod.common.client.render.drawScaledTextJustifiedRight
 import com.cobblemon.mod.common.client.render.renderScaledGuiItemIcon
+import com.cobblemon.mod.common.pokemon.FormData
+import com.cobblemon.mod.common.pokemon.Pokemon
 import com.cobblemon.mod.common.util.itemRegistry
 import com.cobblemon.mod.common.util.lang
-import java.text.DecimalFormat
+import com.cobblemon.mod.common.util.server
+import com.google.gson.JsonArray
+import com.google.gson.JsonObject
+import com.google.gson.JsonParser
 import net.minecraft.ChatFormatting
+import net.minecraft.Util
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.GuiGraphics
+import net.minecraft.core.registries.Registries
 import net.minecraft.network.chat.Component
 import net.minecraft.network.chat.MutableComponent
+import net.minecraft.resources.ResourceLocation
+import net.minecraft.tags.TagKey
 import net.minecraft.util.FastColor
 import net.minecraft.util.Mth
 import net.minecraft.world.item.ItemStack
+import java.text.DecimalFormat
 
 class DropsScrollingWidget(val pX: Int, val pY: Int): ScrollingWidget<DropsScrollingWidget.DropWidgetEntry>(
     width = PokedexGUIConstants.HALF_OVERLAY_WIDTH - 2,
@@ -38,6 +51,8 @@ class DropsScrollingWidget(val pX: Int, val pY: Int): ScrollingWidget<DropsScrol
 ) {
 
     var dropTable: DropTable = DropTable()
+    var aspects: Set<String> = emptySet()
+    var form: FormData = FormData()
 
     companion object {
         val df = DecimalFormat("#.##")
@@ -50,9 +65,157 @@ class DropsScrollingWidget(val pX: Int, val pY: Int): ScrollingWidget<DropsScrol
     override fun getX() = pX
     override fun getY() = pY
 
+    private fun getFormAspects(): Set<String> {
+        val formAspects = form.species.forms
+            .flatMapTo(mutableSetOf()) { it.aspects }
+            .apply { addAll(form.species.standardForm.aspects) }
+
+        val selectedFormAspectPrefixes = form.aspects
+            .mapNotNull { it.substringBeforeLast('-', "").takeIf(String::isNotEmpty) }
+            .toSet()
+
+        return formAspects + aspects.filter { aspect ->
+            val prefix = aspect.substringBeforeLast('-', "")
+            prefix.isNotEmpty() && prefix in selectedFormAspectPrefixes
+        }
+    }
+
+    private fun checkPokemonConditions(condition: JsonObject): Boolean {
+        val conditionType = condition["condition"].asString
+        if (conditionType == "cobblemon:requirement") {
+            val requirementJson = condition["requirement"].asJsonObject
+            val selectedAspects = (aspects - getFormAspects()) + form.aspects
+            val requirement = PokemonSpecies.gson.fromJson(requirementJson, Requirement::class.java)
+            val tempPokemon = Pokemon().apply { species = form.species }
+            tempPokemon.form = form
+            tempPokemon.forcedAspects = selectedAspects
+            tempPokemon.shiny = "shiny" in selectedAspects
+            tempPokemon.updateAspects()
+            return requirement.check(tempPokemon)
+        }
+        if (conditionType == "minecraft:all_of") {
+            val terms = condition["terms"]?.asJsonArray ?: return true
+            return terms.all {
+                checkPokemonConditions(it.asJsonObject)
+            }
+        }
+        if (conditionType == "minecraft:any_of") {
+            val terms = condition["terms"]?.asJsonArray ?: return true
+            return terms.any {
+                checkPokemonConditions(it.asJsonObject)
+            }
+        }
+        if (conditionType == "minecraft:inverted") {
+            val term = condition["term"]?.asJsonObject ?: return true
+            return !checkPokemonConditions(term)
+        }
+
+        return true
+    }
+
     fun setEntries() {
-        dropTable.entries.forEach {
-            if (it is ItemDropEntry) addEntry(DropWidgetEntry(it))
+        clearEntries()
+        dropTable.entries.forEach { it ->
+            if (it is ItemDropEntry) {
+                addEntry(DropWidgetEntry(it, mutableSetOf(it.item)))
+            } else if (it is LootTableDropEntry) { // LootTable doesn't expose pools, so we gotta do all this bullshit
+                val server = server() ?: return
+
+                val lootTableResource = ResourceLocation.fromNamespaceAndPath(
+                    it.id.namespace,
+                    "loot_table/${it.id.path}.json"
+                )
+
+                val resource = server.resourceManager
+                    .getResource(lootTableResource)
+                    .orElse(null)
+                    ?: return@forEach
+
+                val json = resource.openAsReader().use { reader ->
+                    JsonParser.parseReader(reader).asJsonObject
+                }
+
+                json.getAsJsonArray("pools")?.forEach { poolElement ->
+                    val pool = poolElement.asJsonObject
+                    val entries = pool.getAsJsonArray("entries") ?: return@forEach
+
+                    val validEntries = entries
+                        .map { entryElement -> entryElement.asJsonObject }
+                        .filter { entry ->
+                            val conditions = entry["conditions"]?.asJsonArray ?: JsonArray()
+
+                            conditions.all { condition ->
+                                val conditionJson = condition.asJsonObject
+                                checkPokemonConditions(conditionJson)
+                            }
+                        }
+
+                    val totalWeight = validEntries.sumOf { entry ->
+                        entry["weight"]?.asInt ?: 1
+                    }
+
+                    for (entry in validEntries) {
+                        val dropEntry = ItemDropEntry()
+                        val conditions = entry["conditions"]?.asJsonArray ?: JsonArray()
+                        val functions = entry["functions"]?.asJsonArray ?: JsonArray()
+                        val items = mutableSetOf<ResourceLocation>()
+                        var tag: ResourceLocation? = null
+
+                        if (validEntries.size > 1 && totalWeight > 0) {
+                            val weight = entry["weight"]?.asInt ?: 1
+                            dropEntry.percentage = weight.toFloat() / totalWeight.toFloat() * 100F
+                        }
+
+                        conditions.forEach { condition ->
+                            val conditionJson = condition.asJsonObject
+                            val conditionType = conditionJson["condition"].asString
+
+                            if (conditionType == "minecraft:random_chance") {
+                                val chance = conditionJson["chance"].asFloat * 100F
+
+                                if (validEntries.size > 1) {
+                                    dropEntry.percentage *= chance / 100F
+                                } else {
+                                    dropEntry.percentage = chance
+                                }
+                            }
+                        }
+
+                        functions.forEach { function ->
+                            val functionObj = function.asJsonObject
+                            if (functionObj["function"].asString == "set_count") {
+                                val count = functionObj["count"].asJsonObject
+                                val min = count["min"].asInt
+                                val max = count["max"].asInt
+                                dropEntry.quantityRange = IntRange(min, max)
+                            }
+                        }
+
+                        if (entry["type"].asString == "minecraft:tag") {
+                            val itemRegistry = Minecraft.getInstance()
+                                .level!!
+                                .registryAccess()
+                                .lookupOrThrow(Registries.ITEM)
+                            val tagKey = TagKey.create(Registries.ITEM, ResourceLocation.parse(entry["name"].asString))
+                            tag = tagKey.location
+
+                            val tagItems = itemRegistry.getOrThrow(tagKey)
+                                .stream()
+                                .map { holder ->
+                                    holder.unwrapKey().map {
+                                        it.location()
+                                    }.orElse(null)
+                                }.toList().filterNotNull()
+
+                            items.addAll(tagItems)
+                        } else if (entry["type"].asString == "minecraft:item") {
+                            items.add(ResourceLocation.parse(entry["name"].asString))
+                        }
+
+                        addEntry(DropWidgetEntry(dropEntry, items, tag))
+                    }
+                }
+            }
         }
     }
 
@@ -90,7 +253,7 @@ class DropsScrollingWidget(val pX: Int, val pY: Int): ScrollingWidget<DropsScrol
             shadow = true
         )
 
-        if (dropTable.entries.size == 0) {
+        if (dropTable.entries.isEmpty()) {
             drawScaledText(
                 context = context,
                 text = lang("ui.pokedex.info.drops_empty"),
@@ -128,7 +291,7 @@ class DropsScrollingWidget(val pX: Int, val pY: Int): ScrollingWidget<DropsScrol
         return children()[index] as DropWidgetEntry
     }
 
-    class DropWidgetEntry(val entry: ItemDropEntry): Slot<DropWidgetEntry>() {
+    class DropWidgetEntry(val entry: ItemDropEntry, val items: MutableSet<ResourceLocation>, val tag: ResourceLocation? = null): Slot<DropWidgetEntry>() {
         override fun render(
             context: GuiGraphics,
             index: Int,
@@ -141,9 +304,14 @@ class DropsScrollingWidget(val pX: Int, val pY: Int): ScrollingWidget<DropsScrol
             hovered: Boolean,
             tickDelta: Float
         ) {
+            if (items.isEmpty()) return
             context.pose().pushPose()
             context.pose().translate(0f, 0f, 100f)
-            val itemStack = Minecraft.getInstance().player?.level()?.itemRegistry?.get(entry.item)?.defaultInstance ?: ItemStack.EMPTY
+
+            val index = ((Util.getMillis() / 1000L) % items.size).toInt()
+            val itemLocation = items.elementAt(index)
+            val itemStack = Minecraft.getInstance().player?.level()?.itemRegistry?.get(itemLocation)?.defaultInstance ?: ItemStack.EMPTY
+
             renderScaledGuiItemIcon(
                 itemStack = itemStack,
                 x = x.toDouble(),
@@ -151,28 +319,32 @@ class DropsScrollingWidget(val pX: Int, val pY: Int): ScrollingWidget<DropsScrol
                 matrixStack = context.pose(),
                 scale = PokedexGUIConstants.SCALE.toDouble()
             )
+
             context.pose().pushPose()
 
             val min = entry.quantityRange?.min() ?: entry.quantity
             val max = entry.quantityRange?.max() ?: entry.quantity
+            if (min == max) {
+                entry.quantity = min
+                entry.quantityRange = null
+            }
 
-//            var itemName: String = Component.translatable(itemStack.hoverName).string
-//            itemName = if (itemName.length > 24) {
-//                itemName.substring(0, 24 - 3) + "..."
-//            } else {
-//                itemName
-//            }
+            val displayName = if (tag == null) {
+                itemStack.hoverName.copy().withStyle(ChatFormatting.BOLD)
+            } else {
+                Component.translatable("tag.item.${tag.namespace}.${tag.path.replace('/', '.')}").withStyle(ChatFormatting.BOLD)
+            }
 
             val displayText: MutableComponent = if (entry.quantityRange != null) {
                 lang(
                     "ui.pokedex.info.drops_display",
-                    itemStack.hoverName.copy().withStyle(ChatFormatting.BOLD),
+                    displayName,
                     lang("ui.pokedex.info.drops_range", min, max)
                 )
             } else {
                 lang(
                     "ui.pokedex.info.drops_display",
-                    itemStack.hoverName.copy().withStyle(ChatFormatting.BOLD),
+                    displayName,
                     lang("ui.pokedex.info.drops_amount", entry.quantity)
                 )
             }

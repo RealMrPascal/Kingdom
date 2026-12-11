@@ -81,23 +81,6 @@
       "willFlee": false
     }
   },
-  "drops": {
-    "amount": 5,
-    "entries": [
-      {
-        "item": "minecraft:lily_pad",
-        "quantityRange": "0-3"
-      },
-      {
-        "item": "cobblemon:mental_herb",
-        "percentage": 10.0
-      },
-      {
-        "item": "cobblemon:kebia_berry",
-        "percentage": 10.0
-      }
-    ]
-  },
   "moves": [
     "1:astonish",
     "1:growl",
@@ -242,5 +225,17 @@
     "legacy:toxic"
   ],
   "preEvolution": "lombre",
-  "evolutions": []
+  "evolutions": [],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/ludicolo"
+      }
+    ]
+  }
 }

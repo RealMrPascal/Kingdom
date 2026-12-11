@@ -82,15 +82,6 @@
     },
     "fireImmune": true
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "item": "minecraft:bone",
-        "quantityRange": "0-1"
-      }
-    ]
-  },
   "moves": [
     "1:tackle",
     "1:protect",
@@ -224,5 +215,17 @@
         }
       ]
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/shieldon"
+      }
+    ]
+  }
 }

@@ -48,23 +48,6 @@
     "fixed": false
   },
   "standingEyeHeight": 0.6,
-  "drops": {
-    "amount": 3,
-    "entries": [
-      {
-        "item": "cobblemon:water_stone",
-        "percentage": 2.5
-      },
-      {
-        "item": "cobblemon:mystic_water",
-        "percentage": 2.5
-      },
-      {
-        "item": "cobblemon:rindo_berry",
-        "percentage": 2.5
-      }
-    ]
-  },
   "moves": [
     "1:scratch",
     "1:playnice",
@@ -241,5 +224,17 @@
     "combat": {
       "willDefendOwner": true
     }
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/panpour"
+      }
+    ]
   }
 }

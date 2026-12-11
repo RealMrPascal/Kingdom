@@ -99,19 +99,6 @@
     },
     "fireImmune": true
   },
-  "drops": {
-    "amount": 2,
-    "entries": [
-      {
-        "item": "minecraft:blaze_powder",
-        "quantityRange": "0-1"
-      },
-      {
-        "item": "cobblemon:charcoal_stick",
-        "percentage": 5.0
-      }
-    ]
-  },
   "moves": [
     "1:scratch",
     "1:tailwhip",
@@ -231,5 +218,17 @@
         }
       ]
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/fennekin"
+      }
+    ]
+  }
 }

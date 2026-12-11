@@ -103,27 +103,6 @@
       "rouseChance": 0.0042
     }
   },
-  "drops": {
-    "amount": 8,
-    "entries": [
-      {
-        "item": "minecraft:sweet_berries",
-        "quantityRange": "3-5"
-      },
-      {
-        "item": "minecraft:honey_bottle",
-        "percentage": 10.0
-      },
-      {
-        "item": "cobblemon:peat_block",
-        "percentage": 10.0
-      },
-      {
-        "item": "cobblemon:oran_berry",
-        "percentage": 10.0
-      }
-    ]
-  },
   "moves": [
     "1:headlongrush",
     "1:faketears",
@@ -476,5 +455,17 @@
       "evolutions": [],
       "battleOnly": false
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/ursaluna"
+      }
+    ]
+  }
 }

@@ -50,23 +50,6 @@
     "height": 1.65,
     "fixed": false
   },
-  "drops": {
-    "amount": 3,
-    "entries": [
-      {
-        "item": "cobblemon:black_belt",
-        "percentage": 5.0
-      },
-      {
-        "item": "cobblemon:shed_shell",
-        "percentage": 5.0
-      },
-      {
-        "item": "cobblemon:roseli_berry",
-        "percentage": 5.0
-      }
-    ]
-  },
   "moves": [
     "1:leer",
     "1:lowkick",
@@ -255,5 +238,17 @@
       "drowsyChance": 0.0333,
       "rouseChance": 0.0042
     }
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/scrafty"
+      }
+    ]
   }
 }

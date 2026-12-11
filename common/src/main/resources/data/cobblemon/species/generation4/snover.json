@@ -49,27 +49,6 @@
     "height": 1.4,
     "fixed": false
   },
-  "drops": {
-    "amount": 6,
-    "entries": [
-      {
-        "item": "minecraft:snowball",
-        "quantityRange": "0-1"
-      },
-      {
-        "item": "minecraft:sweet_berries",
-        "quantityRange": "1-3"
-      },
-      {
-        "item": "cobblemon:never_melt_ice",
-        "percentage": 2.5
-      },
-      {
-        "item": "cobblemon:occa_berry",
-        "percentage": 2.5
-      }
-    ]
-  },
   "moves": [
     "1:powdersnow",
     "1:leer",
@@ -216,5 +195,17 @@
       "drowsyChance": 0.0333,
       "rouseChance": 0.0042
     }
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/snover"
+      }
+    ]
   }
 }

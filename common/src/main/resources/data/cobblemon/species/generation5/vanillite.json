@@ -94,23 +94,6 @@
       "willDefendOwner": true
     }
   },
-  "drops": {
-    "amount": 3,
-    "entries": [
-      {
-        "item": "minecraft:snowball",
-        "quantityRange": "0-1"
-      },
-      {
-        "item": "cobblemon:never_melt_ice",
-        "percentage": 2.5
-      },
-      {
-        "item": "cobblemon:aspear_berry",
-        "percentage": 2.5
-      }
-    ]
-  },
   "moves": [
     "1:harden",
     "1:astonish",
@@ -204,5 +187,17 @@
         }
       ]
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/vanillite"
+      }
+    ]
+  }
 }

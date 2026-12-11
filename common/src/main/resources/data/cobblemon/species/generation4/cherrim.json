@@ -50,23 +50,6 @@
     "height": 1,
     "fixed": false
   },
-  "drops": {
-    "amount": 6,
-    "entries": [
-      {
-        "item": "minecraft:sweet_berries",
-        "quantityRange": "2-4"
-      },
-      {
-        "item": "cobblemon:miracle_seed",
-        "percentage": 5.0
-      },
-      {
-        "item": "cobblemon:cheri_berry",
-        "percentage": 5.0
-      }
-    ]
-  },
   "moves": [
     "1:tackle",
     "1:growth",
@@ -281,5 +264,17 @@
     "combat": {
       "willDefendOwner": true
     }
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/cherrim"
+      }
+    ]
   }
 }

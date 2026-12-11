@@ -77,23 +77,6 @@
       ]
     }
   },
-  "drops": {
-    "amount": 4,
-    "entries": [
-      {
-        "item": "minecraft:string",
-        "quantityRange": "0-2"
-      },
-      {
-        "item": "cobblemon:bright_powder",
-        "percentage": 2.5
-      },
-      {
-        "item": "cobblemon:cheri_berry",
-        "percentage": 2.5
-      }
-    ]
-  },
   "moves": [
     "1:harden",
     "1:protect",
@@ -1385,5 +1368,17 @@
         ]
       }
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/spewpa"
+      }
+    ]
+  }
 }

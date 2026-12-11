@@ -48,19 +48,6 @@
     "height": 2.3,
     "fixed": false
   },
-  "drops": {
-    "amount": 3,
-    "entries": [
-      {
-        "item": "minecraft:stick",
-        "quantityRange": "1-2"
-      },
-      {
-        "item": "cobblemon:miracle_seed",
-        "percentage": 25.0
-      }
-    ]
-  },
   "moves": [
     "1:drumbeating",
     "1:doublehit",
@@ -232,5 +219,17 @@
       "drowsyChance": 0.0333,
       "rouseChance": 0.0042
     }
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/rillaboom"
+      }
+    ]
   }
 }

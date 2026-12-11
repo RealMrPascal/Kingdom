@@ -86,22 +86,6 @@
       "willFlee": false
     }
   },
-  "drops": {
-    "amount": 4,
-    "entries": [
-      {
-        "item": "minecraft:pufferfish"
-      },
-      {
-        "item": "minecraft:prismarine_shard",
-        "quantityRange": "0-2"
-      },
-      {
-        "item": "cobblemon:poison_barb",
-        "percentage": 5.0
-      }
-    ]
-  },
   "moves": [
     "1:tackle",
     "1:poisonsting",
@@ -210,5 +194,17 @@
     "tutor:waterpulse"
   ],
   "preEvolution": "qwilfish hisuian",
-  "evolutions": []
+  "evolutions": [],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/overqwil"
+      }
+    ]
+  }
 }

@@ -48,23 +48,6 @@
     "height": 1.65,
     "fixed": false
   },
-  "drops": {
-    "amount": 6,
-    "entries": [
-      {
-        "item": "minecraft:porkchop",
-        "quantityRange": "1-3"
-      },
-      {
-        "item": "minecraft:ender_pearl",
-        "quantityRange": "0-2"
-      },
-      {
-        "item": "cobblemon:tanga_berry",
-        "percentage": 5.0
-      }
-    ]
-  },
   "moves": [
     "1:splash",
     "1:psywave",
@@ -291,5 +274,17 @@
       "drowsyChance": 0.0333,
       "rouseChance": 0.0042
     }
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/grumpig"
+      }
+    ]
   }
 }

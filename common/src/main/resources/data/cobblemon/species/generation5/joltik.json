@@ -51,27 +51,6 @@
     "fixed": false
   },
   "standingEyeHeight": 0.3,
-  "drops": {
-    "amount": 4,
-    "entries": [
-      {
-        "item": "minecraft:string",
-        "quantityRange": "0-1"
-      },
-      {
-        "item": "minecraft:spider_eye",
-        "quantityRange": "0-1"
-      },
-      {
-        "item": "minecraft:rotten_flesh",
-        "quantityRange": "0-1"
-      },
-      {
-        "item": "cobblemon:nanab_berry",
-        "percentage": 2.5
-      }
-    ]
-  },
   "moves": [
     "1:spiderweb",
     "1:furycutter",
@@ -243,5 +222,17 @@
     "blockInteract": {
       "immuneToCobwebBlock": true
     }
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/joltik"
+      }
+    ]
   }
 }

@@ -139,27 +139,6 @@
       "rouseChance": 0.0042
     }
   },
-  "drops": {
-    "amount": 4,
-    "entries": [
-      {
-        "item": "cobblemon:mystic_water",
-        "percentage": 5.0
-      },
-      {
-        "item": "cobblemon:never_melt_ice",
-        "percentage": 5.0
-      },
-      {
-        "item": "minecraft:heart_of_the_sea",
-        "percentage": 5.0
-      },
-      {
-        "item": "cobblemon:aspear_berry",
-        "percentage": 5.0
-      }
-    ]
-  },
   "moves": [
     "1:growl",
     "1:watergun",
@@ -352,5 +331,17 @@
       "battleOnly": true,
       "dynamaxBlocked": true
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/lapras"
+      }
+    ]
+  }
 }

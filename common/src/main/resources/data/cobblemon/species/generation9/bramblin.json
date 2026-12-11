@@ -42,23 +42,6 @@
   "catchRate": 190,
   "eggCycles": 20,
   "baseFriendship": 50,
-  "drops": {
-    "amount": 3,
-    "entries": [
-      {
-        "item": "minecraft:dead_bush",
-        "quantityRange": "0-1"
-      },
-      {
-        "item": "minecraft:stick",
-        "quantityRange": "0-1"
-      },
-      {
-        "item": "cobblemon:kasib_berry",
-        "percentage": 2.5
-      }
-    ]
-  },
   "moves": [
     "1:defensecurl",
     "1:rollout",
@@ -173,5 +156,17 @@
         }
       ]
     }
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/bramblin"
+      }
+    ]
   }
 }

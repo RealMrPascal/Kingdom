@@ -78,15 +78,6 @@
     },
     "fireImmune": true
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "item": "cobblemon:charcoal_stick",
-        "percentage": 25.0
-      }
-    ]
-  },
   "moves": [
     "1:torchsong",
     "1:ember",
@@ -195,5 +186,17 @@
   "lightingData": {
     "lightLevel": 15,
     "liquidGlowMode": "LAND"
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/skeledirge"
+      }
+    ]
   }
 }

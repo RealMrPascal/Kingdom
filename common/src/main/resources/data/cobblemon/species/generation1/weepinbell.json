@@ -84,19 +84,6 @@
       ]
     }
   },
-  "drops": {
-    "amount": 2,
-    "entries": [
-      {
-        "item": "cobblemon:big_root",
-        "percentage": 5.0
-      },
-      {
-        "item": "cobblemon:pinap_berry",
-        "percentage": 5.0
-      }
-    ]
-  },
   "moves": [
     "1:vinewhip",
     "1:growth",
@@ -223,5 +210,17 @@
       "requirements": [],
       "requiredContext": "cobblemon:leaf_stone"
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/weepinbell"
+      }
+    ]
+  }
 }

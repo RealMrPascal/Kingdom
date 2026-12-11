@@ -47,19 +47,6 @@
     "height": 1.15,
     "fixed": false
   },
-  "drops": {
-    "amount": 2,
-    "entries": [
-      {
-        "item": "cobblemon:fire_stone",
-        "percentage": 25.0
-      },
-      {
-        "item": "cobblemon:charcoal_stick",
-        "percentage": 10.0
-      }
-    ]
-  },
   "moves": [
     "1:tailwhip",
     "1:tackle",
@@ -261,5 +248,17 @@
       "rouseChance": 0.0042
     },
     "fireImmune": true
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/flareon"
+      }
+    ]
   }
 }

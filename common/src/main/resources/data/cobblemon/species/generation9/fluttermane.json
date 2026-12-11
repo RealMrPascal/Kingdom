@@ -42,18 +42,6 @@
   "catchRate": 30,
   "eggCycles": 50,
   "baseFriendship": 0,
-  "drops": {
-    "amount": 4,
-    "entries": [
-      {
-        "item": "minecraft:phantom_membrane",
-        "quantityRange": "0-3"
-      },
-      {
-        "item": "cobblemon:fairy_feather"
-      }
-    ]
-  },
   "moves": [
     "1:confuseray",
     "1:spite",
@@ -170,5 +158,17 @@
       "drowsyChance": 0.0033,
       "rouseChance": 0.0042
     }
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/fluttermane"
+      }
+    ]
   }
 }

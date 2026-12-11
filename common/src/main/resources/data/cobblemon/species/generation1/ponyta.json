@@ -110,23 +110,6 @@
     },
     "fireImmune": true
   },
-  "drops": {
-    "amount": 3,
-    "entries": [
-      {
-        "item": "minecraft:leather",
-        "quantityRange": "0-1"
-      },
-      {
-        "item": "minecraft:blaze_powder",
-        "percentage": 2.5
-      },
-      {
-        "item": "cobblemon:shuca_berry",
-        "percentage": 2.5
-      }
-    ]
-  },
   "moves": [
     "1:growl",
     "1:tackle",
@@ -257,19 +240,6 @@
         "pastelveil",
         "h:anticipation"
       ],
-      "drops": {
-        "amount": 2,
-        "entries": [
-          {
-            "item": "minecraft:leather",
-            "quantityRange": "0-1"
-          },
-          {
-            "item": "cobblemon:razz_berry",
-            "percentage": 2.5
-          }
-        ]
-      },
       "moves": [
         "1:tackle",
         "1:growl",
@@ -412,11 +382,35 @@
       "lightingData": {
         "lightLevel": 10,
         "liquidGlowMode": "LAND"
+      },
+      "drops": {
+        "amount": 1,
+        "entries": [
+          {
+            "type": "loot_table",
+            "percentage": 100,
+            "quantity": 1,
+            "maxSelectableTimes": 1,
+            "id": "cobblemon:pokemon/ponyta_galar"
+          }
+        ]
       }
     }
   ],
   "lightingData": {
     "lightLevel": 15,
     "liquidGlowMode": "LAND"
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/ponyta"
+      }
+    ]
   }
 }

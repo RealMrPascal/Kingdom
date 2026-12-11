@@ -78,18 +78,6 @@
       ]
     }
   },
-  "drops": {
-    "amount": 2,
-    "entries": [
-      {
-        "item": "minecraft:wheat_seeds"
-      },
-      {
-        "item": "cobblemon:coba_berry",
-        "percentage": 2.5
-      }
-    ]
-  },
   "moves": [
     "1:growth",
     "1:grasswhistle",
@@ -189,5 +177,17 @@
       "requirements": [],
       "requiredContext": "cobblemon:sun_stone"
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/sunkern"
+      }
+    ]
+  }
 }

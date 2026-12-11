@@ -49,27 +49,6 @@
     "height": 2.5,
     "fixed": false
   },
-  "drops": {
-    "amount": 8,
-    "entries": [
-      {
-        "item": "minecraft:snowball",
-        "quantityRange": "0-2"
-      },
-      {
-        "item": "minecraft:sweet_berries",
-        "quantityRange": "2-4"
-      },
-      {
-        "item": "cobblemon:never_melt_ice",
-        "percentage": 5.0
-      },
-      {
-        "item": "cobblemon:occa_berry",
-        "percentage": 5.0
-      }
-    ]
-  },
   "moves": [
     "1:icepunch",
     "1:powdersnow",
@@ -286,5 +265,17 @@
       "drowsyChance": 0.0333,
       "rouseChance": 0.0042
     }
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/abomasnow"
+      }
+    ]
   }
 }

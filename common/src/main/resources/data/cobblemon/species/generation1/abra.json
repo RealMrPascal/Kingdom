@@ -88,23 +88,6 @@
       ]
     }
   },
-  "drops": {
-    "amount": 3,
-    "entries": [
-      {
-        "item": "minecraft:ender_pearl",
-        "quantityRange": "0-1"
-      },
-      {
-        "item": "cobblemon:twisted_spoon",
-        "percentage": 2.5
-      },
-      {
-        "item": "cobblemon:kasib_berry",
-        "percentage": 2.5
-      }
-    ]
-  },
   "moves": [
     "1:teleport",
     "egg:barrier",
@@ -253,5 +236,17 @@
         }
       ]
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/abra"
+      }
+    ]
+  }
 }

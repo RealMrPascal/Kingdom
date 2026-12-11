@@ -48,23 +48,6 @@
     "height": 1.4,
     "fixed": false
   },
-  "drops": {
-    "amount": 4,
-    "entries": [
-      {
-        "item": "minecraft:ender_pearl",
-        "quantityRange": "0-2"
-      },
-      {
-        "item": "cobblemon:twisted_spoon",
-        "percentage": 5.0
-      },
-      {
-        "item": "cobblemon:persim_berry",
-        "percentage": 5.0
-      }
-    ]
-  },
   "moves": [
     "1:pound",
     "1:confusion",
@@ -240,5 +223,17 @@
     "combat": {
       "willDefendOwner": true
     }
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/gothorita"
+      }
+    ]
   }
 }

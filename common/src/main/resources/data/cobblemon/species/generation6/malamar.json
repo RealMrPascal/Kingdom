@@ -86,19 +86,6 @@
       "rouseChance": 0.0042
     }
   },
-  "drops": {
-    "amount": 3,
-    "entries": [
-      {
-        "item": "minecraft:ink_sac",
-        "quantityRange": "0-2"
-      },
-      {
-        "item": "cobblemon:tanga_berry",
-        "percentage": 5.0
-      }
-    ]
-  },
   "moves": [
     "1:reversal",
     "1:tackle",
@@ -242,5 +229,17 @@
   "lightingData": {
     "lightLevel": 7,
     "liquidGlowMode": "BOTH"
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/malamar"
+      }
+    ]
   }
 }

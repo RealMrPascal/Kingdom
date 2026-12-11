@@ -82,19 +82,6 @@
       "willDefendOwner": true
     }
   },
-  "drops": {
-    "amount": 2,
-    "entries": [
-      {
-        "item": "cobblemon:miracle_seed",
-        "percentage": 2.5
-      },
-      {
-        "item": "cobblemon:tanga_berry",
-        "percentage": 2.5
-      }
-    ]
-  },
   "moves": [
     "1:furycutter",
     "1:leafage",
@@ -203,5 +190,17 @@
         }
       ]
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/fomantis"
+      }
+    ]
+  }
 }

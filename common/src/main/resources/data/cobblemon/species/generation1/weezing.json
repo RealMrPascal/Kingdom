@@ -86,19 +86,6 @@
       "willFlee": false
     }
   },
-  "drops": {
-    "amount": 2,
-    "entries": [
-      {
-        "item": "cobblemon:black_sludge",
-        "percentage": 5.0
-      },
-      {
-        "item": "cobblemon:smoke_ball",
-        "percentage": 5.0
-      }
-    ]
-  },
   "moves": [
     "1:poisongas",
     "1:tackle",
@@ -235,23 +222,6 @@
         "neutralizinggas",
         "h:mistysurge"
       ],
-      "drops": {
-        "amount": 3,
-        "entries": [
-          {
-            "item": "cobblemon:black_sludge",
-            "percentage": 5.0
-          },
-          {
-            "item": "cobblemon:payapa_berry",
-            "percentage": 5.0
-          },
-          {
-            "item": "cobblemon:smoke_ball",
-            "percentage": 5.0
-          }
-        ]
-      },
       "moves": [
         "1:aromatherapy",
         "1:doublehit",
@@ -435,6 +405,18 @@
             }
           ]
         }
+      },
+      "drops": {
+        "amount": 1,
+        "entries": [
+          {
+            "type": "loot_table",
+            "percentage": 100,
+            "quantity": 1,
+            "maxSelectableTimes": 1,
+            "id": "cobblemon:pokemon/weezing_galar"
+          }
+        ]
       }
     }
   ],
@@ -458,5 +440,17 @@
     },
     "seats": [],
     "behaviour": null
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/weezing"
+      }
+    ]
   }
 }

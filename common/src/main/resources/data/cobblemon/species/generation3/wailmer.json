@@ -148,19 +148,6 @@
       "rouseChance": 0.0042
     }
   },
-  "drops": {
-    "amount": 2,
-    "entries": [
-      {
-        "item": "minecraft:bone_block",
-        "quantityRange": "0-1"
-      },
-      {
-        "item": "cobblemon:chesto_berry",
-        "percentage": 2.5
-      }
-    ]
-  },
   "moves": [
     "1:splash",
     "3:growl",
@@ -275,5 +262,17 @@
       "result": "wailord",
       "variant": "level_up"
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/wailmer"
+      }
+    ]
+  }
 }

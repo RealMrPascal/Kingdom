@@ -49,15 +49,6 @@
     "height": 4,
     "fixed": false
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "item": "cobblemon:babiri_berry",
-        "percentage": 10.0
-      }
-    ]
-  },
   "moves": [
     "1:psychocut",
     "1:brutalswing",
@@ -218,5 +209,17 @@
       "drowsyChance": 0.0033,
       "rouseChance": 0.0042
     }
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/hatterene"
+      }
+    ]
   }
 }

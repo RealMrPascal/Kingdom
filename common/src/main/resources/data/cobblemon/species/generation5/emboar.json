@@ -85,19 +85,6 @@
     },
     "fireImmune": true
   },
-  "drops": {
-    "amount": 5,
-    "entries": [
-      {
-        "item": "minecraft:porkchop",
-        "quantityRange": "2-4"
-      },
-      {
-        "item": "cobblemon:charcoal_stick",
-        "percentage": 25.0
-      }
-    ]
-  },
   "moves": [
     "1:hammerarm",
     "1:tackle",
@@ -256,5 +243,17 @@
   "lightingData": {
     "lightLevel": 15,
     "liquidGlowMode": "LAND"
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/emboar"
+      }
+    ]
   }
 }

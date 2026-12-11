@@ -83,15 +83,6 @@
       ]
     }
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "item": "cobblemon:oval_stone",
-        "percentage": 25.0
-      }
-    ]
-  },
   "moves": [
     "1:pound",
     "1:copycat",
@@ -208,5 +199,17 @@
       ],
       "permanent": true
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/happiny"
+      }
+    ]
+  }
 }

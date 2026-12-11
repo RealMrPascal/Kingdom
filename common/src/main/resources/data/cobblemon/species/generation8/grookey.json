@@ -49,19 +49,6 @@
     "height": 1,
     "fixed": false
   },
-  "drops": {
-    "amount": 2,
-    "entries": [
-      {
-        "item": "minecraft:stick",
-        "quantityRange": "0-1"
-      },
-      {
-        "item": "cobblemon:miracle_seed",
-        "percentage": 5.0
-      }
-    ]
-  },
   "moves": [
     "1:scratch",
     "1:growl",
@@ -202,5 +189,17 @@
     "combat": {
       "willDefendOwner": true
     }
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/grookey"
+      }
+    ]
   }
 }

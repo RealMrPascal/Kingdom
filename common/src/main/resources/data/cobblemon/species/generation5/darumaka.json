@@ -86,15 +86,6 @@
     },
     "fireImmune": true
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "item": "cobblemon:rawst_berry",
-        "percentage": 2.5
-      }
-    ]
-  },
   "moves": [
     "1:tackle",
     "1:rage",
@@ -227,19 +218,6 @@
       "aspects": [
         "galarian"
       ],
-      "drops": {
-        "amount": 2,
-        "entries": [
-          {
-            "item": "cobblemon:ice_stone",
-            "percentage": 2.5
-          },
-          {
-            "item": "cobblemon:occa_berry",
-            "percentage": 2.5
-          }
-        ]
-      },
       "moves": [
         "1:powdersnow",
         "1:tackle",
@@ -369,7 +347,31 @@
         "combat": {
           "willDefendOwner": true
         }
+      },
+      "drops": {
+        "amount": 1,
+        "entries": [
+          {
+            "type": "loot_table",
+            "percentage": 100,
+            "quantity": 1,
+            "maxSelectableTimes": 1,
+            "id": "cobblemon:pokemon/darumaka_galar"
+          }
+        ]
       }
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/darumaka"
+      }
+    ]
+  }
 }

@@ -103,18 +103,6 @@
       "willDefendOwner": true
     }
   },
-  "drops": {
-    "amount": 2,
-    "entries": [
-      {
-        "item": "minecraft:light_blue_wool"
-      },
-      {
-        "item": "cobblemon:colbur_berry",
-        "percentage": 2.5
-      }
-    ]
-  },
   "moves": [
     "1:odorsleuth",
     "1:gust",
@@ -264,5 +252,17 @@
         }
       ]
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/woobat"
+      }
+    ]
+  }
 }

@@ -74,15 +74,6 @@
       ]
     }
   },
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "item": "cobblemon:pinap_berry",
-        "percentage": 5.0
-      }
-    ]
-  },
   "moves": [
     "1:visegrip",
     "1:rockthrow",
@@ -177,5 +168,17 @@
     "tutor:xscissor",
     "special:block"
   ],
-  "evolutions": []
+  "evolutions": [],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/klawf"
+      }
+    ]
+  }
 }

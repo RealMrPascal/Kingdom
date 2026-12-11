@@ -92,24 +92,6 @@
       "willFlee": false
     }
   },
-  "drops": {
-    "amount": 9,
-    "entries": [
-      {
-        "item": "minecraft:ink_sac",
-        "quantityRange": "2-4"
-      },
-      {
-        "item": "minecraft:glow_ink_sac",
-        "quantityRange": "2-4",
-        "percentage": 10.0
-      },
-      {
-        "item": "cobblemon:poison_barb",
-        "percentage": 5.0
-      }
-    ]
-  },
   "moves": [
     "1:poisonsting",
     "1:constrict",
@@ -251,5 +233,17 @@
   "lightingData": {
     "lightLevel": 8,
     "liquidGlowMode": "BOTH"
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/tentacruel"
+      }
+    ]
   }
 }

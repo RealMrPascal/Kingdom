@@ -48,19 +48,6 @@
     "height": 1.25,
     "fixed": false
   },
-  "drops": {
-    "amount": 2,
-    "entries": [
-      {
-        "item": "cobblemon:silver_powder",
-        "percentage": 5.0
-      },
-      {
-        "item": "cobblemon:occa_berry",
-        "percentage": 5.0
-      }
-    ]
-  },
   "moves": [
     "1:tackle",
     "1:protect",
@@ -201,5 +188,17 @@
         }
       ]
     }
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/mothim"
+      }
+    ]
   }
 }

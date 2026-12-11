@@ -49,19 +49,6 @@
     "fixed": false
   },
   "standingEyeHeight": 0.82,
-  "drops": {
-    "amount": 2,
-    "entries": [
-      {
-        "item": "cobblemon:oran_berry",
-        "percentage": 5.0
-      },
-      {
-        "item": "cobblemon:fairy_feather",
-        "percentage": 5.0
-      }
-    ]
-  },
   "moves": [
     "1:pound",
     "1:refresh",
@@ -316,5 +303,17 @@
       "drowsyChance": 0.0333,
       "rouseChance": 0.0042
     }
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/audino"
+      }
+    ]
   }
 }

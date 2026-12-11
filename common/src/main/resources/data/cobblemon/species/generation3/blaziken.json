@@ -48,22 +48,6 @@
     "height": 3.25,
     "fixed": false
   },
-  "drops": {
-    "amount": 5,
-    "entries": [
-      {
-        "item": "minecraft:feather",
-        "quantityRange": "0-3"
-      },
-      {
-        "item": "minecraft:chicken"
-      },
-      {
-        "item": "cobblemon:charcoal_stick",
-        "percentage": 25.0
-      }
-    ]
-  },
   "moves": [
     "1:firepunch",
     "1:scratch",
@@ -327,5 +311,17 @@
       "rouseChance": 0.0042
     },
     "fireImmune": true
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/blaziken"
+      }
+    ]
   }
 }

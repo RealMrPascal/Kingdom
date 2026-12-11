@@ -88,23 +88,6 @@
       "willDefendOwner": true
     }
   },
-  "drops": {
-    "amount": 3,
-    "entries": [
-      {
-        "item": "minecraft:ender_pearl",
-        "quantityRange": "0-1"
-      },
-      {
-        "item": "cobblemon:light_clay",
-        "percentage": 2.5
-      },
-      {
-        "item": "cobblemon:colbur_berry",
-        "percentage": 2.5
-      }
-    ]
-  },
   "moves": [
     "1:confusion",
     "1:growl",
@@ -240,5 +223,17 @@
         }
       ]
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/elgyem"
+      }
+    ]
+  }
 }

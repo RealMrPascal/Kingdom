@@ -132,21 +132,6 @@
       "rouseChance": 0.0042
     }
   },
-  "drops": {
-    "amount": 6,
-    "entries": [
-      {
-        "item": "minecraft:feather",
-        "quantityRange": "2-4"
-      },
-      {
-        "item": "minecraft:chicken"
-      },
-      {
-        "item": "cobblemon:magnet"
-      }
-    ]
-  },
   "moves": [
     "1:peck",
     "1:thunderwave",
@@ -311,21 +296,6 @@
         "speed": 0
       },
       "eggCycles": 120,
-      "drops": {
-        "amount": 6,
-        "entries": [
-          {
-            "item": "minecraft:feather",
-            "quantityRange": "2-4"
-          },
-          {
-            "item": "minecraft:chicken"
-          },
-          {
-            "item": "cobblemon:razor_claw"
-          }
-        ]
-      },
       "moves": [
         "1:peck",
         "1:focusenergy",
@@ -470,7 +440,31 @@
           "drowsyChance": 0.0333,
           "rouseChance": 0.0042
         }
+      },
+      "drops": {
+        "amount": 1,
+        "entries": [
+          {
+            "type": "loot_table",
+            "percentage": 100,
+            "quantity": 1,
+            "maxSelectableTimes": 1,
+            "id": "cobblemon:pokemon/zapdos_galar"
+          }
+        ]
       }
     }
-  ]
+  ],
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "type": "loot_table",
+        "percentage": 100,
+        "quantity": 1,
+        "maxSelectableTimes": 1,
+        "id": "cobblemon:pokemon/zapdos"
+      }
+    ]
+  }
 }
